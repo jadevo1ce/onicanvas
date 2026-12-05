@@ -1,0 +1,78 @@
+{
+  "create": {
+    "title": "分享当前画布",
+    "subtitle": "生成一个可以直接打开的短链接",
+    "close": "关闭分享窗口",
+    "description": "当前画布会作为一个<strong>不可修改的副本</strong>上传。别人打开后可以在自己的浏览器中继续编辑，不会改变这个分享链接。",
+    "retention": "任何获得链接的人都可以查看画布。链接保留 {{count}} 天，请不要在画布标签中填写不希望公开的内容。",
+    "errors": {
+      "emptyCanvas": "画布还是空的，请先添加一些内容",
+      "canvasTooLarge": "当前画布超过 {{maximum}} MB，请改用“保存到文件”分享 JSON 存档",
+      "createFailed": "暂时无法生成分享链接，请稍后再试",
+      "rateLimited": "生成分享链接过于频繁，请稍后再试",
+      "invalidCanvas": "当前画布数据无效，无法生成分享链接"
+    }
+  },
+  "result": {
+    "generated": "分享链接已生成",
+    "nodeCount": "{{count}} 个节点",
+    "connectionCount": "{{count}} 条连线",
+    "linkLabel": "分享链接",
+    "expiresAt": "有效至 {{date}}"
+  },
+  "notices": {
+    "linkCopied": "链接已复制到剪贴板",
+    "linkReady": "链接已生成，请点击“复制链接”",
+    "copyDenied": "浏览器未允许复制，请手动选择链接",
+    "systemShareIncomplete": "系统分享没有完成，可以直接复制链接"
+  },
+  "systemShare": {
+    "title": "缺氧计算画布",
+    "text": "我分享了一张缺氧计算画布\n{{link}}"
+  },
+  "actions": {
+    "cancel": "取消",
+    "generating": "正在生成…",
+    "generateLink": "生成分享链接",
+    "systemShare": "系统分享",
+    "copyLink": "复制链接"
+  },
+  "dates": {
+    "unknown": "未知"
+  },
+  "showcase": {
+    "eyebrow": "长期展示画布",
+    "title": "打开展示画布",
+    "description": "这是由维护者发布的展示画布，内容可能随版本更新。打开后会成为你的本地副本，你的修改不会影响展示链接。",
+    "updatedAt": "更新时间",
+    "permanent": "长期展示链接，不设自动过期时间"
+  },
+  "open": {
+    "eyebrow": "分享画布",
+    "title": "打开分享画布",
+    "loading": "正在读取分享画布…",
+    "description": "这是一份不可修改的分享快照。打开后会成为你的本地副本，你的修改不会影响原分享链接。",
+    "content": "内容",
+    "nodeCount": "{{count}} 个节点",
+    "connectionCount": "{{count}} 条连线",
+    "createdAt": "创建时间",
+    "expiresAt": "链接有效至 {{date}}",
+    "replaceWarning": "当前浏览器里已有画布。继续会用分享副本替换它；如果内容重要，请先返回并从菜单保存 JSON 文件。",
+    "openedNotice": "已打开分享副本，后续修改只保存在你的浏览器中",
+    "errors": {
+      "invalidLink": "这个分享链接无效",
+      "expired": "这个分享链接已经过期",
+      "unavailable": "分享链接不存在或已经失效",
+      "loadFailed": "暂时无法打开分享画布",
+      "openFailed": "分享画布无法打开",
+      "invalidCanvas": "分享画布无法打开：{{reason}}"
+    },
+    "actions": {
+      "returnToCanvas": "返回我的画布",
+      "downloadJson": "下载 JSON",
+      "cancelReplace": "取消替换",
+      "confirmReplace": "确认替换并打开",
+      "openCopy": "打开分享副本"
+    }
+  }
+}

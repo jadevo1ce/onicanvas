@@ -1,0 +1,564 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "proc_1",
+      "type": "process",
+      "position": {
+        "x": 527,
+        "y": 544
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Hatch:Sand",
+        "recipeIds": [],
+        "count": 13,
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 4,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true
+          },
+          "foodIds": [
+            "Sand"
+          ]
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_2",
+      "type": "material",
+      "position": {
+        "x": 378,
+        "y": 570
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Sand"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_4",
+      "type": "material",
+      "position": {
+        "x": 826,
+        "y": 379
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Carbon"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_6",
+      "type": "material",
+      "position": {
+        "x": 813,
+        "y": 489
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "HatchEgg"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_8",
+      "type": "material",
+      "position": {
+        "x": 950,
+        "y": 583
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Meat"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_10",
+      "type": "material",
+      "position": {
+        "x": 812,
+        "y": 720
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_14",
+      "type": "process",
+      "position": {
+        "x": 1124,
+        "y": 549
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:CookingStation_I_Meat_O_CookedMeat",
+        "recipeIds": [
+          "cr:CookingStation_I_Meat_O_CookedMeat"
+        ],
+        "count": 0.08552631578947371
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_16",
+      "type": "material",
+      "position": {
+        "x": 1474,
+        "y": 582
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CookedMeat"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_18",
+      "type": "process",
+      "position": {
+        "x": 1644,
+        "y": 577
+      },
+      "data": {
+        "kind": "process",
+        "processId": "d:standard",
+        "recipeIds": [],
+        "foodIds": [
+          "CookedMeat"
+        ],
+        "duplicant": {
+          "garnish": {
+            "kind": "none",
+            "frequencyMode": "calculated",
+            "usesPerCycle": 1
+          },
+          "atmoSuitWearPercent": 0,
+          "atmoSuitDurabilitySetting": "default",
+          "atmoSuitSustainabilityTraining": false,
+          "pajamaDreaming": {
+            "enabled": false,
+            "sleepBlocksPerCycle": 21
+          },
+          "wasteMode": "none",
+          "washMode": "none",
+          "showerMode": "none",
+          "waterCoolerMode": "none",
+          "drinkMode": "none",
+          "drinkLit": false,
+          "saunaMode": "none",
+          "saunaLit": false,
+          "hotTubMode": "none",
+          "hotTubLit": false,
+          "hotTubOccupancy": 1,
+          "facilityUses": {
+            "wash": {
+              "mode": "calculated",
+              "usesPerCycle": 1,
+              "inRecreationRoom": true
+            },
+            "waterCooler": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "drink": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "sauna": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "hotTub": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "shower": {
+              "mode": "calculated",
+              "usesPerCycle": 1
+            }
+          },
+          "services": {
+            "washMode": "none",
+            "waterCoolerMode": "none",
+            "drinkMode": "none",
+            "drinkLit": false,
+            "saunaMode": "none",
+            "saunaLit": false,
+            "hotTubMode": "none",
+            "hotTubLit": false,
+            "hotTubOccupancy": 1,
+            "receiveBites": false,
+            "facilityUses": {
+              "wash": {
+                "mode": "calculated",
+                "usesPerCycle": 1,
+                "inRecreationRoom": true
+              },
+              "waterCooler": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "drink": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "sauna": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "hotTub": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              }
+            },
+            "medicines": {
+              "BasicBooster": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 1
+              },
+              "IntermediateBooster": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 0.5
+              },
+              "BasicRadPill": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 1
+              },
+              "BasicCure": {
+                "enabled": false,
+                "mode": "manual",
+                "usesPerCycle": 0
+              },
+              "Antihistamine": {
+                "enabled": false,
+                "mode": "manual",
+                "usesPerCycle": 0
+              }
+            }
+          }
+        },
+        "count": 8,
+        "pinned": true
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_20",
+      "type": "material",
+      "position": {
+        "x": 1478,
+        "y": 478
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_22",
+      "type": "material",
+      "position": {
+        "x": 1969,
+        "y": 581
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CarbonDioxide"
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_3",
+      "source": "mat_2",
+      "target": "proc_1",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "140 kg/周期·只",
+        "rate": 233.33333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Sand/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_5",
+      "source": "proc_1",
+      "target": "mat_4",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "70 kg/周期·只",
+        "rate": 116.66666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/Carbon/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_7",
+      "source": "proc_1",
+      "target": "mat_6",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.15 个/周期·只",
+        "rate": 0.49122807017543857,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/output/HatchEgg/self-net"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_9",
+      "source": "proc_1",
+      "target": "mat_8",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "34 kcal/周期·只",
+        "rate": 0.03508771929824561,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/Meat/2"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_11",
+      "source": "proc_1",
+      "target": "mat_10",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.01 kg/周期·只",
+        "rate": 0.017543859649122806,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/EggShell/3"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_12",
+      "source": "mat_6",
+      "target": "mat_8",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1,
+          "short": "孵化屠宰",
+          "group": "cull:HatchEgg#mat_6",
+          "nameOnly": true,
+          "sub": "3200 kcal/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_13",
+      "source": "mat_6",
+      "target": "mat_10",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:HatchEgg#mat_6",
+          "nameOnly": true,
+          "sub": "1 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_15",
+      "source": "mat_8",
+      "target": "proc_14",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "76800 kcal/周期·台",
+        "rate": 80,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_14",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:CookingStation_I_Meat_O_CookedMeat/input/Meat/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_17",
+      "source": "proc_14",
+      "target": "mat_16",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "96000 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_14",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:CookingStation_I_Meat_O_CookedMeat/output/CookedMeat/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_19",
+      "source": "mat_16",
+      "target": "proc_18",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.4166666666666667,
+        "label": "1000 kcal/周期·人",
+        "continuous": true,
+        "food": true,
+        "maxAlternative": false,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_18",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/input/CookedMeat/material/1"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_21",
+      "source": "mat_20",
+      "target": "proc_18",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "60 kg/周期·人",
+        "rate": 100,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_18",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/input/Oxygen/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_23",
+      "source": "proc_18",
+      "target": "mat_22",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.2 kg/周期·人",
+        "rate": 2,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_18",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/output/CarbonDioxide/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    }
+  ],
+  "moduleLabels": {}
+}

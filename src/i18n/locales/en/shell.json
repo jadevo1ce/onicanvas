@@ -1,0 +1,108 @@
+{
+  "hint": {
+    "dismissSystemNotice": "Dismiss system notice",
+    "placeOnCanvas": "Click the canvas to place",
+    "connectionOnboarding": "Select a node, then choose a Source or Consumer. Related nodes and connections will be created automatically.",
+    "paletteClick": "Choose an item, then click the canvas to place it",
+    "paletteDrag": "Drag an item onto the canvas",
+    "mergeMaterials": "Drag two matching material nodes together to merge them",
+    "boxSelect": "+ drag to box-select",
+    "zoom": "Mouse wheel to zoom"
+  },
+  "empty": {
+    "ariaLabel": "Empty canvas quick start",
+    "unofficialDescription": "An unofficial Oxygen Not Included calculator, developed and maintained by players.",
+    "guides": {
+      "menu": "Open, save, export, and share",
+      "add": "Add materials, buildings, plants, or critters here",
+      "tools": "Box-select, set priority, or disconnect material flows",
+      "balance": "Canvas-wide inputs, outputs, and power appear here"
+    },
+    "preview": {
+      "input": "Input",
+      "water": "Water",
+      "output": "Output",
+      "oxygen": "Oxygen",
+      "hydrogen": "Hydrogen",
+      "power": "Power"
+    },
+    "introDrag": "Start with a node and drag it onto the canvas.",
+    "introClick": "Start with a node, select it, and place it on the canvas.",
+    "configure": "Configure how it operates, or choose a Source or Consumer in the node panel.",
+    "automaticConnections": "Related nodes and connections are created automatically—no manual wiring required.",
+    "open": "Open",
+    "help": "Help",
+    "documentation": "Guide"
+  },
+  "persistence": {
+    "fatalTitle": "Canvas startup protection could not finish",
+    "fatalDescription": "Your cached canvas was not loaded. Reload the page, or clear the local cache and start with a blank canvas if the problem continues.",
+    "reload": "Reload",
+    "clearAndRetry": "Clear Cache and Retry",
+    "clearRejected": "The browser did not allow the local cache to be cleared. Clear this site's data in your browser settings, then try again.",
+    "slowTitle": "Canvas validation is taking longer than expected",
+    "slowContinuing": "Validation is still running. The canvas will open automatically when it finishes.",
+    "slowPossibleCause": "If this continues, the locally cached canvas may be invalid.",
+    "clearAndReload": "Clear Canvas Cache and Reload",
+    "clearWarning": "This deletes the current canvas from this browser if it has not been exported.",
+    "validating": "Validating canvas data…",
+    "storageFailure": "Changes could not be saved locally. Export the canvas from the menu as soon as possible.",
+    "recovered": "The local canvas did not pass validation for this version. Its cache was cleared and a blank canvas was opened.",
+    "cachePreserved": "The local canvas could not be restored. Its original cache is preserved. Changes in this session stay in memory only; export them before reloading to retry restoration.",
+    "newerVersion": "This canvas was saved by a newer version. Its original data is preserved; open it with that version. Changes in this session stay in memory only; export them before leaving.",
+    "pausedExperiment": "This canvas uses the paused quantity-link experiment. Its original data is preserved. Remove the links in the experimental version before reopening it here. Changes in this session stay in memory only; export them before leaving."
+  },
+  "errorBoundary": {
+    "unknownError": "Unknown error",
+    "title": "The canvas encountered an unrecoverable error",
+    "description": "Rendering stopped to prevent the error from spreading. Reload the page, or clear the active cache and start with a blank canvas if the problem continues.",
+    "details": "Error Details"
+  },
+  "testNotice": {
+    "eyebrow": "TEST VERSION",
+    "title": "Test Version Notice",
+    "welcome": "Welcome to the ONI Canvas test version!",
+    "development": "This version is still evolving quickly. This update preserves your older browser save and stores the updated copy separately; edits in older and newer pages are not merged automatically. Export important canvases regularly, and follow any save or recovery messages shown.",
+    "accuracy": "Some data, formulas, and calculations may still be incorrect. Select a connection to inspect its complete calculation. If you find an error, have a suggestion, or want a new calculation scenario, use <feedback>Feedback & Discussion</feedback> in the top-right corner or menu. A screenshot or canvas share link will help us identify the issue.",
+    "support": "ONI Canvas is independently developed and continuously maintained by a fellow player. Development notes, design ideas, and update details are published in our Bilibili developer column in Chinese. If the canvas helps you, following the column and liking the public beta post will help more Oxygen Not Included players discover it.",
+    "developerAction": "Developer Column",
+    "enter": "Enter Canvas"
+  },
+  "help": {
+    "title": "Help",
+    "close": "Close help",
+    "intro": "Place a node from the sidebar, then choose a Source or Consumer in its panel. Related nodes and connections are created automatically—no manual wiring required.",
+    "or": "or",
+    "gestures": {
+      "wheel": "Wheel",
+      "drag": "Drag"
+    },
+    "sections": {
+      "tools": "Tools",
+      "canvas": "Canvas",
+      "document": "File & History"
+    },
+    "shortcuts": {
+      "hand": { "label": "Hand", "detail": "Pan the canvas and select nodes" },
+      "box": { "label": "Box Select", "detail": "Drag a rectangle to select multiple nodes" },
+      "priority": { "label": "Priority", "detail": "Set the solve order for connections and ports" },
+      "cut": { "label": "Disconnect", "detail": "Split shared material flows" },
+      "pan-view": { "label": "Move Canvas View" },
+      "add-panel": { "label": "Open / Close Add Panel" },
+      "reset-zoom": { "label": "Reset Zoom to 100%" },
+      "zoom-wheel": { "label": "Zoom Canvas Quickly" },
+      "zoom-in": { "label": "Zoom In" },
+      "zoom-out": { "label": "Zoom Out" },
+      "temporary-box": { "label": "Temporary Box Select", "detail": "Without switching tools" },
+      "priority-level": { "label": "Choose Priority Level", "detail": "While the Priority tool is active" },
+      "duplicate": { "label": "Duplicate Selected Material Nodes" },
+      "delete": { "label": "Delete Selected Nodes" },
+      "cancel": { "label": "Cancel / Return to Hand Tool" },
+      "undo": { "label": "Undo" },
+      "redo": { "label": "Redo" },
+      "open": { "label": "Open Canvas" },
+      "save": { "label": "Save to File" },
+      "help": { "label": "Open Help" }
+    }
+  }
+}

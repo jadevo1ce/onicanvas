@@ -1,0 +1,1820 @@
+{
+  "Puft": {
+    "wikiPage": "Puft",
+    "rows": []
+  },
+  "Oilfloater": {
+    "wikiPage": "Slickster",
+    "rows": []
+  },
+  "Moo": {
+    "wikiPage": "Gassy Moo",
+    "rows": []
+  },
+  "Mole": {
+    "wikiPage": "Shove Vole",
+    "rows": []
+  },
+  "LightBug": {
+    "wikiPage": "Shine Bug",
+    "rows": []
+  },
+  "Chameleon": {
+    "wikiPage": "Dartle",
+    "rows": [
+      {
+        "food": "Dewdrip",
+        "foodVal": null,
+        "foodUnit": "1",
+        "product": "Bleach Stone",
+        "productVal": 10000
+      }
+    ]
+  },
+  "Drecko": {
+    "wikiPage": "Dreckos",
+    "rows": []
+  },
+  "Seal": {
+    "wikiPage": "Spigot Seal",
+    "rows": []
+  },
+  "WoodDeer": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "Staterpillar": {
+    "wikiPage": "Plug Slug",
+    "rows": [
+      {
+        "food": "Copper",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      }
+    ]
+  },
+  "Squirrel": {
+    "wikiPage": "Pip",
+    "rows": []
+  },
+  "PrehistoricPacu": {
+    "wikiPage": "Jawbo",
+    "rows": [
+      {
+        "food": "Pacu",
+        "foodVal": null,
+        "foodUnit": "1",
+        "product": "Rust",
+        "productVal": 60000
+      },
+      {
+        "food": "Fish Fillet",
+        "foodVal": 1000,
+        "foodUnit": "kcal/cycle",
+        "product": "Rust",
+        "productVal": 60000
+      }
+    ]
+  },
+  "PufferFish": {
+    "wikiPage": "Blowter",
+    "rows": []
+  },
+  "Pacu": {
+    "wikiPage": "Pacu",
+    "rows": [
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      }
+    ]
+  },
+  "Hatch": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "Raptor": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "ParrotFish": {
+    "wikiPage": "Beakon",
+    "rows": []
+  },
+  "IceBelly": {
+    "wikiPage": "Bammoth",
+    "rows": []
+  },
+  "DivergentWorm": {
+    "wikiPage": "Grubgrub",
+    "rows": []
+  },
+  "Stego": {
+    "wikiPage": "Lumb",
+    "rows": []
+  },
+  "Crab": {
+    "wikiPage": "Pokeshell",
+    "rows": []
+  },
+  "Squid": {
+    "wikiPage": "Glo Squid",
+    "rows": []
+  },
+  "DivergentBeetle": {
+    "wikiPage": "Sweetle",
+    "rows": []
+  },
+  "SeaHorse": {
+    "wikiPage": "Seaquine",
+    "rows": []
+  },
+  "SeaTurtle": {
+    "wikiPage": "Orehull",
+    "rows": []
+  },
+  "Snail": {
+    "wikiPage": "Slogo",
+    "rows": []
+  },
+  "HatchHard": {
+    "wikiPage": "Stone Hatch",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "GlassDeer": {
+    "wikiPage": "Shatter Flox",
+    "rows": []
+  },
+  "AlgaeStego": {
+    "wikiPage": "Blum Lumb",
+    "rows": []
+  },
+  "MoleDelicacy": {
+    "wikiPage": "Delecta Vole",
+    "rows": []
+  },
+  "LightBugPurple": {
+    "wikiPage": "Royal Bug",
+    "rows": []
+  },
+  "LightBugPink": {
+    "wikiPage": "Coral Bug",
+    "rows": []
+  },
+  "LightBugOrange": {
+    "wikiPage": "Sun Bug",
+    "rows": []
+  },
+  "GoldBelly": {
+    "wikiPage": "Regal Bammoth",
+    "rows": []
+  },
+  "LightBugCrystal": {
+    "wikiPage": "Radiant Bug",
+    "rows": []
+  },
+  "LightBugBlue": {
+    "wikiPage": "Azure Bug",
+    "rows": []
+  },
+  "DreckoPlastic": {
+    "wikiPage": "Glossy Drecko",
+    "rows": []
+  },
+  "CrabWood": {
+    "wikiPage": "Oakshell",
+    "rows": []
+  },
+  "DieselMoo": {
+    "wikiPage": "Husky Moo",
+    "rows": []
+  },
+  "DivergentBeetleBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "HatchVeggie": {
+    "wikiPage": "Sage Hatch",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "HatchMetal": {
+    "wikiPage": "Smooth Hatch",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "CrabFreshWater": {
+    "wikiPage": "Sanishell",
+    "rows": []
+  },
+  "LightBugBlack": {
+    "wikiPage": "Abyss Bug",
+    "rows": []
+  },
+  "PuftBleachstone": {
+    "wikiPage": "Squeaky Puft",
+    "rows": []
+  },
+  "SquirrelHug": {
+    "wikiPage": "Cuddle Pip",
+    "rows": []
+  },
+  "PacuCleaner": {
+    "wikiPage": "Gulp Fish",
+    "rows": [
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      }
+    ]
+  },
+  "PacuTropical": {
+    "wikiPage": "Tropical Pacu",
+    "rows": [
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 7500,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 5000
+      },
+      {
+        "food": "Mealwood Seed",
+        "foodVal": 1,
+        "foodUnit": "unit",
+        "product": "Polluted Dirt",
+        "productVal": 3000
+      },
+      {
+        "food": "text=1",
+        "foodVal": 1000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 6000
+      },
+      {
+        "food": "Seakomb Leaf",
+        "foodVal": 20000,
+        "foodUnit": "g/cycle",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      },
+      {
+        "food": "Seakomb",
+        "foodVal": 40,
+        "foodUnit": "",
+        "product": "Polluted Dirt",
+        "productVal": 10000
+      }
+    ]
+  },
+  "PuftOxylite": {
+    "wikiPage": "Dense Puft",
+    "rows": []
+  },
+  "OilfloaterHighTemp": {
+    "wikiPage": "Molten Slickster",
+    "rows": []
+  },
+  "SnailIron": {
+    "wikiPage": "Gildgo",
+    "rows": []
+  },
+  "StaterpillarLiquid": {
+    "wikiPage": "Sponge Slug",
+    "rows": [
+      {
+        "food": "Copper",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      }
+    ]
+  },
+  "PuftAlpha": {
+    "wikiPage": "Puft Prince",
+    "rows": []
+  },
+  "OilfloaterDecor": {
+    "wikiPage": "Longhair Slickster",
+    "rows": []
+  },
+  "StaterpillarGas": {
+    "wikiPage": "Smog Slug",
+    "rows": [
+      {
+        "food": "Copper",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      }
+    ]
+  },
+  "RaptorBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "DreckoBaby": {
+    "wikiPage": "Drecklet",
+    "rows": []
+  },
+  "SeaHorseBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "DivergentWormBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "SeaTurtleBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "SealBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "OilfloaterBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "SquidBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "CrabBaby": {
+    "wikiPage": "Pokeshell Spawn",
+    "rows": []
+  },
+  "SquirrelBaby": {
+    "wikiPage": "Pipsqueak",
+    "rows": []
+  },
+  "ChameleonBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "StaterpillarBaby": {
+    "wikiPage": "Plug Sluglet",
+    "rows": [
+      {
+        "food": "Copper",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 60000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 3000
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 30000,
+        "foodUnit": "g/cycle",
+        "product": "Hydrogen Gas",
+        "productVal": 1500
+      }
+    ]
+  },
+  "StegoBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "HatchBaby": {
+    "wikiPage": "Hatchling",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "PuftBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "WoodDeerBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "LightBugBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "ParrotFishBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "IceBellyBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PufferFishBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PrehistoricPacuBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "MoleBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PacuBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "AlgaeStegoBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "StaterpillarGasBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "LightBugPurpleBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PacuCleanerBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "OilfloaterDecorBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "StaterpillarLiquidBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "OilfloaterHighTempBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "SquirrelHugBaby": {
+    "wikiPage": "Cuddle Pipsqueak",
+    "rows": []
+  },
+  "LightBugPinkBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "LightBugOrangeBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "MoleDelicacyBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "CrabFreshWaterBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PuftAlphaBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "CrabWoodBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "LightBugBlueBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PacuTropicalBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "LightBugBlackBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "HatchVeggieBaby": {
+    "wikiPage": "Sage Hatchling",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "DreckoPlasticBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "PuftOxyliteBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "GlassDeerBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "HatchMetalBaby": {
+    "wikiPage": "Smooth Hatchling",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "HatchHardBaby": {
+    "wikiPage": "Stone Hatchling",
+    "rows": [
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 50
+      },
+      {
+        "food": "Crushed Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sandstone",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sedimentary Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Shale",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Clay",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Sand",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Meat",
+        "foodVal": 700,
+        "foodUnit": "kcal/cycle",
+        "product": "Coal",
+        "productVal": 100
+      },
+      {
+        "food": "Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Slime",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Algae",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Fertilizer",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Polluted Dirt",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Corallium",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 140000
+      },
+      {
+        "food": "Igneous Rock",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 70000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 140000,
+        "foodUnit": "g/cycle",
+        "product": "Coal",
+        "productVal": 35000
+      },
+      {
+        "food": "Copper Ore",
+        "foodVal": 100000,
+        "foodUnit": "g/cycle",
+        "product": "Copper",
+        "productVal": 75000
+      }
+    ]
+  },
+  "GoldBellyBaby": {
+    "wikiPage": null,
+    "rows": []
+  },
+  "LightBugCrystalBaby": {
+    "wikiPage": "Radiant Nymph",
+    "rows": []
+  },
+  "PuftBleachstoneBaby": {
+    "wikiPage": null,
+    "rows": []
+  }
+}

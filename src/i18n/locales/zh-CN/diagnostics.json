@@ -1,0 +1,174 @@
+{
+  "banner": {
+    "detailSeparator": "：",
+    "additionalIssues": "另有 {{count}} 项问题。",
+    "suggestedFix": "解决方案",
+    "applyFixTitle": "点击应用此解决方案",
+    "applyFixAria": "应用解决方案 {{index}}：{{label}}",
+    "fallbackTitle": "当前设置无法同时成立",
+    "fallbackDetail": "涉及 {{messages}}。请调整其中一项设置，或为失衡物质设置平衡断点。",
+    "messageSeparator": "、",
+    "confirmedBlocker": "已确认阻碍",
+    "reviewSetting": "建议检查",
+    "locate": "定位节点",
+    "settings": "打开设置",
+    "locateAria": "定位{{label}}",
+    "settingsAria": "打开{{label}}的设置",
+    "collapse": "收起检查项",
+    "expandChecks": "查看另外 {{count}} 项"
+  },
+  "presentation": {
+    "fallback": {
+      "material": "该物质",
+      "process": "该过程",
+      "unit": "台",
+      "chain": "该生产链",
+      "fixedTargets": "当前供给量和需求量",
+      "temperatureChange": "温度变化"
+    },
+    "thermalDirection": {
+      "title": "温度方向与节点不符",
+      "detail": "请改用正确方向的升温或降温节点。"
+    },
+    "separator": {
+      "list": "、",
+      "and": " 与 "
+    },
+    "term": {
+      "input": "输入",
+      "output": "输出",
+      "supply": "供给量",
+      "demand": "需求量",
+      "externalInput": "从图外输入",
+      "externalOutput": "向图外输出",
+      "externalInputPoint": "外部补入点",
+      "balanceBoundary": "平衡断点"
+    },
+    "unit": {
+      "machine": "台",
+      "critter": "只",
+      "plant": "株",
+      "duplicant": "人",
+      "batch": "份",
+      "tree": "棵",
+      "facility": "座",
+      "item": "个",
+      "device": "设备",
+      "rocket": "艘",
+      "visitPerCycle": "人次/周期"
+    },
+    "constraint": {
+      "fixedProcess": "{{process}} {{value}} {{unit}}",
+      "capacity": "{{process}}上限 {{value}} {{unit}}",
+      "fixedBoundary": "{{material}}{{direction}} {{amount}}",
+      "direction": "{{material}}只允许{{direction}}"
+    },
+    "remedy": {
+      "applied": "已应用解决方案",
+      "appliedWithRemainder": "已应用解决方案，请继续处理剩余问题",
+      "allowExternalInput": "允许从图外补入“{{material}}”",
+      "setBalance": "将“{{material}}”设为平衡断点",
+      "switchToCap": "将“{{process}}”改为“上限”运行",
+      "releaseCount": "取消“{{process}}”的固定数量，交由需求反推",
+      "raiseCap": "将“{{process}}”提高至所需上限",
+      "releaseInputPin": "取消“{{material}}”的供给量上限，允许按需补入",
+      "releaseOutputPin": "取消“{{material}}”的最低需求，只结算盈余",
+      "allowImport": "将“{{material}}”改为允许外部补入",
+      "surplusOnly": "将“{{material}}”改为只排出盈余"
+    },
+    "ambiguous": {
+      "destinationInput": "无法确定应从哪一个物质库存取用",
+      "destinationOutput": "无法确定应写入哪一个物质库存",
+      "sharedMultipleTitle": "{{material}}库存的主要元素对应冲突",
+      "sharedMultipleDetail": "同一个{{material}}库存连接的多个过程要求不同主要元素，无法把它同时视为这些物质身份。请删除并重新添加相关过程，让每种主要元素生成并连接各自的库存。",
+      "sharedSingleTitle": "{{process}}的{{material}}{{direction}}主要元素对应冲突",
+      "sharedSingleDetail": "同一个{{material}}库存被 {{count}} 个不同主要元素的配方端口共同使用，无法保持各配方的物质身份。请删除并重新添加该过程，让每种主要元素生成并连接各自的库存。",
+      "mismatchTitle": "{{process}}的{{material}}{{direction}}主要元素不匹配",
+      "mismatchDetail": "配方要求的{{material}}主要元素与当前连接库存不一致，不能把系数写入错误库存。请删除并重新添加该过程，让该端口连接到对应主要元素的库存。",
+      "extraTitle": "{{process}}的{{material}}{{direction}}存在多余连接",
+      "extraDetail": "其中 {{count}} 个{{material}}库存连接无法对应到任何当前启用的配方端口，计算不能静默忽略这些连线。请删除并重新添加该过程，使每个库存连接都对应一个实际端口。",
+      "variantTitle": "{{process}}的{{material}}{{direction}}无法对应到唯一库存",
+      "variantDetail": "配方只声明“{{material}}”而未指定主要元素，但画布同时连接了 {{count}} 个不同主要元素的库存，{{destination}}。请删除并重新添加该过程，只连接一个库存；需要同时使用多个库存时，请拆成多个过程节点。",
+      "duplicateTitle": "{{process}}的{{material}}{{direction}}端口重复连接",
+      "duplicateDetail": "同一个{{material}}{{direction}}端口连接了 {{count}} 条连线，{{destination}}。请拖动合并这些物质节点；如果两边使用不同的供需条件、断点或物流设置，请先保留或取消其中一个。若是同一节点的平行重复线，请删除并重新添加该过程。"
+    },
+    "zeroCycle": {
+      "title": "循环无法平衡",
+      "detail": "当前连接与设置下，相关循环无法正常运行，只能得到全零结果。请检查回流连接或设置平衡断点。"
+    },
+    "cycle": {
+      "title": "循环无法自行平衡",
+      "detail": "{{chain}}构成物料闭环，但当前产耗比例无法在图内闭合。请为循环选择一个{{boundary}}。"
+    },
+    "balance": {
+      "shortageTitle": "{{material}}供给不足 {{amount}}",
+      "surplusTitle": "{{material}}产出过剩 {{amount}}",
+      "shortageDetail": "图内每周期供给 {{supply}}，需求 {{demand}}，仍缺少 {{delta}}。",
+      "surplusDetail": "图内每周期供给 {{supply}}，需求 {{demand}}，多出 {{delta}}。"
+    },
+    "rocket": {
+      "title": "火箭构型尚未就绪",
+      "detail": "请检查火箭引擎、模块和驾驶设置，使构型满足计算条件。",
+      "missingPorts": "请补齐当前构型所需的输入和航行距离输出连接，再重新计算。"
+    },
+    "capacity": {
+      "title": "{{process}}运行上限不足",
+      "detail": "当前上限为 {{capacity}} {{unit}}，满足现有需求至少需要 {{required}} {{unit}}。"
+    },
+    "boundary": {
+      "title": "{{material}}外部端口方向不符",
+      "detail": "当前只允许{{configured}}，但现有计算需要{{required}}{{amount}}。"
+    },
+    "fixedTargets": {
+      "title": "供需条件无法同时满足",
+      "detail": "在当前转换比例和其他约束下，{{targets}}无法同时成立。请调整供给量、需求量或相关约束。"
+    },
+    "integer": {
+      "title": "整数数量无法满足当前供需",
+      "detail": "分数规模可以成立，但动植物取整后会超过供给量上限或无法达到最低需求。请调整数量、供需条件，或在适当位置设置平衡断点。"
+    },
+    "underutilized": {
+      "title": "{{material}}未能用满",
+      "detail": "供给量为 {{target}}，当前图在满足物料平衡与其他约束时最多使用 {{actual}}，剩余 {{unused}}。供给不要求全部消耗；如需继续利用，可检查闭合循环、过程上限或整数数量。"
+    },
+    "thermalPending": {
+      "title": "流量数据还待求",
+      "detail": "{{process}}需要先确定物质流量，才能根据热量反推温度。"
+    },
+    "thermalEquation": {
+      "title": "热量约束无法同时成立",
+      "detail": "闭合热账不守恒，或同一个温度变量被要求取不同数值。",
+      "variableDetail": "温度变量 {{variables}} 被多个热量约束要求为不同结果。",
+      "balanceDetail": "闭合 Heat 节点内部热量不守恒。"
+    },
+    "thermalInvalid": {
+      "title": "物质温度超出稳定范围",
+      "detail": "当前温度与物质状态不兼容。"
+    },
+    "generic": {
+      "title": "当前设置无法同时成立",
+      "detailWithLabels": "涉及：{{labels}}。请调整其中一项设置，或为失衡物质添加平衡断点。",
+      "detail": "求解器无法同时满足当前物料、数量和边界设置。"
+    },
+    "inspection": {
+      "all": "全部处理",
+      "quantity": "固定数量",
+      "supply": "供给量上限",
+      "demand": "最低需求",
+      "direction": "外部补入与排出方向",
+      "default": "（默认）",
+      "blockedDetail": "{{process}}运行时仍有净产出，但当前连接没有消耗这部分余量的去处，相关生产只能为零。请检查处理去处或“全部处理”设置。",
+      "genericDetail": "尚未定位到单项修复方案。下列节点的设置与冲突相关，可从这里开始检查。",
+      "reviewAll": "请检查来料是否都有处理去处；仅用于补充的回流可能无法消耗全部余量。",
+      "reviewSupply": "请检查此供给上限是否足够满足下游需求。",
+      "reviewDemand": "请检查上游供给与其他已填数量能否同时满足此需求。",
+      "reviewQuantity": "这是已填写的运行数量，请结合该节点的输入和输出检查。",
+      "reviewDirection": "请检查此处需要外部补入还是余量排出，以及当前方向是否允许。"
+    },
+    "processingBlocked": {
+      "title": "全部处理缺少去处",
+      "goals": "当前需要满足：{{goals}}。下列处理设置阻碍了相关生产，请优先检查。",
+      "detail": "下列处理设置阻碍了相关生产，请优先检查。"
+    }
+  }
+}

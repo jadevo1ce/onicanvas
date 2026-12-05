@@ -1,0 +1,137 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "generator-carbon-in",
+      "type": "material",
+      "position": { "x": 80, "y": 80 },
+      "data": { "kind": "material", "materialId": "Carbon" }
+    },
+    {
+      "id": "healthy-generator",
+      "type": "process",
+      "position": { "x": 360, "y": 80 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Generator#0",
+        "recipeIds": ["b:Generator#0"],
+        "pinned": true,
+        "count": 1
+      }
+    },
+    {
+      "id": "generator-co2-out",
+      "type": "material",
+      "position": { "x": 640, "y": 80 },
+      "data": { "kind": "material", "materialId": "CarbonDioxide" }
+    },
+    {
+      "id": "pump-oxygen-in",
+      "type": "material",
+      "position": { "x": 80, "y": 380 },
+      "data": { "kind": "material", "materialId": "Oxygen" }
+    },
+    {
+      "id": "healthy-pump",
+      "type": "process",
+      "position": { "x": 360, "y": 380 },
+      "data": {
+        "kind": "process",
+        "processId": "b:GasPump:flow:Oxygen",
+        "recipeIds": ["b:GasPump:flow:Oxygen"],
+        "pinned": true,
+        "count": 2
+      }
+    },
+    {
+      "id": "pump-oxygen-out",
+      "type": "material",
+      "position": { "x": 640, "y": 380 },
+      "data": { "kind": "material", "materialId": "Oxygen" }
+    },
+    {
+      "id": "bad-water",
+      "type": "material",
+      "position": { "x": 80, "y": 680 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": { "mode": "pin", "value": -1000 }
+      }
+    },
+    {
+      "id": "bad-electrolyzer",
+      "type": "process",
+      "position": { "x": 360, "y": 680 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"],
+        "pinned": true,
+        "count": 1
+      }
+    },
+    {
+      "id": "bad-oxygen",
+      "type": "material",
+      "position": { "x": 640, "y": 600 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "pin", "value": 1000 }
+      }
+    },
+    {
+      "id": "bad-hydrogen",
+      "type": "material",
+      "position": { "x": 640, "y": 800 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "carbon-to-generator",
+      "source": "generator-carbon-in",
+      "target": "healthy-generator",
+      "type": "rate"
+    },
+    {
+      "id": "generator-to-co2",
+      "source": "healthy-generator",
+      "target": "generator-co2-out",
+      "type": "rate"
+    },
+    {
+      "id": "oxygen-to-pump",
+      "source": "pump-oxygen-in",
+      "target": "healthy-pump",
+      "type": "rate"
+    },
+    {
+      "id": "pump-to-oxygen",
+      "source": "healthy-pump",
+      "target": "pump-oxygen-out",
+      "type": "rate"
+    },
+    {
+      "id": "water-to-bad-electrolyzer",
+      "source": "bad-water",
+      "target": "bad-electrolyzer",
+      "type": "rate"
+    },
+    {
+      "id": "bad-electrolyzer-to-oxygen",
+      "source": "bad-electrolyzer",
+      "target": "bad-oxygen",
+      "type": "rate"
+    },
+    {
+      "id": "bad-electrolyzer-to-hydrogen",
+      "source": "bad-electrolyzer",
+      "target": "bad-hydrogen",
+      "type": "rate"
+    }
+  ],
+  "moduleLabels": {}
+}

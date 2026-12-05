@@ -1,0 +1,803 @@
+[
+  {
+    "id": "UrchinMeat",
+    "name": "针胆黄",
+    "nameEn": "UrchinMeat",
+    "calories": 7200,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "ForestForagePlant",
+    "name": "六角根果实",
+    "nameEn": "ForestForagePlant",
+    "calories": 6400,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "Quiche",
+    "name": "蘑菇乳蛋饼",
+    "nameEn": "Quiche",
+    "calories": 6400,
+    "quality": 5,
+    "qualityName": "杰出",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "SurfAndTurf",
+    "name": "海陆双拼",
+    "nameEn": "SurfAndTurf",
+    "calories": 6000,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "Burger",
+    "name": "冰霜汉堡",
+    "nameEn": "Burger",
+    "calories": 6000,
+    "quality": 6,
+    "qualityName": "极佳",
+    "spoilCycles": 4,
+    "effects": [
+      "灵魂食物",
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "FriesCarrot",
+    "name": "果薯条",
+    "nameEn": "FriesCarrot",
+    "calories": 5400,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "DeepFriedNosh",
+    "name": "炸豆小吃",
+    "nameEn": "DeepFriedNosh",
+    "calories": 5000,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "SmokedDinosaurMeat",
+    "name": "嫩肋排",
+    "nameEn": "SmokedDinosaurMeat",
+    "calories": 5000,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "Curry",
+    "name": "咖喱豆",
+    "nameEn": "Curry",
+    "calories": 5000,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 16,
+    "effects": [
+      "热辣菜肴",
+      "严寒抗性：辛辣饮食"
+    ]
+  },
+  {
+    "id": "MushroomWrap",
+    "name": "蘑菇卷",
+    "nameEn": "MushroomWrap",
+    "calories": 4800,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "Salsa",
+    "name": "浆果酿",
+    "nameEn": "Salsa",
+    "calories": 4400,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "DeepFriedFish",
+    "name": "鱼肉卷",
+    "nameEn": "DeepFriedFish",
+    "calories": 4200,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "DeepFriedShellfish",
+    "name": "壳肉天妇罗",
+    "nameEn": "DeepFriedShellfish",
+    "calories": 4200,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "BerryPie",
+    "name": "混合浆果派",
+    "nameEn": "BerryPie",
+    "calories": 4200,
+    "quality": 5,
+    "qualityName": "杰出",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "Carrot",
+    "name": "羽叶果薯",
+    "nameEn": "Carrot",
+    "calories": 4000,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 16,
+    "effects": []
+  },
+  {
+    "id": "DeepFriedMeat",
+    "name": "炸肉块",
+    "nameEn": "DeepFriedMeat",
+    "calories": 4000,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "CookedMeat",
+    "name": "烤肉串",
+    "nameEn": "CookedMeat",
+    "calories": 4000,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "FruitCake",
+    "name": "浆果糕",
+    "nameEn": "FruitCake",
+    "calories": 4000,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 32,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "SpiceBread",
+    "name": "火椒面包",
+    "nameEn": "SpiceBread",
+    "calories": 4000,
+    "quality": 5,
+    "qualityName": "杰出",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "SpicyTofu",
+    "name": "麻婆豆腐",
+    "nameEn": "SpicyTofu",
+    "calories": 4000,
+    "quality": 5,
+    "qualityName": "杰出",
+    "spoilCycles": 4,
+    "effects": [
+      "严寒抗性：辛辣饮食"
+    ]
+  },
+  {
+    "id": "Maki",
+    "name": "寿司卷",
+    "nameEn": "Maki",
+    "calories": 3600,
+    "quality": 4,
+    "qualityName": "优秀",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "Nigiri",
+    "name": "握寿司",
+    "nameEn": "Nigiri",
+    "calories": 3600,
+    "quality": 5,
+    "qualityName": "杰出",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "Pancakes",
+    "name": "蛋奶酥煎饼",
+    "nameEn": "Pancakes",
+    "calories": 3600,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "Tofu",
+    "name": "豆腐",
+    "nameEn": "Tofu",
+    "calories": 3600,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "SmokedVegetables",
+    "name": "爆米花",
+    "nameEn": "SmokedVegetables",
+    "calories": 2862.5,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 16,
+    "effects": []
+  },
+  {
+    "id": "FriedMushroom",
+    "name": "煎蘑菇",
+    "nameEn": "FriedMushroom",
+    "calories": 2800,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "CookedEgg",
+    "name": "煎蛋卷",
+    "nameEn": "CookedEgg",
+    "calories": 2800,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "MusselTongue",
+    "name": "贻贝舌",
+    "nameEn": "MusselTongue",
+    "calories": 2800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "canRot": false,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "SmokedFish",
+    "name": "熏鱼",
+    "nameEn": "SmokedFish",
+    "calories": 2800,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 32,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "Pemmican",
+    "name": "干肉饼",
+    "nameEn": "Pemmican",
+    "calories": 2600,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 32,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "SwampForagePlant",
+    "name": "沼泽甜菜心",
+    "nameEn": "SwampForagePlant",
+    "calories": 2400,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "Mushroom",
+    "name": "蘑菇",
+    "nameEn": "Mushroom",
+    "calories": 2400,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "WormSuperFood",
+    "name": "虫果果酱",
+    "nameEn": "WormSuperFood",
+    "calories": 2400,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 32,
+    "effects": []
+  },
+  {
+    "id": "SwampDelights",
+    "name": "沼泽欢愉",
+    "nameEn": "SwampDelights",
+    "calories": 2240,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "GrilledPrickleFruit",
+    "name": "炙烤刺果",
+    "nameEn": "GrilledPrickleFruit",
+    "calories": 2000,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "SwampFruit",
+    "name": "沼浆果冻",
+    "nameEn": "SwampFruit",
+    "calories": 1840,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "PickledMeal",
+    "name": "腌制米虱",
+    "nameEn": "PickledMeal",
+    "calories": 1800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 32,
+    "effects": []
+  },
+  {
+    "id": "BasicPlantBar",
+    "name": "米虱糕",
+    "nameEn": "BasicPlantBar",
+    "calories": 1700,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "RawEgg",
+    "name": "生蛋",
+    "nameEn": "RawEgg",
+    "calories": 1600,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "Meat",
+    "name": "肉",
+    "nameEn": "Meat",
+    "calories": 1600,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "PrickleFruit",
+    "name": "毛刺浆果",
+    "nameEn": "PrickleFruit",
+    "calories": 1600,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "CookedFish",
+    "name": "烤海鲜",
+    "nameEn": "CookedFish",
+    "calories": 1600,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "ButterflyFood",
+    "name": "烘烤拟种",
+    "nameEn": "ButterflyFood",
+    "calories": 1500,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "Edamame",
+    "name": "毛豆",
+    "nameEn": "Edamame",
+    "calories": 1450,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "PlantMeat",
+    "name": "植物肉",
+    "nameEn": "PlantMeat",
+    "calories": 1200,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "CookedPikeapple",
+    "name": "刺壳果烤串",
+    "nameEn": "CookedPikeapple",
+    "calories": 1200,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "ColdWheatBread",
+    "name": "冰霜面包",
+    "nameEn": "ColdWheatBread",
+    "calories": 1200,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "WormBasicFood",
+    "name": "烤虫果仁",
+    "nameEn": "WormBasicFood",
+    "calories": 1200,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "FriedMushBar",
+    "name": "煎泥膏",
+    "nameEn": "FriedMushBar",
+    "calories": 1050,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "GammaMush",
+    "name": "伽马泥膏",
+    "nameEn": "GammaMush",
+    "calories": 1050,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "FishMeat",
+    "name": "鱼片",
+    "nameEn": "FishMeat",
+    "calories": 1000,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "ShellfishMeat",
+    "name": "生壳肉",
+    "nameEn": "ShellfishMeat",
+    "calories": 1000,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "PrehistoricPacuFillet",
+    "name": "颚鱼片",
+    "nameEn": "PrehistoricPacuFillet",
+    "calories": 1000,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "FieldRation",
+    "name": "营养棒",
+    "nameEn": "FieldRation",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 32,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "MushBar",
+    "name": "软泥膏",
+    "nameEn": "MushBar",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "BasicForagePlant",
+    "name": "淤泥根",
+    "nameEn": "BasicForagePlant",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "IceCavesForagePlant",
+    "name": "雪莓",
+    "nameEn": "IceCavesForagePlant",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "WormBasicFruit",
+    "name": "贫瘠虫果",
+    "nameEn": "WormBasicFruit",
+    "calories": 800,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "HardSkinBerry",
+    "name": "刺壳果",
+    "nameEn": "HardSkinBerry",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 16,
+    "effects": []
+  },
+  {
+    "id": "GardenFoodPlantFood",
+    "name": "汗甜玉米",
+    "nameEn": "GardenFoodPlantFood",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 16,
+    "effects": []
+  },
+  {
+    "id": "GardenForagePlant",
+    "name": "菌斑果",
+    "nameEn": "GardenForagePlant",
+    "calories": 800,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "canRot": false,
+    "effects": []
+  },
+  {
+    "id": "SquidMeat",
+    "name": "鱿鱼肉",
+    "nameEn": "SquidMeat",
+    "calories": 800,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "BasicPlantFood",
+    "name": "米虱",
+    "nameEn": "BasicPlantFood",
+    "calories": 600,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "SaltySticksFood",
+    "name": "盐棒",
+    "nameEn": "SaltySticksFood",
+    "calories": 600,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 16,
+    "effects": [
+      "口渴"
+    ]
+  },
+  {
+    "id": "Lettuce",
+    "name": "海生菜",
+    "nameEn": "Lettuce",
+    "calories": 400,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 4,
+    "effects": [
+      "辐射抗性：水产食品"
+    ]
+  },
+  {
+    "id": "VineFruit",
+    "name": "漫花果",
+    "nameEn": "VineFruit",
+    "calories": 325,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "WormSuperFruit",
+    "name": "虫果",
+    "nameEn": "WormSuperFruit",
+    "calories": 250,
+    "quality": 1,
+    "qualityName": "低劣",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "BeanPlantSeed",
+    "name": "小吃豆",
+    "nameEn": "BeanPlantSeed",
+    "calories": 0,
+    "quality": 3,
+    "qualityName": "良好",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "SpiceNut",
+    "name": "火椒粒",
+    "nameEn": "SpiceNut",
+    "calories": 0,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "ColdWheatSeed",
+    "name": "冰霜麦粒",
+    "nameEn": "ColdWheatSeed",
+    "calories": 0,
+    "quality": 0,
+    "qualityName": "糟糕",
+    "spoilCycles": 16,
+    "effects": []
+  },
+  {
+    "id": "FernFood",
+    "name": "巨蕨谷粒",
+    "nameEn": "FernFood",
+    "calories": 0,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 16,
+    "effects": []
+  },
+  {
+    "id": "ButterflyPlantSeed",
+    "name": "拟种",
+    "nameEn": "ButterflyPlantSeed",
+    "calories": 0,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 8,
+    "effects": []
+  },
+  {
+    "id": "DinosaurMeat",
+    "name": "硬肉",
+    "nameEn": "DinosaurMeat",
+    "calories": 0,
+    "quality": -1,
+    "qualityName": "恶心",
+    "spoilCycles": 4,
+    "effects": []
+  },
+  {
+    "id": "Nori",
+    "name": "海苔",
+    "nameEn": "Nori",
+    "calories": 0,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 32,
+    "effects": []
+  },
+  {
+    "id": "Caviar",
+    "name": "鱼子酱",
+    "nameEn": "Caviar",
+    "calories": 0,
+    "quality": 2,
+    "qualityName": "标准",
+    "spoilCycles": 4,
+    "effects": []
+  }
+]

@@ -1,0 +1,821 @@
+{
+  "inspector": {
+    "pendingValue": "尚待补充",
+    "source": "来源：{{source}}",
+    "sourceLabel": "来源",
+    "missingRequiredInput": "还缺少必要输入，因此暂时不能得到唯一数值。",
+    "noMainStep": {
+      "needsInput": "公式状态：缺少必要输入。",
+      "relationshipOnly": "当前边仅记录关系，暂无数值公式。",
+      "unavailable": "暂无结构化公式。"
+    },
+    "evidenceMissing": "公式证据缺失",
+    "compatibilityEvidence": "兼容证据",
+    "closeAria": "关闭连线",
+    "returnToBuildMenu": "返回建造菜单",
+    "backToCanvas": "回到画布"
+  },
+  "edgeExplanation": {
+    "presentation": {
+      "originalConnection": "原连接",
+      "currentConnection": "当前连接",
+      "unavailable": "已失效",
+      "evidenceMissing": "证据缺失",
+      "staleRoute": "原连接 → 已失效",
+      "missingRoute": "当前连接 → 证据缺失"
+    },
+    "title": {
+      "connectionUnavailable": "连接已失效",
+      "formulaMissing": "公式缺失",
+      "formulaEvidenceMissing": "公式证据缺失",
+      "formulaReferenceUnavailable": "公式引用已失效"
+    },
+    "summary": {
+      "edgeNotFound": "当前边已经不存在。",
+      "endpointNotFound": "当前边的端点已经不存在。",
+      "edgeOrEndpointNotFound": "当前边或其端点已经不存在。",
+      "foldPathChanged": "当前边所在的折叠路径已经变化。",
+      "referenceUnavailable": "当前边引用已经失效。"
+    },
+    "legacy": {
+      "insufficientConditions": "当前条件不足以得到唯一公式结果。",
+      "relationshipOnly": "当前只有关系事实，尚未接入可回放公式。",
+      "finalScalingOnly": "当前只确认最终缩放关系，上游计算尚未迁移为原生证据。",
+      "compatibilityAdapter": "当前推导来自兼容解释器，尚未迁移为可回放的原生证据。"
+    },
+    "provider": {
+      "foldPathChanged": "当前公式引用所在的折叠路径已经变化。",
+      "invalidReference": "当前边保存了无法识别的公式引用格式，需要由对应版本重新绑定。",
+      "versionMismatch": "计算模型版本已经变化，当前边保存的公式引用需要重新绑定。",
+      "portChanged": "当前边保存的公式端口已经变化，公式引用需要重新绑定。",
+      "evidenceUnavailable": "当前公式端口存在，但证据暂时无法读取。"
+    }
+  },
+  "edge": {
+    "pending": "待求",
+    "localResult": "局部值",
+    "priority": "优先级 {{priority}}",
+    "maximum": "max {{label}}",
+    "actions": {
+      "viewFormula": "查看公式链路",
+      "cut": "用剪刀拆分这条边",
+      "setPriority": "设为优先级 {{priority}}"
+    },
+    "legacyText": {
+      "states": {
+        "pending": "待求"
+      },
+      "actions": {
+        "hatchAndCull": "孵化屠宰",
+        "naturalDrop": "自然掉落",
+        "forcedPhaseChange": "强制相变",
+        "phaseChange": "相变",
+        "driver": "驱动",
+        "naturalDeactivation": "自然失活",
+        "repair": "修复消耗",
+        "autoCook": "自动煎蛋",
+        "naturalDecay": "自然分解",
+        "death": "死亡",
+        "volatilization": "充分挥发",
+        "explosion": "爆炸",
+        "dig": "挖掘",
+        "foodSpoilage": "食物腐烂",
+        "hatchAdult": "孵化成年",
+        "hatchJuvenile": "孵化幼体",
+        "butcher": "屠宰"
+      },
+      "units": {
+        "cycle": "周期",
+        "growth": "生长度",
+        "critter": "只",
+        "plant": "株",
+        "tree": "棵",
+        "building": "台",
+        "rocket": "艘",
+        "hex": "星图格",
+        "item": "个",
+        "items": "个",
+        "serving": "份",
+        "duplicant": "人",
+        "perDriver": "每份驱动",
+        "uses": "次",
+        "points": "点",
+        "critters": "只",
+        "batches": "份",
+        "visit": "人次",
+        "device": "设备"
+      }
+    }
+  },
+  "learning": {
+    "close": "关闭{{title}}",
+    "expandCanvas": "放大查看",
+    "expandCanvasLabel": "放大查看：{{title}}",
+    "backToDocument": "返回文档"
+  },
+  "balanceBreakpoint": {
+    "header": {
+      "eyebrow": "功能说明 · 物质结算",
+      "title": "平衡断点",
+      "description": "把生产和消耗在这里分开计算，让多余物料留在你选择的位置；有明确需求时，也可以在断点结算缺口。",
+      "surplus": "盈余前置：想把剩余物质留在某一步，不必继续加工。",
+      "cycle": "解开循环：不要求整条循环完全自给，允许在断点结算剩余或缺口。"
+    },
+    "rules": {
+      "title": "剪开后的计算规则",
+      "cut": "回看刚才的图：平衡断点就像在物质节点剪开一刀，两侧分别计算。固定数量、明确填写的供给量或需求量，都是本侧的“推动量”。",
+      "supply": {
+        "title": "供给",
+        "description": "最多可用多少；在其他条件允许时，尽量利用。"
+      },
+      "demand": {
+        "title": "需求",
+        "description": "至少需要多少；必须满足，但可以多生产。"
+      },
+      "limits": {
+        "title": "限制",
+        "description": "供给是可用上限，需求是最低要求；固定数量、容量和整数限制仍需满足。"
+      },
+      "closed": "只剪开这个物质的计算关系，其他连接仍然有效。",
+      "implicitTitle": "没有推动量时的传递规则",
+      "implicit": "先看剪开后的区域有没有固定数量、供给或需求。有，就按自身条件计算，不为用完另一侧的盈余而扩大生产；没有，才沿连接接收相邻区域推导出的供需条件。例如，火山和复制人都固定时，养殖侧按复制人的食物需求计算；只有火山固定时，养殖侧才由火成岩供给驱动。",
+      "unanchored": "如果整张图既没有固定数量，也没有供给或需求条件，就没有生产目标，当前会算出全零。循环流回的产物也不会被当成新增供给，反复放大生产。",
+      "context": "下面三图使用同一张计算图：精养霸王鹦固定 1 只，其余数量自动计算，只改变断点设置。",
+      "cutLabel": "断点",
+      "leftTitle": "生产侧",
+      "leftDetail": "按本侧推动量生产",
+      "rightTitle": "消耗侧",
+      "rightDetail": "按本侧推动量取用",
+      "own": "两侧都有推动量，就各用各的：一边算能提供多少，一边算需要取多少，差额在断点结算。",
+      "fromSupply": {
+        "title": "只有生产侧有",
+        "description": "把产量传为消耗侧的可用供给，在其他限制内尽量利用。"
+      },
+      "fromDemand": {
+        "title": "只有消耗侧有",
+        "description": "把需求传给生产侧，反推需要生产多少。"
+      },
+      "neither": {
+        "title": "两侧都没有",
+        "description": "继续沿连接寻找已有推动量；整张图都没有，就没有起点，结果为 0。"
+      }
+    },
+    "baseline": {
+      "title": "① 不设断点",
+      "description": "先保持原来的连接。蛋默认全部处理，观察剩余出现在哪些物料上。",
+      "frameTitle": "没有平衡断点：蛋已全部处理，6 株露珠藤，露珠剩余 2.5 kg/周期",
+      "caption": "蛋名称为蓝色，表示全部处理。观察浓盐冰与露珠的剩余量；可放大查看完整图。",
+      "plants": "6 株",
+      "eggs": "0 个 / 周期",
+      "ice": "约 8.33 kg / 周期",
+      "dew": "2.5 kg / 周期",
+      "reason": "当前规则下，蛋已经全部用于养殖，合计产出约 68.33 kg 浓盐冰。种植区运行 6 株，用掉 60 kg 冰；生成的 3 kg 露珠中，只需取 0.5 kg 压成母兽所需的 5 kg 咸乳，其余 2.5 kg 露珠留下。",
+      "reasonTitle": "观察结果：蛋已用完，剩余出现在冰和露珠上",
+      "change": "把浓盐冰设为断点后，种植与压乳按母兽的咸乳需求计算，只需 1 株。蛋仍然全部处理，更多剩余留在浓盐冰处。"
+    },
+    "single": {
+      "title": "② 在浓盐冰处剪开",
+      "description": "只给浓盐冰设置断点，蛋保持全部处理。观察种植量和冰的剩余量。",
+      "frameTitle": "浓盐冰断点：蛋仍全部处理，1 株露珠藤，余冰约 58.33 kg/周期",
+      "caption": "浓盐冰名称变为橙色，蛋保持蓝色。种植量减少，多余的冰在断点留下。",
+      "plants": "1 株",
+      "eggs": "0 个 / 周期",
+      "ice": "约 58.33 kg / 周期",
+      "dew": "0 kg / 周期",
+      "reason": "蛋的全部处理要求保持不变，养殖仍产出约 68.33 kg 浓盐冰。断点让种植侧按母兽所需的 5 kg 咸乳计算，不再为利用更多冰而扩大种植。",
+      "calculation": "下游仍按 5 kg 咸乳的需求计算：1 株露珠藤消耗 10 kg 冰，产出 0.5 kg 露珠，恰好压成 5 kg 咸乳。其余约 58.33 kg 冰在断点留下。"
+    },
+    "double": {
+      "title": "③ 再在露珠处剪开",
+      "description": "保留浓盐冰断点，再给露珠设置断点。先观察种植量的变化，再想想：新断点把种植区和哪一侧的固定需求分开了？",
+      "frameTitle": "浓盐冰和露珠双断点：6 株露珠藤，输出 2.5 kg 露珠",
+      "caption": "浓盐冰和露珠名称都为橙色。蛋仍全部处理，节点位置与前两图一致。",
+      "plants": "6 株",
+      "eggs": "0 个 / 周期",
+      "ice": "约 8.33 kg / 周期",
+      "dew": "2.5 kg / 周期",
+      "reason": "露珠断点把种植区与下游的咸乳需求分开。种植区没有自己的固定条件，于是承接上游约 68.33 kg 冰的供给：6 株用掉 60 kg 冰，产出 3 kg 露珠。下游只取 0.5 kg 压成 5 kg 咸乳，剩余 2.5 kg 露珠输出。第 7 株需要总共 70 kg 冰，供给不够，所以从 1 株变成 6 株。"
+    },
+    "metrics": {
+      "plants": "露珠藤数量",
+      "eggs": "蛋净输出",
+      "ice": "浓盐冰净输出",
+      "dew": "露珠净输出"
+    },
+    "note": "平衡断点保留其他连接与数量条件。没有明确条件时承接已有供给；有明确需求时结算缺口，不为用完盈余主动外补。再点已选方格可取消断点，已填数量保留。",
+    "hatch": {
+      "title": "单链传递示例",
+      "description": "火山提供火成岩，用来养石壳哈奇，再制成烤肉串供复制人食用。",
+      "controls": "切换推动量条件",
+      "sourceTitle": "左侧：火山固定 1 座",
+      "sourceDetail": "提供 720 kg 火成岩 / 周期",
+      "caption": "蛋默认全部处理；小图收起了不影响食物链说明的煤炭和蛋壳端口。可拖动、缩放或放大查看完整生产链。",
+      "metrics": {
+        "count": "哈奇数量",
+        "rock": "每周期余岩",
+        "food": "每周期余烤肉串"
+      },
+      "demand": {
+        "button": "火山和复制人都固定",
+        "rightTitle": "右侧：复制人固定 1 人",
+        "rightDetail": "需要 1000 kcal / 周期",
+        "reason": "右侧已有自己的食物需求，养 2 只就够。它只取用 280 kg 火成岩，剩余 440 kg 在断点输出。",
+        "frameTitle": "火山和复制人都固定：2 只哈奇，余 440 kg 火成岩",
+        "count": "2 只",
+        "rock": "440 kg",
+        "food": "263 kcal"
+      },
+      "supply": {
+        "button": "只固定火山",
+        "rightTitle": "右侧：人数待求",
+        "rightDetail": "从左侧接收可用供给",
+        "reason": "右侧没有固定条件，就接收左侧的 720 kg 供给。每只吃 140 kg，最多养 5 只，余下 20 kg；能供养的人数也由此反推。",
+        "frameTitle": "只固定火山：右侧继承 720 kg 供给，养 5 只哈奇",
+        "count": "5 只",
+        "rock": "20 kg",
+        "food": "0 kcal"
+      },
+      "goal": "固定 1 座火山和 1 名复制人。我们的目标是食物够吃，多余火成岩可以留下。",
+      "observe": "先看图：固定了哪些数量，哈奇算出了多少只？",
+      "changeTitle": "改变一个固定条件",
+      "changeDescription": "下面都已设置火成岩断点。先看两侧都固定的情况，再把复制人数改为待求值，比较右侧的计算结果。"
+    },
+    "cutDemo": {
+      "joinedTitle": "未设置断点的生产链",
+      "splitTitle": "从火成岩剪开，分成两侧",
+      "unit": "流量按每周期计算",
+      "left": "生产侧",
+      "right": "消耗侧",
+      "cutHere": "剪开处",
+      "volcano": "火山",
+      "fixedVolcano": "固定 1 座",
+      "rock": "火成岩",
+      "connected": "连接两侧",
+      "production": "产出 720 kg",
+      "consumption": "取用 280 kg",
+      "hatch": "石壳哈奇",
+      "twoHatches": "2 只",
+      "fiveHatches": "5 只",
+      "duplicant": "复制人",
+      "fixedDuplicant": "固定 1 人",
+      "surplus": "余下 440 kg，在这里输出",
+      "ownDemand": "按 1 人的食物需求计算",
+      "cut": "用剪刀剪开火成岩",
+      "rejoin": "还原连线，再看一次",
+      "joinedDescription": "未设断点时，这个例子算出 5 只哈奇。点击剪刀，对比两侧分开计算后的结果。",
+      "splitDescription": "左侧按 1 座火山生产 720 kg；右侧按 1 人需求养 2 只哈奇，只取 280 kg。余下的 440 kg 留在左端，不再推动右侧多养。",
+      "caption": "拆分示意省略了冷却、屠宰和烹饪步骤；原图及完整计算结果见下方。",
+      "prompt": "只需供养 1 名复制人。如果让多余火成岩在这里留下，还需要养 5 只吗？",
+      "joinedSummary": "点剪刀，对比连在一起和剪开后的结果。",
+      "splitSummary": "只需 2 只哈奇供养 1 人：取用 280 kg，留下 440 kg。"
+    },
+    "advanced": {
+      "title": "进一步学习：霸王鹦鹉循环",
+      "description": "这次把养殖、种植和压乳连成循环：养殖产出浓盐冰，浓盐冰供露珠藤生长，露珠压成咸乳，再回到精养霸王鹦。",
+      "goal": "蛋保持全部处理，比较不同断点位置如何改变种植量和剩余位置。"
+    },
+    "loop": {
+      "title": "循环补入示例",
+      "description": "这条循环用泥土种植旺盛米虱木，再把它产生的腐烂物堆肥，变回泥土。我们固定 1 株，希望它持续生长。",
+      "amounts": "每周期需要 15 kg 泥土，但这株植物只产出约 5.33 kg 腐烂物，堆肥后也只返还约 5.33 kg 泥土。",
+      "observe": "先沿箭头走一圈：返还的泥土，够维持这 1 株吗？",
+      "controls": "对比循环的外部补入设置",
+      "caption": "沿用同一张图和固定株数，只改变泥土断点。窄屏默认聚焦泥土输入端，可拖动、缩放查看完整循环。",
+      "closed": {
+        "button": "未设置断点",
+        "frameTitle": "没有泥土断点：固定 1 株的循环无法自给",
+        "reason": "不设断点，就要求这条循环自行提供全部泥土。返还约 5.33 kg，却要消耗 15 kg，固定 1 株的条件无法满足，因此图中显示计算冲突。"
+      },
+      "import": {
+        "button": "设置泥土断点",
+        "frameTitle": "泥土平衡断点：回收约 5.33 kg，再从外部补入约 9.67 kg",
+        "reason": "设置泥土断点后，堆肥堆按约 9% 的利用率返还 5.33 kg 泥土，外部再补约 9.67 kg，固定的 1 株就能继续运行。橙色输入箭头标出的就是补入量。"
+      },
+      "metrics": {
+        "demand": "泥土需求 / 周期",
+        "recovered": "循环返还 / 周期",
+        "external": "外部补入 / 周期"
+      },
+      "values": {
+        "demand": "15 kg",
+        "recovered": "约 5.33 kg",
+        "external": "约 9.67 kg"
+      },
+      "equation": "外部补入 = 泥土需求 − 循环返还 = 15 − 5.33 ≈ 9.67 kg / 周期",
+      "cutTitle": "在泥土处剪开，两端分别计算",
+      "cutRule": "消耗端由固定的 1 株确定：需要 15 kg 泥土。另一端沿“米虱木 → 腐烂物 → 堆肥”计算，只能返还约 5.33 kg。断点把两端的缺口补齐，循环已有的回收量仍然保留。"
+    },
+    "learning": {
+      "setup": "自己试：选中物质节点 → 物质结算 → 平衡断点。",
+      "hatchBrief": "固定 1 座火山和 1 名复制人。点剪刀，看看剩余火成岩留在原地后，哈奇数量怎样变化。",
+      "rulesMore": "更多阅读：剪开后的两侧怎样计算",
+      "hatchMore": "更多阅读：取消右侧固定值会怎样",
+      "loopBrief": "固定 1 株旺盛米虱木，用堆肥回收泥土。切换泥土断点，看看循环能否继续。",
+      "loopMore": "更多阅读：为什么补入 9.67 kg",
+      "loopResults": {
+        "closed": "回收的泥土不够，循环无法自给。试试设置泥土断点。",
+        "import": "缺口由外部补齐，循环继续回收已有的泥土。"
+      },
+      "advancedBrief": "固定 1 只精养霸王鹦，蛋在三种情况中都全部处理。依次改变断点位置，观察露珠藤数量，以及剩余留在冰还是露珠上。",
+      "advancedControls": "切换霸王鹦鹉的断点方案",
+      "stages": {
+        "baseline": "① 不设断点",
+        "single": "② 浓盐冰断点",
+        "double": "③ 再加露珠断点"
+      },
+      "results": {
+        "baseline": "蛋已用完；6 株露珠藤，剩余约 8.33 kg 冰和 2.5 kg 露珠。",
+        "single": "蛋仍全部用完；按咸乳需求种 1 株，剩余约 58.33 kg 冰。",
+        "double": "种植区改由冰的供给推动，增至 6 株，多余的露珠留下。"
+      },
+      "explanations": {
+        "baseline": "更多阅读：蛋用完后，余量留在哪里",
+        "single": "更多阅读：为什么只需要 1 株",
+        "double": "更多阅读：为什么从 1 株变成 6 株"
+      },
+      "advancedMore": "展开进阶例子：选择剩余留在哪一步"
+    }
+  },
+  "quickStart": {
+    "stepLabel": "STEP {{number}}",
+    "screenshot": {
+      "openOriginal": "在新窗口查看高分辨率原图"
+    },
+    "header": {
+      "mobileEyebrow": "手机端快速入门 · 约 {{count}} 分钟",
+      "desktopEyebrow": "电脑端快速入门 · 约 {{count}} 分钟",
+      "title": "三步完成一次计算",
+      "description": "从其中一个你想计算的对象开始：把它放到画布，说明它如何运行或与哪些对象相连，再固定一个你已经知道的数值。其余节点、连线和结果会由画布自动补全。",
+      "screenshotNote": "文档会跟随当前的语言、深浅主题和设备版式选择对应静态 UI；静态界面可直接滚动，后续截图可点击查看原图。"
+    },
+    "steps": {
+      "place": {
+        "nav": "放置节点",
+        "title": "先放置其中一个要计算的对象",
+        "mobileSummary": "不必先搭出完整的生产链。打开“添加”，选择一个你关心的对象，再把它放到画布。",
+        "desktopSummary": "不必先搭出完整的生产链。选择一个你关心的建筑、物质、植物或小动物，先把它放到画布。",
+        "categoryTitle": "选择对象所在的类别",
+        "desktopCategoryDescription": "从画布底部选择目标对象所属的类别。本例从“建筑”开始；固体、液体、植物和小动物也从各自的类别进入。",
+        "mobileCategoryDescription": "点击画布底部的“添加”，再选择目标对象所属的类别。本例从“建筑”开始。",
+        "categoryResourceTitle": "画布的对象分类入口",
+        "categoryCaption": "类别只是查找入口，不会改变对象的计算方式。",
+        "objectTitle": "找到并放置对象",
+        "desktopObjectDescription": "打开类别，在列表中找到目标对象，再把卡片拖到画布空白处。使用触屏或触控笔时，先点击卡片，再点击画布完成放置。",
+        "mobileObjectDescription": "在列表中点击目标对象，返回画布后，再点击一个空白位置完成放置。",
+        "objectResourceTitle": "建筑对象选择面板",
+        "objectCaption": "列表可以滚动；鼠标悬停时会显示与真实界面一致的高亮。",
+        "knowledgeLabel": "扩展知识",
+        "knowledgeTitle": "为什么只放一个对象就可以开始？",
+        "driverTerm": "驱动节点",
+        "driverKnowledge": "建筑、植物、小动物和复制人通常会成为驱动节点。它说明“谁在运行”，接下来需要选择配方、状态或行为。",
+        "materialTerm": "物质节点",
+        "materialKnowledge": "固体、液体、气体、食物和物品通常会成为物质节点。它说明“什么在流动”，可以继续选择来源和去处。"
+      },
+      "configure": {
+        "nav": "配置节点",
+        "title": "配置它如何运行或连接",
+        "summary": "打开刚放置的节点：驱动节点填写运行方式，物质节点选择来源、去处或结算方式。完成一项配置，画布就会补上对应关系。",
+        "driverSectionTitle": "驱动节点：说明它怎样运行",
+        "driverSectionDescription": "建筑、植物、小动物和复制人属于驱动节点。配置决定每份规模会消耗和产出什么；节点数量或利用率既可以固定，也可以交给画布求解。",
+        "driverSelectTitle": "打开节点配置",
+        "desktopDriverSelectDescription": "点击画布上的驱动节点，配置面板会从一侧打开。节点上方的白色下三角表示它已被选中。",
+        "mobileDriverSelectDescription": "点击画布上的驱动节点，再点击底部的“配置”。节点上方的白色下三角表示它已被选中。",
+        "driverNodeResourceTitle": "已选中的小动物驱动节点",
+        "driverNodeCaption": "白色下三角表示当前选中的节点，并保留原有的浮动动画。",
+        "driverPanelTitle": "只配置当前方案需要的内容",
+        "driverPanelDescription": "面板会随对象类型变化：建筑选择配方或运行模式；小动物设置驯化、食物和幸福度；植物设置种植与照料方式；复制人设置食物和生活条件。无需填写所有选项，只处理会影响当前方案的部分。",
+        "driverNotesTitle": "先确认两件事",
+        "driverStateTerm": "它处于什么状态",
+        "driverStateDescription": "例如野生或驯化、是否喂食、是否获得照料。这些状态会改变对象能否运行以及计算倍率。",
+        "driverTaskTerm": "它要做什么",
+        "driverTaskDescription": "选择当前方案真正需要的配方、食物或设施。只保留相关路径，计算图会更容易阅读。",
+        "driverChangeNote": "配置变化后，输入、输出和连线会立即更新。不确定的选项可以暂时保留默认值，之后随时回来调整。",
+        "driverPanelResourceTitle": "好吃哈奇养殖的配置面板",
+        "driverPanelCaption": "面板可以滚动；本例展示食物、幸福度和种群补充设置。",
+        "materialSectionTitle": "物质节点：说明它从哪里来、到哪里去",
+        "materialSectionDescription": "氧气、水、矿物和食物等资源属于物质节点。它们连接生产与消耗，也负责计算画布与外部之间的净交换。",
+        "materialSelectTitle": "打开物质节点",
+        "desktopMaterialSelectDescription": "点击物质节点即可打开面板。从这里选择它的来源和去处，不需要手动画线。",
+        "mobileMaterialSelectDescription": "点击物质节点，再点击底部的“连接”。从这里选择它的来源和去处，不需要手动画线。",
+        "materialNodeResourceTitle": "已选中的氧气物质节点",
+        "materialNodeCaption": "白色下三角表示接下来的操作会作用于这个物质。",
+        "materialPanelTitle": "选择来源、去处或结算方式",
+        "materialPanelDescription": "从“来源”或“去处”选择对象，相关节点和连线会自动加入画布。“物质结算”设置本节点的供给量、需求量或平衡断点；“运输连接”独立设置送入或取出虚拟池。",
+        "materialPanelResourceTitle": "氧气物质节点的配置面板",
+        "materialPanelCaption": "不同物质会显示不同的来源、去处和运输方式；面板可以滚动。",
+        "knowledgeTitle": "物质结算方式什么时候用？",
+        "followTerm": "跟随连接",
+        "followDescription": "不指定图外条件，由当前连接判断它是外部输入、外部输出，还是图内闭合节点。继续搭建生产链时，通常先用这个。",
+        "fixedInputTerm": "供给量",
+        "fixedInputDescription": "设置最多可从图外使用的资源量。在满足需求、容量和整数限制的前提下尽量利用；实际用量可以更少，不会额外补入资源。",
+        "fixedOutputTerm": "需求量",
+        "fixedOutputDescription": "设置至少要交付到图外的资源量，允许为了利用供给或满足整数限制而多生产。供给量与需求量同时存在时，两项条件都保留。",
+        "balanceTerm": "平衡断点",
+        "balanceDescription": "剪开生产侧与消耗侧，分别按供需计算并结算余缺。没有明确需求时承接已有供给，不为用完盈余主动外补。详细对比见“功能说明”中的“平衡断点”。",
+        "transportTerm": "运输系统",
+        "transportDescription": "同物质、同主要元素、同色的送入端和取出端经虚拟池连接。没有送入端时按需自动输入；有送入端时只用图内送入量，不足也不补入。转运量不重复计入图外汇总；本地供给量、需求量和平衡断点独立设置。",
+        "knowledgeFollowUp": "这里先记住各自用途即可；优先级和运输系统会在后续文档单独说明。",
+        "processAllTerm": "全部处理",
+        "processAllDescription": "让这个节点实际产生或收到的资源全部有去处。缺少去处或与已填数量冲突时会提示；详细例子见“全部处理”文档。"
+      },
+      "solve": {
+        "nav": "固定条件并求解",
+        "title": "固定一个已知值，让画布求解",
+        "summary": "连接关系说明“怎么算”，固定值说明“算到多少”。给这条连通的计算链一个明确目标，其余规模和流量就会自动求出。",
+        "fixedTitle": "把最关心的数值设为固定值",
+        "desktopFixedDescription": "本例要供养 {{count}} 名复制人。点击复制人节点，在“人数”中填入 {{count}}，并保持为固定值。这个数值就是计算目标。",
+        "mobileFixedDescription": "点击复制人节点，再点击底部的“配置”。在“人数”中填入 {{count}}，并保持为固定值。这个数值就是计算目标。",
+        "fixedResourceTitle": "复制人人数固定为八人的配置面板",
+        "fixedCaption": "人数已固定为 8；“切换为待求值”表示这个数值当前是已知条件。",
+        "knowledgeTitle": "固定值和待求值",
+        "knowledgeDescription": "固定值由你提供，例如复制人数、目标产量或有限的资源输入；待求值由画布根据连接关系反推。",
+        "knowledgeCaution": "一条连通的计算链通常先固定一个最关心的条件。也可以固定多个，但彼此矛盾时画布会提示冲突。",
+        "canvasTitle": "从目标向外阅读结果",
+        "canvasDescription": "固定 {{count}} 名复制人后，画布会反推氧气和烤肉串需求，再继续计算电动烤炉、肉、好吃哈奇养殖及其资源流。节点显示数量或运行率，连线显示单位流量。",
+        "canvasResourceTitle": "八名复制人的完整求解画布",
+        "canvasCaption": "从复制人节点向外查看需求、上游规模和外部流量；拖动画布，或在右下角以 50%–100% 缩放。",
+        "summaryTitle": "检查全图输入、输出与电力",
+        "summaryDescription": "汇总栏只列出整张图与外部交换的结果：输入是仍需从图外获得的资源，输出是最终剩余或带出的资源；电力同时显示每周期电量和平均功率。",
+        "summaryResourceTitle": "求解后的全图输入输出与电力汇总栏",
+        "summaryCaption": "汇总栏可以横向滚动。红色表示净输入或消耗，绿色表示净输出或产出。",
+        "summaryNote": "图内已经用完的中间产物不会重复出现在汇总中。本例的肉被电动烤炉全部消耗；剩余的烤肉串则继续显示为绿色输出。",
+        "completeLabel": "你已经完成一次计算：",
+        "completeSequence": "从其中一个对象开始，配置关系，固定已知值，再检查结果。"
+      }
+    },
+    "screenshots": {
+      "mobilePlaceCategories": {
+        "alt": "手机端添加分类页面",
+        "caption": "① 点击“添加”，先选择对象分类。"
+      },
+      "mobilePlaceObject": {
+        "alt": "手机端食物对象选择页面，搜索结果为浆果糕",
+        "caption": "② 找到并选择要放置的对象。"
+      },
+      "mobilePlaceCanvas": {
+        "alt": "手机端在画布空白处完成浆果糕节点放置",
+        "caption": "③ 回到画布，点击空白处完成放置。"
+      },
+      "desktopPlace": {
+        "alt": "从当前画布提取的建筑对象面板静态界面",
+        "caption": "这是从真实建筑面板自动提取的静态 UI。界面本身无需加载完整画布，可在面板内滚动查看后续建筑。"
+      },
+      "desktopConfigureDriver": {
+        "alt": "食物压制器驱动节点的真实配置面板，浆果糕配方已选中",
+        "caption": "驱动节点：在详情面板中配置它的运行方式、配方、食物或状态。"
+      },
+      "desktopConfigureMaterial": {
+        "alt": "浆果糕物质节点的真实详情面板，可选择来源食物压制器与去处复制人食物",
+        "caption": "物质节点：在“来源 / 去处”中选择关系，相关节点与连线会自动生成。"
+      },
+      "mobileConfigureDriver": {
+        "alt": "手机端食物压制器配置页，浆果糕配方已选中",
+        "caption": "驱动节点：在配置页选择具体配方或行为。"
+      },
+      "mobileConfigureMaterial": {
+        "alt": "手机端浆果糕物质详情页，可选择来源与去处",
+        "caption": "物质节点：选择谁产出它、谁消耗它。"
+      },
+      "desktopSolve": {
+        "alt": "复制人固定为八人后自动求解的真实计算图，顶部显示输入输出与电力汇总",
+        "caption": "把复制人数设为固定值 {{count}}，计算器沿已经连接的关系反推规模；图外输入、图外输出和净电力汇总在画布右上角。"
+      },
+      "mobileSolveFixed": {
+        "alt": "手机端把复制人数设为固定值八人的真实配置页",
+        "caption": "① 把一个明确目标设为固定值。"
+      },
+      "mobileSolveSummary": {
+        "alt": "手机端求解完成后的输入、输出与电力详情",
+        "caption": "② 返回画布，打开顶部汇总查看全图输入、输出与电力。"
+      }
+    }
+  },
+  "database": {
+    "searchPlaceholder": "搜索数据库…",
+    "all": "全部",
+    "emptySelection": "← 选择一个条目查看详情",
+    "index": "索引",
+    "listSeparator": "；",
+    "statLabel": "{{label}}：",
+    "entityTypes": {
+      "element": "元素",
+      "building": "建筑",
+      "critter": "小动物",
+      "plant": "植物",
+      "food": "食物",
+      "geyser": "间歇泉",
+      "equipment": "装备",
+      "disease": "疾病",
+      "materialClass": "建造材料",
+      "room": "房间",
+      "duplicant": "复制人"
+    },
+    "subcategories": {
+      "solid": "固体",
+      "liquid": "液体",
+      "gas": "气体",
+      "oxygen": "氧气",
+      "power": "电力",
+      "refining": "精炼",
+      "plumbing": "水管",
+      "food": "食物",
+      "medicine": "医疗",
+      "ventilation": "通风",
+      "furniture": "家具",
+      "shipping": "运输",
+      "stations": "站台",
+      "radiation": "辐射",
+      "decor": "装饰",
+      "automation": "信号",
+      "base": "基地",
+      "rocketry": "火箭",
+      "utilities": "实用",
+      "other": "其他"
+    },
+    "states": {
+      "solid": "固体",
+      "liquid": "液体",
+      "gas": "气体",
+      "other": "其他"
+    },
+    "sections": {
+      "properties": "物性",
+      "attributes": "属性",
+      "transitionsTo": "转换为",
+      "transitionsFrom": "转换于",
+      "uses": "应用",
+      "sources": "生产源",
+      "conversion": "转化",
+      "parameters": "参数",
+      "buildCost": "建造成本",
+      "effectsGameDatabase": "效果（游戏数据库）",
+      "butcherDrops": "掉落物（屠宰）",
+      "foodConversion": "食物（物质转化）",
+      "growsFrom": "成长自",
+      "growthRequirements": "生长需求",
+      "foodEffects": "食用效果",
+      "oilWellSteadyState": "长期稳态（机械 0、无光）",
+      "pressureRelease": "压力释放",
+      "output": "产出",
+      "attributeBonuses": "属性加成",
+      "survivalTemperature": "存活温度",
+      "availableMaterials": "可用材料（{{count}}）",
+      "roomEffect": "房间效果",
+      "biologyPerDuplicant": "生物学（每名复制人）",
+      "baseAttributes": "基础属性（{{count}}）"
+    },
+    "stats": {
+      "state": "状态",
+      "specificHeatCapacity": "比热容",
+      "thermalConductivity": "热导率",
+      "molarMass": "摩尔质量",
+      "toxicity": "毒性",
+      "lightAbsorption": "光吸收率",
+      "radiationAbsorption": "辐射吸收",
+      "maxMass": "满格质量",
+      "powerConsumed": "耗电",
+      "powerGenerated": "发电",
+      "constructionTime": "建造时间",
+      "selfHeat": "自身产热",
+      "metabolism": "代谢",
+      "lifespan": "寿命",
+      "comfortTemperature": "理想温度",
+      "lethalTemperature": "致死温度",
+      "reproduction": "繁殖",
+      "decor": "装饰",
+      "spaceRequired": "所需空间",
+      "irrigation": "浇水",
+      "fertilization": "施肥",
+      "growthTime": "生长周期",
+      "livableTemperature": "适宜温度",
+      "light": "光照",
+      "atmosphere": "大气",
+      "calories": "卡路里",
+      "quality": "品质",
+      "freshness": "保鲜",
+      "averageOutput": "平均产出",
+      "averageWaterConsumption": "平均耗水",
+      "oilProductionUptime": "采油活跃占比",
+      "averagePowerConsumption": "平均耗电",
+      "duplicantReleaseLabor": "复制人泄压劳动",
+      "releaseThreshold": "请求泄压阈值",
+      "pressurizationTime": "增压时间",
+      "baseReleaseTime": "基础泄压时间",
+      "oilProductionPhase": "采油阶段",
+      "temperatureSemantics": "温度语义",
+      "maintenanceConsumption": "维护消耗",
+      "primaryEruptionAverage": "主产物喷发期均值",
+      "primaryEruptionPeak": "主产物喷发峰值",
+      "eruptionTemperature": "喷发温度",
+      "yearlyActiveFraction": "年活跃占比",
+      "eruptionWindowFraction": "喷发占比",
+      "actualOutputFraction": "实际产出占比",
+      "activeTimePerCycle": "周期活跃时间",
+      "eruptionTimePerCycle": "周期喷发时间",
+      "singleEruption": "单次喷发",
+      "slot": "槽位",
+      "mass": "质量",
+      "minimumSurvival": "最低存活",
+      "maximumSurvival": "最高存活",
+      "oxygenConsumption": "耗氧",
+      "carbonDioxideOutput": "产二氧化碳",
+      "foodRequirement": "食物需求",
+      "bladder": "膀胱"
+    },
+    "units": {
+      "kgPerCycle": "{{value}}千克/周期",
+      "kcalPerCycle": "{{value}} kcal/周期",
+      "cycles": "{{count}} 周期",
+      "tiles": "{{count}} 格",
+      "seconds": "{{count}} 秒",
+      "gramsPerSecond": "{{value}} 克/秒"
+    },
+    "values": {
+      "sublimation": "升华",
+      "primaryElement": "主要元素：{{name}}",
+      "primaryElementParenthetical": "（主要元素：{{name}}）",
+      "powerConsumed": "耗电 {{power}}W",
+      "powerGenerated": "发电 {{power}}W",
+      "everyCycles": "（每{{count}}周期）",
+      "decorRange": "{{value}}（范围{{range}}格）",
+      "quality": "品质 {{quality}}",
+      "neverSpoils": "不腐烂",
+      "oilWellOutput": "{{crudeOil}} {{crudeOilRate}}；{{naturalGas}} {{naturalGasRate}} @ {{temperature}}°C",
+      "nameplatePower": "{{value}}W（铭牌 {{nameplate}}W）",
+      "laborPerCyclePerWell": "{{value}} 秒/周期·井",
+      "releaseThreshold": "{{mass}}kg / 80kg（{{percentage}}%）",
+      "baseReleaseTime": "{{count}} 秒（机械属性与光照可缩短）",
+      "oilProductionPhase": "1kg/s {{water}} → 3.333333kg/s {{crudeOil}} + 33.333333g/s {{naturalGas}}",
+      "oilWellTemperature": "{{naturalGas}}固定 {{naturalGasTemperature}}°C；{{crudeOil}}最低 {{crudeOilTemperature}}°C",
+      "perCycle": "{{value}}/周期",
+      "cyclesUntilFull": "{{value}} 周期充满"
+    },
+    "notes": {
+      "oilWell": "泄压时停产停耗电。当前热账只移除了原油“固定 90°C”的错误，不会自动传播输入水温或强制最低温度；长期值不计寻路、排队、排班与满压后等待。",
+      "geyserAverage": "平均产率 = 喷发峰值 × 喷发占比 × 年活跃占比（已含休眠期）；显式多端口实体按维护周期折算。"
+    }
+  },
+  "ignoredPortsGuide": {
+    "header": {
+      "eyebrow": "功能说明",
+      "title": "不关心的输入输出",
+      "description": "把暂时不需要追踪的原料或副产物设为“不关心”，让画布集中展示你正在规划的生产关系。这些端口不会参与计算或传递，实际流量仍保留在顶部汇总中。"
+    },
+    "use": {
+      "title": "如何设置",
+      "open": "选中一个驱动节点，打开配置面板；也可以点击物质之间的驱动边，先进入输入输出设置。手机端选中驱动节点后，再点击“配置”。",
+      "toggle": "在输入输出预览中，点击要忽略的物质图标或数量。图标置暗，表示这一项已设为“不关心”。驱动边的多个产物可分别设置，共用的输入只设置一次。",
+      "restore": "再次点击置暗的图标，即可恢复这项输入或输出参与计算。",
+      "scope": "设置只影响当前节点的这一种物质和方向。同一种物质的输入和输出可以分别设置，其它节点的设置不受影响。"
+    },
+    "example": {
+      "title": "点击图标试一试",
+      "description": "示例固定饲养 8 只{{critter}}。点击配置预览中任意输入或输出的图标、数量，观察下方画布与顶部汇总的变化。预览数值按每只显示，汇总按 8 只计算。",
+      "configuration": "配置预览",
+      "quantity": "固定 {{count}} 只",
+      "instruction": "点击任意物质的图标或数量可置暗，再点一次恢复。",
+      "included": "所有输入输出都参与计算，并显示在画布中。",
+      "ignored": "已将 {{count}} 个端口设为不关心：画布隐藏对应端口，顶部汇总仍保留实际流量。",
+      "canvas": "画布中的输入输出",
+      "summary": "顶部汇总",
+      "localOnly": "这个示例可以反复切换，不会修改你的画布。",
+      "fitGraph": "完整视图",
+      "graphHint": "可拖动画布、缩放查看。置暗后，对应的物质节点和连线会隐藏。"
+    },
+    "calculation": {
+      "title": "如何影响计算与汇总",
+      "solver": {
+        "title": "不再通过这个端口传递供需",
+        "description": "该端口不再用于平衡供需，需求和产量不会通过它反推或带动其它节点的数量。其它仍参与的端口照常计算。"
+      },
+      "canvas": {
+        "title": "移除连线，保留仍有用途的物质节点",
+        "description": "对应连线会移除；仅连接这一端口的普通孤立物质节点也会移除。仍供其它节点使用、或带有独立外部输入输出和运输设置的物质节点会保留。"
+      },
+      "summary": {
+        "title": "仍按实际运行量汇总",
+        "description": "这项输入或输出仍按最终求出的运行量计入顶部汇总，并与其它同种物质合并。使用“上限”模式时，按实际运行量计算，不直接拿最大数量当作产量。"
+      },
+      "pending": "如果运行量还未确定，就不会为这项端口显示一个确定的总量。数量、配方或配置改变后，汇总会随新的计算结果更新。",
+      "game": "“不关心”只改变本次规划中的计算关系，不会让游戏里的原料消耗或副产物消失。"
+    },
+    "restore": {
+      "title": "恢复与保存",
+      "connections": "再次点击图标即可恢复端口。原物质节点仍存在且相容时会重新连接；原节点已移除时，会重新创建需要的物质节点。“查看计算过程”位于输入输出设置的下一层。",
+      "persistence": "设置会随画布保存和读取，也支持撤销、重做。在折叠系统内打开驱动节点的配置面板，同样可以设置。",
+      "when": "适合暂时收起不需要规划的副产物，或只分析主生产链。需要用这项物质满足其它节点的需求时，请恢复对应端口。"
+    }
+  },
+  "edgeSettings": {
+    "title": "输入输出设置",
+    "hint": "点击物质图标或数量可设为“不关心”，再次点击恢复。",
+    "input": "输入",
+    "outputs": "输出",
+    "groupHint": "数值表示每份输入对应的产量。同一转化的所有输出共用这份输入，各输出可分别设置。",
+    "restoreHint": "不关心的端口不参与计算和传递，实际流量仍计入顶部汇总。",
+    "viewCalculation": "查看计算过程",
+    "back": "返回输入输出设置",
+    "ignoredFormula": "该端口已设为不关心。以下仅说明转化关系，不作为当前端口的计算结果。",
+    "open": "设置驱动边的输入输出：{{label}}"
+  },
+  "settlementGuide": {
+    "breakpoint": {
+      "title": "平衡断点",
+      "description": "生产和消耗可以有差额，在这个节点结算剩余或符合条件的缺口。"
+    },
+    "all": {
+      "title": "全部处理",
+      "description": "实际产生或送来的这项资源必须有去处，处理后不能再有剩余。"
+    },
+    "setup": "操作：选中物料节点，在“物质结算”中选择对应方格。手机端选中后，先点“连接”。名称变为橙色表示平衡断点，蓝色表示全部处理。",
+    "cancel": "两种设置互斥；再点已选方格可以取消，已填数量保留。“跟随连接”会同时清除已填的供给量或需求量。",
+    "download": "下载当前示例存档，导入画布后自己试"
+  },
+  "processAll": {
+    "eyebrow": "功能说明 · 物质结算",
+    "title": "全部处理",
+    "description": "“这些蛋都要孵化屠宰”“这些污染水都要处理掉”——把对应物料设为全部处理，让它的实际来料全部有去处。",
+    "eggs": {
+      "title": "从 6 只哈奇的蛋开始",
+      "setup": "固定饲养 6 只哈奇，幸福度为 8，从成年补充。蛋默认预设全部处理，但只有接上来源和去处后才生效。先看没有去处的蛋，再添加孵化屠宰。",
+      "controls": "对照添加去处前后",
+      "caption": "两张图保持哈奇数量和节点位置一致。手机端先聚焦养殖到蛋的连接；肉、煤炭和蛋壳的收支可拖动、缩放或放大查看。小数蛋量表示每周期的长期平均值。",
+      "metrics": {
+        "count": "已填哈奇数量",
+        "processed": "孵化屠宰 / 周期",
+        "surplus": "蛋剩余 / 周期"
+      },
+      "held": {
+        "button": "① 尚未连接去处",
+        "action": "保留蛋的默认设置，暂不连接处理去处；此时按跟随连接计算。",
+        "frameTitle": "6 只哈奇：蛋暂时作为普通输出，每周期约 1.83 个",
+        "count": "6 只",
+        "processed": "0 个",
+        "surplus": "约 1.83 个",
+        "reason": "没有连接蛋的处理去处时，约 1.83 个蛋在这里输出。它们代表留存或交给图外处理的蛋。"
+      },
+      "used": {
+        "button": "② 添加去处",
+        "action": "给蛋添加“孵化屠宰”去处。蛋现在同时连接来源与去处，预设的全部处理开始生效。",
+        "frameTitle": "6 只哈奇：蛋全部孵化屠宰，蛋剩余为 0",
+        "count": "6 只",
+        "processed": "约 1.83 个",
+        "surplus": "0 个",
+        "reason": "所有产出的蛋都进入孵化屠宰，蛋不再剩余，哈奇仍为 6 只。得到的肉和蛋壳分别结算；是否也要用完它们，可以继续在各自节点设置。"
+      }
+    },
+    "scope": {
+      "title": "只要求当前物料用完",
+      "description": "例如：2 只石壳哈奇供养 1 名复制人。把烤肉串设为全部处理后，烤炉只加工够吃的量，多余的肉可以留下。下表均按每周期计算。",
+      "columns": {
+        "material": "物料",
+        "production": "实际产出",
+        "consumption": "实际消耗",
+        "surplus": "剩余"
+      },
+      "meat": {
+        "material": "肉",
+        "production": "约 1011 kcal",
+        "consumption": "800 kcal",
+        "surplus": "约 211 kcal"
+      },
+      "barbecue": {
+        "material": "烤肉串",
+        "production": "1000 kcal",
+        "consumption": "1000 kcal",
+        "surplus": "0"
+      },
+      "reason": "烤肉串已经全部吃完，因此可以正常计算。连线上的 96000 kcal/周期·台是每台烤炉的生产系数，实际产出还要乘运行量。全部处理既可能让下游多处理，也可能让上游少加工。",
+      "more": "查看实际计算图：肉也要求用完会怎样",
+      "controls": "对照烤肉串与肉的全部处理设置",
+      "oneButton": "只有烤肉串全部处理",
+      "bothButton": "肉和烤肉串都全部处理",
+      "caption": "保留 1 座火山、1 名复制人和火成岩断点，只改变肉的处理设置。",
+      "oneResult": "烤炉产出 1000 kcal 烤肉串，全部被吃掉；约 211 kcal 肉留在肉节点。",
+      "bothResult": "这时出现冲突：整数只数带来的肉必须全部烤完，但 1 人又吃不完所有烤肉串。需要增加去处、调整已填数量，或让其中一种物料允许剩余。"
+    },
+    "rules": {
+      "title": "使用时记住这几件事",
+      "actual": {
+        "title": "约束实际来料，不会凭空增加生产任务",
+        "description": "先填写你已经确定的来源数量或需求，再指定哪些资源必须用完。供给量表示最多可用多少；“全部处理”不会额外把这个上限变成必须取满的固定来料。整张图没有数量或需求时，也可能得到 0。"
+      },
+      "scope": {
+        "title": "设置作用于这个节点",
+        "description": "平衡断点和全部处理只对同时连接来源与去处的中间节点生效。只有一侧连接时，按跟随连接计算；原设置会保留，接上两侧后恢复。热量也遵守这个规则。"
+      },
+      "destination": {
+        "title": "明确安排去处",
+        "description": "连接消费者、加工或转换去处；你明确填写的图外交付也算去处。全部处理要求这些去处之外不再出现额外剩余。单纯把资源接成一个圈，不一定能消耗新增来料。"
+      },
+      "conflict": {
+        "title": "无法同时满足条件时，按提示检查",
+        "description": "查看提示指向的节点：是否缺少去处、下游数量是否被固定，或循环是否无法平衡。可以补充去处、调整固定数量，或在允许剩余的节点改用平衡断点。"
+      },
+      "defaults": {
+        "title": "部分节点已经帮你选好了",
+        "description": "小动物蛋、厕所和洗手等设施使用请求默认全部处理。污染水是否必须处理，需要按自己的设计选择。拟蛾照料、微肥、微芯片等默认平衡断点；这些默认都可以手动取消并保存。"
+      }
+    }
+  }
+}

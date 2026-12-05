@@ -1,0 +1,4705 @@
+{
+  "metadata": {
+    "scope": "Non-engine rocket modules, tank static properties, rocket ports and interior dedicated buildings",
+    "captured_date": "2026-09-06",
+    "assembly_sha256": "9b6e9ef6d1cef9477d20a7cbb70680e892c1218a4ac0ba61d2affc4c3a496095",
+    "semantics": "Raw C# config and selected normalized fields, not instantiated runtime prefabs. Zero heat/power derives from BuildingDef field defaults; shared ports inherit BaseModularLaunchpadPortConfig. General config defaults are distinguished from runtime behavior in report. Construction BuildingGasket amounts are count units; post-build mass override is 50 kg/unit.",
+    "record_count": 59,
+    "additional_entity_count": 1
+  },
+  "buildings": [
+    {
+      "id": "ArtifactCargoBay",
+      "config_class": "ArtifactCargoBayConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ArtifactCargoBayConfig.cs",
+      "width": 3,
+      "height": 1,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 3,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "Invincible": "true",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"ArtifactCargoBay\", 3, 1, \"artifact_transport_module_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 48,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR_PLUS);"
+        },
+        {
+          "line": 49,
+          "text": "go.AddOrGet<Storage>().SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>(new Storage.StoredItemModifier[2]"
+        },
+        {
+          "line": 51,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 52,
+          "text": "Storage.StoredItemModifier.Preserve"
+        }
+      ],
+      "entity_capacity": 1,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "DurableLifeSupport",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "id": "BatteryModule",
+      "config_class": "BatteryModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/BatteryModuleConfig.cs",
+      "width": 3,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER2",
+      "construction_material_expression": "MATERIALS.RAW_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 2,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerOutput": "true",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public const float NUM_CAPSULES = 3f;"
+        },
+        {
+          "line": 13,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 15,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 18,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 20,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"BatteryModule\", 3, 2, \"rocket_battery_pack_kanim\", 1000, 30f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER2, MATERIALS.RAW_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 26,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 28,
+          "text": "obj.PowerInputOffset = PLUG_OFFSET;"
+        },
+        {
+          "line": 29,
+          "text": "obj.PowerOutputOffset = PLUG_OFFSET;"
+        },
+        {
+          "line": 55,
+          "text": "moduleBattery.capacity = 100000f;"
+        },
+        {
+          "line": 56,
+          "text": "moduleBattery.joulesLostPerSecond = 2f / 3f;"
+        },
+        {
+          "line": 60,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR);"
+        }
+      ],
+      "battery_capacity_joules": 100000,
+      "battery_leak_joules_per_second": 0.6666666666666666,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpacePower",
+          "line": 286
+        }
+      ]
+    },
+    {
+      "id": "CargoBay",
+      "config_class": "SolidCargoBayConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/SolidCargoBayConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0,
+        1000.0
+      ],
+      "construction_material_categories": [
+        "BuildableRaw",
+        "Steel"
+      ],
+      "construction_mass_expression": "new float[2] { 1000f, 1000f }",
+      "construction_material_expression": "new string[2]\n\t\t{\n\t\t\t\"BuildableRaw\",\n\t\t\tSimHashes.Steel.ToString()\n\t\t}",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg",
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "Invincible": "true",
+      "RequiresPowerInput": "false",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"CargoBay\", 5, 5, \"rocket_storage_solid_kanim\", 1000, 60f, new float[2] { 1000f, 1000f }, new string[2]"
+        },
+        {
+          "line": 23,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 30,
+          "text": "obj.OutputConduitType = ConduitType.Solid;"
+        },
+        {
+          "line": 31,
+          "text": "obj.UtilityOutputOffset = new CellOffset(0, 3);"
+        },
+        {
+          "line": 51,
+          "text": "cargoBay.storage.capacityKg = 1000f;"
+        },
+        {
+          "line": 52,
+          "text": "cargoBay.storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);"
+        }
+      ],
+      "storage_capacity_raw_mass": 1000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CargoI",
+          "line": 457
+        }
+      ]
+    },
+    {
+      "id": "CargoBayCluster",
+      "config_class": "SolidCargoBayClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/SolidCargoBayClusterConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 6,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "Invincible": "true",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public float CAPACITY = ROCKETRY.SOLID_CARGO_BAY_CLUSTER_CAPACITY * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"CargoBayCluster\", 5, 5, \"rocket_cluster_storage_solid_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 23,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 49,
+          "text": "go = BuildingTemplates.ExtendBuildingToClusterCargoBay(go, CAPACITY, STORAGEFILTERS.STORAGE_SOLID_CARGO_BAY, new List<Tag>(2)"
+        },
+        {
+          "line": 54,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MAJOR);"
+        }
+      ],
+      "storage_capacity_raw_mass": 27000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidManagement",
+          "line": 440
+        }
+      ]
+    },
+    {
+      "id": "CommandModule",
+      "config_class": "CommandModuleConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/CommandModuleConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 14,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 16,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 19,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 21,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"CommandModule\", 5, 5, \"rocket_command_module_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 24,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 45,
+          "text": "go.AddOrGet<Storage>().SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 47,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 48,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 49,
+          "text": "Storage.StoredItemModifier.Insulate"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "BasicRocketry",
+          "line": 453
+        }
+      ]
+    },
+    {
+      "id": "Gantry",
+      "config_class": "GantryConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/GantryConfig.cs",
+      "width": 6,
+      "height": 2,
+      "hitpoints": 30,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER3",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "1200f",
+      "SelfHeatKilowattsWhenActive": "1f",
+      "ExhaustKilowattsWhenActive": "1f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "true",
+      "evidence": [
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"Gantry\", 6, 2, \"gantry_kanim\", 30, 30f, TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, new string[1] { SimHashes.Steel.ToString() }, 3200f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NONE, decor: TUNING.BUILDINGS.DECOR.NONE, temperature_modification_mass_scale: 1f);"
+        },
+        {
+          "line": 25,
+          "text": "obj.PowerInputOffset = new CellOffset(-2, 0);"
+        },
+        {
+          "line": 28,
+          "text": "obj.SelfHeatKilowattsWhenActive = 1f;"
+        },
+        {
+          "line": 29,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "BasicRocketry",
+          "line": 453
+        },
+        {
+          "tech_id": "HighTempForging (Spaced Out active)",
+          "line": 499
+        }
+      ]
+    },
+    {
+      "id": "GasCargoBay",
+      "config_class": "GasCargoBayConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/GasCargoBayConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.CARGO_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 11,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 14,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 16,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"GasCargoBay\", 5, 5, \"rocket_storage_gas_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.CARGO_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 19,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 23,
+          "text": "obj.OutputConduitType = ConduitType.Gas;"
+        },
+        {
+          "line": 24,
+          "text": "obj.UtilityOutputOffset = new CellOffset(0, 3);"
+        },
+        {
+          "line": 48,
+          "text": "cargoBay.storage.capacityKg = 1000f;"
+        },
+        {
+          "line": 49,
+          "text": "cargoBay.storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);"
+        }
+      ],
+      "storage_capacity_raw_mass": 1000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CargoII",
+          "line": 458
+        }
+      ]
+    },
+    {
+      "id": "GasCargoBayCluster",
+      "config_class": "GasCargoBayClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/GasCargoBayClusterConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 4,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public float CAPACITY = ROCKETRY.GAS_CARGO_BAY_CLUSTER_CAPACITY * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 11,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"GasCargoBayCluster\", 5, 5, \"rocket_cluster_storage_gas_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 47,
+          "text": "go = BuildingTemplates.ExtendBuildingToClusterCargoBay(go, CAPACITY, STORAGEFILTERS.GASES, CargoBay.CargoType.Gasses);"
+        },
+        {
+          "line": 48,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE);"
+        }
+      ],
+      "storage_capacity_raw_mass": 11000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "Catalytics",
+          "line": 240
+        }
+      ]
+    },
+    {
+      "id": "GasCargoBaySmall",
+      "config_class": "GasCargoBaySmallConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/GasCargoBaySmallConfig.cs",
+      "width": 3,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 2,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public float CAPACITY = 360f * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 11,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"GasCargoBaySmall\", 3, 3, \"rocket_storage_gas_small_kanim\", 1000, 30f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 45,
+          "text": "go = BuildingTemplates.ExtendBuildingToClusterCargoBay(go, CAPACITY, STORAGEFILTERS.GASES, CargoBay.CargoType.Gasses);"
+        },
+        {
+          "line": 46,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR);"
+        }
+      ],
+      "storage_capacity_raw_mass": 3600,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceGas",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "id": "HabitatModuleMedium",
+      "config_class": "HabitatModuleMediumConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/HabitatModuleMediumConfig.cs",
+      "width": 5,
+      "height": 4,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        500.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER1",
+      "construction_material_expression": "MATERIALS.RAW_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 6,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 16,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 18,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 21,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 23,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"HabitatModuleMedium\", 5, 4, \"rocket_habitat_medium_module_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER1, MATERIALS.RAW_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 27,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 47,
+          "text": "go.AddOrGet<ClustercraftExteriorDoor>().interiorTemplateName = \"expansion1::interiors/habitat_medium\";"
+        },
+        {
+          "line": 62,
+          "text": "storage.capacityKg = 10f;"
+        },
+        {
+          "line": 69,
+          "text": "storage2.capacityKg = 1f;"
+        },
+        {
+          "line": 86,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MAJOR);"
+        },
+        {
+          "line": 101,
+          "text": "go.GetComponent<ReorderableBuilding>().buildConditions.Add(new LimitOneCommandModule());"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "DurableLifeSupport",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "id": "HabitatModuleSmall",
+      "config_class": "HabitatModuleSmallConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/HabitatModuleSmallConfig.cs",
+      "width": 3,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER0",
+      "construction_material_expression": "MATERIALS.RAW_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 3,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 16,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 18,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 21,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 23,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"HabitatModuleSmall\", 3, 3, \"rocket_nosecone_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER0, MATERIALS.RAW_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 27,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 48,
+          "text": "go.AddOrGet<ClustercraftExteriorDoor>().interiorTemplateName = \"expansion1::interiors/habitat_small\";"
+        },
+        {
+          "line": 59,
+          "text": "storage.capacityKg = 10f;"
+        },
+        {
+          "line": 66,
+          "text": "storage2.capacityKg = 1f;"
+        },
+        {
+          "line": 83,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR_PLUS);"
+        },
+        {
+          "line": 96,
+          "text": "go.GetComponent<ReorderableBuilding>().buildConditions.Add(new LimitOneCommandModule());"
+        },
+        {
+          "line": 97,
+          "text": "go.GetComponent<ReorderableBuilding>().buildConditions.Add(new TopOnly());"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceProgram",
+          "line": 322
+        }
+      ]
+    },
+    {
+      "id": "LaunchPad",
+      "config_class": "LaunchPadConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/LaunchPadConfig.cs",
+      "width": 7,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 120.0,
+      "construction_amounts": [
+        800.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER5",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "UseStructureTemperature": "false",
+      "RequiresPowerInput": "false",
+      "evidence": [
+        {
+          "line": 18,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 20,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 23,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 25,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"LaunchPad\", 7, 2, \"rocket_launchpad_kanim\", 1000, 120f, TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER5, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 27,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 52,
+          "text": "go.AddOrGet<Storage>().SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 54,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 55,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 56,
+          "text": "Storage.StoredItemModifier.Insulate"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceProgram",
+          "line": 322
+        }
+      ]
+    },
+    {
+      "id": "LiquidCargoBay",
+      "config_class": "LiquidCargoBayConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/LiquidCargoBayConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.CARGO_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 11,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 14,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 16,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"LiquidCargoBay\", 5, 5, \"rocket_storage_liquid_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.CARGO_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 19,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 23,
+          "text": "obj.OutputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 24,
+          "text": "obj.UtilityOutputOffset = new CellOffset(0, 3);"
+        },
+        {
+          "line": 48,
+          "text": "cargoBay.storage.capacityKg = 1000f;"
+        },
+        {
+          "line": 49,
+          "text": "cargoBay.storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);"
+        }
+      ],
+      "storage_capacity_raw_mass": 1000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CargoII",
+          "line": 458
+        }
+      ]
+    },
+    {
+      "id": "LiquidCargoBayCluster",
+      "config_class": "LiquidCargoBayClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/LiquidCargoBayClusterConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 5,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public float CAPACITY = ROCKETRY.LIQUID_CARGO_BAY_CLUSTER_CAPACITY * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 11,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"LiquidCargoBayCluster\", 5, 5, \"rocket_cluster_storage_liquid_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 47,
+          "text": "go = BuildingTemplates.ExtendBuildingToClusterCargoBay(go, CAPACITY, STORAGEFILTERS.LIQUIDS, CargoBay.CargoType.Liquids);"
+        },
+        {
+          "line": 48,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE_PLUS);"
+        }
+      ],
+      "storage_capacity_raw_mass": 27000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "Jetpacks",
+          "line": 463
+        }
+      ]
+    },
+    {
+      "id": "LiquidCargoBaySmall",
+      "config_class": "LiquidCargoBaySmallConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/LiquidCargoBaySmallConfig.cs",
+      "width": 3,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 3,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public float CAPACITY = 900f * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"LiquidCargoBaySmall\", 3, 3, \"rocket_storage_liquid_small_kanim\", 1000, 30f, BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 20,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 44,
+          "text": "go = BuildingTemplates.ExtendBuildingToClusterCargoBay(go, CAPACITY, STORAGEFILTERS.LIQUIDS, CargoBay.CargoType.Liquids);"
+        },
+        {
+          "line": 45,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR_PLUS);"
+        }
+      ],
+      "storage_capacity_raw_mass": 9000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "FlowRedirection",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "id": "LiquidFuelTank",
+      "config_class": "LiquidFuelTankConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/LiquidFuelTankConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 11,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"LiquidFuelTank\", 5, 5, \"rocket_liquid_fuel_tank_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 25,
+          "text": "obj.UtilityInputOffset = new CellOffset(2, 3);"
+        },
+        {
+          "line": 26,
+          "text": "obj.InputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 47,
+          "text": "storage.capacityKg = BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_WET_MASS[0];"
+        },
+        {
+          "line": 48,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 50,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 51,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 52,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 55,
+          "text": "fuelTank.consumeFuelOnLand = !DlcManager.FeatureClusterSpaceEnabled();"
+        },
+        {
+          "line": 57,
+          "text": "fuelTank.physicalFuelCapacity = storage.capacityKg;"
+        },
+        {
+          "line": 61,
+          "text": "manualDeliveryKG.SetStorage(storage);"
+        },
+        {
+          "line": 62,
+          "text": "manualDeliveryKG.refillMass = storage.capacityKg;"
+        },
+        {
+          "line": 63,
+          "text": "manualDeliveryKG.capacity = storage.capacityKg;"
+        },
+        {
+          "line": 69,
+          "text": "conduitConsumer.capacityTag = GameTags.Liquid;"
+        },
+        {
+          "line": 70,
+          "text": "conduitConsumer.capacityKG = storage.capacityKg;"
+        }
+      ],
+      "storage_capacity_raw_mass": 900,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "EnginesII",
+          "line": 461
+        }
+      ]
+    },
+    {
+      "id": "LiquidFuelTankCluster",
+      "config_class": "LiquidFuelTankClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/LiquidFuelTankClusterConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 5,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 11,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"LiquidFuelTankCluster\", 5, 5, \"rocket_cluster_liquid_fuel_tank_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 25,
+          "text": "obj.UtilityInputOffset = new CellOffset(2, 3);"
+        },
+        {
+          "line": 26,
+          "text": "obj.InputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 49,
+          "text": "storage.capacityKg = BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_WET_MASS[0];"
+        },
+        {
+          "line": 50,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 52,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 53,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 54,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 57,
+          "text": "fuelTank.consumeFuelOnLand = !DlcManager.FeatureClusterSpaceEnabled();"
+        },
+        {
+          "line": 59,
+          "text": "fuelTank.physicalFuelCapacity = storage.capacityKg;"
+        },
+        {
+          "line": 63,
+          "text": "manualDeliveryKG.SetStorage(storage);"
+        },
+        {
+          "line": 64,
+          "text": "manualDeliveryKG.refillMass = storage.capacityKg;"
+        },
+        {
+          "line": 65,
+          "text": "manualDeliveryKG.capacity = storage.capacityKg;"
+        },
+        {
+          "line": 71,
+          "text": "conduitConsumer.capacityTag = GameTags.Liquid;"
+        },
+        {
+          "line": 72,
+          "text": "conduitConsumer.capacityKG = storage.capacityKg;"
+        },
+        {
+          "line": 75,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE_PLUS);"
+        }
+      ],
+      "storage_capacity_raw_mass": 900,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "PrecisionPlumbing",
+          "line": 223
+        }
+      ]
+    },
+    {
+      "id": "LogicClusterLocationSensor",
+      "config_class": "LogicClusterLocationSensorConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/LogicClusterLocationSensorConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_amount_units": [
+        "kg"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(ID, 1, 1, \"logic_location_kanim\", 30, 30f, TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.REFINED_METALS, 1600f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NONE, decor: TUNING.BUILDINGS.DECOR.PENALTY.TIER0);"
+        },
+        {
+          "line": 18,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 19,
+          "text": "obj.Floodable = false;"
+        },
+        {
+          "line": 20,
+          "text": "obj.Entombable = false;"
+        },
+        {
+          "line": 25,
+          "text": "obj.AlwaysOperational = true;"
+        },
+        {
+          "line": 26,
+          "text": "obj.LogicOutputPorts = new List<LogicPorts.Port> { LogicPorts.Port.OutputPort(LogicSwitch.PORT_ID, new CellOffset(0, 0), STRINGS.BUILDINGS.PREFABS.LOGICCLUSTERLOCATIONSENSOR.LOGIC_PORT, STRINGS.BUILDINGS.PREFABS.LOGICCLUSTERLOCATIONSENSOR.LOGIC_PORT_ACTIVE, STRINGS.BUILDINGS.PREFABS.LOGICCLUSTERLOCATIONSENSOR.LOGIC_PORT_INACTIVE, show_wire_missing_icon: true) };"
+        },
+        {
+          "line": 37,
+          "text": "go.GetComponent<KPrefabID>().AddTag(GameTags.RocketInteriorBuilding);"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "GenericSensors",
+          "line": 397
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortBridge",
+      "config_class": "ModularLaunchpadPortBridgeConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortBridgeConfig.cs",
+      "width": 1,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER3",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"ModularLaunchpadPortBridge\", 1, 2, \"rocket_loader_extension_kanim\", 1000, 60f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.OnFloor, noise: NOISE_POLLUTION.NOISY.TIER0, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 17,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidTransport",
+          "line": 466
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortGas",
+      "config_class": "ModularLaunchpadPortGasConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortGasConfig.cs",
+      "width": 2,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "shared_base_config": "BaseModularLaunchpadPortConfig.cs",
+      "is_loader": true,
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "240f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "evidence": [
+        {
+          "line": 7,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 9,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 12,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 14,
+          "text": "return BaseModularLaunchpadPortConfig.CreateBaseLaunchpadPort(\"ModularLaunchpadPortGas\", \"conduit_port_gas_loader_kanim\", ConduitType.Gas, isLoader: true, 2, 2);"
+        },
+        {
+          "line": 19,
+          "text": "BaseModularLaunchpadPortConfig.ConfigureBuildingTemplate(go, prefab_tag, ConduitType.Gas, 1f, isLoader: true);"
+        }
+      ],
+      "buffer_capacity_kg": 1,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceGas",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortGasUnloader",
+      "config_class": "ModularLaunchpadPortGasUnloaderConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortGasUnloaderConfig.cs",
+      "width": 2,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 60,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "shared_base_config": "BaseModularLaunchpadPortConfig.cs",
+      "is_loader": false,
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "240f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "evidence": [
+        {
+          "line": 7,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 9,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 12,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 14,
+          "text": "return BaseModularLaunchpadPortConfig.CreateBaseLaunchpadPort(\"ModularLaunchpadPortGasUnloader\", \"conduit_port_gas_unloader_kanim\", ConduitType.Gas, isLoader: false);"
+        },
+        {
+          "line": 19,
+          "text": "BaseModularLaunchpadPortConfig.ConfigureBuildingTemplate(go, prefab_tag, ConduitType.Gas, 1f, isLoader: false);"
+        }
+      ],
+      "buffer_capacity_kg": 1,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceGas",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortLiquid",
+      "config_class": "ModularLaunchpadPortLiquidConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortLiquidConfig.cs",
+      "width": 2,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "shared_base_config": "BaseModularLaunchpadPortConfig.cs",
+      "is_loader": true,
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "240f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "evidence": [
+        {
+          "line": 7,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 9,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 12,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 14,
+          "text": "return BaseModularLaunchpadPortConfig.CreateBaseLaunchpadPort(\"ModularLaunchpadPortLiquid\", \"conduit_port_liquid_loader_kanim\", ConduitType.Liquid, isLoader: true, 2, 2);"
+        },
+        {
+          "line": 19,
+          "text": "BaseModularLaunchpadPortConfig.ConfigureBuildingTemplate(go, prefab_tag, ConduitType.Liquid, 10f, isLoader: true);"
+        }
+      ],
+      "buffer_capacity_kg": 10,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "FlowRedirection",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortLiquidUnloader",
+      "config_class": "ModularLaunchpadPortLiquidUnloaderConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortLiquidUnloaderConfig.cs",
+      "width": 2,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 60,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "shared_base_config": "BaseModularLaunchpadPortConfig.cs",
+      "is_loader": false,
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "240f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "evidence": [
+        {
+          "line": 7,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 9,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 12,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 14,
+          "text": "return BaseModularLaunchpadPortConfig.CreateBaseLaunchpadPort(\"ModularLaunchpadPortLiquidUnloader\", \"conduit_port_liquid_unloader_kanim\", ConduitType.Liquid, isLoader: false);"
+        },
+        {
+          "line": 19,
+          "text": "BaseModularLaunchpadPortConfig.ConfigureBuildingTemplate(go, prefab_tag, ConduitType.Liquid, 10f, isLoader: false);"
+        }
+      ],
+      "buffer_capacity_kg": 10,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "FlowRedirection",
+          "line": 232
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortSolid",
+      "config_class": "ModularLaunchpadPortSolidConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortSolidConfig.cs",
+      "width": 2,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "shared_base_config": "BaseModularLaunchpadPortConfig.cs",
+      "is_loader": true,
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "240f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "evidence": [
+        {
+          "line": 7,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 9,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 12,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 14,
+          "text": "return BaseModularLaunchpadPortConfig.CreateBaseLaunchpadPort(\"ModularLaunchpadPortSolid\", \"conduit_port_solid_loader_kanim\", ConduitType.Solid, isLoader: true, 2, 2);"
+        },
+        {
+          "line": 19,
+          "text": "BaseModularLaunchpadPortConfig.ConfigureBuildingTemplate(go, prefab_tag, ConduitType.Solid, 20f, isLoader: true);"
+        }
+      ],
+      "buffer_capacity_kg": 20,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidTransport",
+          "line": 466
+        }
+      ]
+    },
+    {
+      "id": "ModularLaunchpadPortSolidUnloader",
+      "config_class": "ModularLaunchpadPortSolidUnloaderConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ModularLaunchpadPortSolidUnloaderConfig.cs",
+      "width": 2,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 60,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "shared_base_config": "BaseModularLaunchpadPortConfig.cs",
+      "is_loader": false,
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "240f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "evidence": [
+        {
+          "line": 7,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 9,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 12,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 14,
+          "text": "return BaseModularLaunchpadPortConfig.CreateBaseLaunchpadPort(\"ModularLaunchpadPortSolidUnloader\", \"conduit_port_solid_unloader_kanim\", ConduitType.Solid, isLoader: false);"
+        },
+        {
+          "line": 19,
+          "text": "BaseModularLaunchpadPortConfig.ConfigureBuildingTemplate(go, prefab_tag, ConduitType.Solid, 20f, isLoader: false);"
+        }
+      ],
+      "buffer_capacity_kg": 20,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidTransport",
+          "line": 466
+        }
+      ]
+    },
+    {
+      "id": "NoseconeBasic",
+      "config_class": "NoseconeBasicConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/NoseconeBasicConfig.cs",
+      "width": 5,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        400.0,
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal",
+        "Insulator"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.NOSE_CONE_TIER2",
+      "construction_material_expression": "new string[2] { \"RefinedMetal\", \"Insulator\" }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg",
+        "kg"
+      ],
+      "burden": 2,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"NoseconeBasic\", 5, 2, \"rocket_nosecone_default_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.NOSE_CONE_TIER2, new string[2] { \"RefinedMetal\", \"Insulator\" }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 19,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 41,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR);"
+        },
+        {
+          "line": 42,
+          "text": "go.GetComponent<ReorderableBuilding>().buildConditions.Add(new TopOnly());"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "DurableLifeSupport",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "id": "NoseconeHarvest",
+      "config_class": "NoseconeHarvestConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/NoseconeHarvestConfig.cs",
+      "width": 5,
+      "height": 4,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        400.0,
+        4.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal",
+        "BuildingGasket"
+      ],
+      "construction_mass_expression": "new float[2]\n\t\t{\n\t\t\tBUILDINGS.ROCKETRY_MASS_KG.NOSE_CONE_TIER2[0],\n\t\t\t4f\n\t\t}",
+      "construction_material_expression": "new string[2] { \"RefinedMetal\", \"BuildingGasket\" }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg",
+        "unit"
+      ],
+      "burden": 2,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "private float solidCapacity = ROCKETRY.SOLID_CARGO_BAY_CLUSTER_CAPACITY * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 12,
+          "text": "public const float DIAMOND_CONSUMED_PER_HARVEST_KG = 0.05f;"
+        },
+        {
+          "line": 14,
+          "text": "public const float DIAMOND_STORAGE_CAPACITY_KG = 1000f;"
+        },
+        {
+          "line": 16,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 18,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 21,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 23,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"NoseconeHarvest\", 5, 4, \"rocket_nosecone_gathering_kanim\", 1000, 60f, new float[2]"
+        },
+        {
+          "line": 25,
+          "text": "BUILDINGS.ROCKETRY_MASS_KG.NOSE_CONE_TIER2[0],"
+        },
+        {
+          "line": 27,
+          "text": "}, new string[2] { \"RefinedMetal\", \"BuildingGasket\" }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 31,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 51,
+          "text": "storage.capacityKg = 1000f;"
+        },
+        {
+          "line": 54,
+          "text": "manualDeliveryKG.SetStorage(storage);"
+        },
+        {
+          "line": 56,
+          "text": "manualDeliveryKG.MinimumMass = storage.capacityKg;"
+        },
+        {
+          "line": 57,
+          "text": "manualDeliveryKG.capacity = storage.capacityKg;"
+        },
+        {
+          "line": 58,
+          "text": "manualDeliveryKG.refillMass = storage.capacityKg;"
+        },
+        {
+          "line": 64,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR);"
+        },
+        {
+          "line": 65,
+          "text": "go.GetComponent<ReorderableBuilding>().buildConditions.Add(new TopOnly());"
+        }
+      ],
+      "storage_capacity_raw_mass": 1000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "AdvancedResourceExtraction",
+          "line": 241
+        },
+        {
+          "tech_id": "HighVelocityDestruction",
+          "line": 502
+        }
+      ]
+    },
+    {
+      "id": "OrbitalCargoModule",
+      "config_class": "OrbitalCargoModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/OrbitalCargoModuleConfig.cs",
+      "width": 3,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        400.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER2",
+      "construction_material_expression": "MATERIALS.RAW_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 4,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public static int NUM_CAPSULES = 3 * Mathf.RoundToInt(ROCKETRY.CARGO_CAPACITY_SCALE);"
+        },
+        {
+          "line": 11,
+          "text": "public static float TOTAL_STORAGE_MASS = 200f * (float)NUM_CAPSULES;"
+        },
+        {
+          "line": 13,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 15,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 18,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 20,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"OrbitalCargoModule\", 3, 2, \"rocket_orbital_deploy_cargo_module_kanim\", 1000, 30f, BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER2, MATERIALS.RAW_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 26,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 45,
+          "text": "storage.capacityKg = TOTAL_STORAGE_MASS;"
+        },
+        {
+          "line": 49,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);"
+        },
+        {
+          "line": 51,
+          "text": "go.AddOrGetDef<OrbitalDeployCargoModule.Def>().numCapsules = NUM_CAPSULES;"
+        },
+        {
+          "line": 61,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE);"
+        }
+      ],
+      "storage_capacity_raw_mass": 6000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceProgram",
+          "line": 322
+        }
+      ]
+    },
+    {
+      "id": "OxidizerTank",
+      "config_class": "OxidizerTankConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/OxidizerTankConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"OxidizerTank\", 5, 5, \"rocket_oxidizer_tank_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 23,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 48,
+          "text": "storage.capacityKg = 2700f;"
+        },
+        {
+          "line": 49,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 51,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 52,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 53,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 60,
+          "text": "oxidizerTank.consumeOnLand = !DlcManager.FeatureClusterSpaceEnabled();"
+        }
+      ],
+      "storage_capacity_raw_mass": 2700,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "EnginesII",
+          "line": 461
+        }
+      ]
+    },
+    {
+      "id": "OxidizerTankCluster",
+      "config_class": "OxidizerTankClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/OxidizerTankClusterConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 5,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"OxidizerTankCluster\", 5, 5, \"rocket_cluster_oxidizer_tank_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 23,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 50,
+          "text": "storage.capacityKg = 900f;"
+        },
+        {
+          "line": 51,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 53,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 54,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 55,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 66,
+          "text": "oxidizerTank.consumeOnLand = !DlcManager.FeatureClusterSpaceEnabled();"
+        },
+        {
+          "line": 74,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE_PLUS);"
+        }
+      ],
+      "storage_capacity_raw_mass": 900,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "EnginesIII",
+          "line": 462
+        },
+        {
+          "tech_id": "GasDistribution",
+          "line": 476
+        }
+      ]
+    },
+    {
+      "id": "OxidizerTankLiquid",
+      "config_class": "OxidizerTankLiquidConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/OxidizerTankLiquidConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 11,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"OxidizerTankLiquid\", 5, 5, \"rocket_oxidizer_tank_liquid_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 22,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 26,
+          "text": "obj.UtilityInputOffset = new CellOffset(2, 3);"
+        },
+        {
+          "line": 27,
+          "text": "obj.InputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 48,
+          "text": "storage.capacityKg = 2700f;"
+        },
+        {
+          "line": 49,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 51,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 52,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 53,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 56,
+          "text": "oxidizerTank.consumeOnLand = !DlcManager.FeatureClusterSpaceEnabled();"
+        },
+        {
+          "line": 65,
+          "text": "conduitConsumer.capacityTag = ElementLoader.FindElementByHash(SimHashes.LiquidOxygen).tag;"
+        },
+        {
+          "line": 66,
+          "text": "conduitConsumer.capacityKG = storage.capacityKg;"
+        }
+      ],
+      "storage_capacity_raw_mass": 2700,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "EnginesIII",
+          "line": 462
+        }
+      ]
+    },
+    {
+      "id": "OxidizerTankLiquidCluster",
+      "config_class": "OxidizerTankLiquidClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/OxidizerTankLiquidClusterConfig.cs",
+      "width": 5,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 5,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 11,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 13,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 16,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 18,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"OxidizerTankLiquidCluster\", 5, 2, \"rocket_cluster_oxidizer_tank_liquid_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.FUEL_TANK_DRY_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 22,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 26,
+          "text": "obj.UtilityInputOffset = new CellOffset(1, 1);"
+        },
+        {
+          "line": 27,
+          "text": "obj.InputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 50,
+          "text": "storage.capacityKg = 450f;"
+        },
+        {
+          "line": 52,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 54,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 55,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 56,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 69,
+          "text": "conduitConsumer.capacityTag = ElementLoader.FindElementByHash(SimHashes.LiquidOxygen).tag;"
+        },
+        {
+          "line": 70,
+          "text": "conduitConsumer.capacityKG = storage.capacityKg;"
+        },
+        {
+          "line": 73,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE_PLUS);"
+        }
+      ],
+      "storage_capacity_raw_mass": 450,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CryoFuelPropulsion",
+          "line": 318
+        }
+      ]
+    },
+    {
+      "id": "PioneerModule",
+      "config_class": "PioneerModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/PioneerModuleConfig.cs",
+      "width": 3,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 4,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 11,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 14,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 16,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"PioneerModule\", 3, 3, \"rocket_pioneer_cargo_module_kanim\", 1000, 30f, BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 22,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 38,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);"
+        },
+        {
+          "line": 60,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE);"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CrashPlan",
+          "line": 329
+        }
+      ]
+    },
+    {
+      "id": "ResearchClusterModule",
+      "config_class": "ResearchClusterModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ResearchClusterModuleConfig.cs",
+      "width": 3,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 3,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "Overheatable": "true",
+      "RequiresPowerInput": "false",
+      "RequiresPowerOutput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public const float CAPACITY = 50f;"
+        },
+        {
+          "line": 19,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 21,
+          "text": "return new string[1] { \"EXPANSION1_ID\" };"
+        },
+        {
+          "line": 24,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 26,
+          "text": "BuildingDef buildingDef = BuildingTemplates.CreateBuildingDef(\"ResearchClusterModule\", 3, 2, \"rocket_research_module_small_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER2, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, DECOR.NONE, NOISE_POLLUTION.NONE);"
+        },
+        {
+          "line": 27,
+          "text": "buildingDef.InputConduitType = ConduitType.None;"
+        },
+        {
+          "line": 28,
+          "text": "buildingDef.OutputConduitType = ConduitType.None;"
+        },
+        {
+          "line": 29,
+          "text": "buildingDef.UtilityInputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 30,
+          "text": "buildingDef.UtilityOutputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 33,
+          "text": "buildingDef.PowerInputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 34,
+          "text": "buildingDef.PowerOutputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 37,
+          "text": "buildingDef.HighEnergyParticleInputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 38,
+          "text": "buildingDef.HighEnergyParticleOutputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 43,
+          "text": "buildingDef.SelfHeatKilowattsWhenActive = 0f;"
+        },
+        {
+          "line": 44,
+          "text": "buildingDef.Overheatable = true;"
+        },
+        {
+          "line": 51,
+          "text": "buildingDef.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 77,
+          "text": "storage.capacityKg = 50f;"
+        },
+        {
+          "line": 78,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);"
+        },
+        {
+          "line": 83,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR_PLUS);"
+        }
+      ],
+      "storage_capacity_raw_mass": 50,
+      "storage_capacity_unit": "DataBank count (1 mass per unit)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SkyDetectors",
+          "line": 429
+        }
+      ]
+    },
+    {
+      "id": "ResearchModule",
+      "config_class": "ResearchModuleConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/ResearchModuleConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"ResearchModule\", 5, 5, \"rocket_research_module_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 18,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "BasicRocketry",
+          "line": 453
+        }
+      ]
+    },
+    {
+      "id": "RoboPilotCommandModule",
+      "config_class": "RoboPilotCommandModuleConfig",
+      "required_dlc_ids": [
+        "DLC3_ID"
+      ],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/RoboPilotCommandModuleConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 18,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 20,
+          "text": "return DlcManager.DLC3;"
+        },
+        {
+          "line": 23,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 25,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 28,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 30,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RoboPilotCommandModule\", 5, 5, \"robo_command_capsule_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 33,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 59,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);"
+        },
+        {
+          "line": 60,
+          "text": "storage.capacityKg = 100f;"
+        },
+        {
+          "line": 62,
+          "text": "manualDeliveryKG.SetStorage(storage);"
+        },
+        {
+          "line": 64,
+          "text": "manualDeliveryKG.capacity = storage.capacityKg;"
+        },
+        {
+          "line": 65,
+          "text": "manualDeliveryKG.refillMass = 20f;"
+        }
+      ],
+      "storage_capacity_raw_mass": 100,
+      "storage_capacity_unit": "DataBank count (1 mass per unit)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "DataScienceBaseGame",
+          "line": 485
+        }
+      ]
+    },
+    {
+      "id": "RoboPilotModule",
+      "config_class": "RoboPilotModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID",
+        "DLC3_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RoboPilotModuleConfig.cs",
+      "width": 3,
+      "height": 4,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 4,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 11,
+          "text": "return new string[2] { \"EXPANSION1_ID\", \"DLC3_ID\" };"
+        },
+        {
+          "line": 14,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 16,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RoboPilotModule\", 3, 4, \"robot_rocket_control_station_kanim\", 1000, 30f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 21,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 53,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);"
+        },
+        {
+          "line": 54,
+          "text": "storage.capacityKg = 100f;"
+        },
+        {
+          "line": 56,
+          "text": "manualDeliveryKG.SetStorage(storage);"
+        },
+        {
+          "line": 58,
+          "text": "manualDeliveryKG.capacity = storage.capacityKg;"
+        },
+        {
+          "line": 59,
+          "text": "manualDeliveryKG.refillMass = 20f;"
+        },
+        {
+          "line": 62,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE);"
+        },
+        {
+          "line": 63,
+          "text": "go.GetComponent<ReorderableBuilding>().buildConditions.Add(new LimitOneRoboPilotModule());"
+        }
+      ],
+      "storage_capacity_raw_mass": 100,
+      "storage_capacity_unit": "DataBank count (1 mass per unit)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "RoboticTools",
+          "line": 474
+        }
+      ]
+    },
+    {
+      "id": "RocketControlStation",
+      "config_class": "RocketControlStationConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketControlStationConfig.cs",
+      "width": 2,
+      "height": 2,
+      "hitpoints": 30,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "MATERIALS.RAW_METALS",
+      "build_location_rule": "BuildLocationRule.OnFloor",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "evidence": [
+        {
+          "line": 24,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 26,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 29,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 31,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(ID, 2, 2, \"rocket_control_station_kanim\", 30, 60f, TUNING.BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.RAW_METALS, 1600f, BuildLocationRule.OnFloor, noise: NOISE_POLLUTION.NOISY.TIER3, decor: TUNING.BUILDINGS.DECOR.BONUS.TIER2);"
+        },
+        {
+          "line": 32,
+          "text": "obj.Overheatable = false;"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceProgram",
+          "line": 322
+        }
+      ]
+    },
+    {
+      "id": "RocketEnvelopeWindowTile",
+      "config_class": "RocketEnvelopeWindowTileConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketEnvelopeWindowTileConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 100,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Glasses"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "MATERIALS.GLASSES",
+      "build_location_rule": "BuildLocationRule.Tile",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "ShowInBuildMenu": "false",
+      "evidence": [
+        {
+          "line": 11,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 13,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketEnvelopeWindowTile\", 1, 1, \"floor_glass_kanim\", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.GLASSES, 800f, BuildLocationRule.Tile, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.BONUS.TIER0);"
+        },
+        {
+          "line": 17,
+          "text": "obj.Overheatable = false;"
+        }
+      ],
+      "tech_unlock_definitions": []
+    },
+    {
+      "id": "RocketInteriorGasInput",
+      "config_class": "RocketInteriorGasInputConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorGasInputConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "ShowInBuildMenu": "true",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorGasInput\", 1, 1, \"rocket_floor_plug_gas_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 20,
+          "text": "obj.InputConduitType = ConduitType.Gas;"
+        },
+        {
+          "line": 21,
+          "text": "obj.UtilityInputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 22,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 48,
+          "text": "storage.capacityKg = 1f;"
+        },
+        {
+          "line": 52,
+          "text": "rocketConduitStorageAccess.targetLevel = 0f;"
+        },
+        {
+          "line": 58,
+          "text": "conduitConsumer.capacityKG = storage.capacityKg;"
+        }
+      ],
+      "buffer_capacity_kg": 1,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "GasDistribution",
+          "line": 476
+        }
+      ]
+    },
+    {
+      "id": "RocketInteriorGasInputPort",
+      "config_class": "RocketInteriorGasInputPortConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorGasInputPortConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 100,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Tile",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "ShowInBuildMenu": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorGasInputPort\", 1, 1, \"rocket_interior_port_gas_in_kanim\", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Tile, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.BONUS.TIER0);"
+        },
+        {
+          "line": 21,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 45,
+          "text": "storage.capacityKg = 1f;"
+        }
+      ],
+      "tech_unlock_definitions": []
+    },
+    {
+      "id": "RocketInteriorGasOutput",
+      "config_class": "RocketInteriorGasOutputConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorGasOutputConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "60f",
+      "SelfHeatKilowattsWhenActive": "0.5f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "RequiresPowerInput": "true",
+      "ShowInBuildMenu": "true",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorGasOutput\", 1, 1, \"rocket_floor_plug_gas_out_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 20,
+          "text": "obj.OutputConduitType = ConduitType.Gas;"
+        },
+        {
+          "line": 21,
+          "text": "obj.UtilityOutputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 25,
+          "text": "obj.SelfHeatKilowattsWhenActive = 0.5f;"
+        },
+        {
+          "line": 26,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 52,
+          "text": "storage.capacityKg = 1f;"
+        },
+        {
+          "line": 57,
+          "text": "rocketConduitStorageAccess.targetLevel = 1f;"
+        }
+      ],
+      "buffer_capacity_kg": 1,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "GasDistribution",
+          "line": 476
+        }
+      ]
+    },
+    {
+      "id": "RocketInteriorGasOutputPort",
+      "config_class": "RocketInteriorGasOutputPortConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorGasOutputPortConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 100,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Tile",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "ShowInBuildMenu": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorGasOutputPort\", 1, 1, \"rocket_interior_port_gas_out_kanim\", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Tile, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.BONUS.TIER0);"
+        },
+        {
+          "line": 21,
+          "text": "obj.Overheatable = false;"
+        }
+      ],
+      "tech_unlock_definitions": []
+    },
+    {
+      "id": "RocketInteriorLiquidInput",
+      "config_class": "RocketInteriorLiquidInputConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorLiquidInputConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "ShowInBuildMenu": "true",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorLiquidInput\", 1, 1, \"rocket_floor_plug_liquid_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 20,
+          "text": "obj.InputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 21,
+          "text": "obj.UtilityInputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 22,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 48,
+          "text": "storage.capacityKg = 10f;"
+        },
+        {
+          "line": 49,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);"
+        },
+        {
+          "line": 53,
+          "text": "rocketConduitStorageAccess.targetLevel = 0f;"
+        },
+        {
+          "line": 59,
+          "text": "conduitConsumer.capacityKG = storage.capacityKg;"
+        }
+      ],
+      "buffer_capacity_kg": 10,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "LiquidDistribution",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "id": "RocketInteriorLiquidInputPort",
+      "config_class": "RocketInteriorLiquidInputPortConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorLiquidInputPortConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 100,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Tile",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "ShowInBuildMenu": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorLiquidInputPort\", 1, 1, \"rocket_interior_port_liquid_in_kanim\", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Tile, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.BONUS.TIER0);"
+        },
+        {
+          "line": 21,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 45,
+          "text": "storage.capacityKg = 10f;"
+        }
+      ],
+      "tech_unlock_definitions": []
+    },
+    {
+      "id": "RocketInteriorLiquidOutput",
+      "config_class": "RocketInteriorLiquidOutputConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorLiquidOutputConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "60f",
+      "SelfHeatKilowattsWhenActive": "0.5f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "RequiresPowerInput": "true",
+      "ShowInBuildMenu": "true",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorLiquidOutput\", 1, 1, \"rocket_floor_plug_liquid_out_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 20,
+          "text": "obj.OutputConduitType = ConduitType.Liquid;"
+        },
+        {
+          "line": 21,
+          "text": "obj.UtilityOutputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 25,
+          "text": "obj.SelfHeatKilowattsWhenActive = 0.5f;"
+        },
+        {
+          "line": 26,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 52,
+          "text": "storage.capacityKg = 10f;"
+        },
+        {
+          "line": 53,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardSealedStorage);"
+        },
+        {
+          "line": 58,
+          "text": "rocketConduitStorageAccess.targetLevel = 10f;"
+        }
+      ],
+      "buffer_capacity_kg": 10,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "LiquidDistribution",
+          "line": 233
+        }
+      ]
+    },
+    {
+      "id": "RocketInteriorLiquidOutputPort",
+      "config_class": "RocketInteriorLiquidOutputPortConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorLiquidOutputPortConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 100,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Tile",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "ShowInBuildMenu": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorLiquidOutputPort\", 1, 1, \"rocket_interior_port_liquid_out_kanim\", 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Tile, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.BONUS.TIER0);"
+        },
+        {
+          "line": 21,
+          "text": "obj.Overheatable = false;"
+        }
+      ],
+      "tech_unlock_definitions": []
+    },
+    {
+      "id": "RocketInteriorPowerPlug",
+      "config_class": "RocketInteriorPowerPlugConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorPowerPlugConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "RequiresPowerOutput": "true",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorPowerPlug\", 1, 1, \"rocket_floor_plug_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 16,
+          "text": "obj.Overheatable = false;"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpacePower",
+          "line": 286
+        }
+      ]
+    },
+    {
+      "id": "RocketInteriorSolidInput",
+      "config_class": "RocketInteriorSolidInputConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorSolidInputConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorSolidInput\", 1, 1, \"rocket_floor_plug_solid_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 20,
+          "text": "obj.InputConduitType = ConduitType.Solid;"
+        },
+        {
+          "line": 21,
+          "text": "obj.UtilityInputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 22,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 47,
+          "text": "storage.capacityKg = 20f;"
+        },
+        {
+          "line": 51,
+          "text": "rocketConduitStorageAccess.targetLevel = 0f;"
+        },
+        {
+          "line": 54,
+          "text": "solidConduitConsumer.capacityKG = storage.capacityKg;"
+        }
+      ],
+      "buffer_capacity_kg": 20,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidSpace",
+          "line": 470
+        }
+      ]
+    },
+    {
+      "id": "RocketInteriorSolidOutput",
+      "config_class": "RocketInteriorSolidOutputConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketInteriorSolidOutputConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 30,
+      "construction_seconds": 3.0,
+      "construction_amounts": [
+        25.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.OnRocketEnvelope",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "60f",
+      "SelfHeatKilowattsWhenActive": "0.5f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "RequiresPowerInput": "true",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketInteriorSolidOutput\", 1, 1, \"rocket_floor_plug_solid_out_kanim\", 30, 3f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER0, MATERIALS.ALL_METALS, 1600f, BuildLocationRule.OnRocketEnvelope, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.PENALTY.TIER2);"
+        },
+        {
+          "line": 20,
+          "text": "obj.OutputConduitType = ConduitType.Solid;"
+        },
+        {
+          "line": 21,
+          "text": "obj.UtilityOutputOffset = new CellOffset(0, 0);"
+        },
+        {
+          "line": 25,
+          "text": "obj.SelfHeatKilowattsWhenActive = 0.5f;"
+        },
+        {
+          "line": 26,
+          "text": "obj.Overheatable = false;"
+        },
+        {
+          "line": 51,
+          "text": "storage.capacityKg = 20f;"
+        },
+        {
+          "line": 56,
+          "text": "rocketConduitStorageAccess.targetLevel = 20f;"
+        }
+      ],
+      "buffer_capacity_kg": 20,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidSpace",
+          "line": 470
+        }
+      ]
+    },
+    {
+      "id": "RocketWallTile",
+      "config_class": "RocketWallTileConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/RocketWallTileConfig.cs",
+      "width": 1,
+      "height": 1,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        100.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.CONSTRUCTION_MASS_KG.TIER2",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.Tile",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": false,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "Overheatable": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "ShowInBuildMenu": "false",
+      "DebugOnly": "true",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"RocketWallTile\", 1, 1, \"floor_rocket_kanim\", 1000, 60f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER2, new string[1] { SimHashes.Steel.ToString() }, 800f, BuildLocationRule.Tile, noise: NOISE_POLLUTION.NONE, decor: BUILDINGS.DECOR.BONUS.TIER0);"
+        },
+        {
+          "line": 22,
+          "text": "obj.Overheatable = false;"
+        }
+      ],
+      "tech_unlock_definitions": []
+    },
+    {
+      "id": "ScannerModule",
+      "config_class": "ScannerModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ScannerModuleConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 120.0,
+      "construction_amounts": [
+        350.0,
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel",
+        "Polypropylene"
+      ],
+      "construction_mass_expression": "new float[2] { 350f, 1000f }",
+      "construction_material_expression": "new string[2]\n\t\t{\n\t\t\tSimHashes.Steel.ToString(),\n\t\t\tSimHashes.Polypropylene.ToString()\n\t\t}",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg",
+        "kg"
+      ],
+      "burden": 3,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"ScannerModule\", 5, 5, \"rocket_scanner_module_kanim\", 1000, 120f, new float[2] { 350f, 1000f }, new string[2]"
+        },
+        {
+          "line": 22,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 38,
+          "text": "go.AddOrGetDef<ScannerModule.Def>().scanRadius = 0;"
+        },
+        {
+          "line": 47,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR_PLUS);"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "AdvancedScanners",
+          "line": 503
+        }
+      ]
+    },
+    {
+      "id": "ScoutModule",
+      "config_class": "ScoutModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/ScoutModuleConfig.cs",
+      "width": 3,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.RAW_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 4,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 15,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 17,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"ScoutModule\", 3, 3, \"rocket_scout_cargo_module_kanim\", 1000, 30f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.RAW_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 22,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 39,
+          "text": "storage.SetDefaultStoredItemModifiers(Storage.StandardInsulatedStorage);"
+        },
+        {
+          "line": 60,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE);"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "ArtificialFriends",
+          "line": 341
+        }
+      ]
+    },
+    {
+      "id": "SmallOxidizerTank",
+      "config_class": "SmallOxidizerTankConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/SmallOxidizerTankConfig.cs",
+      "width": 3,
+      "height": 2,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Metal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER0",
+      "construction_material_expression": "MATERIALS.ALL_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 2,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"SmallOxidizerTank\", 3, 2, \"rocket_oxidizer_tank_small_kanim\", 1000, 30f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.DENSE_TIER0, MATERIALS.ALL_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 23,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 50,
+          "text": "storage.capacityKg = 450f;"
+        },
+        {
+          "line": 51,
+          "text": "storage.SetDefaultStoredItemModifiers(new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 53,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 54,
+          "text": "Storage.StoredItemModifier.Seal,"
+        },
+        {
+          "line": 55,
+          "text": "Storage.StoredItemModifier.Insulate"
+        },
+        {
+          "line": 65,
+          "text": "oxidizerTank.consumeOnLand = !DlcManager.FeatureClusterSpaceEnabled();"
+        },
+        {
+          "line": 73,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MINOR);"
+        }
+      ],
+      "storage_capacity_raw_mass": 450,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpaceCombustion",
+          "line": 501
+        }
+      ]
+    },
+    {
+      "id": "SolarPanelModule",
+      "config_class": "SolarPanelModuleConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/SolarPanelModuleConfig.cs",
+      "width": 3,
+      "height": 1,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Glasses"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.GLASSES",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 1,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "GeneratorWattageRating": "60f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerOutput": "true",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 14,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 16,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 19,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 21,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"SolarPanelModule\", 3, 1, \"rocket_solar_panel_module_kanim\", 1000, 30f, BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.GLASSES, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 25,
+          "text": "obj.GeneratorWattageRating = 60f;"
+        },
+        {
+          "line": 26,
+          "text": "obj.GeneratorBaseCapacity = obj.GeneratorWattageRating;"
+        },
+        {
+          "line": 28,
+          "text": "obj.SelfHeatKilowattsWhenActive = 0f;"
+        },
+        {
+          "line": 31,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 33,
+          "text": "obj.PowerInputOffset = PLUG_OFFSET;"
+        },
+        {
+          "line": 34,
+          "text": "obj.PowerOutputOffset = PLUG_OFFSET;"
+        },
+        {
+          "line": 60,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.INSIGNIFICANT);"
+        }
+      ],
+      "generator_max_watts": 60,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SpacePower",
+          "line": 286
+        }
+      ]
+    },
+    {
+      "id": "SolidCargoBaySmall",
+      "config_class": "SolidCargoBaySmallConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/SolidCargoBaySmallConfig.cs",
+      "width": 3,
+      "height": 3,
+      "hitpoints": 1000,
+      "construction_seconds": 30.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 4,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "Invincible": "true",
+      "RequiresPowerInput": "false",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "public float CAPACITY = 1200f * ROCKETRY.CARGO_CAPACITY_SCALE;"
+        },
+        {
+          "line": 12,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 14,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 17,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 19,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"SolidCargoBaySmall\", 3, 3, \"rocket_storage_solid_small_kanim\", 1000, 30f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 23,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 48,
+          "text": "go = BuildingTemplates.ExtendBuildingToClusterCargoBay(go, CAPACITY, STORAGEFILTERS.STORAGE_SOLID_CARGO_BAY, new List<Tag>(2)"
+        },
+        {
+          "line": 53,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.MODERATE);"
+        }
+      ],
+      "storage_capacity_raw_mass": 12000,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "SolidTransport",
+          "line": 466
+        }
+      ]
+    },
+    {
+      "id": "SpecialCargoBay",
+      "config_class": "SpecialCargoBayConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/SpecialCargoBayConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 480.0,
+      "construction_amounts": [
+        1000.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.CARGO_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 9,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 11,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 14,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 16,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"SpecialCargoBay\", 5, 5, \"rocket_storage_live_kanim\", 1000, 480f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.CARGO_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 19,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 46,
+          "text": "cargoBay.storage.capacityKg = 100f;"
+        }
+      ],
+      "storage_capacity_raw_mass": 100,
+      "storage_capacity_unit": "kg (SpecialCargoBay is internal storage ceiling, not critter count)",
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CargoIII",
+          "line": 459
+        }
+      ]
+    },
+    {
+      "id": "SpecialCargoBayCluster",
+      "config_class": "SpecialCargoBayClusterConfig",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "forbidden_dlc_ids": [],
+      "source": "output/rocket-research/decompiled/SpecialCargoBayClusterConfig.cs",
+      "width": 3,
+      "height": 1,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "RefinedMetal"
+      ],
+      "construction_mass_expression": "TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1",
+      "construction_material_expression": "MATERIALS.REFINED_METALS",
+      "build_location_rule": "BuildLocationRule.Anywhere",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": 1,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "ShowInBuildMenu": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 10,
+          "text": "private static readonly List<Storage.StoredItemModifier> StoredCrittersModifiers = new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 12,
+          "text": "Storage.StoredItemModifier.Insulate,"
+        },
+        {
+          "line": 13,
+          "text": "Storage.StoredItemModifier.Hide"
+        },
+        {
+          "line": 16,
+          "text": "private static readonly List<Storage.StoredItemModifier> StoredLootModifiers = new List<Storage.StoredItemModifier>"
+        },
+        {
+          "line": 18,
+          "text": "Storage.StoredItemModifier.Hide,"
+        },
+        {
+          "line": 19,
+          "text": "Storage.StoredItemModifier.Seal"
+        },
+        {
+          "line": 22,
+          "text": "public override string[] GetRequiredDlcIds()"
+        },
+        {
+          "line": 24,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 27,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 29,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"SpecialCargoBayCluster\", 3, 1, \"rocket_storage_live_small_kanim\", 1000, 60f, TUNING.BUILDINGS.ROCKETRY_MASS_KG.HOLLOW_TIER1, MATERIALS.REFINED_METALS, 9999f, BuildLocationRule.Anywhere, noise: NOISE_POLLUTION.NOISY.TIER2, decor: TUNING.BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 32,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        },
+        {
+          "line": 77,
+          "text": "BuildingTemplates.ExtendBuildingToRocketModuleCluster(go, null, ROCKETRY.BURDEN.INSIGNIFICANT);"
+        }
+      ],
+      "entity_capacity": 1,
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "DurableLifeSupport",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "id": "TouristModule",
+      "config_class": "TouristModuleConfig",
+      "required_dlc_ids": [],
+      "forbidden_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "source": "output/rocket-research/decompiled/TouristModuleConfig.cs",
+      "width": 5,
+      "height": 5,
+      "hitpoints": 1000,
+      "construction_seconds": 60.0,
+      "construction_amounts": [
+        200.0
+      ],
+      "construction_material_categories": [
+        "Steel"
+      ],
+      "construction_mass_expression": "BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS",
+      "construction_material_expression": "new string[1] { SimHashes.Steel.ToString() }",
+      "build_location_rule": "BuildLocationRule.BuildingAttachPoint",
+      "construction_amount_units": [
+        "kg"
+      ],
+      "burden": null,
+      "is_rocket_module": true,
+      "EnergyConsumptionWhenActive": "0f",
+      "SelfHeatKilowattsWhenActive": "0f",
+      "ExhaustKilowattsWhenActive": "0f",
+      "OverheatTemperature": "2273.15f",
+      "RequiresPowerInput": "false",
+      "Invincible": "true",
+      "UseStructureTemperature": "false",
+      "evidence": [
+        {
+          "line": 8,
+          "text": "public override string[] GetForbiddenDlcIds()"
+        },
+        {
+          "line": 10,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 13,
+          "text": "public override BuildingDef CreateBuildingDef()"
+        },
+        {
+          "line": 15,
+          "text": "BuildingDef obj = BuildingTemplates.CreateBuildingDef(\"TouristModule\", 5, 5, \"rocket_tourist_kanim\", 1000, 60f, BUILDINGS.ROCKETRY_MASS_KG.COMMAND_MODULE_MASS, new string[1] { SimHashes.Steel.ToString() }, 9999f, BuildLocationRule.BuildingAttachPoint, noise: NOISE_POLLUTION.NOISY.TIER2, decor: BUILDINGS.DECOR.NONE);"
+        },
+        {
+          "line": 18,
+          "text": "obj.OverheatTemperature = 2273.15f;"
+        }
+      ],
+      "tech_unlock_definitions": [
+        {
+          "tech_id": "CargoIII",
+          "line": 459
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "ClustercraftInteriorDoor",
+      "config_class": "ClustercraftInteriorDoorConfig",
+      "source": "output/rocket-research/decompiled/ClustercraftInteriorDoorConfig.cs",
+      "required_dlc_ids": [
+        "EXPANSION1_ID"
+      ],
+      "width": 1,
+      "height": 2,
+      "mass_kg": 400,
+      "element": "Unobtanium",
+      "initial_temperature_K": 294.15,
+      "is_buildable": false,
+      "evidence": [
+        {
+          "line": 12,
+          "text": "return DlcManager.EXPANSION1;"
+        },
+        {
+          "line": 22,
+          "text": "GameObject obj = EntityTemplates.CreatePlacedEntity(ID, STRINGS.BUILDINGS.PREFABS.CLUSTERCRAFTINTERIORDOOR.NAME, STRINGS.BUILDINGS.PREFABS.CLUSTERCRAFTINTERIORDOOR.DESC, 400f, decor: TUNING.BUILDINGS.DECOR.BONUS.TIER0, noise: NOISE_POLLUTION.NOISY.TIER0, anim: Assets.GetAnim(\"rocket_hatch_door_kanim\"), initialAnim: \"closed\", sceneLayer: Grid.SceneLayer.TileMain, width: 1, height: 2, element: SimHashes.Creature, additionalTags: new List<Tag> { GameTags.Gravitas });"
+        },
+        {
+          "line": 25,
+          "text": "component.SetElement(SimHashes.Unobtanium);"
+        },
+        {
+          "line": 26,
+          "text": "component.Temperature = 294.15f;"
+        },
+        {
+          "line": 27,
+          "text": "obj.AddOrGet<Operational>();"
+        },
+        {
+          "line": 28,
+          "text": "obj.AddOrGet<LoopingSounds>();"
+        },
+        {
+          "line": 29,
+          "text": "obj.AddOrGet<Prioritizable>();"
+        },
+        {
+          "line": 30,
+          "text": "obj.AddOrGet<KBatchedAnimController>().fgLayer = Grid.SceneLayer.InteriorWall;"
+        },
+        {
+          "line": 31,
+          "text": "obj.AddOrGet<ClustercraftInteriorDoor>();"
+        },
+        {
+          "line": 32,
+          "text": "obj.AddOrGet<AssignmentGroupController>().generateGroupOnStart = false;"
+        },
+        {
+          "line": 33,
+          "text": "obj.AddOrGet<NavTeleporter>().offset = new CellOffset(1, 0);"
+        },
+        {
+          "line": 34,
+          "text": "obj.AddOrGet<AccessControl>();"
+        },
+        {
+          "line": 59,
+          "text": "SimMessages.SetCellProperties(num2, 8);"
+        },
+        {
+          "line": 62,
+          "text": "SimMessages.ReplaceAndDisplaceElement(num2, component.ElementID, CellEventLogger.Instance.DoorClose, component.Mass / 2f, component.Temperature);"
+        },
+        {
+          "line": 63,
+          "text": "SimMessages.SetCellProperties(num2, 4);"
+        }
+      ]
+    }
+  ]
+}

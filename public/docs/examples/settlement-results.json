@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "resource": "breakpoint-hatch-normal",
+      "anchor": "hatch",
+      "status": "determined",
+      "processes": {
+        "hatch": 5,
+        "phase": 1166.6666666666667,
+        "volcano": 1,
+        "grill": 0.03289473684210526,
+        "duplicant": 1
+      },
+      "materials": [
+        {
+          "id": "rock",
+          "material": "IgneousRock",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "egg",
+          "material": "HatchHardEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "meat",
+          "material": "Meat",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "magma",
+          "material": "Magma",
+          "net": 33.33333333333326,
+          "displayed": 20
+        },
+        {
+          "id": "barbecue",
+          "material": "CookedMeat",
+          "net": 0.8991228070175437,
+          "displayed": 2158
+        }
+      ]
+    },
+    {
+      "resource": "breakpoint-hatch-demand",
+      "anchor": "hatch",
+      "status": "determined",
+      "processes": {
+        "hatch": 2,
+        "phase": 1200,
+        "volcano": 1,
+        "grill": 0.013157894736842105,
+        "duplicant": 1
+      },
+      "materials": [
+        {
+          "id": "rock",
+          "material": "IgneousRock",
+          "net": 733.3333333333333,
+          "displayed": 440
+        },
+        {
+          "id": "egg",
+          "material": "HatchHardEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "meat",
+          "material": "Meat",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "magma",
+          "material": "Magma",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "barbecue",
+          "material": "CookedMeat",
+          "net": 0.1096491228070175,
+          "displayed": 263
+        }
+      ]
+    },
+    {
+      "resource": "breakpoint-hatch-supply",
+      "anchor": "hatch",
+      "status": "determined",
+      "processes": {
+        "hatch": 5,
+        "phase": 1200,
+        "volcano": 1,
+        "grill": 0.03289473684210526,
+        "duplicant": 3.1578947368421053
+      },
+      "materials": [
+        {
+          "id": "rock",
+          "material": "IgneousRock",
+          "net": 33.33333333333326,
+          "displayed": 20
+        },
+        {
+          "id": "egg",
+          "material": "HatchHardEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "meat",
+          "material": "Meat",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "magma",
+          "material": "Magma",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "barbecue",
+          "material": "CookedMeat",
+          "net": -2.220446049250313e-16,
+          "displayed": 0
+        }
+      ]
+    },
+    {
+      "resource": "breakpoint-loop-closed",
+      "anchor": "proc_271",
+      "status": "conflict",
+      "processes": {
+        "proc_271": null,
+        "proc_282": null
+      },
+      "materials": []
+    },
+    {
+      "resource": "breakpoint-loop-import",
+      "anchor": "proc_271",
+      "status": "determined",
+      "processes": {
+        "proc_271": 1,
+        "proc_282": 0.08938271604938273
+      },
+      "materials": [
+        {
+          "id": "mat_276",
+          "material": "Dirt",
+          "net": -16.11111111111111,
+          "displayed": -9.67
+        },
+        {
+          "id": "mat_278",
+          "material": "BasicPlantFood",
+          "net": 2.2222222222222223,
+          "displayed": 800
+        },
+        {
+          "id": "mat_280",
+          "material": "RotPile",
+          "net": 0,
+          "displayed": 0
+        }
+      ]
+    },
+    {
+      "resource": "breakpoint-baseline",
+      "anchor": "proc_28",
+      "status": "determined",
+      "processes": {
+        "proc_1": 1,
+        "proc_15": 0.3384615384615385,
+        "proc_28": 6,
+        "proc_34": 0.005555555555555556
+      },
+      "materials": [
+        {
+          "id": "mat_4",
+          "material": "BrineIce",
+          "net": 13.887179487179495,
+          "displayed": 8.33
+        },
+        {
+          "id": "mat_6",
+          "material": "RaptorEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "mat_13",
+          "material": "DinosaurMeat",
+          "net": 0.5632478632478634,
+          "displayed": 0.34
+        },
+        {
+          "id": "mat_30",
+          "material": "DewDrip",
+          "net": 4.166666666666667,
+          "displayed": 2.5
+        },
+        {
+          "id": "mat_32",
+          "material": "Milk",
+          "net": 0,
+          "displayed": 0
+        }
+      ]
+    },
+    {
+      "resource": "breakpoint-single",
+      "anchor": "proc_28",
+      "status": "determined",
+      "processes": {
+        "proc_1": 1,
+        "proc_15": 0.3384615384615385,
+        "proc_28": 1,
+        "proc_34": 0.005555555555555556
+      },
+      "materials": [
+        {
+          "id": "mat_4",
+          "material": "BrineIce",
+          "net": 97.22051282051282,
+          "displayed": 58.33
+        },
+        {
+          "id": "mat_6",
+          "material": "RaptorEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "mat_13",
+          "material": "DinosaurMeat",
+          "net": 0.5632478632478634,
+          "displayed": 0.34
+        },
+        {
+          "id": "mat_30",
+          "material": "DewDrip",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "mat_32",
+          "material": "Milk",
+          "net": 0,
+          "displayed": 0
+        }
+      ]
+    },
+    {
+      "resource": "breakpoint-double",
+      "anchor": "proc_28",
+      "status": "determined",
+      "processes": {
+        "proc_1": 1,
+        "proc_15": 0.3384615384615385,
+        "proc_28": 6,
+        "proc_34": 0.005555555555555556
+      },
+      "materials": [
+        {
+          "id": "mat_4",
+          "material": "BrineIce",
+          "net": 13.887179487179495,
+          "displayed": 8.33
+        },
+        {
+          "id": "mat_6",
+          "material": "RaptorEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "mat_13",
+          "material": "DinosaurMeat",
+          "net": 0.5632478632478634,
+          "displayed": 0.34
+        },
+        {
+          "id": "mat_30",
+          "material": "DewDrip",
+          "net": 4.166666666666667,
+          "displayed": 2.5
+        },
+        {
+          "id": "mat_32",
+          "material": "Milk",
+          "net": 0,
+          "displayed": 0
+        }
+      ]
+    },
+    {
+      "resource": "process-all-eggs-used",
+      "anchor": "hatch",
+      "status": "determined",
+      "processes": {
+        "hatch": 6
+      },
+      "materials": [
+        {
+          "id": "dirt",
+          "material": "Dirt",
+          "net": -1400,
+          "displayed": -840
+        },
+        {
+          "id": "carbon",
+          "material": "Carbon",
+          "net": 700,
+          "displayed": 420
+        },
+        {
+          "id": "egg",
+          "material": "HatchEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "meat",
+          "material": "Meat",
+          "net": 6.315789473684211,
+          "displayed": 6063
+        },
+        {
+          "id": "eggshell",
+          "material": "EggShell",
+          "net": 3.1578947368421053,
+          "displayed": 1.89
+        }
+      ]
+    },
+    {
+      "resource": "process-all-eggs-held",
+      "anchor": "hatch",
+      "status": "determined",
+      "processes": {
+        "hatch": 6
+      },
+      "materials": [
+        {
+          "id": "dirt",
+          "material": "Dirt",
+          "net": -1400,
+          "displayed": -840
+        },
+        {
+          "id": "carbon",
+          "material": "Carbon",
+          "net": 700,
+          "displayed": 420
+        },
+        {
+          "id": "egg",
+          "material": "HatchEgg",
+          "net": 6.105263157894737,
+          "displayed": 1.83
+        },
+        {
+          "id": "meat",
+          "material": "Meat",
+          "net": 0.21052631578947367,
+          "displayed": 202
+        },
+        {
+          "id": "eggshell",
+          "material": "EggShell",
+          "net": 0.10526315789473684,
+          "displayed": 0.06
+        }
+      ]
+    },
+    {
+      "resource": "process-all-barbecue-used",
+      "anchor": "grill",
+      "status": "determined",
+      "processes": {
+        "hatch": 2,
+        "phase": 1200,
+        "volcano": 1,
+        "grill": 0.010416666666666666,
+        "duplicant": 1
+      },
+      "materials": [
+        {
+          "id": "rock",
+          "material": "IgneousRock",
+          "net": 733.3333333333333,
+          "displayed": 440
+        },
+        {
+          "id": "egg",
+          "material": "HatchHardEgg",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "meat",
+          "material": "Meat",
+          "net": 0.2192982456140351,
+          "displayed": 211
+        },
+        {
+          "id": "magma",
+          "material": "Magma",
+          "net": 0,
+          "displayed": 0
+        },
+        {
+          "id": "barbecue",
+          "material": "CookedMeat",
+          "net": 0,
+          "displayed": 0
+        }
+      ]
+    },
+    {
+      "resource": "process-all-barbecue-blocked",
+      "anchor": "grill",
+      "status": "conflict",
+      "processes": {
+        "hatch": null,
+        "phase": null,
+        "volcano": null,
+        "grill": null,
+        "duplicant": null
+      },
+      "materials": []
+    }
+  ]
+}

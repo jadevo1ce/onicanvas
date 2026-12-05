@@ -1,0 +1,583 @@
+{
+  "drivers": [
+    {
+      "id": "proc_454",
+      "recipes": [
+        {
+          "id": "proc_454:duplicant",
+          "rates": {
+            "mat_455": -100,
+            "mat_530": -0.3333333333333333,
+            "mat_459": 2,
+            "mat_461": -0.2604166666666667
+          }
+        }
+      ],
+      "fixedCount": 8,
+      "discrete": false
+    },
+    {
+      "id": "proc_463",
+      "recipes": [
+        {
+          "id": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche",
+          "rates": {
+            "mat_465": -40,
+            "mat_467": -40,
+            "mat_469": -40,
+            "mat_471": -100,
+            "mat_461": 40,
+            "mat_459": 25
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_476",
+      "recipes": [
+        {
+          "id": "deact:ParrotFishEgg",
+          "rates": {
+            "mat_478": -1,
+            "mat_474": 1
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_480",
+      "recipes": [
+        {
+          "id": "proc_480:critter",
+          "rates": {
+            "mat_478": 0.75,
+            "mat_482": -16.666666666666668,
+            "mat_484": 8.333333333333334,
+            "mat_486": 0.08333333333333334
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "proc_488",
+      "recipes": [
+        {
+          "id": "proc_488:plant",
+          "rates": {
+            "mat_467": 1.6666666666666667,
+            "mat_532": 0.5555555555555556
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "proc_492",
+      "recipes": [
+        {
+          "id": "cr:CookingStation_I_Mushroom_O_FriedMushroom",
+          "rates": {
+            "mat_494": -40,
+            "mat_469": 40
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_496",
+      "recipes": [
+        {
+          "id": "proc_496:plant",
+          "rates": {
+            "mat_498": -10.0000005,
+            "mat_494": 0.888888888888889,
+            "mat_532": 3.555555555555556
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "proc_501",
+      "recipes": [
+        {
+          "id": "proc_501:critter",
+          "rates": {
+            "mat_505": 0.023391812865497085,
+            "mat_518": 49.707602339181285,
+            "mat_503": -5.216666666666667,
+            "mat_500": 20.033333333333335,
+            "mat_507": 0.017543859649122806,
+            "mat_509": 0.017543859649122806
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "proc_520",
+      "recipes": [
+        {
+          "id": "b:MilkFatSeparator#1",
+          "rates": {
+            "mat_518": -1000,
+            "mat_522": 810,
+            "mat_524": 100,
+            "mat_526": 90
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_535",
+      "recipes": [
+        {
+          "id": "proc_535:plant",
+          "rates": {
+            "mat_540": 138.88888888888886
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "proc_542",
+      "recipes": [
+        {
+          "id": "b:EthanolDistillery#0:WoodLog",
+          "rates": {
+            "mat_540": -1000,
+            "mat_544": 500,
+            "mat_546": 333.333,
+            "mat_548": 166.667
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_550",
+      "recipes": [
+        {
+          "id": "b:Compost:ToxicSand",
+          "rates": {
+            "mat_546": -99.44751381215468,
+            "mat_538": 99.44751381215468
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_553",
+      "recipes": [
+        {
+          "id": "b:FertilizerMaker#0",
+          "rates": {
+            "mat_555": -39,
+            "mat_538": -65,
+            "mat_557": -26,
+            "mat_559": 120,
+            "mat_561": 10
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_563",
+      "recipes": [
+        {
+          "id": "b:PetroleumGenerator#0:Ethanol",
+          "rates": {
+            "mat_544": -2000,
+            "mat_548": 500,
+            "mat_555": 750
+          }
+        }
+      ],
+      "discrete": false
+    },
+    {
+      "id": "proc_567",
+      "recipes": [
+        {
+          "id": "proc_567:critter",
+          "rates": {
+            "mat_586": 0.3448275862068966,
+            "mat_582": -1.25,
+            "mat_584": 16.666666666666668,
+            "mat_574": 0.022988505747126436,
+            "mat_576": 0.011494252873563218,
+            "mat_578": 0.4367816091954024
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "proc_588",
+      "recipes": [
+        {
+          "id": "proc_588:plant",
+          "rates": {
+            "mat_582": 1.6666666666666667
+          }
+        }
+      ],
+      "discrete": true
+    },
+    {
+      "id": "e_475:driver",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "e_475:driver",
+          "rates": {
+            "mat_474": -1,
+            "mat_465": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_517:driver",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "e_517:driver",
+          "rates": {
+            "mat_513": -1,
+            "mat_596": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_514:driver",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "e_514:driver",
+          "rates": {
+            "mat_505": -1,
+            "mat_513": 0.5,
+            "mat_509": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_590:driver",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "e_590:driver",
+          "rates": {
+            "mat_586": -1,
+            "mat_574": 1,
+            "mat_576": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "mat_465:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_465:pool",
+          "rates": {
+            "pool:#58a65c:CookedEgg": -1,
+            "mat_465": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_465": 5,
+        "pool:#58a65c:CookedEgg": 5
+      }
+    },
+    {
+      "id": "mat_471:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_471:pool",
+          "rates": {
+            "pool:#58a65c:Methane": -1,
+            "mat_471": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_471": 5,
+        "pool:#58a65c:Methane": 5
+      }
+    },
+    {
+      "id": "mat_482:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_482:pool",
+          "rates": {
+            "pool:#58a65c:Phosphorite": -1,
+            "mat_482": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_482": 5,
+        "pool:#58a65c:Phosphorite": 5
+      }
+    },
+    {
+      "id": "mat_498:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_498:pool",
+          "rates": {
+            "pool:#58a65c:SlimeMold": -1,
+            "mat_498": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_498": 5,
+        "pool:#58a65c:SlimeMold": 5
+      }
+    },
+    {
+      "id": "mat_500:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_500:pool",
+          "rates": {
+            "mat_500": -1,
+            "pool:#58a65c:SlimeMold": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_500": 5,
+        "pool:#58a65c:SlimeMold": 5
+      }
+    },
+    {
+      "id": "mat_526:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_526:pool",
+          "rates": {
+            "mat_526": -1,
+            "pool:#58a65c:Caviar@Creature": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_526": 5,
+        "pool:#58a65c:Caviar@Creature": 5
+      }
+    },
+    {
+      "id": "mat_530:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_530:pool",
+          "rates": {
+            "pool:#58a65c:Caviar@Creature": -1,
+            "mat_530": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_530": 5,
+        "pool:#58a65c:Caviar@Creature": 5
+      }
+    },
+    {
+      "id": "mat_557:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_557:pool",
+          "rates": {
+            "pool:#58a65c:Phosphorite": -1,
+            "mat_557": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_557": 5,
+        "pool:#58a65c:Phosphorite": 5
+      }
+    },
+    {
+      "id": "mat_561:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_561:pool",
+          "rates": {
+            "mat_561": -1,
+            "pool:#58a65c:Methane": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_561": 5,
+        "pool:#58a65c:Methane": 5
+      }
+    },
+    {
+      "id": "mat_584:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_584:pool",
+          "rates": {
+            "mat_584": -1,
+            "pool:#58a65c:Phosphorite": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_584": 5,
+        "pool:#58a65c:Phosphorite": 5
+      }
+    },
+    {
+      "id": "mat_596:pool",
+      "routingFlexible": true,
+      "recipes": [
+        {
+          "id": "mat_596:pool",
+          "rates": {
+            "mat_596": -1,
+            "pool:#58a65c:CookedEgg": 1
+          }
+        }
+      ],
+      "edgePriority": {
+        "mat_596": 5,
+        "pool:#58a65c:CookedEgg": 5
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "material": "mat_538",
+      "importPriority": 1
+    },
+    {
+      "material": "pool:#58a65c:CookedEgg",
+      "importPriority": 1,
+      "exportPriority": 1
+    },
+    {
+      "material": "pool:#58a65c:Methane",
+      "importPriority": 1,
+      "exportPriority": 1
+    },
+    {
+      "material": "pool:#58a65c:Phosphorite",
+      "importPriority": 1,
+      "exportPriority": 1
+    },
+    {
+      "material": "pool:#58a65c:SlimeMold",
+      "importPriority": 1,
+      "exportPriority": 1
+    },
+    {
+      "material": "pool:#58a65c:Caviar@Creature",
+      "importPriority": 1,
+      "exportPriority": 1
+    },
+    {
+      "material": "mat_455",
+      "importOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_459",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_484",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_486",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_503",
+      "importOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_507",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_509",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_522",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_524",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_532",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_548",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_559",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_574",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_576",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    },
+    {
+      "material": "mat_578",
+      "exportOnly": true,
+      "directionOrigin": "model"
+    }
+  ]
+}

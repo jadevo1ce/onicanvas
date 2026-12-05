@@ -1,0 +1,62 @@
+{
+  "name": "oni-canvas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Visual calculation canvas for Oxygen Not Included players",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://onicanvas.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jadevo1ce/onicanvas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jadevo1ce/onicanvas/issues"
+  },
+  "packageManager": "pnpm@11.5.3",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "vite",
+    "dev:api": "node server/index.mjs",
+    "build": "vite build",
+    "docs:capture-ui": "node scripts/docs/capture-static-ui.mjs",
+    "docs:prepare-settlement": "node --import tsx scripts/docs/prepare-settlement-examples.ts",
+    "start": "node server/index.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check:i18n": "node scripts/i18n/audit-locales.mjs && node scripts/i18n/audit-runtime-visible-text.mjs",
+    "check:repo-hygiene": "node scripts/check-repo-hygiene.mjs",
+    "check": "pnpm typecheck && pnpm check:i18n && pnpm check:repo-hygiene && node scripts/run-checks.mjs",
+    "coverage:baseline": "node scripts/update-calculation-coverage-baseline.mjs",
+    "test:server": "node --test server/*.test.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12",
+    "highs": "1.15.4",
+    "html-to-image": "^1.11.13",
+    "i18next": "^26.4.0",
+    "nodemailer": "^9.0.3",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-i18next": "^17.0.12",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@types/js-yaml": "^4.0.9",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4",
+    "exceljs": "^4.4.0",
+    "js-yaml": "^4.2.0",
+    "sharp": "^0.35.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.22.4",
+    "typescript": "^5.7",
+    "vite": "^6"
+  }
+}

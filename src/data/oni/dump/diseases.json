@@ -1,0 +1,42 @@
+[
+  {
+    "id": "FoodPoisoning",
+    "name": "<link=\"FOODPOISONING\">食物中毒</link>",
+    "desc": null,
+    "strength": 0.0,
+    "minViableTemp": 248.15,
+    "maxViableTemp": 348.15
+  },
+  {
+    "id": "SlimeLung",
+    "name": "<link=\"SLIMELUNG\">粘液肺</link>",
+    "desc": null,
+    "strength": 0.0,
+    "minViableTemp": 283.15,
+    "maxViableTemp": 373.15
+  },
+  {
+    "id": "PollenGerms",
+    "name": "<link=\"POLLENGERMS\">花香</link>",
+    "desc": null,
+    "strength": 0.0,
+    "minViableTemp": 263.15,
+    "maxViableTemp": 373.15
+  },
+  {
+    "id": "ZombieSpores",
+    "name": "<link=\"ZOMBIESPORES\">僵尸孢子</link>",
+    "desc": null,
+    "strength": 0.0,
+    "minViableTemp": 168.15,
+    "maxViableTemp": 563.15
+  },
+  {
+    "id": "RadiationSickness",
+    "name": "<link=\"RADIATIONSICKNESS\">放射性污染物</link>",
+    "desc": null,
+    "strength": 0.0,
+    "minViableTemp": "Infinity",
+    "maxViableTemp": "Infinity"
+  }
+]

@@ -1,0 +1,566 @@
+{
+  "format": "oni-canvas",
+  "version": 17,
+  "nodes": [
+    {
+      "id": "hatch",
+      "type": "process",
+      "position": {
+        "x": 730,
+        "y": 120
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:HatchHard:IgneousRock",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 4,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "foodIds": [
+            "IgneousRock"
+          ],
+          "happyMods": {
+            "groomed": true
+          }
+        },
+        "ignoredPorts": [
+          {
+            "materialId": "Carbon",
+            "direction": "output",
+            "materialNodeId": "mat_4"
+          },
+          {
+            "materialId": "EggShell",
+            "direction": "output",
+            "materialNodeId": "mat_10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rock",
+      "type": "material",
+      "position": {
+        "x": 550,
+        "y": 190
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "IgneousRock",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        },
+        "settlement": "breakpoint"
+      }
+    },
+    {
+      "id": "egg",
+      "type": "material",
+      "position": {
+        "x": 1090,
+        "y": 30
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "HatchHardEgg",
+        "settlement": "all",
+        "settlementSource": "default"
+      }
+    },
+    {
+      "id": "meat",
+      "type": "material",
+      "position": {
+        "x": 1090,
+        "y": 265
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Meat",
+        "settlement": "all"
+      }
+    },
+    {
+      "id": "mat_10",
+      "type": "material",
+      "position": {
+        "x": 1120,
+        "y": 165
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      }
+    },
+    {
+      "id": "phase",
+      "type": "process",
+      "position": {
+        "x": 425,
+        "y": 190
+      },
+      "data": {
+        "kind": "process",
+        "processId": "t:Magma>IgneousRock",
+        "recipeIds": [
+          "t:Magma>IgneousRock"
+        ],
+        "transition": {
+          "heatMode": "ignore",
+          "fromCMode": "manual",
+          "phaseCMode": "manual"
+        }
+      }
+    },
+    {
+      "id": "magma",
+      "type": "material",
+      "position": {
+        "x": 300,
+        "y": 190
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Magma"
+      }
+    },
+    {
+      "id": "volcano",
+      "type": "process",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "kind": "process",
+        "processId": "g:big_volcano",
+        "recipeIds": [
+          "g:big_volcano"
+        ],
+        "geyser": {
+          "mode": "quick",
+          "tuners": 0,
+          "activeAvgGs": 2000,
+          "eruptionPct": 0.0075,
+          "yearPct": 0.6
+        },
+        "count": 1,
+        "pinned": true
+      }
+    },
+    {
+      "id": "grill",
+      "type": "process",
+      "position": {
+        "x": 1280,
+        "y": 210
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:CookingStation_I_Meat_O_CookedMeat",
+        "recipeIds": [
+          "cr:CookingStation_I_Meat_O_CookedMeat"
+        ]
+      }
+    },
+    {
+      "id": "barbecue",
+      "type": "material",
+      "position": {
+        "x": 1620,
+        "y": 240
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CookedMeat",
+        "settlement": "all"
+      }
+    },
+    {
+      "id": "duplicant",
+      "type": "process",
+      "position": {
+        "x": 1800,
+        "y": 210
+      },
+      "data": {
+        "kind": "process",
+        "processId": "d:standard",
+        "recipeIds": [
+          "d:standard"
+        ],
+        "count": 1,
+        "pinned": true,
+        "duplicant": {
+          "pollutedOxygen": false,
+          "garnish": {
+            "kind": "none",
+            "frequencyMode": "calculated",
+            "usesPerCycle": 1
+          },
+          "atmoSuitWearPercent": 0,
+          "atmoSuitDurabilitySetting": "default",
+          "atmoSuitSustainabilityTraining": false,
+          "pajamaDreaming": {
+            "enabled": false,
+            "sleepBlocksPerCycle": 21
+          },
+          "wasteMode": "none",
+          "washMode": "none",
+          "showerMode": "none",
+          "waterCoolerMode": "none",
+          "drinkMode": "none",
+          "drinkLit": false,
+          "saunaMode": "none",
+          "saunaLit": false,
+          "hotTubMode": "none",
+          "hotTubLit": false,
+          "hotTubOccupancy": 1,
+          "facilityUses": {
+            "wash": {
+              "mode": "calculated",
+              "usesPerCycle": 1,
+              "inRecreationRoom": true
+            },
+            "waterCooler": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "drink": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "sauna": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "hotTub": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "shower": {
+              "mode": "calculated",
+              "usesPerCycle": 1
+            }
+          },
+          "services": {
+            "washMode": "none",
+            "waterCoolerMode": "none",
+            "drinkMode": "none",
+            "drinkLit": false,
+            "saunaMode": "none",
+            "saunaLit": false,
+            "hotTubMode": "none",
+            "hotTubLit": false,
+            "hotTubOccupancy": 1,
+            "receiveBites": false,
+            "facilityUses": {
+              "wash": {
+                "mode": "calculated",
+                "usesPerCycle": 1,
+                "inRecreationRoom": true
+              },
+              "waterCooler": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "drink": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "sauna": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "hotTub": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              }
+            },
+            "medicines": {
+              "BasicBooster": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 1
+              },
+              "IntermediateBooster": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 0.5
+              },
+              "BasicRadPill": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 1
+              },
+              "BasicCure": {
+                "enabled": false,
+                "mode": "manual",
+                "usesPerCycle": 0
+              },
+              "Antihistamine": {
+                "enabled": false,
+                "mode": "manual",
+                "usesPerCycle": 0
+              }
+            }
+          },
+          "traitCounts": {}
+        },
+        "foodIds": [
+          "CookedMeat"
+        ],
+        "ignoredPorts": [
+          {
+            "materialId": "Oxygen",
+            "direction": "input",
+            "materialNodeId": "mat_25"
+          },
+          {
+            "materialId": "CarbonDioxide",
+            "direction": "output",
+            "materialNodeId": "mat_29"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_3",
+      "source": "rock",
+      "target": "hatch",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "140 kg/周期",
+        "rate": 233.33333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "ecology/input/IgneousRock/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_7",
+      "source": "hatch",
+      "target": "egg",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.15 个/周期",
+        "rate": 0.49122807017543857,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "reproduction/output/HatchHardEgg/self-net"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_9",
+      "source": "hatch",
+      "target": "meat",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "34 kcal/周期",
+        "rate": 0.03508771929824561,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "ecology/output/Meat/2"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_14",
+      "source": "magma",
+      "target": "phase",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "100%",
+        "rate": 1,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "phase",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/input/Magma/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_15",
+      "source": "phase",
+      "target": "rock",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "100%",
+        "rate": 1,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "phase",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/output/IgneousRock/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_17",
+      "source": "volcano",
+      "target": "magma",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "720 kg/周期·个",
+        "rate": 1200,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "volcano",
+          "providerId": "geyser",
+          "providerVersion": 2,
+          "portKey": "geyser/output/Magma/material/0"
+        },
+        "temperatureC": 1726.9,
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_18",
+      "source": "egg",
+      "target": "meat",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1,
+          "short": "孵化屠宰",
+          "group": "cull:HatchHardEgg#egg",
+          "nameOnly": true,
+          "sub": "3200 kcal/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_19",
+      "source": "egg",
+      "target": "mat_10",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:HatchHardEgg#egg",
+          "nameOnly": true,
+          "sub": "1 kg/个",
+          "ignoredOutput": true
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_21",
+      "source": "meat",
+      "target": "grill",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "76800 kcal/周期·台",
+        "rate": 80,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "grill",
+          "providerId": "manual-work",
+          "providerVersion": 4,
+          "portKey": "cr:CookingStation_I_Meat_O_CookedMeat/input/Meat/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_23",
+      "source": "grill",
+      "target": "barbecue",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "96000 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "grill",
+          "providerId": "manual-work",
+          "providerVersion": 4,
+          "portKey": "cr:CookingStation_I_Meat_O_CookedMeat/output/CookedMeat/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_32",
+      "source": "barbecue",
+      "target": "duplicant",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1000 kcal/周期",
+        "rate": 0.4166666666666667,
+        "continuous": true,
+        "food": true,
+        "maxAlternative": false,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "duplicant",
+          "providerId": "duplicant",
+          "providerVersion": 15,
+          "portKey": "d:standard/input/CookedMeat/material/1"
+        },
+        "undetermined": false
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

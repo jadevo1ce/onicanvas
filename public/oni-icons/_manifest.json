@@ -1,0 +1,682 @@
+{
+  "AdvancedCraftingTable": {
+    "base": "advanced_crafting_table",
+    "sym": "ui"
+  },
+  "AdvancedDoctorStation": {
+    "base": "bed_medical",
+    "sym": "ui"
+  },
+  "AdvancedResearchCenter": {
+    "base": "research_center2",
+    "sym": "ui"
+  },
+  "AirConditioner": {
+    "base": "airconditioner",
+    "sym": "ui"
+  },
+  "AirFilter": {
+    "base": "co2filter",
+    "sym": "ui"
+  },
+  "AlgaeDistillery": {
+    "base": "algae_distillery",
+    "sym": "ui"
+  },
+  "AlgaeHabitat": {
+    "base": "algaefarm",
+    "sym": "ui"
+  },
+  "ArcadeMachine": {
+    "base": "arcade_cabinet",
+    "sym": "ui"
+  },
+  "ArtifactAnalysisStation": {
+    "base": "artifact_analysis",
+    "sym": "ui"
+  },
+  "AstronautTrainingCenter": {
+    "base": "centrifuge",
+    "sym": "ui"
+  },
+  "AtomicGarden": {
+    "base": "fertilizer_maker",
+    "sym": "ui"
+  },
+  "AutoMiner": {
+    "base": "auto_miner",
+    "sym": "ui"
+  },
+  "BiodieselEngineCluster": {
+    "base": "rocket_biodiesel_engine",
+    "sym": "ui"
+  },
+  "BunkerDoor": {
+    "base": "door_bunker",
+    "sym": "ui"
+  },
+  "CO2Scrubber": {
+    "base": "co2scrubber",
+    "sym": "ui"
+  },
+  "Campfire": {
+    "base": "campfire_small",
+    "sym": "ui"
+  },
+  "CeilingLight": {
+    "base": "ceilinglight",
+    "sym": "ui"
+  },
+  "Checkpoint": {
+    "base": "checkpoint",
+    "sym": "ui"
+  },
+  "ChemicalRefinery": {
+    "base": "chemistry_lab",
+    "sym": "ui"
+  },
+  "Chlorinator": {
+    "base": "chlorinator",
+    "sym": "ui"
+  },
+  "ClothingAlterationStation": {
+    "base": "super_snazzy_suit_alteration_station",
+    "sym": "ui"
+  },
+  "ClothingFabricator": {
+    "base": "clothingfactory",
+    "sym": "ui"
+  },
+  "ClusterTelescope": {
+    "base": "telescope_low",
+    "sym": "ui"
+  },
+  "ClusterTelescopeEnclosed": {
+    "base": "telescope",
+    "sym": "ui"
+  },
+  "CometDetector": {
+    "base": "meteor_detector",
+    "sym": "ui"
+  },
+  "Compost": {
+    "base": "compost",
+    "sym": "ui"
+  },
+  "CookingStation": {
+    "base": "cookstation",
+    "sym": "ui"
+  },
+  "CraftingTable": {
+    "base": "craftingstation",
+    "sym": "ui"
+  },
+  "CrewCapsule": {
+    "base": "rocket_small_steam",
+    "sym": "ui"
+  },
+  "DLC1CosmicResearchCenter": {
+    "base": "research_space",
+    "sym": "ui"
+  },
+  "DataMiner": {
+    "base": "data_miner",
+    "sym": "ui"
+  },
+  "Deepfryer": {
+    "base": "deepfryer",
+    "sym": "ui"
+  },
+  "DevGenerator": {
+    "base": "dev_generator",
+    "sym": "ui"
+  },
+  "DiamondPress": {
+    "base": "diamond_press",
+    "sym": "ui"
+  },
+  "EggIncubator": {
+    "base": "incubator",
+    "sym": "ui"
+  },
+  "ElectrobankCharger": {
+    "base": "electrobank_charger_small",
+    "sym": "ui"
+  },
+  "Electrolyzer": {
+    "base": "electrolyzer",
+    "sym": "ui"
+  },
+  "EspressoMachine": {
+    "base": "espresso_machine",
+    "sym": "ui"
+  },
+  "EthanolDistillery": {
+    "base": "ethanoldistillery",
+    "sym": "ui"
+  },
+  "FabricatedWoodMaker": {
+    "base": "plantmatter_compressor",
+    "sym": "ui"
+  },
+  "FertilizerMaker": {
+    "base": "fertilizer_maker",
+    "sym": "ui"
+  },
+  "FloorLamp": {
+    "base": "floorlamp",
+    "sym": "ui"
+  },
+  "FoodDehydrator": {
+    "base": "dehydrator",
+    "sym": "ui"
+  },
+  "FoodRehydrator": {
+    "base": "rehydrator",
+    "sym": "ui"
+  },
+  "Gantry": {
+    "base": "gantry",
+    "sym": "ui"
+  },
+  "GasFilter": {
+    "base": "filter_gas",
+    "sym": "ui"
+  },
+  "GasLimitValve": {
+    "base": "limit_valve_gas",
+    "sym": "ui"
+  },
+  "GasLogicValve": {
+    "base": "valvegas_logic",
+    "sym": "ui"
+  },
+  "GasMiniPump": {
+    "base": "minigaspump",
+    "sym": "ui"
+  },
+  "GasPump": {
+    "base": "pumpgas",
+    "sym": "ui"
+  },
+  "Generator": {
+    "base": "generatorphos",
+    "sym": "ui"
+  },
+  "GenericFabricator": {
+    "base": "fabricator_generic",
+    "sym": "ui"
+  },
+  "GeneticAnalysisStation": {
+    "base": "genetic_analysisstation",
+    "sym": "ui"
+  },
+  "GeoTuner": {
+    "base": "geotuner",
+    "sym": "ui"
+  },
+  "GlassCeilingLight": {
+    "base": "glassceilinglight_jelly_green",
+    "sym": "ui"
+  },
+  "GlassForge": {
+    "base": "glassrefinery",
+    "sym": "ui"
+  },
+  "GourmetCookingStation": {
+    "base": "cookstation_gourmet",
+    "sym": "ui"
+  },
+  "HEPBattery": {
+    "base": "radbolt_battery",
+    "sym": "ui"
+  },
+  "HeatCompressor": {
+    "base": "hqbase",
+    "sym": "ui"
+  },
+  "HighEnergyParticleSpawner": {
+    "base": "radiation_collector",
+    "sym": "ui"
+  },
+  "HotTub": {
+    "base": "hottub",
+    "sym": "ui"
+  },
+  "HydrogenEngineCluster": {
+    "base": "rocket_cluster_hydrogen_engine",
+    "sym": "ui"
+  },
+  "HydrogenGenerator": {
+    "base": "generatormerc",
+    "sym": "ui"
+  },
+  "IceMachine": {
+    "base": "freezerator",
+    "sym": "ui"
+  },
+  "JetSuitLocker": {
+    "base": "changingarea_jetsuit",
+    "sym": "ui"
+  },
+  "Juicer": {
+    "base": "juicer",
+    "sym": "ui"
+  },
+  "KeroseneEngineCluster": {
+    "base": "rocket_cluster_petroleum_engine",
+    "sym": "ui"
+  },
+  "KeroseneEngineClusterSmall": {
+    "base": "rocket_petro_engine_small",
+    "sym": "ui"
+  },
+  "LandingBeacon": {
+    "base": "landing_beacon",
+    "sym": "ui"
+  },
+  "LargeElectrobankDischarger": {
+    "base": "electrobank_discharger_large",
+    "sym": "ui"
+  },
+  "LeadSuitLocker": {
+    "base": "changingarea_radiation",
+    "sym": "ui"
+  },
+  "LiquidConditioner": {
+    "base": "liquidconditioner",
+    "sym": "ui"
+  },
+  "LiquidFilter": {
+    "base": "filter_liquid",
+    "sym": "ui"
+  },
+  "LiquidHeater": {
+    "base": "boiler",
+    "sym": "ui"
+  },
+  "LiquidLimitValve": {
+    "base": "limit_valve_liquid",
+    "sym": "ui"
+  },
+  "LiquidLogicValve": {
+    "base": "valveliquid_logic",
+    "sym": "ui"
+  },
+  "LiquidMiniPump": {
+    "base": "miniwaterpump",
+    "sym": "ui"
+  },
+  "LiquidPump": {
+    "base": "pumpliquid",
+    "sym": "ui"
+  },
+  "LogicHammer": {
+    "base": "hammer",
+    "sym": "ui"
+  },
+  "LonelyMinionHouse": {
+    "base": "lonely_dupe_home",
+    "sym": "ui"
+  },
+  "ManualGenerator": {
+    "base": "generatormanual",
+    "sym": "ui"
+  },
+  "MassageTable": {
+    "base": "masseur",
+    "sym": "ui"
+  },
+  "MassiveHeatSink": {
+    "base": "massiveheatsink",
+    "sym": "ui"
+  },
+  "MechanicalSurfboard": {
+    "base": "mechanical_surfboard",
+    "sym": "ui"
+  },
+  "MegaBrainTank": {
+    "base": "gravitas_megabrain",
+    "sym": "ui"
+  },
+  "MercuryCeilingLight": {
+    "base": "mercurylight",
+    "sym": "ui"
+  },
+  "MetalRefinery": {
+    "base": "metalrefinery",
+    "sym": "ui"
+  },
+  "MethaneGenerator": {
+    "base": "generatormethane",
+    "sym": "ui"
+  },
+  "MicrobeMusher": {
+    "base": "microbemusher",
+    "sym": "ui"
+  },
+  "MilkFatSeparator": {
+    "base": "milk_separator",
+    "sym": "ui"
+  },
+  "MineralDeoxidizer": {
+    "base": "mineraldeoxidizer",
+    "sym": "ui"
+  },
+  "MiniFridge": {
+    "base": "minifridge",
+    "sym": "ui"
+  },
+  "MissileLauncher": {
+    "base": "missile_launcher",
+    "sym": "ui"
+  },
+  "MissileFabricator": {
+    "base": "missile_fabricator",
+    "sym": "ui"
+  },
+  "MissionControlCluster": {
+    "base": "mission_control_station",
+    "sym": "ui"
+  },
+  "ModularLaunchpadPortGas": {
+    "base": "conduit_port_gas_loader",
+    "sym": "ui"
+  },
+  "ModularLaunchpadPortGasUnloader": {
+    "base": "conduit_port_gas_unloader",
+    "sym": "ui"
+  },
+  "ModularLaunchpadPortLiquid": {
+    "base": "conduit_port_liquid_loader",
+    "sym": "ui"
+  },
+  "ModularLaunchpadPortLiquidUnloader": {
+    "base": "conduit_port_liquid_unloader",
+    "sym": "ui"
+  },
+  "ModularLaunchpadPortSolid": {
+    "base": "conduit_port_solid_loader",
+    "sym": "ui"
+  },
+  "ModularLaunchpadPortSolidUnloader": {
+    "base": "conduit_port_solid_unloader",
+    "sym": "ui"
+  },
+  "NuclearResearchCenter": {
+    "base": "material_research_centre",
+    "sym": "ui"
+  },
+  "ObjectDispenser": {
+    "base": "object_dispenser",
+    "sym": "ui"
+  },
+  "OilChanger": {
+    "base": "oilchange_station",
+    "sym": "ui"
+  },
+  "OilRefinery": {
+    "base": "oilrefinery",
+    "sym": "ui"
+  },
+  "OilWellCap": {
+    "base": "geyser_oil_cap",
+    "sym": "ui"
+  },
+  "OrbitalResearchCenter": {
+    "base": "orbital_research_station",
+    "sym": "ui"
+  },
+  "OxygenMaskStation": {
+    "base": "oxygen_mask_station",
+    "sym": "ui"
+  },
+  "OxyliteRefinery": {
+    "base": "oxylite_refinery",
+    "sym": "ui"
+  },
+  "PeatGenerator": {
+    "base": "generatorpeat",
+    "sym": "ui"
+  },
+  "PetroleumGenerator": {
+    "base": "generatorpetrol",
+    "sym": "ui"
+  },
+  "Phonobox": {
+    "base": "jukebot",
+    "sym": "ui"
+  },
+  "PixelPack": {
+    "base": "pixel_pack",
+    "sym": "ui"
+  },
+  "Polymerizer": {
+    "base": "plasticrefinery",
+    "sym": "ui"
+  },
+  "PowerTransformer": {
+    "base": "transformer",
+    "sym": "ui"
+  },
+  "PowerTransformerSmall": {
+    "base": "transformer_small",
+    "sym": "ui"
+  },
+  "PressureDoor": {
+    "base": "door_external",
+    "sym": "ui"
+  },
+  "RadiationLight": {
+    "base": "radiation_lamp",
+    "sym": "ui"
+  },
+  "RailGun": {
+    "base": "rail_gun",
+    "sym": "ui"
+  },
+  "RailGunPayloadOpener": {
+    "base": "railgun_emptier",
+    "sym": "ui"
+  },
+  "ReefGenerator": {
+    "base": "turbine_reef",
+    "sym": "ui"
+  },
+  "Refrigerator": {
+    "base": "fridge",
+    "sym": "ui"
+  },
+  "RemoteWorkTerminal": {
+    "base": "remote_work_terminal",
+    "sym": "ui"
+  },
+  "RemoteWorkerDock": {
+    "base": "remote_work_dock",
+    "sym": "ui"
+  },
+  "ResearchCenter": {
+    "base": "research_center",
+    "sym": "ui"
+  },
+  "ResetSkillsStation": {
+    "base": "respeccer",
+    "sym": "ui"
+  },
+  "RockCrusher": {
+    "base": "rockrefinery",
+    "sym": "ui"
+  },
+  "RocketInteriorGasOutput": {
+    "base": "rocket_floor_plug_gas_out",
+    "sym": "ui"
+  },
+  "RocketInteriorLiquidOutput": {
+    "base": "rocket_floor_plug_liquid_out",
+    "sym": "ui"
+  },
+  "RocketInteriorSolidOutput": {
+    "base": "rocket_floor_plug_solid_out",
+    "sym": "ui"
+  },
+  "RubberMaker": {
+    "base": "vulcanizer",
+    "sym": "ui"
+  },
+  "RustDeoxidizer": {
+    "base": "rust_deoxidizer",
+    "sym": "ui"
+  },
+  "Sauna": {
+    "base": "sauna",
+    "sym": "ui"
+  },
+  "ShearingStation": {
+    "base": "shearing_station",
+    "sym": "ui"
+  },
+  "Shower": {
+    "base": "shower",
+    "sym": "ui"
+  },
+  "SludgePress": {
+    "base": "sludge_press",
+    "sym": "ui"
+  },
+  "SmallElectrobankDischarger": {
+    "base": "electrobank_discharger_small",
+    "sym": "ui"
+  },
+  "Smoker": {
+    "base": "smoker",
+    "sym": "ui"
+  },
+  "SodaFountain": {
+    "base": "sodamaker",
+    "sym": "ui"
+  },
+  "SolarPanel": {
+    "base": "solar_panel",
+    "sym": "ui"
+  },
+  "SolarPanelModule": {
+    "base": "rocket_solar_panel_module",
+    "sym": "ui"
+  },
+  "SolidConduitInbox": {
+    "base": "conveyorin",
+    "sym": "ui"
+  },
+  "SolidFilter": {
+    "base": "filter_material_conveyor",
+    "sym": "ui"
+  },
+  "SolidLimitValve": {
+    "base": "limit_valve_solid",
+    "sym": "ui"
+  },
+  "SolidLogicValve": {
+    "base": "conveyor_shutoff",
+    "sym": "ui"
+  },
+  "SolidTransferArm": {
+    "base": "conveyor_transferarm",
+    "sym": "ui"
+  },
+  "SpaceHeater": {
+    "base": "spaceheater",
+    "sym": "ui"
+  },
+  "StaterpillarGenerator": {
+    "base": "egg_caterpillar",
+    "sym": "ui"
+  },
+  "SteamEngineCluster": {
+    "base": "rocket_cluster_steam_engine",
+    "sym": "ui"
+  },
+  "SteamTurbine": {
+    "base": "steamturbine",
+    "sym": "ui"
+  },
+  "SteamTurbine2": {
+    "base": "steamturbine2",
+    "sym": "ui"
+  },
+  "StorageLockerSmart": {
+    "base": "smartstoragelocker",
+    "sym": "ui"
+  },
+  "SublimationStation": {
+    "base": "sublimation_station",
+    "sym": "ui"
+  },
+  "SugarEngine": {
+    "base": "rocket_sugar_engine",
+    "sym": "ui"
+  },
+  "SuitFabricator": {
+    "base": "suit_maker",
+    "sym": "ui"
+  },
+  "SuitLocker": {
+    "base": "changingarea",
+    "sym": "ui"
+  },
+  "SunLamp": {
+    "base": "sun_lamp",
+    "sym": "ui"
+  },
+  "SupermaterialRefinery": {
+    "base": "supermaterial_refinery",
+    "sym": "ui"
+  },
+  "SweepBotStation": {
+    "base": "sweep_bot_base_station",
+    "sym": "ui"
+  },
+  "Telephone": {
+    "base": "telephone",
+    "sym": "ui"
+  },
+  "TeleportalPad": {
+    "base": "hqbase",
+    "sym": "ui"
+  },
+  "TravelTubeEntrance": {
+    "base": "tube_launcher",
+    "sym": "ui"
+  },
+  "UnderwaterBreathingStation": {
+    "base": "underwater_breathing_station",
+    "sym": "ui"
+  },
+  "UnderwaterShearingStation": {
+    "base": "shearing_station_aquatic",
+    "sym": "ui"
+  },
+  "UnderwaterVentDrill": {
+    "base": "underwater_vent_drill",
+    "sym": "ui"
+  },
+  "UraniumCentrifuge": {
+    "base": "enrichmentcentrifuge",
+    "sym": "ui"
+  },
+  "VerticalWindTunnel": {
+    "base": "wind_tunnel",
+    "sym": "ui"
+  },
+  "WaterPurifier": {
+    "base": "waterpurifier",
+    "sym": "ui"
+  },
+  "WoodGasGenerator": {
+    "base": "generatorwood",
+    "sym": "ui"
+  },
+  "Desalinator": {
+    "base": "desalinator",
+    "sym": "ui"
+  }
+}

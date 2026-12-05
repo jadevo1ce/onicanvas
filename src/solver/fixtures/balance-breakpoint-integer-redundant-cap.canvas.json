@@ -1,0 +1,81 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "galena-in",
+      "type": "material",
+      "position": { "x": 80, "y": 240 },
+      "data": {
+        "kind": "material",
+        "materialId": "Galena",
+        "externalPort": { "mode": "pin", "value": -384.61541423076925 }
+      }
+    },
+    {
+      "id": "refinery",
+      "type": "process",
+      "position": { "x": 360, "y": 240 },
+      "data": {
+        "kind": "process",
+        "processId": "cr:MetalRefinery_I_Galena_O_Lead_Sulfur",
+        "recipeIds": ["cr:MetalRefinery_I_Galena_O_Lead_Sulfur"],
+        "pinned": true,
+        "count": 0.1538461656923077,
+        "mode": "cap"
+      }
+    },
+    {
+      "id": "lead-out",
+      "type": "material",
+      "position": { "x": 640, "y": 40 },
+      "data": { "kind": "material", "materialId": "Lead" }
+    },
+    {
+      "id": "heat-out",
+      "type": "material",
+      "position": { "x": 640, "y": 200 },
+      "data": { "kind": "material", "materialId": "Heat" }
+    },
+    {
+      "id": "sulfur-break",
+      "type": "material",
+      "position": { "x": 640, "y": 360 },
+      "data": {
+        "kind": "material",
+        "materialId": "Sulfur",
+        "externalPort": { "mode": "balance", "dir": "out" }
+      }
+    },
+    {
+      "id": "palm",
+      "type": "process",
+      "position": { "x": 920, "y": 360 },
+      "data": {
+        "kind": "process",
+        "processId": "p:DewPalm",
+        "recipeIds": ["p:DewPalm"],
+        "plant": { "wild": false, "mutation": null }
+      }
+    },
+    {
+      "id": "wood-demand",
+      "type": "material",
+      "position": { "x": 1200, "y": 360 },
+      "data": {
+        "kind": "material",
+        "materialId": "PalmWood",
+        "externalPort": { "mode": "pin", "value": 175 }
+      }
+    }
+  ],
+  "edges": [
+    { "id": "galena-to-refinery", "source": "galena-in", "target": "refinery", "type": "rate", "data": { "rate": 2500, "continuous": true } },
+    { "id": "refinery-to-lead", "source": "refinery", "target": "lead-out", "type": "rate", "data": { "rate": 2175, "continuous": true } },
+    { "id": "refinery-to-heat", "source": "refinery", "target": "heat-out", "type": "rate", "data": { "rate": 64.03200000000001, "continuous": true, "thermalSide": "放热" } },
+    { "id": "refinery-to-sulfur", "source": "refinery", "target": "sulfur-break", "type": "rate", "data": { "rate": 325, "continuous": true } },
+    { "id": "sulfur-to-palm", "source": "sulfur-break", "target": "palm", "type": "rate", "data": { "rate": 33.3333359, "continuous": true } },
+    { "id": "palm-to-wood", "source": "palm", "target": "wood-demand", "type": "rate", "data": { "rate": 116.66666666666667, "continuous": true } }
+  ],
+  "moduleLabels": {}
+}

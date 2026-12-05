@@ -1,0 +1,38 @@
+{
+  "critters": {
+    "SquirrelAquatic": {
+      "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.VARIANT_AQUATIC.NAME",
+      "en": "Merpip",
+      "zh-CN": "树鼠鱼"
+    },
+    "SquirrelAquaticBaby": {
+      "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.VARIANT_AQUATIC.BABY.NAME",
+      "en": "Mipsqueak",
+      "zh-CN": "树鼠鱼幼崽"
+    }
+  },
+  "items": {
+    "SquirrelAquaticEgg": {
+      "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.VARIANT_AQUATIC.EGG_NAME",
+      "en": "Merpip Egg",
+      "zh-CN": "树鼠鱼卵"
+    }
+  },
+  "recipes": {
+    "AstronautTrainingCenter": {
+      "key": "STRINGS.BUILDINGS.PREFABS.ASTRONAUTTRAININGCENTER.NAME",
+      "en": "Space Racer",
+      "zh-CN": "太空过山车"
+    },
+    "SandboxBuilding": {
+      "key": "STRINGS.BUILDINGS.PREFABS.SANDBOXBUILDING.NAME",
+      "en": "Sandpit",
+      "zh-CN": "沙坑"
+    },
+    "Trampoline": {
+      "key": "STRINGS.BUILDINGS.PREFABS.TRAMPOLINE.NAME",
+      "en": "Trampoline",
+      "zh-CN": "蹦床"
+    }
+  }
+}

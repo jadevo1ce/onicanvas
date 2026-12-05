@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "CrushedIce",
+    "animName": "crushed_ice_kanim",
+    "uiColour": "61DBFF"
+  },
+  {
+    "id": "Diamond",
+    "animName": "diamond_kanim",
+    "uiColour": "CBC5E9"
+  },
+  {
+    "id": "Aerogel",
+    "animName": "algae_kanim",
+    "uiColour": "00D9FF"
+  },
+  {
+    "id": "Isoresin",
+    "animName": "isoresin_kanim",
+    "uiColour": "FFA300"
+  },
+  {
+    "id": "Sucrose",
+    "animName": "sucrose_kanim",
+    "uiColour": "FFFFFF"
+  },
+  {
+    "id": "Peat",
+    "animName": "peat_kanim",
+    "uiColour": "523D06"
+  },
+  {
+    "id": "ZincOre",
+    "animName": "zincore_kanim",
+    "uiColour": "1EAAAA"
+  },
+  {
+    "id": "PhosphateNodules",
+    "animName": "phosphate_nodules_kanim",
+    "uiColour": "C32973"
+  },
+  {
+    "id": "Algae",
+    "animName": "algae_kanim",
+    "uiColour": "00FF2F"
+  },
+  {
+    "id": "MilkFat",
+    "animName": "milkfat_kanim",
+    "uiColour": "8AC8AF"
+  },
+  {
+    "id": "Niobium",
+    "animName": "niobium_kanim",
+    "uiColour": "5EFDAD"
+  },
+  {
+    "id": "Nickel",
+    "animName": "nickel_kanim",
+    "uiColour": "A2F1D0"
+  },
+  {
+    "id": "MilkIce",
+    "animName": "milk_kanim",
+    "uiColour": "CCEEE8"
+  },
+  {
+    "id": "Cuprite",
+    "animName": "cuprite_kanim",
+    "uiColour": "D95B63"
+  },
+  {
+    "id": "Copper",
+    "animName": "copper_refined_kanim",
+    "uiColour": "FF9C08"
+  },
+  {
+    "id": "CrushedRock",
+    "animName": "crushed_rock_kanim",
+    "uiColour": "8C8C8C"
+  },
+  {
+    "id": "SuperInsulator",
+    "animName": "super_insulator_kanim",
+    "uiColour": "FF00CF"
+  },
+  {
+    "id": "Shale",
+    "animName": "shale_kanim",
+    "uiColour": "C368AC"
+  },
+  {
+    "id": "Corallium",
+    "animName": "corallium_kanim",
+    "uiColour": "A01B49"
+  },
+  {
+    "id": "PalmWood",
+    "animName": "palmwood_kanim",
+    "uiColour": "BC8172"
+  },
+  {
+    "id": "Tallow",
+    "animName": "tallow_kanim",
+    "uiColour": "FFCF00"
+  },
+  {
+    "id": "Yellowcake",
+    "animName": "yellowcake_kanim",
+    "uiColour": "FFF000"
+  },
+  {
+    "id": "BrineIce",
+    "animName": "frozen_brine_kanim",
+    "uiColour": "8DF7FF"
+  },
+  {
+    "id": "SolidViscoGel",
+    "animName": "viscogel_kanim",
+    "uiColour": "4F10B7"
+  },
+  {
+    "id": "Ceramic",
+    "animName": "ceramic_kanim",
+    "uiColour": "ECD6AE"
+  },
+  {
+    "id": "Cobaltite",
+    "animName": "cobalt_ore_kanim",
+    "uiColour": "0021EC"
+  },
+  {
+    "id": "Fertilizer",
+    "animName": "fertilizer_kanim",
+    "uiColour": "2AADE5"
+  },
+  {
+    "id": "SolidCrudeOil",
+    "animName": "frozen_crude_oil_kanim",
+    "uiColour": "000000"
+  },
+  {
+    "id": "Wolframite",
+    "animName": "wolframite_kanim",
+    "uiColour": "89B7FF"
+  },
+  {
+    "id": "SlimeMold",
+    "animName": "slime_mold_kanim",
+    "uiColour": "90D65C"
+  },
+  {
+    "id": "Polypropylene",
+    "animName": "polypropylene_kanim",
+    "uiColour": "00E5FF"
+  },
+  {
+    "id": "Amber",
+    "animName": "amber_kanim",
+    "uiColour": "D0581B"
+  },
+  {
+    "id": "SolidNaphtha",
+    "animName": "wolframite_kanim",
+    "uiColour": "D6C5B7"
+  },
+  {
+    "id": "Tungsten",
+    "animName": "tungsten_refined_kanim",
+    "uiColour": "FFF700"
+  },
+  {
+    "id": "SandCement",
+    "animName": "granite_kanim",
+    "uiColour": "CCAE82"
+  },
+  {
+    "id": "RefinedCarbon",
+    "animName": "carbon_kanim",
+    "uiColour": "434343"
+  },
+  {
+    "id": "Steel",
+    "animName": "steel_kanim",
+    "uiColour": "51522B"
+  },
+  {
+    "id": "Phosphorite",
+    "animName": "phosphorite_kanim",
+    "uiColour": "C83D80"
+  },
+  {
+    "id": "SolidHydrogen",
+    "animName": "solid_hydrogen_kanim",
+    "uiColour": "67054C"
+  },
+  {
+    "id": "BleachStone",
+    "animName": "bleach_stone_kanim",
+    "uiColour": "00A1FF"
+  },
+  {
+    "id": "Lead",
+    "animName": "lead_kanim",
+    "uiColour": "FFC91A"
+  },
+  {
+    "id": "Sulfur",
+    "animName": "sulfur_kanim",
+    "uiColour": "FFFF00"
+  },
+  {
+    "id": "Lime",
+    "animName": "limestone_kanim",
+    "uiColour": "FFFFFF"
+  },
+  {
+    "id": "SolidSyngas",
+    "animName": "solid_hydrogen_kanim",
+    "uiColour": "FF001E"
+  },
+  {
+    "id": "SolidChlorine",
+    "animName": "solid_chlorine_kanim",
+    "uiColour": "A2DD10"
+  },
+  {
+    "id": "SolidMucus",
+    "animName": "solidmucus_kanim",
+    "uiColour": "8EAE8E"
+  },
+  {
+    "id": "SolidMercury",
+    "animName": "mercury_refined_kanim",
+    "uiColour": "3148B0"
+  },
+  {
+    "id": "SolidNuclearWaste",
+    "animName": "radium_kanim",
+    "uiColour": "81B000"
+  },
+  {
+    "id": "Coquina",
+    "animName": "coquina_kanim",
+    "uiColour": "333652"
+  },
+  {
+    "id": "Obsidian",
+    "animName": "obsidian_kanim",
+    "uiColour": "131418"
+  },
+  {
+    "id": "SolidPetroleum",
+    "animName": "wolframite_kanim",
+    "uiColour": "E5E90A"
+  },
+  {
+    "id": "SolidSuperCoolant",
+    "animName": "super_coolant_kanim",
+    "uiColour": "37AD93"
+  },
+  {
+    "id": "IgneousRock",
+    "animName": "igneous_rock_kanim",
+    "uiColour": "767676"
+  },
+  {
+    "id": "Rubber",
+    "animName": "rubber_kanim",
+    "uiColour": "434343"
+  },
+  {
+    "id": "EnrichedUranium",
+    "animName": "enriched_uranium_kanim",
+    "uiColour": "81B000"
+  },
+  {
+    "id": "SiltStone",
+    "animName": "siltstone_kanim",
+    "uiColour": "AD986E"
+  },
+  {
+    "id": "Brick",
+    "animName": "granite_kanim",
+    "uiColour": "FA2300"
+  },
+  {
+    "id": "Gold",
+    "animName": "gold_refined_kanim",
+    "uiColour": "FFC91A"
+  },
+  {
+    "id": "Rust",
+    "animName": "iron_oxide_kanim",
+    "uiColour": "BC504F"
+  },
+  {
+    "id": "Gunk",
+    "animName": "gunk_kanim",
+    "uiColour": "512360"
+  },
+  {
+    "id": "FrozenPhytoOil",
+    "animName": "frozen_brine_kanim",
+    "uiColour": "98A82F"
+  },
+  {
+    "id": "Corium",
+    "animName": "radium_kanim",
+    "uiColour": "076016"
+  },
+  {
+    "id": "Phosphorus",
+    "animName": "phosphorus_kanim",
+    "uiColour": "C83D80"
+  },
+  {
+    "id": "Iridium",
+    "animName": "iridium_kanim",
+    "uiColour": "B0A0BA"
+  },
+  {
+    "id": "Granite",
+    "animName": "granite_kanim",
+    "uiColour": "434343"
+  },
+  {
+    "id": "Radium",
+    "animName": "radium_kanim",
+    "uiColour": "81B000"
+  },
+  {
+    "id": "WoodLog",
+    "animName": "wood_kanim",
+    "uiColour": "654729"
+  },
+  {
+    "id": "Electrum",
+    "animName": "electrum_kanim",
+    "uiColour": "346EF3"
+  },
+  {
+    "id": "SolidCarbonDioxide",
+    "animName": "solid_carbon_dioxide_kanim",
+    "uiColour": "1F1F1F"
+  },
+  {
+    "id": "Cobalt",
+    "animName": "cobalt_refined_kanim",
+    "uiColour": "0021EC"
+  },
+  {
+    "id": "CarbonFibre",
+    "animName": "algae_kanim",
+    "uiColour": "606060"
+  },
+  {
+    "id": "UraniumOre",
+    "animName": "radium_kanim",
+    "uiColour": "81B000"
+  },
+  {
+    "id": "SolidPropane",
+    "animName": "solid_propane_kanim",
+    "uiColour": "7990D1"
+  },
+  {
+    "id": "AluminumOre",
+    "animName": "aluminum_ore_kanim",
+    "uiColour": "CC4324"
+  },
+  {
+    "id": "SedimentaryRock",
+    "animName": "sedimentary_rock_kanim",
+    "uiColour": "4672CC"
+  },
+  {
+    "id": "Fullerene",
+    "animName": "fullerene_kanim",
+    "uiColour": "3F3F3F"
+  },
+  {
+    "id": "GoldAmalgam",
+    "animName": "gold_amalgam_kanim",
+    "uiColour": "FFC91A"
+  },
+  {
+    "id": "Salt",
+    "animName": "salt_kanim",
+    "uiColour": "FFFFFF"
+  },
+  {
+    "id": "Sand",
+    "animName": "sand_kanim",
+    "uiColour": "CF8C2A"
+  },
+  {
+    "id": "Snow",
+    "animName": "snow_kanim",
+    "uiColour": "B4D1FF"
+  },
+  {
+    "id": "SandStone",
+    "animName": "sand_stone_kanim",
+    "uiColour": "988235"
+  },
+  {
+    "id": "Glass",
+    "animName": "glass_kanim",
+    "uiColour": "39FFD5"
+  },
+  {
+    "id": "FrozenInk",
+    "animName": "ink_frozen_kanim",
+    "uiColour": "372598"
+  },
+  {
+    "id": "FabricatedWood",
+    "animName": "compressed_wood_kanim",
+    "uiColour": "655629"
+  },
+  {
+    "id": "Clay",
+    "animName": "clay_kanim",
+    "uiColour": "999C55"
+  },
+  {
+    "id": "ToxicSand",
+    "animName": "toxic_sand_kanim",
+    "uiColour": "226300"
+  },
+  {
+    "id": "Ice",
+    "animName": "ice_kanim",
+    "uiColour": "00EEFF"
+  },
+  {
+    "id": "Graphite",
+    "animName": "graphite_kanim",
+    "uiColour": "434343"
+  },
+  {
+    "id": "ToxicMud",
+    "animName": "polluted_sludge_kanim",
+    "uiColour": "205202"
+  },
+  {
+    "id": "Mud",
+    "animName": "sludge_kanim",
+    "uiColour": "632A18"
+  },
+  {
+    "id": "Carbon",
+    "animName": "carbon_kanim",
+    "uiColour": "C3A7D1"
+  },
+  {
+    "id": "SolidOxygen",
+    "animName": "solid_oxygen_kanim",
+    "uiColour": "59EAE2"
+  },
+  {
+    "id": "Creature",
+    "animName": "algae_kanim",
+    "uiColour": "474506"
+  },
+  {
+    "id": "DepletedUranium",
+    "animName": "depleted_uranium_kanim",
+    "uiColour": "81B000"
+  },
+  {
+    "id": "Katairite",
+    "animName": "katairite_kanim",
+    "uiColour": "32314D"
+  },
+  {
+    "id": "Pearl",
+    "animName": "pearl_kanim",
+    "uiColour": "F4C8FF"
+  },
+  {
+    "id": "SolidMethane",
+    "animName": "solid_methane_kanim",
+    "uiColour": "896E22"
+  },
+  {
+    "id": "FishMilkIce",
+    "animName": "milk_kanim",
+    "uiColour": "DD90CD"
+  },
+  {
+    "id": "HardPolypropylene",
+    "animName": "hardplastic_kanim",
+    "uiColour": "008ACF"
+  },
+  {
+    "id": "NaturalSolidResin",
+    "animName": "resin_solid_kanim",
+    "uiColour": "9C5F12"
+  },
+  {
+    "id": "OxyRock",
+    "animName": "oxyrock_kanim",
+    "uiColour": "048486"
+  },
+  {
+    "id": "MaficRock",
+    "animName": "igneous_rock_kanim",
+    "uiColour": "A39EAD"
+  },
+  {
+    "id": "MurkyBrineIce",
+    "animName": "dirty_ice_kanim",
+    "uiColour": "57635F"
+  },
+  {
+    "id": "Iron",
+    "animName": "iron_refined_kanim",
+    "uiColour": "CC4324"
+  },
+  {
+    "id": "Basalt",
+    "animName": "basalt_kanim",
+    "uiColour": "1E1E26"
+  },
+  {
+    "id": "Regolith",
+    "animName": "sand_kanim",
+    "uiColour": "9576AD"
+  },
+  {
+    "id": "SolidResin",
+    "animName": "isoresin_kanim",
+    "uiColour": "9C5F12"
+  },
+  {
+    "id": "NickelOre",
+    "animName": "nickel_ore_kanim",
+    "uiColour": "91DDB8"
+  },
+  {
+    "id": "Slabs",
+    "animName": "granite_kanim",
+    "uiColour": "7A8CB4"
+  },
+  {
+    "id": "Bitumen",
+    "animName": "carbon_kanim",
+    "uiColour": "4D4D4D"
+  },
+  {
+    "id": "StableSnow",
+    "animName": "snow_kanim",
+    "uiColour": "B4D1FF"
+  },
+  {
+    "id": "TempConductorSolid",
+    "animName": "temp_conductor_kanim",
+    "uiColour": "D29DA8"
+  },
+  {
+    "id": "IronOre",
+    "animName": "hematite_kanim",
+    "uiColour": "CC4324"
+  },
+  {
+    "id": "Zinc",
+    "animName": "zinc_kanim",
+    "uiColour": "1EAAAA"
+  },
+  {
+    "id": "Dirt",
+    "animName": "dirt_kanim",
+    "uiColour": "AB7D00"
+  },
+  {
+    "id": "Cement",
+    "animName": "granite_kanim",
+    "uiColour": "959595"
+  },
+  {
+    "id": "DirtyIce",
+    "animName": "dirty_ice_kanim",
+    "uiColour": "7ECCD6"
+  },
+  {
+    "id": "CementMix",
+    "animName": "algae_kanim",
+    "uiColour": "A1A1A1"
+  },
+  {
+    "id": "Fossil",
+    "animName": "fossil_kanim",
+    "uiColour": "FF3200"
+  },
+  {
+    "id": "Unobtanium",
+    "animName": "neutronium_kanim",
+    "uiColour": "FF00FF"
+  },
+  {
+    "id": "Cinnabar",
+    "animName": "cinnabar_kanim",
+    "uiColour": "FF4E1F"
+  },
+  {
+    "id": "SolidEthanol",
+    "animName": "ethanol_kanim",
+    "uiColour": "00FF6A"
+  },
+  {
+    "id": "FoolsGold",
+    "animName": "fools_gold_kanim",
+    "uiColour": "FFA30D"
+  },
+  {
+    "id": "Galena",
+    "animName": "galena_kanim",
+    "uiColour": "BCB299"
+  },
+  {
+    "id": "Aluminum",
+    "animName": "aluminum_kanim",
+    "uiColour": "7FB5CA"
+  },
+  {
+    "id": "Latex",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "B1E1E4"
+  },
+  {
+    "id": "MurkyBrine",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "36433E"
+  },
+  {
+    "id": "LiquidHelium",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "948AB7"
+  },
+  {
+    "id": "LiquidOxygen",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "579AA9"
+  },
+  {
+    "id": "ViscoGel",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "4F10B7"
+  },
+  {
+    "id": "MoltenAluminum",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "5F98AD"
+  },
+  {
+    "id": "MoltenLead",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "F15300"
+  },
+  {
+    "id": "LiquidCarbonDioxide",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "878EB7"
+  },
+  {
+    "id": "CrudeOil",
+    "animName": "liquid_jerrycan_kanim",
+    "uiColour": "301265"
+  },
+  {
+    "id": "MoltenGlass",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "79E6FF"
+  },
+  {
+    "id": "MoltenIridium",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "CC788E"
+  },
+  {
+    "id": "RefinedLipid",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "E1CB69"
+  },
+  {
+    "id": "LiquidSulfur",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "FFFF00"
+  },
+  {
+    "id": "MoltenGold",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "F15300"
+  },
+  {
+    "id": "Magma",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "AE0000"
+  },
+  {
+    "id": "Chlorine",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "3AC330"
+  },
+  {
+    "id": "LiquidHydrogen",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "FF006E"
+  },
+  {
+    "id": "Resin",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "CC8B18"
+  },
+  {
+    "id": "LiquidGunk",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "512360"
+  },
+  {
+    "id": "LiquidPropane",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "6E95B3"
+  },
+  {
+    "id": "MoltenTungsten",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "E5290E"
+  },
+  {
+    "id": "Petroleum",
+    "animName": "liquid_jerrycan_kanim",
+    "uiColour": "FFC325"
+  },
+  {
+    "id": "MoltenSalt",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "F58970"
+  },
+  {
+    "id": "MoltenCobalt",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "001DCE"
+  },
+  {
+    "id": "Brine",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "ADE9E5"
+  },
+  {
+    "id": "NuclearWaste",
+    "animName": "nuclear_waste_barrel_kanim",
+    "uiColour": "81B000"
+  },
+  {
+    "id": "SuperCoolant",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "37AD93"
+  },
+  {
+    "id": "Ethanol",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "00FF6A"
+  },
+  {
+    "id": "PhytoOil",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "98A82F"
+  },
+  {
+    "id": "Milk",
+    "animName": "liquid_carton_kanim",
+    "uiColour": "CCEEE8"
+  },
+  {
+    "id": "LiquidMethane",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "FF9D00"
+  },
+  {
+    "id": "MoltenIron",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "5F98AD"
+  },
+  {
+    "id": "MoltenCarbon",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "808080"
+  },
+  {
+    "id": "MoltenSyngas",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "00FF74"
+  },
+  {
+    "id": "MoltenZinc",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "1EAAAA"
+  },
+  {
+    "id": "Ink",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "2D2072"
+  },
+  {
+    "id": "SugarWater",
+    "animName": "liquid_syrup_kanim",
+    "uiColour": "FFFFFF"
+  },
+  {
+    "id": "Naphtha",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "B000FF"
+  },
+  {
+    "id": "NaturalResin",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "CC8B18"
+  },
+  {
+    "id": "MoltenSucrose",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "FFFFFF"
+  },
+  {
+    "id": "LiquidPhosphorus",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "908BB7"
+  },
+  {
+    "id": "MoltenSteel",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "EE2C51"
+  },
+  {
+    "id": "MoltenNiobium",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "5EFDAD"
+  },
+  {
+    "id": "Mucus",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "8EAE8E"
+  },
+  {
+    "id": "FishMilk",
+    "animName": "liquid_carton_ovolene_kanim",
+    "uiColour": "DD90CD"
+  },
+  {
+    "id": "Mercury",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "7393B4"
+  },
+  {
+    "id": "DirtyWater",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "474506"
+  },
+  {
+    "id": "Water",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "0063FF"
+  },
+  {
+    "id": "SaltWater",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "CED2EC"
+  },
+  {
+    "id": "MoltenUranium",
+    "animName": "liquid_tank_expansion1_kanim",
+    "uiColour": "A2DD10"
+  },
+  {
+    "id": "MoltenNickel",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "BFD9CC"
+  },
+  {
+    "id": "MoltenCopper",
+    "animName": "liquid_tank_kanim",
+    "uiColour": "E0390E"
+  },
+  {
+    "id": "SulfurGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FFFF00"
+  },
+  {
+    "id": "ZincGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "1EAAAA"
+  },
+  {
+    "id": "SaltGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FFFFFF"
+  },
+  {
+    "id": "Propane",
+    "animName": "gas_tank_kanim",
+    "uiColour": "7990D1"
+  },
+  {
+    "id": "NiobiumGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "5EFDAD"
+  },
+  {
+    "id": "Helium",
+    "animName": "gas_tank_kanim",
+    "uiColour": "C89FB9"
+  },
+  {
+    "id": "Oxygen",
+    "animName": "gas_tank_kanim",
+    "uiColour": "B7FFFF"
+  },
+  {
+    "id": "CobaltGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "0021EC"
+  },
+  {
+    "id": "SteelGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "CB9EB2"
+  },
+  {
+    "id": "ChlorineGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "04A778"
+  },
+  {
+    "id": "Hydrogen",
+    "animName": "gas_tank_kanim",
+    "uiColour": "C51F8B"
+  },
+  {
+    "id": "SourGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "76245D"
+  },
+  {
+    "id": "Steam",
+    "animName": "gas_tank_kanim",
+    "uiColour": "85C9E3"
+  },
+  {
+    "id": "Methane",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FF6E0F"
+  },
+  {
+    "id": "MercuryGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "4D6DCA"
+  },
+  {
+    "id": "GoldGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FFE28D"
+  },
+  {
+    "id": "EthanolGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "00FF6A"
+  },
+  {
+    "id": "RockGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "B2B2B2"
+  },
+  {
+    "id": "CarbonGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "BAA2C6"
+  },
+  {
+    "id": "SuperCoolantGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "37AD93"
+  },
+  {
+    "id": "AluminumGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "D1EDF8"
+  },
+  {
+    "id": "TungstenGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FF007D"
+  },
+  {
+    "id": "ContaminatedOxygen",
+    "animName": "gas_tank_kanim",
+    "uiColour": "224F40"
+  },
+  {
+    "id": "LeadGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FFE28D"
+  },
+  {
+    "id": "Fallout",
+    "animName": "liquid_jerrycan_expansion1_kanim",
+    "uiColour": "00FF2C"
+  },
+  {
+    "id": "Syngas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "F3FF00"
+  },
+  {
+    "id": "NickelGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "A2F1D0"
+  },
+  {
+    "id": "IronGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "CC4324"
+  },
+  {
+    "id": "IridiumGas",
+    "animName": null,
+    "uiColour": "B0A0BA"
+  },
+  {
+    "id": "PhosphorusGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "A64F79"
+  },
+  {
+    "id": "CarbonDioxide",
+    "animName": "gas_tank_kanim",
+    "uiColour": "000000"
+  },
+  {
+    "id": "CopperGas",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FF9C08"
+  },
+  {
+    "id": "Void",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FFFF00"
+  },
+  {
+    "id": "COMPOSITION",
+    "animName": "gas_tank_kanim",
+    "uiColour": "FF0009"
+  },
+  {
+    "id": "Vacuum",
+    "animName": "gas_tank_kanim",
+    "uiColour": "785B89"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "water-break",
+      "type": "material",
+      "position": { "x": 80, "y": 240 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": { "mode": "balance", "dir": "out" }
+      }
+    },
+    {
+      "id": "electrolyzer",
+      "type": "process",
+      "position": { "x": 360, "y": 240 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"],
+        "pinned": true,
+        "count": 1,
+        "mode": "cap"
+      }
+    },
+    {
+      "id": "oxygen-demand",
+      "type": "material",
+      "position": { "x": 640, "y": 120 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "pin", "value": 888 }
+      }
+    },
+    {
+      "id": "hydrogen-out",
+      "type": "material",
+      "position": { "x": 640, "y": 360 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    }
+  ],
+  "edges": [
+    { "id": "water-to-electrolyzer", "source": "water-break", "target": "electrolyzer", "type": "rate" },
+    { "id": "electrolyzer-to-oxygen", "source": "electrolyzer", "target": "oxygen-demand", "type": "rate" },
+    { "id": "electrolyzer-to-hydrogen", "source": "electrolyzer", "target": "hydrogen-out", "type": "rate" }
+  ],
+  "moduleLabels": {}
+}

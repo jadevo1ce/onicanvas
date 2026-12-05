@@ -1,0 +1,89 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "healthy-water",
+      "type": "material",
+      "position": { "x": 80, "y": 180 },
+      "data": { "kind": "material", "materialId": "Water" }
+    },
+    {
+      "id": "healthy-electrolyzer",
+      "type": "process",
+      "position": { "x": 400, "y": 180 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"]
+      }
+    },
+    {
+      "id": "healthy-oxygen",
+      "type": "material",
+      "position": { "x": 760, "y": 100 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "pin", "value": 1000 }
+      }
+    },
+    {
+      "id": "healthy-hydrogen",
+      "type": "material",
+      "position": { "x": 760, "y": 300 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    },
+    {
+      "id": "bad-water",
+      "type": "material",
+      "position": { "x": 80, "y": 820 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": { "mode": "pin", "value": -1000 }
+      }
+    },
+    {
+      "id": "bad-electrolyzer",
+      "type": "process",
+      "position": { "x": 400, "y": 820 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"]
+      }
+    },
+    {
+      "id": "bad-oxygen",
+      "type": "material",
+      "position": { "x": 760, "y": 740 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "pin", "value": 1000 }
+      }
+    },
+    {
+      "id": "bad-hydrogen",
+      "type": "material",
+      "position": { "x": 760, "y": 940 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    }
+  ],
+  "edges": [
+    { "id": "healthy-water-in", "source": "healthy-water", "target": "healthy-electrolyzer", "type": "rate" },
+    { "id": "healthy-oxygen-out", "source": "healthy-electrolyzer", "target": "healthy-oxygen", "type": "rate" },
+    { "id": "healthy-hydrogen-out", "source": "healthy-electrolyzer", "target": "healthy-hydrogen", "type": "rate" },
+    { "id": "bad-water-in", "source": "bad-water", "target": "bad-electrolyzer", "type": "rate" },
+    { "id": "bad-oxygen-out", "source": "bad-electrolyzer", "target": "bad-oxygen", "type": "rate" },
+    { "id": "bad-hydrogen-out", "source": "bad-electrolyzer", "target": "bad-hydrogen", "type": "rate" }
+  ],
+  "moduleLabels": {},
+  "fixtureMeta": {
+    "healthyElectrolyzerId": "healthy-electrolyzer",
+    "badElectrolyzerId": "bad-electrolyzer",
+    "badWaterId": "bad-water",
+    "badOxygenId": "bad-oxygen"
+  }
+}

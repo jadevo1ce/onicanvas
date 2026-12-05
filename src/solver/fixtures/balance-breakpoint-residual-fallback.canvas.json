@@ -1,0 +1,1435 @@
+{
+  "format": "oni-canvas",
+  "version": 10,
+  "nodes": [
+    {
+      "id": "proc_1064",
+      "type": "process",
+      "position": {
+        "x": -559.8150586235034,
+        "y": 2025.3975109325731
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:SeaHorse:Pearl",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 9,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true
+          },
+          "foodIds": [
+            "Pearl"
+          ],
+          "feeder": "milk"
+        }
+      }
+    },
+    {
+      "id": "mat_1065",
+      "type": "material",
+      "position": {
+        "x": -707.8150586235034,
+        "y": 2072.8071989470436
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Pearl"
+      }
+    },
+    {
+      "id": "mat_1067",
+      "type": "material",
+      "position": {
+        "x": -294.5624747456642,
+        "y": 1817.9007647046672
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SlimeMold",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      }
+    },
+    {
+      "id": "mat_1069",
+      "type": "material",
+      "position": {
+        "x": -260.81505862350343,
+        "y": 1970.3975109325731
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SeaHorseEgg"
+      }
+    },
+    {
+      "id": "mat_1071",
+      "type": "material",
+      "position": {
+        "x": -132.3116588005135,
+        "y": 2053.840141635822
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FishMeat"
+      }
+    },
+    {
+      "id": "mat_1073",
+      "type": "material",
+      "position": {
+        "x": -260.81505862350343,
+        "y": 2190.397510932573
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      }
+    },
+    {
+      "id": "proc_1075",
+      "type": "process",
+      "position": {
+        "x": -983.8150586235034,
+        "y": 2037.2499329361913
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:Clam",
+        "recipeIds": [],
+        "plant": {
+          "wild": true,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": true,
+          "pollination": null
+        },
+        "pinned": false
+      }
+    },
+    {
+      "id": "mat_1079",
+      "type": "material",
+      "position": {
+        "x": -695.8150586235034,
+        "y": 2176.8071989470436
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RotPile"
+      }
+    },
+    {
+      "id": "proc_1083",
+      "type": "process",
+      "position": {
+        "x": -92.25451465182503,
+        "y": 1842.4070349573547
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:MushroomPlant",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": true,
+          "pollination": null
+        }
+      }
+    },
+    {
+      "id": "mat_1085",
+      "type": "material",
+      "position": {
+        "x": 211.60534935525536,
+        "y": 1856.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Mushroom"
+      }
+    },
+    {
+      "id": "proc_1087",
+      "type": "process",
+      "position": {
+        "x": 369.02893200894135,
+        "y": 1840.693656293048
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:CookingStation_I_Mushroom_O_FriedMushroom",
+        "recipeIds": [
+          "cr:CookingStation_I_Mushroom_O_FriedMushroom"
+        ]
+      }
+    },
+    {
+      "id": "mat_1089",
+      "type": "material",
+      "position": {
+        "x": 692.6053493552554,
+        "y": 1856.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FriedMushroom"
+      }
+    },
+    {
+      "id": "proc_1091",
+      "type": "process",
+      "position": {
+        "x": 846.6053493552554,
+        "y": 1856.1140642718067
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche",
+        "recipeIds": [
+          "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche"
+        ]
+      }
+    },
+    {
+      "id": "mat_1093",
+      "type": "material",
+      "position": {
+        "x": 692.6053493552554,
+        "y": 1736.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CookedEgg"
+      }
+    },
+    {
+      "id": "mat_1095",
+      "type": "material",
+      "position": {
+        "x": 708.4667835958466,
+        "y": 2041.2201322127692
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Lettuce"
+      }
+    },
+    {
+      "id": "mat_1097",
+      "type": "material",
+      "position": {
+        "x": 727.9885488150356,
+        "y": 2176.9430006939515
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Methane",
+        "transport": {
+          "channel": "#7868d8",
+          "role": "withdraw"
+        }
+      }
+    },
+    {
+      "id": "mat_1099",
+      "type": "material",
+      "position": {
+        "x": 1185.6053493552554,
+        "y": 1816.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Quiche"
+      }
+    },
+    {
+      "id": "mat_1101",
+      "type": "material",
+      "position": {
+        "x": 1185.6053493552554,
+        "y": 1920.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CarbonDioxide"
+      }
+    },
+    {
+      "id": "mat_1104",
+      "type": "material",
+      "position": {
+        "x": -64.41097431550591,
+        "y": 1966.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RawEgg"
+      }
+    },
+    {
+      "id": "mat_1108",
+      "type": "material",
+      "position": {
+        "x": -1137.811883948576,
+        "y": 2068.86844326986
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FarmStationTools",
+        "transport": {
+          "channel": "#68737d",
+          "role": "withdraw"
+        }
+      }
+    },
+    {
+      "id": "proc_1110",
+      "type": "process",
+      "position": {
+        "x": 1391.6053493552554,
+        "y": 1816.1140642718067
+      },
+      "data": {
+        "kind": "process",
+        "processId": "d:standard",
+        "recipeIds": [],
+        "foodIds": [
+          "Quiche"
+        ],
+        "duplicant": {
+          "garnish": {
+            "kind": "none",
+            "frequencyMode": "calculated",
+            "usesPerCycle": 1
+          },
+          "atmoSuitWearPercent": 0,
+          "atmoSuitDurabilitySetting": "default",
+          "atmoSuitSustainabilityTraining": false,
+          "pajamaDreaming": {
+            "enabled": false,
+            "sleepBlocksPerCycle": 21
+          },
+          "wasteMode": "none",
+          "washMode": "none",
+          "showerMode": "none",
+          "waterCoolerMode": "none",
+          "drinkMode": "none",
+          "drinkLit": false,
+          "saunaMode": "none",
+          "saunaLit": false,
+          "hotTubMode": "none",
+          "hotTubLit": false,
+          "hotTubOccupancy": 1,
+          "facilityUses": {
+            "wash": {
+              "mode": "calculated",
+              "usesPerCycle": 1,
+              "inRecreationRoom": true
+            },
+            "waterCooler": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "drink": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "sauna": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "hotTub": {
+              "mode": "calculated",
+              "usesPerCycle": 0,
+              "inRecreationRoom": true
+            },
+            "shower": {
+              "mode": "calculated",
+              "usesPerCycle": 1
+            }
+          },
+          "services": {
+            "washMode": "none",
+            "waterCoolerMode": "none",
+            "drinkMode": "none",
+            "drinkLit": false,
+            "saunaMode": "none",
+            "saunaLit": false,
+            "hotTubMode": "none",
+            "hotTubLit": false,
+            "hotTubOccupancy": 1,
+            "receiveBites": false,
+            "facilityUses": {
+              "wash": {
+                "mode": "calculated",
+                "usesPerCycle": 1,
+                "inRecreationRoom": true
+              },
+              "waterCooler": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "drink": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "sauna": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              },
+              "hotTub": {
+                "mode": "calculated",
+                "usesPerCycle": 0,
+                "inRecreationRoom": true
+              }
+            },
+            "medicines": {
+              "BasicBooster": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 1
+              },
+              "IntermediateBooster": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 0.5
+              },
+              "BasicRadPill": {
+                "enabled": false,
+                "mode": "calculated",
+                "usesPerCycle": 1
+              },
+              "BasicCure": {
+                "enabled": false,
+                "mode": "manual",
+                "usesPerCycle": 0
+              },
+              "Antihistamine": {
+                "enabled": false,
+                "mode": "manual",
+                "usesPerCycle": 0
+              }
+            }
+          }
+        },
+        "count": 8,
+        "pinned": true
+      }
+    },
+    {
+      "id": "mat_1112",
+      "type": "material",
+      "position": {
+        "x": 1219.6053493552554,
+        "y": 1712.1140642718067
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      }
+    },
+    {
+      "id": "proc_1126",
+      "type": "process",
+      "position": {
+        "x": 399.46678359584655,
+        "y": 2032.679359929374
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:SeaLettuce",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "pollination": null
+        }
+      }
+    },
+    {
+      "id": "mat_1128",
+      "type": "material",
+      "position": {
+        "x": 251.46678359584655,
+        "y": 2041.2201322127692
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SaltWater"
+      }
+    },
+    {
+      "id": "proc_1149",
+      "type": "process",
+      "position": {
+        "x": -217.27390797643355,
+        "y": 1268.2950242656752
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:FertilizerMaker#0",
+        "recipeIds": [
+          "b:FertilizerMaker#0"
+        ]
+      }
+    },
+    {
+      "id": "mat_1150",
+      "type": "material",
+      "position": {
+        "x": -394.30020349092143,
+        "y": 1165.2687287511872
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater"
+      }
+    },
+    {
+      "id": "mat_1152",
+      "type": "material",
+      "position": {
+        "x": -356.5245778706882,
+        "y": 1348.5407178026098
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Dirt"
+      }
+    },
+    {
+      "id": "mat_1154",
+      "type": "material",
+      "position": {
+        "x": 68.21746990400695,
+        "y": 1477.2940724709877
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Phosphorite"
+      }
+    },
+    {
+      "id": "mat_1156",
+      "type": "material",
+      "position": {
+        "x": 121.72609202356645,
+        "y": 1228.2950242656752
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Fertilizer"
+      }
+    },
+    {
+      "id": "mat_1158",
+      "type": "material",
+      "position": {
+        "x": 121.72609202356645,
+        "y": 1332.2950242656752
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Methane",
+        "transport": {
+          "channel": "#7868d8",
+          "role": "deposit"
+        }
+      }
+    },
+    {
+      "id": "proc_1170",
+      "type": "process",
+      "position": {
+        "x": 327.0505743236808,
+        "y": 1215.6465467574658
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:FarmStation#tools",
+        "recipeIds": [
+          "b:FarmStation#tools"
+        ],
+        "farmStation": {
+          "makerMachinery": 20,
+          "makerLit": false
+        }
+      }
+    },
+    {
+      "id": "mat_1172",
+      "type": "material",
+      "position": {
+        "x": 636.7260920235665,
+        "y": 1228.2950242656752
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FarmStationTools",
+        "transport": {
+          "channel": "#68737d",
+          "role": "deposit"
+        }
+      }
+    },
+    {
+      "id": "mat_1175",
+      "type": "material",
+      "position": {
+        "x": -488.03919832183544,
+        "y": 2348.876369257232
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Milk"
+      }
+    },
+    {
+      "id": "proc_1190",
+      "type": "process",
+      "position": {
+        "x": -656.7221836457063,
+        "y": 1162.5701187049767
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:FlushToilet#0",
+        "recipeIds": [
+          "b:FlushToilet#0"
+        ],
+        "count": 8,
+        "duplicantFacility": {
+          "serviceScaleVersion": 2
+        },
+        "pinned": true
+      }
+    },
+    {
+      "id": "mat_1192",
+      "type": "material",
+      "position": {
+        "x": -831.0064756004233,
+        "y": 1026.5277832880233
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water"
+      }
+    },
+    {
+      "id": "mat_1194",
+      "type": "material",
+      "position": {
+        "x": -849.7823377657868,
+        "y": 1154.8812314835536
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FlushToiletUse"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1066",
+      "source": "mat_1065",
+      "target": "proc_1064",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "3.13 kg/周期·只",
+        "rate": 5.216666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1064",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Pearl/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1068",
+      "source": "proc_1064",
+      "target": "mat_1067",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "12.02 kg/周期·只",
+        "rate": 20.033333333333335,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1064",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/SlimeMold/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1070",
+      "source": "proc_1064",
+      "target": "mat_1069",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.34 个/周期·只",
+        "rate": 1.1228070175438598,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1064",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/output/SeaHorseEgg/self-net"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1072",
+      "source": "proc_1064",
+      "target": "mat_1071",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "11 kcal/周期·只",
+        "rate": 0.017543859649122806,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1064",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/FishMeat/2"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1074",
+      "source": "proc_1064",
+      "target": "mat_1073",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.01 kg/周期·只",
+        "rate": 0.017543859649122806,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1064",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/EggShell/3"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1076",
+      "source": "proc_1075",
+      "target": "mat_1065",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 20.833333333333336,
+        "label": "12.5 kg/周期·株",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1075",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/Pearl/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1080",
+      "source": "proc_1075",
+      "target": "mat_1079",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1 kg/周期·株",
+        "rate": 1.6666666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1075",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/RotPile/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1084",
+      "source": "mat_1067",
+      "target": "proc_1083",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 10.0000005,
+        "label": "6 kg/周期·株",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1083",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/SlimeMold/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1086",
+      "source": "proc_1083",
+      "target": "mat_1085",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "2560 kcal/周期·株",
+        "rate": 1.777777777777778,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1083",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/Mushroom/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1088",
+      "source": "mat_1085",
+      "target": "proc_1087",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "57600 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1087",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:CookingStation_I_Mushroom_O_FriedMushroom/input/Mushroom/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1090",
+      "source": "proc_1087",
+      "target": "mat_1089",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "67200 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1087",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:CookingStation_I_Mushroom_O_FriedMushroom/output/FriedMushroom/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1092",
+      "source": "mat_1089",
+      "target": "proc_1091",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "67200 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1091",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche/input/FriedMushroom/material/2"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1094",
+      "source": "mat_1093",
+      "target": "proc_1091",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "67200 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1091",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche/input/CookedEgg/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1096",
+      "source": "mat_1095",
+      "target": "proc_1091",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "9600 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1091",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche/input/Lettuce/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1098",
+      "source": "mat_1097",
+      "target": "proc_1091",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "60 kg/周期·台",
+        "rate": 100,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1091",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche/input/Methane/material/3"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1100",
+      "source": "proc_1091",
+      "target": "mat_1099",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "153600 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1091",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche/output/Quiche/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1102",
+      "source": "proc_1091",
+      "target": "mat_1101",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "15 kg/周期·台",
+        "rate": 25,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1091",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche/output/CarbonDioxide/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1105",
+      "source": "mat_1069",
+      "target": "mat_1104",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "自然失活",
+          "group": "deact:SeaHorseEgg#mat_1069",
+          "nameOnly": true,
+          "sub": "1600 kcal/个"
+        },
+        "label": "自然失活",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_1106",
+      "source": "mat_1069",
+      "target": "mat_1073",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "自然失活",
+          "group": "deact:SeaHorseEgg#mat_1069",
+          "nameOnly": true,
+          "sub": "1 kg/个"
+        },
+        "label": "自然失活",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_1107",
+      "source": "mat_1104",
+      "target": "mat_1093",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "transformId": "autocook:RawEgg",
+          "ratio": 1,
+          "short": "自动煎蛋",
+          "note": "生蛋温度达到 71°C 时会自动转化为等质量的煎蛋卷；该驱动只表示高温自动转化，不代表电动烤炉配方。",
+          "hideRatio": true,
+          "sub": "100%"
+        },
+        "label": "自动煎蛋",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_1109",
+      "source": "mat_1108",
+      "target": "proc_1075",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1 个/周期·株",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1075",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/FarmStationTools/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1111",
+      "source": "mat_1099",
+      "target": "proc_1110",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.2604166666666667,
+        "label": "1000 kcal/周期·人",
+        "continuous": true,
+        "food": true,
+        "maxAlternative": false,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1110",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/input/Quiche/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1113",
+      "source": "mat_1112",
+      "target": "proc_1110",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "60 kg/周期·人",
+        "rate": 100,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1110",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/input/Oxygen/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1114",
+      "source": "proc_1110",
+      "target": "mat_1101",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.2 kg/周期·人",
+        "rate": 2,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1110",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/output/CarbonDioxide/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1115",
+      "source": "proc_1083",
+      "target": "mat_1079",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "4.27 kg/周期·株",
+        "rate": 7.111111111111112,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1083",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/RotPile/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1127",
+      "source": "proc_1126",
+      "target": "mat_1095",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 6.666666666666667,
+        "label": "1600 kcal/周期·株",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1126",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/Lettuce/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1129",
+      "source": "mat_1128",
+      "target": "proc_1126",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "30 kg/周期·株",
+        "rate": 50.00000385,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1126",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/SaltWater/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1130",
+      "source": "proc_1126",
+      "target": "mat_1079",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.33 kg/周期·株",
+        "rate": 2.2222222222222223,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1126",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/RotPile/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1151",
+      "source": "mat_1150",
+      "target": "proc_1149",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "23.4 kg/周期·台",
+        "rate": 39,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1149",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:FertilizerMaker#0/input/DirtyWater/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1153",
+      "source": "mat_1152",
+      "target": "proc_1149",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "39 kg/周期·台",
+        "rate": 65,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1149",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:FertilizerMaker#0/input/Dirt/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1155",
+      "source": "mat_1154",
+      "target": "proc_1149",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "15.6 kg/周期·台",
+        "rate": 26,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1149",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:FertilizerMaker#0/input/Phosphorite/material/2"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1157",
+      "source": "proc_1149",
+      "target": "mat_1156",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "72 kg/周期·台",
+        "rate": 120,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1149",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:FertilizerMaker#0/output/Fertilizer/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1159",
+      "source": "proc_1149",
+      "target": "mat_1158",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "6 kg/周期·台",
+        "rate": 10,
+        "continuous": true,
+        "temperatureC": 76,
+        "fixedProducerTemperature": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1149",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:FertilizerMaker#0/output/Methane/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1171",
+      "source": "mat_1156",
+      "target": "proc_1170",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 1000,
+        "label": "600 kg/周期·台",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1170",
+          "providerId": "farm-station",
+          "providerVersion": 2,
+          "portKey": "farm-station/input/Fertilizer/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1173",
+      "source": "proc_1170",
+      "target": "mat_1172",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "120 个/周期·台",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1170",
+          "providerId": "farm-station",
+          "providerVersion": 2,
+          "portKey": "farm-station/output/FarmStationTools/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1174",
+      "source": "mat_1108",
+      "target": "proc_1083",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1 个/周期·株",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1083",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/FarmStationTools/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1176",
+      "source": "mat_1175",
+      "target": "proc_1064",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·只",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1064",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Milk/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1191",
+      "source": "proc_1190",
+      "target": "mat_1150",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "11.7 kg/人次",
+        "rate": 19.5,
+        "continuous": true,
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1193",
+      "source": "mat_1192",
+      "target": "proc_1190",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/人次",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_1195",
+      "source": "mat_1194",
+      "target": "proc_1190",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1 次/人次",
+        "rate": 1.6666666666666667,
+        "continuous": true,
+        "undetermined": false
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

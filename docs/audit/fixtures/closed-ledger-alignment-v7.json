@@ -1,0 +1,74 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "water-in",
+      "type": "material",
+      "position": { "x": 180, "y": 180 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "temperature": { "mode": "fixed", "valueC": 20 },
+        "externalPort": { "mode": "pin", "value": -1000 }
+      }
+    },
+    {
+      "id": "heating",
+      "type": "process",
+      "position": { "x": 380, "y": 180 },
+      "data": {
+        "kind": "process",
+        "processId": "custom:TemperatureHeating#heat",
+        "recipeIds": [],
+        "temperatureChange": { "materialId": "Water", "heatMode": "normal" }
+      }
+    },
+    {
+      "id": "water-closed",
+      "type": "material",
+      "position": { "x": 610, "y": 90 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "temperature": { "mode": "fixed", "valueC": 80 }
+      }
+    },
+    {
+      "id": "cooling",
+      "type": "process",
+      "position": { "x": 610, "y": 340 },
+      "data": {
+        "kind": "process",
+        "processId": "custom:TemperatureCooling#heat",
+        "recipeIds": [],
+        "temperatureChange": { "materialId": "Water", "heatMode": "normal" }
+      }
+    },
+    {
+      "id": "water-out",
+      "type": "material",
+      "position": { "x": 880, "y": 340 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "temperature": { "mode": "fixed", "valueC": 20 }
+      }
+    },
+    {
+      "id": "heat-closed",
+      "type": "material",
+      "position": { "x": 380, "y": 450 },
+      "data": { "kind": "material", "materialId": "Heat" }
+    }
+  ],
+  "edges": [
+    { "id": "water-to-heating", "type": "rate", "source": "water-in", "target": "heating", "data": { "rate": 1, "continuous": true } },
+    { "id": "heating-to-water", "type": "rate", "source": "heating", "target": "water-closed", "data": { "rate": 1, "continuous": true } },
+    { "id": "water-to-cooling", "type": "rate", "source": "water-closed", "target": "cooling", "data": { "rate": 1, "continuous": true } },
+    { "id": "cooling-to-water", "type": "rate", "source": "cooling", "target": "water-out", "data": { "rate": 1, "continuous": true } },
+    { "id": "heat-to-heating", "type": "rate", "source": "heat-closed", "target": "heating", "data": { "rate": 0, "continuous": true, "thermalSide": "吸热", "thermalPending": true } },
+    { "id": "cooling-to-heat", "type": "rate", "source": "cooling", "target": "heat-closed", "data": { "rate": 0, "continuous": true, "thermalSide": "放热", "thermalPending": true } }
+  ],
+  "moduleLabels": {}
+}

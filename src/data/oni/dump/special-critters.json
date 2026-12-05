@@ -1,0 +1,2230 @@
+{
+  "prefabs": [
+    {
+      "id": "Bee",
+      "exists": true,
+      "name": "Bee",
+      "nameZh": "<link=\"BEE\">辐射蜂</link>",
+      "animName": "bee_build_kanim",
+      "components": [
+        {
+          "type": "UnityEngine.Transform",
+          "fields": {}
+        },
+        {
+          "type": "KPrefabID",
+          "fields": {
+            "SaveLoadTag": "Bee",
+            "PrefabTag": "Bee",
+            "TagsHash": 0,
+            "initialized": true,
+            "dirtyTagsHash": true,
+            "InstanceID": 0,
+            "instantiateFn": "KPrefabID+PrefabFn",
+            "prefabInitFn": "KPrefabID+PrefabFn",
+            "prefabSpawnFn": "KPrefabID+PrefabFn",
+            "defaultLayer": 0,
+            "<pendingDestruction>k__BackingField": false,
+            "<conflicted>k__BackingField": false,
+            "serializedTags": [],
+            "requiredDlcIds": [
+              "EXPANSION1_ID"
+            ],
+            "tags": [
+              "Creature",
+              "BagableCreature",
+              "Flyer",
+              "CreatureBrain",
+              "OriginalCreature"
+            ],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KSelectable",
+          "fields": {
+            "entityName": "<link=\"BEE\">辐射蜂</link>",
+            "entityGender": "",
+            "selected": false,
+            "selectable": true,
+            "disableSelectMarker": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KBatchedAnimController",
+          "fields": {
+            "_forceRebuild": false,
+            "lastPos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "lastChunkXY": "-1, -1",
+            "animScale": 0.005,
+            "suspendUpdates": false,
+            "visibilityListenerRegistered": false,
+            "moving": false,
+            "movingStateChangedHandlerID": 0,
+            "symbolOverrideControllerVersion": 0,
+            "updateRegistrationState": "Unregistered",
+            "sceneLayer": "Creatures",
+            "screenOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "navMatrix": "[1, 0, 0]  [0, 1, 0]",
+            "setScaleFromAnim": true,
+            "animOverrideSize": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "isMovable": true,
+            "movementChangedHandlerId": 0,
+            "postProcessingEffectsAllowed": "0",
+            "postProcessingParameters": 0.0,
+            "<batchGroupID>k__BackingField": "",
+            "<batchGroupIDOverride>k__BackingField": "",
+            "materialType": "Default",
+            "initialAnim": "idle_loop",
+            "initialMode": "Once",
+            "animFiles": [
+              "bee_build_kanim (KAnimFile)",
+              "bee_kanim (KAnimFile)"
+            ],
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "pivot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": 0.0,
+            "destroyOnAnimComplete": false,
+            "inactiveDisable": false,
+            "flipX": false,
+            "flipY": false
+          }
+        },
+        {
+          "type": "SaveLoadRoot",
+          "fields": {
+            "associatedTag": "",
+            "hasOnSpawnRun": false,
+            "registered": true,
+            "m_optionalComponentTypeNames": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "StateMachineController",
+          "fields": {
+            "defHandle": "DefHandle",
+            "stateMachines": [],
+            "log": "LoggerFSSSS",
+            "serializer": "StateMachineSerializer",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "PrimaryElement",
+          "fields": {
+            "useSimDiseaseInfo": false,
+            "ElementID": "Creature",
+            "_units": 1.0,
+            "_Temperature": 248.15,
+            "KeepZeroMassObject": false,
+            "diseaseID": "",
+            "diseaseCount": 0,
+            "diseaseHandle": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "MassPerUnit": 5.0,
+            "forcePermanentDiseaseContainer": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "InfraredPrimaryElement",
+          "fields": {
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "SimTemperatureTransfer",
+          "fields": {
+            "deltaKJ": 0.0,
+            "simHandle": -1,
+            "forceDataSyncOnRegister": false,
+            "surfaceArea": 10.0,
+            "thickness": 0.01,
+            "groundTransferScale": 0.0625,
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "InfoDescription",
+          "fields": {
+            "nameLocString": "",
+            "descriptionLocString": "",
+            "description": "辐射蜂是一种有敌意的小动物，在<link=\"RADIATION\">放射性</link>环境中生长。\n\n它们经常会为它们的<link=\"BEEHIVE\">辐射蜂巢</link>收集<link=\"URANIUMORE\">铀矿</link>以产生<link=\"ENRICHEDURANIUM\">浓缩铀</link>。",
+            "effect": "",
+            "displayName": "",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Notifier",
+          "fields": {
+            "DisableNotifications": false,
+            "AutoClickFocus": true,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KBoxCollider2D",
+          "fields": {
+            "_size": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "_offset": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "OccupyArea",
+          "fields": {
+            "appliedOrientation": "Neutral",
+            "facingLeft": false,
+            "updateWithFacing": false,
+            "_UnrotatedOccupiedCellsOffsets": [
+              "(0,0)"
+            ],
+            "_RotatedOccupiedCellsOffsets": [
+              "(0,0)"
+            ],
+            "objectLayers": [],
+            "applyToCells": true,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Modifiers",
+          "fields": {
+            "initialTraits": [
+              "BeeBaseTrait"
+            ],
+            "initialAmounts": [
+              "HitPoints",
+              "CritterTemperature",
+              "Age"
+            ],
+            "initialAttributes": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DecorProvider",
+          "fields": {
+            "baseRadius": 5.0,
+            "baseDecor": 30.0,
+            "overrideName": "<link=\"BEE\">辐射蜂</link>",
+            "cellCount": 0,
+            "currDecor": 0.0,
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "solidChangedPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Pickupable",
+          "fields": {
+            "_sortOrder": 120,
+            "<MinTakeAmount>k__BackingField": false,
+            "absorbable": false,
+            "<prevent_absorb_until_stored>k__BackingField": false,
+            "CanAbsorb": "System.Func`2[Pickupable,System.Boolean]",
+            "useGunforPickup": true,
+            "<isKinematic>k__BackingField": false,
+            "isReachable": false,
+            "isEntombed": false,
+            "cleaningUp": false,
+            "<wasAbsorbed>k__BackingField": false,
+            "trackOnPickup": true,
+            "<cachedCell>k__BackingField": 0,
+            "nextTicketNumber": 0,
+            "cellChangedHandlerID": 0,
+            "deleteOffGrid": true,
+            "reservations": [],
+            "solidPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "worldPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "storedPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "handleFallerComponents": true,
+            "log": "LoggerFSSF",
+            "<ReservedAmount>k__BackingField": 0.0,
+            "entombedCell": -1,
+            "workTime": 0.0,
+            "showProgressBar": false,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding"
+          }
+        },
+        {
+          "type": "Clearable",
+          "fields": {
+            "isMarkedForClear": false,
+            "clearHandle": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "isClearable": false,
+            "pendingClearGuid": "00000000-0000-0000-0000-000000000000",
+            "pendingClearNoStorageGuid": "00000000-0000-0000-0000-000000000000",
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ]
+          }
+        },
+        {
+          "type": "Klei.AI.Traits",
+          "fields": {
+            "TraitList": [],
+            "TraitIds": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Health",
+          "fields": {
+            "canBeIncapacitated": false,
+            "<State>k__BackingField": "Perfect",
+            "isCritter": true,
+            "isCritterPrev": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "CharacterOverlay",
+          "fields": {
+            "shouldShowName": false,
+            "registered": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "RangedAttackable",
+          "fields": {
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ],
+            "workingPstComplete": [
+              "working_pst"
+            ],
+            "workingPstFailed": [
+              "working_pst"
+            ],
+            "workAnimPlayMode": "Loop",
+            "faceTargetWhenWorking": false,
+            "autoRegisterSimRender": true
+          }
+        },
+        {
+          "type": "FactionAlignment",
+          "fields": {
+            "canBePlayerTargeted": true,
+            "updatePrioritizable": true,
+            "alignmentActive": true,
+            "Alignment": "Hostile",
+            "targeted": false,
+            "targetable": true,
+            "hasBeenRegisterInPriority": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Prioritizable",
+          "fields": {
+            "masterPriority": -2147483648,
+            "masterPrioritySetting": "PrioritySetting",
+            "showIcon": true,
+            "iconOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "iconScale": 1.0,
+            "refCount": 0,
+            "scenePartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "highPriorityStatusItem": "00000000-0000-0000-0000-000000000000",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Effects",
+          "fields": {
+            "effects": [],
+            "effectsThatExpire": [],
+            "effectImmunites": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "AnimEventHandler",
+          "fields": {
+            "targetPos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "baseOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "context": "",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "SymbolOverrideController",
+          "fields": {
+            "applySymbolOverridesEveryFrame": false,
+            "symbolOverrides": [],
+            "<version>k__BackingField": 0,
+            "requiresSorting": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DrowningMonitor",
+          "fields": {
+            "timeToDrown": 0.0,
+            "drowned": false,
+            "drowning": false,
+            "canDrownToDeath": true,
+            "livesUnderWater": false,
+            "drowningStatusGuid": "00000000-0000-0000-0000-000000000000",
+            "saturatedStatusGuid": "00000000-0000-0000-0000-000000000000",
+            "extents": "Extents",
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "EntombVulnerable",
+          "fields": {
+            "isEntombed": false,
+            "DefaultEntombedStatusItem": "StatusItem",
+            "showStatusItemOnEntombed": true,
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Navigator",
+          "fields": {
+            "DebugDrawPath": false,
+            "defaultSpeed": 5.0,
+            "NavGridName": "FlyerNavGrid1x1",
+            "updateProber": true,
+            "maxProbeRadiusX": 32,
+            "maxProbeRadiusY": 32,
+            "flags": "None",
+            "log": "LoggerFSS",
+            "sceneLayer": "Creatures",
+            "path": "PathFinder+Path",
+            "CurrentNavType": "Hover",
+            "AnchorCell": 0,
+            "cachedCell": 0,
+            "reservedCell": -1,
+            "reportOccupation": false,
+            "occupiedCells": [],
+            "executePathProbeTaskAsync": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "LoopingSounds",
+          "fields": {
+            "loopingSounds": [],
+            "lastTimePlayed": [],
+            "updatePosition": false,
+            "vol": 1.0,
+            "objectIsSelectedAndVisible": false,
+            "sound_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Baggable",
+          "fields": {
+            "mustStandOntopOfTrapForPickup": true,
+            "wrangled": false,
+            "keepWrangledNextTimeRemovedFromStorage": false,
+            "useGunForPickup": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Capturable",
+          "fields": {
+            "allowCapture": false,
+            "markedForCapture": false,
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ],
+            "workingPstComplete": [
+              "working_pst"
+            ],
+            "workingPstFailed": [
+              "working_pst"
+            ],
+            "workAnimPlayMode": "Loop"
+          }
+        },
+        {
+          "type": "Bee",
+          "fields": {
+            "radiationOutputAmount": 240.0,
+            "radiationModifiers": [],
+            "unhappyRadiationMod": 0.1,
+            "awakeRadiationMod": 0.0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "RadiationEmitter",
+          "fields": {
+            "radiusProportionalToRads": false,
+            "emitRadiusX": 3,
+            "emitRadiusY": 3,
+            "emitRads": 10.0,
+            "emitRate": 0.1,
+            "emitSpeed": 1.0,
+            "emitDirection": 0.0,
+            "emitAngle": 360.0,
+            "emitType": "Constant",
+            "emissionOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "cellChangedHandlerID": 0,
+            "simHandle": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DiseaseSourceVisualizer",
+          "fields": {
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "visible": false,
+            "alwaysShowDisease": "RadiationSickness",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Weapon",
+          "fields": {
+            "properties": "AttackProperties",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "ElementConsumer",
+          "fields": {
+            "elementToConsume": "CarbonDioxide",
+            "consumptionRate": 0.1,
+            "consumptionRadius": 3,
+            "minimumMass": 0.0,
+            "showInStatusPanel": true,
+            "sampleCellOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "capacityKG": "Infinity",
+            "configuration": "Element",
+            "consumedMass": 0.0,
+            "consumedTemperature": 0.0,
+            "storeOnConsume": false,
+            "accumulator": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "ignoreActiveChanged": false,
+            "statusHandle": "00000000-0000-0000-0000-000000000000",
+            "showDescriptor": true,
+            "isRequired": false,
+            "consumptionEnabled": false,
+            "hasAvailableCapacity": true,
+            "simHandle": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Storage",
+          "fields": {
+            "allowItemRemoval": false,
+            "ignoreSourcePriority": false,
+            "onlyTransferFromLowerPriority": false,
+            "capacityKg": 20000.0,
+            "showDescriptor": false,
+            "<allowUIItemRemoval>k__BackingField": false,
+            "doDiseaseTransfer": true,
+            "useGunForDelivery": true,
+            "sendOnStoreOnSpawn": false,
+            "showInUI": true,
+            "storeDropsFromButcherables": false,
+            "allowClearable": false,
+            "showCapacityStatusItem": false,
+            "showCapacityAsMainStatus": false,
+            "showUnreachableStatus": false,
+            "showSideScreenTitleBar": false,
+            "useWideOffsets": false,
+            "dropOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "gunTargetOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "fetchCategory": "Building",
+            "storageNetworkID": -1,
+            "storageID": "Storage",
+            "storageFullMargin": 0.0,
+            "storageFXOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "fxPrefix": "Delivered",
+            "items": [],
+            "dropOnLoad": false,
+            "maxKGPerItem": 3.40282347E+38,
+            "endOfLife": false,
+            "allowSettingOnlyFetchMarkedItems": true,
+            "onlyFetchMarkedItems": false,
+            "shouldSaveItems": true
+          }
+        },
+        {
+          "type": "CreatureBrain",
+          "fields": {
+            "species": "BeetaSpecies",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "ChoreConsumer",
+          "fields": {
+            "prioritizeBrainIfNoChore": false,
+            "providers": [],
+            "urges": [],
+            "choreTable": "ChoreTable",
+            "behaviourPreconditions": [],
+            "preconditionSnapshot": "ChoreConsumer+PreconditionSnapshot",
+            "lastSuccessfulPreconditionSnapshot": "ChoreConsumer+PreconditionSnapshot",
+            "choreGroupPriorities": [],
+            "choreTypePriorities": [],
+            "traitDisabledChoreGroups": [],
+            "userDisabledChoreGroups": [],
+            "stationaryReach": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        }
+      ],
+      "decor": 30.0,
+      "decorRange": 5.0,
+      "tempComfortLowK": 223.15,
+      "tempComfortHighK": 273.15,
+      "tempLethalLowK": 173.15,
+      "tempLethalHighK": 283.15,
+      "maxAgeCycles": 5.0,
+      "spaceRequired": 4
+    },
+    {
+      "id": "BeeBaby",
+      "exists": true,
+      "name": "BeeBaby",
+      "nameZh": "<link=\"BEE\">辐射蜂幼虫</link>",
+      "animName": "baby_blarva_kanim",
+      "components": [
+        {
+          "type": "UnityEngine.Transform",
+          "fields": {}
+        },
+        {
+          "type": "KPrefabID",
+          "fields": {
+            "SaveLoadTag": "BeeBaby",
+            "PrefabTag": "BeeBaby",
+            "TagsHash": 0,
+            "initialized": true,
+            "dirtyTagsHash": true,
+            "InstanceID": 0,
+            "instantiateFn": "KPrefabID+PrefabFn",
+            "prefabInitFn": "KPrefabID+PrefabFn",
+            "prefabSpawnFn": "KPrefabID+PrefabFn",
+            "defaultLayer": 0,
+            "<pendingDestruction>k__BackingField": false,
+            "<conflicted>k__BackingField": false,
+            "serializedTags": [],
+            "requiredDlcIds": [
+              "EXPANSION1_ID"
+            ],
+            "tags": [
+              "Creature",
+              "BagableCreature",
+              "CreatureBrain",
+              "OriginalCreature",
+              "Walker"
+            ],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KSelectable",
+          "fields": {
+            "entityName": "<link=\"BEE\">辐射蜂幼虫</link>",
+            "entityGender": "",
+            "selected": false,
+            "selectable": true,
+            "disableSelectMarker": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KBatchedAnimController",
+          "fields": {
+            "_forceRebuild": false,
+            "lastPos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "lastChunkXY": "-1, -1",
+            "animScale": 0.005,
+            "suspendUpdates": false,
+            "visibilityListenerRegistered": false,
+            "moving": false,
+            "movingStateChangedHandlerID": 0,
+            "symbolOverrideControllerVersion": 0,
+            "updateRegistrationState": "Unregistered",
+            "sceneLayer": "Creatures",
+            "screenOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "navMatrix": "[1, 0, 0]  [0, 1, 0]",
+            "setScaleFromAnim": true,
+            "animOverrideSize": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "isMovable": true,
+            "movementChangedHandlerId": 0,
+            "postProcessingEffectsAllowed": "0",
+            "postProcessingParameters": 0.0,
+            "<batchGroupID>k__BackingField": "",
+            "<batchGroupIDOverride>k__BackingField": "",
+            "materialType": "Default",
+            "initialAnim": "idle_loop",
+            "initialMode": "Once",
+            "animFiles": [
+              "baby_blarva_kanim (KAnimFile)"
+            ],
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "pivot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": 0.0,
+            "destroyOnAnimComplete": false,
+            "inactiveDisable": false,
+            "flipX": false,
+            "flipY": false
+          }
+        },
+        {
+          "type": "SaveLoadRoot",
+          "fields": {
+            "associatedTag": "",
+            "hasOnSpawnRun": false,
+            "registered": true,
+            "m_optionalComponentTypeNames": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "StateMachineController",
+          "fields": {
+            "defHandle": "DefHandle",
+            "stateMachines": [],
+            "log": "LoggerFSSSS",
+            "serializer": "StateMachineSerializer",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "PrimaryElement",
+          "fields": {
+            "useSimDiseaseInfo": false,
+            "ElementID": "Creature",
+            "_units": 1.0,
+            "_Temperature": 248.15,
+            "KeepZeroMassObject": false,
+            "diseaseID": "",
+            "diseaseCount": 0,
+            "diseaseHandle": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "MassPerUnit": 5.0,
+            "forcePermanentDiseaseContainer": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "InfraredPrimaryElement",
+          "fields": {
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "SimTemperatureTransfer",
+          "fields": {
+            "deltaKJ": 0.0,
+            "simHandle": -1,
+            "forceDataSyncOnRegister": false,
+            "surfaceArea": 10.0,
+            "thickness": 0.01,
+            "groundTransferScale": 0.0625,
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "InfoDescription",
+          "fields": {
+            "nameLocString": "",
+            "descriptionLocString": "",
+            "description": "一只无害的辐射蜂幼虫。\n\n它会逐渐长大成熟，变成危险的<link=\"BEE\">辐射蜂</link>成年体。",
+            "effect": "",
+            "displayName": "",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Notifier",
+          "fields": {
+            "DisableNotifications": false,
+            "AutoClickFocus": true,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KBoxCollider2D",
+          "fields": {
+            "_size": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "_offset": {
+              "x": 0.0,
+              "y": 0.5
+            },
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "OccupyArea",
+          "fields": {
+            "appliedOrientation": "Neutral",
+            "facingLeft": false,
+            "updateWithFacing": false,
+            "_UnrotatedOccupiedCellsOffsets": [
+              "(0,0)"
+            ],
+            "_RotatedOccupiedCellsOffsets": [
+              "(0,0)"
+            ],
+            "objectLayers": [],
+            "applyToCells": true,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Modifiers",
+          "fields": {
+            "initialTraits": [
+              "BeeBaseTrait"
+            ],
+            "initialAmounts": [
+              "HitPoints",
+              "CritterTemperature",
+              "Age"
+            ],
+            "initialAttributes": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DecorProvider",
+          "fields": {
+            "baseRadius": 5.0,
+            "baseDecor": 30.0,
+            "overrideName": "<link=\"BEE\">辐射蜂幼虫</link>",
+            "cellCount": 0,
+            "currDecor": 0.0,
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "solidChangedPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Pickupable",
+          "fields": {
+            "_sortOrder": 121,
+            "<MinTakeAmount>k__BackingField": false,
+            "absorbable": false,
+            "<prevent_absorb_until_stored>k__BackingField": false,
+            "CanAbsorb": "System.Func`2[Pickupable,System.Boolean]",
+            "useGunforPickup": true,
+            "<isKinematic>k__BackingField": false,
+            "isReachable": false,
+            "isEntombed": false,
+            "cleaningUp": false,
+            "<wasAbsorbed>k__BackingField": false,
+            "trackOnPickup": true,
+            "<cachedCell>k__BackingField": 0,
+            "nextTicketNumber": 0,
+            "cellChangedHandlerID": 0,
+            "deleteOffGrid": true,
+            "reservations": [],
+            "solidPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "worldPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "storedPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "handleFallerComponents": true,
+            "log": "LoggerFSSF",
+            "<ReservedAmount>k__BackingField": 0.0,
+            "entombedCell": -1,
+            "workTime": 0.0,
+            "showProgressBar": false,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding"
+          }
+        },
+        {
+          "type": "Clearable",
+          "fields": {
+            "isMarkedForClear": false,
+            "clearHandle": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "isClearable": false,
+            "pendingClearGuid": "00000000-0000-0000-0000-000000000000",
+            "pendingClearNoStorageGuid": "00000000-0000-0000-0000-000000000000",
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ]
+          }
+        },
+        {
+          "type": "Klei.AI.Traits",
+          "fields": {
+            "TraitList": [],
+            "TraitIds": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Health",
+          "fields": {
+            "canBeIncapacitated": false,
+            "<State>k__BackingField": "Perfect",
+            "isCritter": true,
+            "isCritterPrev": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "CharacterOverlay",
+          "fields": {
+            "shouldShowName": false,
+            "registered": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "RangedAttackable",
+          "fields": {
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ],
+            "workingPstComplete": [
+              "working_pst"
+            ],
+            "workingPstFailed": [
+              "working_pst"
+            ],
+            "workAnimPlayMode": "Loop",
+            "faceTargetWhenWorking": false,
+            "autoRegisterSimRender": true
+          }
+        },
+        {
+          "type": "FactionAlignment",
+          "fields": {
+            "canBePlayerTargeted": true,
+            "updatePrioritizable": true,
+            "alignmentActive": true,
+            "Alignment": "Hostile",
+            "targeted": false,
+            "targetable": true,
+            "hasBeenRegisterInPriority": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Prioritizable",
+          "fields": {
+            "masterPriority": -2147483648,
+            "masterPrioritySetting": "PrioritySetting",
+            "showIcon": true,
+            "iconOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "iconScale": 1.0,
+            "refCount": 0,
+            "scenePartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "highPriorityStatusItem": "00000000-0000-0000-0000-000000000000",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Effects",
+          "fields": {
+            "effects": [],
+            "effectsThatExpire": [],
+            "effectImmunites": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "AnimEventHandler",
+          "fields": {
+            "targetPos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "baseOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "context": "",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "SymbolOverrideController",
+          "fields": {
+            "applySymbolOverridesEveryFrame": false,
+            "symbolOverrides": [],
+            "<version>k__BackingField": 0,
+            "requiresSorting": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DrowningMonitor",
+          "fields": {
+            "timeToDrown": 0.0,
+            "drowned": false,
+            "drowning": false,
+            "canDrownToDeath": true,
+            "livesUnderWater": false,
+            "drowningStatusGuid": "00000000-0000-0000-0000-000000000000",
+            "saturatedStatusGuid": "00000000-0000-0000-0000-000000000000",
+            "extents": "Extents",
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "EntombVulnerable",
+          "fields": {
+            "isEntombed": false,
+            "DefaultEntombedStatusItem": "StatusItem",
+            "showStatusItemOnEntombed": true,
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Navigator",
+          "fields": {
+            "DebugDrawPath": false,
+            "defaultSpeed": 1.0,
+            "NavGridName": "WalkerBabyNavGrid",
+            "updateProber": true,
+            "maxProbeRadiusX": 32,
+            "maxProbeRadiusY": 32,
+            "flags": "None",
+            "log": "LoggerFSS",
+            "sceneLayer": "Creatures",
+            "path": "PathFinder+Path",
+            "CurrentNavType": "Floor",
+            "AnchorCell": 0,
+            "cachedCell": 0,
+            "reservedCell": -1,
+            "reportOccupation": false,
+            "occupiedCells": [],
+            "executePathProbeTaskAsync": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "LoopingSounds",
+          "fields": {
+            "loopingSounds": [],
+            "lastTimePlayed": [],
+            "updatePosition": false,
+            "vol": 1.0,
+            "objectIsSelectedAndVisible": false,
+            "sound_pos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Baggable",
+          "fields": {
+            "mustStandOntopOfTrapForPickup": true,
+            "wrangled": false,
+            "keepWrangledNextTimeRemovedFromStorage": false,
+            "useGunForPickup": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Capturable",
+          "fields": {
+            "allowCapture": true,
+            "markedForCapture": false,
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ],
+            "workingPstComplete": [
+              "working_pst"
+            ],
+            "workingPstFailed": [
+              "working_pst"
+            ],
+            "workAnimPlayMode": "Loop"
+          }
+        },
+        {
+          "type": "Bee",
+          "fields": {
+            "radiationOutputAmount": 120.0,
+            "radiationModifiers": [],
+            "unhappyRadiationMod": 0.1,
+            "awakeRadiationMod": 0.0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "RadiationEmitter",
+          "fields": {
+            "radiusProportionalToRads": false,
+            "emitRadiusX": 2,
+            "emitRadiusY": 2,
+            "emitRads": 10.0,
+            "emitRate": 0.1,
+            "emitSpeed": 1.0,
+            "emitDirection": 0.0,
+            "emitAngle": 360.0,
+            "emitType": "Constant",
+            "emissionOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "cellChangedHandlerID": 0,
+            "simHandle": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DiseaseSourceVisualizer",
+          "fields": {
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "visible": false,
+            "alwaysShowDisease": "RadiationSickness",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Trappable",
+          "fields": {
+            "registered": false,
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Movable",
+          "fields": {
+            "isMarkedForMove": false,
+            "storageReachableChangedHandle": -1,
+            "reachableChangedHandle": -1,
+            "cancelHandle": -1,
+            "tagsChangedHandle": -1,
+            "pendingMoveGuid": "00000000-0000-0000-0000-000000000000",
+            "storageUnreachableGuid": "00000000-0000-0000-0000-000000000000",
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true
+          }
+        },
+        {
+          "type": "ElementConsumer",
+          "fields": {
+            "elementToConsume": "CarbonDioxide",
+            "consumptionRate": 0.1,
+            "consumptionRadius": 3,
+            "minimumMass": 0.0,
+            "showInStatusPanel": true,
+            "sampleCellOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "capacityKG": "Infinity",
+            "configuration": "Element",
+            "consumedMass": 0.0,
+            "consumedTemperature": 0.0,
+            "storeOnConsume": false,
+            "accumulator": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "ignoreActiveChanged": false,
+            "statusHandle": "00000000-0000-0000-0000-000000000000",
+            "showDescriptor": true,
+            "isRequired": false,
+            "consumptionEnabled": false,
+            "hasAvailableCapacity": true,
+            "simHandle": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Storage",
+          "fields": {
+            "allowItemRemoval": false,
+            "ignoreSourcePriority": false,
+            "onlyTransferFromLowerPriority": false,
+            "capacityKg": 20000.0,
+            "showDescriptor": false,
+            "<allowUIItemRemoval>k__BackingField": false,
+            "doDiseaseTransfer": true,
+            "useGunForDelivery": true,
+            "sendOnStoreOnSpawn": false,
+            "showInUI": true,
+            "storeDropsFromButcherables": false,
+            "allowClearable": false,
+            "showCapacityStatusItem": false,
+            "showCapacityAsMainStatus": false,
+            "showUnreachableStatus": false,
+            "showSideScreenTitleBar": false,
+            "useWideOffsets": false,
+            "dropOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "gunTargetOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "fetchCategory": "Building",
+            "storageNetworkID": -1,
+            "storageID": "Storage",
+            "storageFullMargin": 0.0,
+            "storageFXOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "fxPrefix": "Delivered",
+            "items": [],
+            "dropOnLoad": false,
+            "maxKGPerItem": 3.40282347E+38,
+            "endOfLife": false,
+            "allowSettingOnlyFetchMarkedItems": true,
+            "onlyFetchMarkedItems": false,
+            "shouldSaveItems": true
+          }
+        },
+        {
+          "type": "CreatureBrain",
+          "fields": {
+            "species": "BeetaSpecies",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "ChoreConsumer",
+          "fields": {
+            "prioritizeBrainIfNoChore": false,
+            "providers": [],
+            "urges": [],
+            "choreTable": "ChoreTable",
+            "behaviourPreconditions": [],
+            "preconditionSnapshot": "ChoreConsumer+PreconditionSnapshot",
+            "lastSuccessfulPreconditionSnapshot": "ChoreConsumer+PreconditionSnapshot",
+            "choreGroupPriorities": [],
+            "choreTypePriorities": [],
+            "traitDisabledChoreGroups": [],
+            "userDisabledChoreGroups": [],
+            "stationaryReach": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        }
+      ],
+      "decor": 30.0,
+      "decorRange": 5.0,
+      "tempComfortLowK": 223.15,
+      "tempComfortHighK": 273.15,
+      "tempLethalLowK": 173.15,
+      "tempLethalHighK": 283.15,
+      "maxAgeCycles": 5.0,
+      "spaceRequired": 4
+    },
+    {
+      "id": "BeeHive",
+      "exists": true,
+      "name": "BeeHive",
+      "nameZh": "<link=\"BEEHIVE\">辐射蜂巢</link>",
+      "animName": "beehive_kanim",
+      "components": [
+        {
+          "type": "UnityEngine.Transform",
+          "fields": {}
+        },
+        {
+          "type": "KPrefabID",
+          "fields": {
+            "SaveLoadTag": "BeeHive",
+            "PrefabTag": "BeeHive",
+            "TagsHash": 0,
+            "initialized": true,
+            "dirtyTagsHash": true,
+            "InstanceID": 0,
+            "instantiateFn": "KPrefabID+PrefabFn",
+            "prefabInitFn": "KPrefabID+PrefabFn",
+            "prefabSpawnFn": "KPrefabID+PrefabFn",
+            "defaultLayer": 0,
+            "<pendingDestruction>k__BackingField": false,
+            "<conflicted>k__BackingField": false,
+            "serializedTags": [],
+            "requiredDlcIds": [
+              "EXPANSION1_ID"
+            ],
+            "tags": [
+              "Experimental",
+              "Creature",
+              "CreatureBrain"
+            ],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KSelectable",
+          "fields": {
+            "entityName": "<link=\"BEEHIVE\">辐射蜂巢</link>",
+            "entityGender": "",
+            "selected": false,
+            "selectable": true,
+            "disableSelectMarker": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KBatchedAnimController",
+          "fields": {
+            "_forceRebuild": false,
+            "lastPos": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "lastChunkXY": "-1, -1",
+            "animScale": 0.005,
+            "suspendUpdates": false,
+            "visibilityListenerRegistered": false,
+            "moving": false,
+            "movingStateChangedHandlerID": 0,
+            "symbolOverrideControllerVersion": 0,
+            "updateRegistrationState": "Unregistered",
+            "sceneLayer": "Creatures",
+            "screenOffset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "navMatrix": "[1, 0, 0]  [0, 1, 0]",
+            "setScaleFromAnim": true,
+            "animOverrideSize": {
+              "x": 1.0,
+              "y": 1.0
+            },
+            "isMovable": false,
+            "movementChangedHandlerId": 0,
+            "postProcessingEffectsAllowed": "0",
+            "postProcessingParameters": 0.0,
+            "<batchGroupID>k__BackingField": "",
+            "<batchGroupIDOverride>k__BackingField": "",
+            "materialType": "Default",
+            "initialAnim": "grow_pre",
+            "initialMode": "Once",
+            "animFiles": [
+              "beehive_kanim (KAnimFile)"
+            ],
+            "offset": {
+              "x": 0.5,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "pivot": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": 0.0,
+            "destroyOnAnimComplete": false,
+            "inactiveDisable": false,
+            "flipX": false,
+            "flipY": false
+          }
+        },
+        {
+          "type": "SaveLoadRoot",
+          "fields": {
+            "associatedTag": "",
+            "hasOnSpawnRun": false,
+            "registered": true,
+            "m_optionalComponentTypeNames": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "StateMachineController",
+          "fields": {
+            "defHandle": "DefHandle",
+            "stateMachines": [],
+            "log": "LoggerFSSSS",
+            "serializer": "StateMachineSerializer",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "PrimaryElement",
+          "fields": {
+            "useSimDiseaseInfo": false,
+            "ElementID": "Creature",
+            "_units": 1.0,
+            "_Temperature": 243.0,
+            "KeepZeroMassObject": false,
+            "diseaseID": "",
+            "diseaseCount": 0,
+            "diseaseHandle": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "MassPerUnit": 100.0,
+            "forcePermanentDiseaseContainer": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "InfraredPrimaryElement",
+          "fields": {
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "SimTemperatureTransfer",
+          "fields": {
+            "deltaKJ": 0.0,
+            "simHandle": -1,
+            "forceDataSyncOnRegister": false,
+            "surfaceArea": 10.0,
+            "thickness": 0.01,
+            "groundTransferScale": 0.0625,
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "InfoDescription",
+          "fields": {
+            "nameLocString": "",
+            "descriptionLocString": "",
+            "description": "由<link=\"BEE\">辐射蜂</link>制成的巢，有适中的<link=\"RADIATION\">放射性</link>。\n\n当被辐射蜂使用时，将<link=\"URANIUMORE\">铀矿</link>转化为<link=\"ENRICHEDURANIUM\">浓缩铀</link>。\n如果地面被摧毁则无法工作。",
+            "effect": "辐射蜂的舒适的家。",
+            "displayName": "",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Notifier",
+          "fields": {
+            "DisableNotifications": false,
+            "AutoClickFocus": true,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "KBoxCollider2D",
+          "fields": {
+            "_size": {
+              "x": 2.0,
+              "y": 3.0
+            },
+            "_offset": {
+              "x": 0.5,
+              "y": 1.5
+            },
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "OccupyArea",
+          "fields": {
+            "appliedOrientation": "Neutral",
+            "facingLeft": false,
+            "updateWithFacing": false,
+            "_UnrotatedOccupiedCellsOffsets": [
+              "(0,0)",
+              "(1,0)",
+              "(0,1)",
+              "(1,1)",
+              "(0,2)",
+              "(1,2)"
+            ],
+            "_RotatedOccupiedCellsOffsets": [
+              "(0,0)",
+              "(1,0)",
+              "(0,1)",
+              "(1,1)",
+              "(0,2)",
+              "(1,2)"
+            ],
+            "objectLayers": [],
+            "applyToCells": true,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Modifiers",
+          "fields": {
+            "initialTraits": [
+              "BeeHiveBaseTrait"
+            ],
+            "initialAmounts": [
+              "Calories",
+              "HitPoints"
+            ],
+            "initialAttributes": [
+              "Metabolism"
+            ],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DecorProvider",
+          "fields": {
+            "baseRadius": 1.0,
+            "baseDecor": 5.0,
+            "overrideName": "<link=\"BEEHIVE\">辐射蜂巢</link>",
+            "cellCount": 0,
+            "currDecor": 0.0,
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "solidChangedPartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Storage",
+          "fields": {
+            "allowItemRemoval": false,
+            "ignoreSourcePriority": false,
+            "onlyTransferFromLowerPriority": false,
+            "capacityKg": 20000.0,
+            "showDescriptor": false,
+            "<allowUIItemRemoval>k__BackingField": false,
+            "doDiseaseTransfer": true,
+            "useGunForDelivery": true,
+            "sendOnStoreOnSpawn": false,
+            "showInUI": true,
+            "storeDropsFromButcherables": false,
+            "allowClearable": false,
+            "showCapacityStatusItem": false,
+            "showCapacityAsMainStatus": false,
+            "showUnreachableStatus": false,
+            "showSideScreenTitleBar": false,
+            "useWideOffsets": false,
+            "dropOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "gunTargetOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "fetchCategory": "Building",
+            "storageNetworkID": -1,
+            "storageID": "Storage",
+            "storageFullMargin": 0.0,
+            "storageFXOffset": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 0.0
+            },
+            "fxPrefix": "Delivered",
+            "items": [],
+            "dropOnLoad": false,
+            "maxKGPerItem": 3.40282347E+38,
+            "endOfLife": false,
+            "allowSettingOnlyFetchMarkedItems": true,
+            "onlyFetchMarkedItems": false,
+            "shouldSaveItems": true
+          }
+        },
+        {
+          "type": "HiveWorkableEmpty",
+          "fields": {
+            "wasStung": false,
+            "workTime": 15.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Front",
+            "workTimeRemaining": "Infinity",
+            "overrideAnims": [
+              "anim_interacts_beehive_kanim (KAnimFile)"
+            ],
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ],
+            "workingPstComplete": [
+              "working_pst"
+            ],
+            "workingPstFailed": [
+              "working_pst"
+            ],
+            "workAnimPlayMode": "Loop"
+          }
+        },
+        {
+          "type": "RadiationEmitter",
+          "fields": {
+            "radiusProportionalToRads": false,
+            "emitRadiusX": 7,
+            "emitRadiusY": 6,
+            "emitRads": 0.0,
+            "emitRate": 3.0,
+            "emitSpeed": 1.0,
+            "emitDirection": 0.0,
+            "emitAngle": 360.0,
+            "emitType": "Pulsing",
+            "emissionOffset": {
+              "x": 0.5,
+              "y": 1.0,
+              "z": 0.0
+            },
+            "cellChangedHandlerID": 0,
+            "simHandle": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Traits",
+          "fields": {
+            "TraitList": [],
+            "TraitIds": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Health",
+          "fields": {
+            "canBeIncapacitated": false,
+            "<State>k__BackingField": "Perfect",
+            "isCritter": false,
+            "isCritterPrev": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "CharacterOverlay",
+          "fields": {
+            "shouldShowName": false,
+            "registered": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "RangedAttackable",
+          "fields": {
+            "workTime": 0.0,
+            "showProgressBar": true,
+            "alwaysShowProgressBar": false,
+            "surpressWorkerForceSync": false,
+            "lightEfficiencyBonus": true,
+            "lightEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "currentlyLit": false,
+            "laboratoryEfficiencyBonusTagRequired": "ScienceBuilding",
+            "laboratoryEfficiencyBonusStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "workStatusItemHandle": "00000000-0000-0000-0000-000000000000",
+            "minimumAttributeMultiplier": 0.5,
+            "resetProgressOnStop": false,
+            "shouldTransferDiseaseWithWorker": true,
+            "attributeExperienceMultiplier": 4.0,
+            "skillExperienceMultiplier": 2.0,
+            "triggerWorkReactions": true,
+            "reportType": "WorkTime",
+            "workLayer": "Move",
+            "workTimeRemaining": "Infinity",
+            "multitoolContext": "",
+            "synchronizeAnims": true,
+            "trackUses": false,
+            "numberOfUses": 0,
+            "skillsUpdateHandle": -1,
+            "shouldShowSkillPerkStatusItem": true,
+            "requireMinionToWork": false,
+            "workAnims": [
+              "working_pre",
+              "working_loop"
+            ],
+            "workingPstComplete": [
+              "working_pst"
+            ],
+            "workingPstFailed": [
+              "working_pst"
+            ],
+            "workAnimPlayMode": "Loop",
+            "faceTargetWhenWorking": false,
+            "autoRegisterSimRender": true
+          }
+        },
+        {
+          "type": "FactionAlignment",
+          "fields": {
+            "canBePlayerTargeted": true,
+            "updatePrioritizable": false,
+            "alignmentActive": true,
+            "Alignment": "Hostile",
+            "targeted": false,
+            "targetable": true,
+            "hasBeenRegisterInPriority": false,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Prioritizable",
+          "fields": {
+            "masterPriority": -2147483648,
+            "masterPrioritySetting": "PrioritySetting",
+            "showIcon": true,
+            "iconOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "iconScale": 1.0,
+            "refCount": 1,
+            "scenePartitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "highPriorityStatusItem": "00000000-0000-0000-0000-000000000000",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "Klei.AI.Effects",
+          "fields": {
+            "effects": [],
+            "effectsThatExpire": [],
+            "effectImmunites": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "TemperatureVulnerable",
+          "fields": {
+            "internalTemperatureLethal_Low": 173.0,
+            "internalTemperatureWarning_Low": 183.0,
+            "internalTemperatureWarning_High": 263.0,
+            "internalTemperatureLethal_High": 273.0,
+            "temperatureRangeModScalar": 0.0,
+            "internalTemperatureState": "Normal",
+            "averageTemp": 0.0,
+            "cellCount": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "DrowningMonitor",
+          "fields": {
+            "timeToDrown": 0.0,
+            "drowned": false,
+            "drowning": false,
+            "canDrownToDeath": false,
+            "livesUnderWater": false,
+            "drowningStatusGuid": "00000000-0000-0000-0000-000000000000",
+            "saturatedStatusGuid": "00000000-0000-0000-0000-000000000000",
+            "extents": "Extents",
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "cellChangedHandlerID": 0,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "EntombVulnerable",
+          "fields": {
+            "isEntombed": false,
+            "DefaultEntombedStatusItem": "StatusItem",
+            "showStatusItemOnEntombed": true,
+            "partitionerEntry": "HandleVector`1+Handle[[System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]]",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "FoundationMonitor",
+          "fields": {
+            "position": 0,
+            "needsFoundation": true,
+            "hasFoundation": true,
+            "monitorCells": [
+              "(0,-1)",
+              "(1,-1)"
+            ],
+            "partitionerEntries": [],
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "CreatureBrain",
+          "fields": {
+            "species": "BeetaSpecies",
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        },
+        {
+          "type": "ChoreConsumer",
+          "fields": {
+            "prioritizeBrainIfNoChore": false,
+            "providers": [],
+            "urges": [],
+            "choreTable": "ChoreTable",
+            "behaviourPreconditions": [],
+            "preconditionSnapshot": "ChoreConsumer+PreconditionSnapshot",
+            "lastSuccessfulPreconditionSnapshot": "ChoreConsumer+PreconditionSnapshot",
+            "choreGroupPriorities": [],
+            "choreTypePriorities": [],
+            "traitDisabledChoreGroups": [],
+            "userDisabledChoreGroups": [],
+            "stationaryReach": -1,
+            "autoRegisterSimRender": true,
+            "simRenderLoadBalance": false
+          }
+        }
+      ],
+      "decor": 5.0,
+      "decorRange": 1.0
+    }
+  ],
+  "tuning": {
+    "BeeTuning": {
+      "type": "BeeTuning",
+      "exists": true,
+      "PEN_SIZE_PER_CREATURE": 4,
+      "WASTE_DROPPED_ON_DEATH": 1.0,
+      "GERMS_DROPPED_ON_DEATH": 1000
+    },
+    "BeeHiveTuning": {
+      "type": "BeeHiveTuning",
+      "exists": true,
+      "ORE_DELIVERY_AMOUNT": 1.0,
+      "KG_ORE_EATEN_PER_CYCLE": 10.0,
+      "STANDARD_CALORIES_PER_CYCLE": 1500000.0,
+      "STANDARD_STARVE_CYCLES": 30.0,
+      "STANDARD_STOMACH_SIZE": 4.5E+07,
+      "CALORIES_PER_KG_OF_ORE": 150000.0,
+      "POOP_CONVERSTION_RATE": 0.9,
+      "CONSUMED_ORE": "UraniumOre",
+      "PRODUCED_ORE": "EnrichedUranium",
+      "HIVE_GROWTH_TIME": 2.0,
+      "WASTE_DROPPED_ON_DEATH": 5.0,
+      "GERMS_DROPPED_ON_DEATH": 10000
+    }
+  },
+  "defs": {
+    "BeeForagingMonitor+Def": {
+      "type": "BeeForagingMonitor+Def",
+      "exists": true,
+      "fields": {
+        "searchMinInterval": 0.25,
+        "searchMaxInterval": 0.3,
+        "preventStartSMIOnSpawn": false
+      }
+    },
+    "BeehiveCalorieMonitor+Def": {
+      "type": "BeehiveCalorieMonitor+Def",
+      "exists": true,
+      "fields": {
+        "minConsumedCaloriesBeforePooping": 100.0,
+        "minimumTimeBeforePooping": 10.0,
+        "preventStartSMIOnSpawn": false
+      }
+    },
+    "BeeForageStates+Def": {
+      "type": "BeeForageStates+Def",
+      "exists": true,
+      "error": "MissingMethodException: Default constructor not found for type BeeForageStates+Def"
+    },
+    "HiveEating+Def": {
+      "type": "HiveEating+Def",
+      "exists": false
+    },
+    "HiveGrowth+Def": {
+      "type": "HiveGrowth+Def",
+      "exists": false
+    },
+    "HiveHarvest+Def": {
+      "type": "HiveHarvest+Def",
+      "exists": false
+    }
+  }
+}

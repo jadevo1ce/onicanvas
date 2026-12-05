@@ -1,0 +1,840 @@
+[
+  {
+    "id": "FlyTrapPlant",
+    "nameZh": "<link=\"FLYTRAPPLANT\">露饵花</link>",
+    "animName": "ceiling_carnie_kanim",
+    "seedId": "FlyTrapPlantSeed",
+    "irrigation": [],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Amber",
+      "numProduced": 264,
+      "cropDuration_s": 7200.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "FilterPlant",
+    "nameZh": "<link=\"FILTERPLANT\">仙水掌</link>",
+    "animName": "cactus_kanim",
+    "seedId": "FilterPlantSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 108.333336,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Sand",
+        "rate_g_s": 8.333334,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Water",
+      "numProduced": 350,
+      "cropDuration_s": 6000.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "Dinofern",
+    "nameZh": "<link=\"DINOFERN\">巨蕨</link>",
+    "animName": "prehistoric_fern_kanim",
+    "seedId": "DinofernSeed",
+    "irrigation": [],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "FernFood",
+      "numProduced": 36,
+      "cropDuration_s": 5400.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "DewDripperPlant",
+    "nameZh": "<link=\"DEWDRIPPERPLANT\">露珠藤</link>",
+    "animName": "brackwood_kanim",
+    "seedId": "DewDripperPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "BrineIce",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "DewDrip",
+      "numProduced": 1,
+      "cropDuration_s": 1200.0,
+      "renewable": true
+    },
+    "decor": 10.0,
+    "decorRange": 1.0
+  },
+  {
+    "id": "CritterTrapPlant",
+    "nameZh": "<link=\"CRITTERTRAPPLANT\">土星动物捕草</link>",
+    "animName": "venus_critter_trap_kanim",
+    "seedId": "CritterTrapPlantSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "PlantMeat",
+      "numProduced": 10,
+      "cropDuration_s": 18000.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "ColdWheat",
+    "nameZh": "<link=\"COLDWHEAT\">冰霜小麦</link>",
+    "animName": "coldwheat_kanim",
+    "seedId": "ColdWheatSeed",
+    "irrigation": [
+      {
+        "element": "Water",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Dirt",
+        "rate_g_s": 8.333334,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "ColdWheatSeed",
+      "numProduced": 18,
+      "cropDuration_s": 10800.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "DewPalm",
+    "nameZh": "<link=\"DEWPALM\">粘胶棕榈</link>",
+    "animName": "rubber_tree_kanim",
+    "seedId": "DewPalmSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Sulfur",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "PalmWood",
+      "numProduced": 700,
+      "cropDuration_s": 6000.0,
+      "renewable": true
+    },
+    "decor": 20.0,
+    "decorRange": 3.0
+  },
+  {
+    "id": "Clam",
+    "nameZh": "<link=\"CLAM\">巨钳蚌</link>",
+    "animName": "clam_kanim",
+    "seedId": "ClamSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Sand",
+        "rate_g_s": 58.3333321,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Pearl",
+      "numProduced": 50,
+      "cropDuration_s": 4800.0,
+      "renewable": true
+    },
+    "decor": 20.0,
+    "decorRange": 3.0
+  },
+  {
+    "id": "ForestTreeBranch",
+    "nameZh": "<link=\"FORESTTREE\">乔木树</link>",
+    "animName": "tree_kanim",
+    "seedId": null,
+    "irrigation": [],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "WoodLog",
+      "numProduced": 300,
+      "cropDuration_s": 2700.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "KelpPlant",
+    "nameZh": "<link=\"KELPPLANT\">海梳蕨</link>",
+    "animName": "kelp_kanim",
+    "seedId": "KelpPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "ToxicSand",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Kelp",
+      "numProduced": 50,
+      "cropDuration_s": 3000.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "HardSkinBerryPlant",
+    "nameZh": "<link=\"HARDSKINBERRYPLANT\">刺壳果灌木</link>",
+    "animName": "ice_berry_bush_kanim",
+    "seedId": "HardSkinBerryPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Phosphorite",
+        "rate_g_s": 8.333334,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "HardSkinBerry",
+      "numProduced": 1,
+      "cropDuration_s": 1800.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "ForestTree",
+    "nameZh": "<link=\"FORESTTREE\">乔木树</link>",
+    "animName": "tree_kanim",
+    "seedId": "ForestTreeSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 116.666664,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Dirt",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "WoodLog",
+      "numProduced": 300,
+      "cropDuration_s": 2700.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "GasGrass",
+    "nameZh": "<link=\"GASGRASS\">释气草</link>",
+    "animName": "gassygrass_kanim",
+    "seedId": "GasGrassSeed",
+    "irrigation": [
+      {
+        "element": "Chlorine",
+        "rate_g_s": 0.8333334,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Dirt",
+        "rate_g_s": 41.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "PlantFiber",
+      "numProduced": 400,
+      "cropDuration_s": 2400.0,
+      "renewable": true
+    },
+    "decor": 25.0,
+    "decorRange": 4.0,
+    "prefersDarkness": false
+  },
+  {
+    "id": "GardenFoodPlant",
+    "nameZh": "<link=\"GARDENFOODPLANT\">汗甜玉米秆</link>",
+    "animName": "spike_fruit_kanim",
+    "seedId": "GardenFoodPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Peat",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "GardenFoodPlantFood",
+      "numProduced": 1,
+      "cropDuration_s": 1800.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "CarrotPlant",
+    "nameZh": "<link=\"CARROTPLANT\">羽叶果薯植株</link>",
+    "animName": "purpleroot_kanim",
+    "seedId": "CarrotPlantSeed",
+    "irrigation": [
+      {
+        "element": "Ethanol",
+        "rate_g_s": 25.0,
+        "store": false
+      }
+    ],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Carrot",
+      "numProduced": 1,
+      "cropDuration_s": 5400.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "ButterflyPlant",
+    "nameZh": "<link=\"BUTTERFLYPLANT\">拟芽</link>",
+    "animName": "pollinator_plant_kanim",
+    "seedId": "ButterflyPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Dirt",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Butterfly",
+      "numProduced": 1,
+      "cropDuration_s": 3000.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "BlueGrass",
+    "nameZh": "<link=\"BLUEGRASS\">气囊芦荟</link>",
+    "animName": "bluegrass_kanim",
+    "seedId": "BlueGrassSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Ice",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "OxyRock",
+      "numProduced": 36,
+      "cropDuration_s": 1200.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "BeanPlant",
+    "nameZh": "<link=\"BEANPLANT\">小吃芽</link>",
+    "animName": "beanplant_kanim",
+    "seedId": "BeanPlantSeed",
+    "irrigation": [
+      {
+        "element": "Ethanol",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Dirt",
+        "rate_g_s": 8.333334,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "BeanPlantSeed",
+      "numProduced": 12,
+      "cropDuration_s": 12600.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "BasicSingleHarvestPlant",
+    "nameZh": "<link=\"BASICSINGLEHARVESTPLANT\">米虱木</link>",
+    "animName": "meallice_kanim",
+    "seedId": "BasicSingleHarvestPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Dirt",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "BasicPlantFood",
+      "numProduced": 1,
+      "cropDuration_s": 1800.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "BasicFabricPlant",
+    "nameZh": "<link=\"BASICFABRICPLANT\">顶针芦苇</link>",
+    "animName": "swampreed_kanim",
+    "seedId": "BasicFabricMaterialPlantSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 266.6667,
+        "store": false
+      }
+    ],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "BasicFabric",
+      "numProduced": 1,
+      "cropDuration_s": 1200.0,
+      "renewable": true
+    },
+    "decor": 10.0,
+    "decorRange": 1.0
+  },
+  {
+    "id": "MushroomPlant",
+    "nameZh": "<link=\"MUSHROOMPLANT\">夜幕菇</link>",
+    "animName": "fungusplant_kanim",
+    "seedId": "MushroomSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "SlimeMold",
+        "rate_g_s": 6.666667,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Mushroom",
+      "numProduced": 1,
+      "cropDuration_s": 4500.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0,
+    "prefersDarkness": true
+  },
+  {
+    "id": "SaltySticksPlant",
+    "nameZh": "<link=\"SALTYSTICKSPLANT\">咸蔗</link>",
+    "animName": "salty_sticks_kanim",
+    "seedId": "SaltySticksPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Salt",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "SaltySticksFood",
+      "numProduced": 1,
+      "cropDuration_s": 2400.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "SpiceVine",
+    "nameZh": "<link=\"SPICEVINE\">火椒藤</link>",
+    "animName": "vinespicenut_kanim",
+    "seedId": "SpiceVineSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 58.3333321,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Phosphorite",
+        "rate_g_s": 1.66666675,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "SpiceNut",
+      "numProduced": 4,
+      "cropDuration_s": 4800.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "SeaLettuce",
+    "nameZh": "<link=\"SEALETTUCE\">水草</link>",
+    "animName": "sea_lettuce_kanim",
+    "seedId": "SeaLettuceSeed",
+    "irrigation": [
+      {
+        "element": "SaltWater",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Lettuce",
+      "numProduced": 12,
+      "cropDuration_s": 7200.0,
+      "renewable": true
+    },
+    "decor": 10.0,
+    "decorRange": 1.0
+  },
+  {
+    "id": "PrickleFlower",
+    "nameZh": "<link=\"PRICKLEFLOWER\">毛刺花</link>",
+    "animName": "bristleblossom_kanim",
+    "seedId": "PrickleFlowerSeed",
+    "irrigation": [
+      {
+        "element": "Water",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "PrickleFruit",
+      "numProduced": 1,
+      "cropDuration_s": 3600.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0,
+    "prefersDarkness": false
+  },
+  {
+    "id": "PlanktonCoral",
+    "nameZh": "<link=\"PLANKTONCORAL\">藤壶星</link>",
+    "animName": "parrotfish_coral_kanim",
+    "seedId": "PlanktonCoralSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Coquina",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Phosphorite",
+      "numProduced": 80,
+      "cropDuration_s": 2400.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "SuperWormPlant",
+    "nameZh": "<link=\"WORMPLANT\">虫果芽</link>",
+    "animName": "wormwood_kanim",
+    "seedId": "WormPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Sulfur",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "WormSuperFruit",
+      "numProduced": 8,
+      "cropDuration_s": 4800.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "SpaceTree",
+    "nameZh": "<link=\"SPACETREE\">糖心树</link>",
+    "animName": "syrup_tree_kanim",
+    "seedId": "SpaceTreeSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Snow",
+        "rate_g_s": 166.666672,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "SugarWater",
+      "numProduced": 20,
+      "cropDuration_s": 150.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "WormPlant",
+    "nameZh": "<link=\"WORMPLANT\">贫瘠虫果芽</link>",
+    "animName": "wormwood_kanim",
+    "seedId": "WormPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Sulfur",
+        "rate_g_s": 16.6666679,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "WormBasicFruit",
+      "numProduced": 1,
+      "cropDuration_s": 2400.0,
+      "renewable": true
+    },
+    "decor": -5.0,
+    "decorRange": 1.0
+  },
+  {
+    "id": "SaltPlant",
+    "nameZh": "<link=\"SALTPLANT\">沙盐藤</link>",
+    "animName": "saltplant_kanim",
+    "seedId": "SaltPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "Sand",
+        "rate_g_s": 11.666667,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Salt",
+      "numProduced": 65,
+      "cropDuration_s": 3600.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "UrchinPlant",
+    "nameZh": "<link=\"URCHINPLANT\">针胆团</link>",
+    "animName": "urchin_plant_kanim",
+    "seedId": "UrchinPlantSeed",
+    "irrigation": [],
+    "fertilization": [
+      {
+        "element": "RefinedCarbon",
+        "rate_g_s": 8.333334,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Urchin",
+      "numProduced": 1,
+      "cropDuration_s": 9600.0,
+      "renewable": true
+    },
+    "decor": 20.0,
+    "decorRange": 3.0
+  },
+  {
+    "id": "TubeWorm",
+    "nameZh": "<link=\"TUBEWORM\">管虫</link>",
+    "animName": "tube_worm_kanim",
+    "seedId": "TubeWormSeed",
+    "irrigation": [
+      {
+        "element": "MurkyBrine",
+        "rate_g_s": 50.0,
+        "store": false
+      },
+      {
+        "element": "Brine",
+        "rate_g_s": 50.0,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "Sulfur",
+        "rate_g_s": 33.3333359,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "Polypropylene",
+      "numProduced": 200,
+      "cropDuration_s": 4800.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "SwampLily",
+    "nameZh": "<link=\"SWAMPLILY\">芳香百合</link>",
+    "animName": "swamplily_kanim",
+    "seedId": "SwampLilySeed",
+    "irrigation": [],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "SwampLilyFlower",
+      "numProduced": 2,
+      "cropDuration_s": 7200.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  },
+  {
+    "id": "SwampHarvestPlant",
+    "nameZh": "<link=\"SWAMPHARVESTPLANT\">沼浆笼</link>",
+    "animName": "swampcrop_kanim",
+    "seedId": "SwampHarvestPlantSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 66.66667,
+        "store": false
+      }
+    ],
+    "fertilization": [],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "SwampFruit",
+      "numProduced": 1,
+      "cropDuration_s": 3960.0,
+      "renewable": true
+    },
+    "decor": -10.0,
+    "decorRange": 2.0,
+    "prefersDarkness": true
+  },
+  {
+    "id": "SeaTree",
+    "nameZh": "<link=\"SEATREE\">塔藻</link>",
+    "animName": "sea_fairy_plant_kanim",
+    "seedId": "SeaTreeSeed",
+    "irrigation": [
+      {
+        "element": "DirtyWater",
+        "rate_g_s": 50.0,
+        "store": false
+      }
+    ],
+    "fertilization": [
+      {
+        "element": "ToxicSand",
+        "rate_g_s": 66.666667,
+        "store": false
+      }
+    ],
+    "gasConsumption": null,
+    "produces": {
+      "cropId": "SeaFairy",
+      "numProduced": 8,
+      "cropDuration_s": 1800.0,
+      "renewable": true
+    },
+    "decor": 15.0,
+    "decorRange": 2.0
+  }
+]

@@ -1,0 +1,365 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "mother",
+      "type": "process",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Raptor:DinosaurMeat",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 10,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true,
+            "condo": true
+          },
+          "foodIds": [
+            "DinosaurMeat"
+          ],
+          "feeder": "milk"
+        },
+        "count": 1,
+        "pinned": true
+      }
+    },
+    {
+      "id": "meat",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DinosaurMeat"
+      }
+    },
+    {
+      "id": "brine-ice",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BrineIce",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      }
+    },
+    {
+      "id": "egg",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RaptorEgg"
+      }
+    },
+    {
+      "id": "egg-shell",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      }
+    },
+    {
+      "id": "feather",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FeatherFabric"
+      }
+    },
+    {
+      "id": "nursery",
+      "type": "process",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Raptor:DinosaurMeat",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": -1,
+          "rancherHusbandry": 20,
+          "replenish": "egg",
+          "incubator": false,
+          "happyMods": {
+            "groomed": false
+          },
+          "foodIds": [
+            "DinosaurMeat"
+          ],
+          "cullAtCycles": 2,
+          "eggSelfLoop": true
+        }
+      }
+    },
+    {
+      "id": "dew-dripper",
+      "type": "process",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:DewDripperPlant",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null,
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        },
+        "count": 1
+      }
+    },
+    {
+      "id": "dew",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DewDrip"
+      }
+    },
+    {
+      "id": "milk",
+      "type": "material",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Milk"
+      }
+    },
+    {
+      "id": "milk-press",
+      "type": "process",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:MilkPress_I_DewDrip_O_Milk",
+        "recipeIds": [
+          "cr:MilkPress_I_DewDrip_O_Milk"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "meat-to-mother",
+      "source": "meat",
+      "target": "mother",
+      "type": "rate",
+      "data": {
+        "rate": 0.8333333333333334,
+        "continuous": true
+      }
+    },
+    {
+      "id": "mother-to-brine-ice",
+      "source": "mother",
+      "target": "brine-ice",
+      "type": "rate",
+      "data": {
+        "rate": 106.66666666666667,
+        "continuous": true
+      }
+    },
+    {
+      "id": "mother-to-egg",
+      "source": "mother",
+      "target": "egg",
+      "type": "rate",
+      "data": {
+        "rate": 2.52991452991453,
+        "continuous": true
+      }
+    },
+    {
+      "id": "mother-to-meat",
+      "source": "mother",
+      "target": "meat",
+      "type": "rate",
+      "data": {
+        "rate": 0.042735042735042736,
+        "continuous": true
+      }
+    },
+    {
+      "id": "mother-to-egg-shell",
+      "source": "mother",
+      "target": "egg-shell",
+      "type": "rate",
+      "data": {
+        "rate": 0.03418803418803419,
+        "continuous": true
+      }
+    },
+    {
+      "id": "mother-to-feather",
+      "source": "mother",
+      "target": "feather",
+      "type": "rate",
+      "data": {
+        "rate": 1.6752136752136753,
+        "continuous": true
+      }
+    },
+    {
+      "id": "nursery-to-meat",
+      "source": "nursery",
+      "target": "meat",
+      "type": "rate",
+      "data": {
+        "rate": 0.1773049645390071,
+        "continuous": true
+      }
+    },
+    {
+      "id": "nursery-to-egg-shell",
+      "source": "nursery",
+      "target": "egg-shell",
+      "type": "rate",
+      "data": {
+        "rate": 0.14184397163120568,
+        "continuous": true
+      }
+    },
+    {
+      "id": "meat-to-nursery",
+      "source": "meat",
+      "target": "nursery",
+      "type": "rate",
+      "data": {
+        "rate": 0.008865248226950357,
+        "continuous": true
+      }
+    },
+    {
+      "id": "nursery-to-brine-ice",
+      "source": "nursery",
+      "target": "brine-ice",
+      "type": "rate",
+      "data": {
+        "rate": 1.1347517730496457,
+        "continuous": true
+      }
+    },
+    {
+      "id": "egg-to-nursery",
+      "source": "egg",
+      "target": "nursery",
+      "type": "rate",
+      "data": {
+        "rate": 0.28368794326241137,
+        "continuous": true
+      }
+    },
+    {
+      "id": "brine-ice-to-dew-dripper",
+      "source": "brine-ice",
+      "target": "dew-dripper",
+      "type": "rate",
+      "data": {
+        "rate": 16.6666679,
+        "continuous": true
+      }
+    },
+    {
+      "id": "dew-dripper-to-dew",
+      "source": "dew-dripper",
+      "target": "dew",
+      "type": "rate",
+      "data": {
+        "rate": 0.8333333333333334,
+        "continuous": true
+      }
+    },
+    {
+      "id": "milk-to-mother",
+      "source": "milk",
+      "target": "mother",
+      "type": "rate",
+      "data": {
+        "rate": 8.333333333333334,
+        "continuous": true
+      }
+    },
+    {
+      "id": "dew-to-milk-press",
+      "source": "dew",
+      "target": "milk-press",
+      "type": "rate",
+      "data": {
+        "rate": 150,
+        "continuous": true
+      }
+    },
+    {
+      "id": "milk-press-to-milk",
+      "source": "milk-press",
+      "target": "milk",
+      "type": "rate",
+      "data": {
+        "rate": 1500,
+        "continuous": true
+      }
+    },
+    {
+      "id": "nursery-to-feather",
+      "source": "nursery",
+      "target": "feather",
+      "type": "rate",
+      "data": {
+        "rate": 0.14184397163120568,
+        "continuous": true
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

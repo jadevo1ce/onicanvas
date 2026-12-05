@@ -1,0 +1,203 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "crude-input-90c",
+      "type": "material",
+      "position": { "x": 0, "y": 100 },
+      "data": {
+        "kind": "material",
+        "materialId": "CrudeOil",
+        "temperature": { "mode": "fixed", "valueC": 90 },
+        "externalPort": { "mode": "pin", "value": -1000 }
+      }
+    },
+    {
+      "id": "crude-heating",
+      "type": "process",
+      "position": { "x": 280, "y": 100 },
+      "data": {
+        "kind": "process",
+        "processId": "custom:TemperatureHeating#heat",
+        "recipeIds": [],
+        "temperatureChange": {
+          "materialId": "CrudeOil",
+          "heatMode": "normal"
+        }
+      }
+    },
+    {
+      "id": "crude-shared-x",
+      "type": "material",
+      "position": { "x": 560, "y": 100 },
+      "data": {
+        "kind": "material",
+        "materialId": "CrudeOil",
+        "temperature": {
+          "mode": "variable",
+          "variableId": "tempvar-counterflow-x",
+          "variableName": "x"
+        }
+      }
+    },
+    {
+      "id": "crude-to-petroleum",
+      "type": "process",
+      "position": { "x": 900, "y": 100 },
+      "data": {
+        "kind": "process",
+        "processId": "t:CrudeOil>Petroleum",
+        "recipeIds": ["t:CrudeOil>Petroleum"],
+        "transition": {
+          "heatMode": "normal",
+          "fromCMode": "manual",
+          "phaseCMode": "manual"
+        }
+      }
+    },
+    {
+      "id": "petroleum-hot-402c",
+      "type": "material",
+      "position": { "x": 1220, "y": 100 },
+      "data": {
+        "kind": "material",
+        "materialId": "Petroleum",
+        "temperature": {
+          "mode": "default",
+          "valueC": 402.85,
+          "defaultSource": "transition"
+        }
+      }
+    },
+    {
+      "id": "petroleum-cooling",
+      "type": "process",
+      "position": { "x": 1540, "y": 100 },
+      "data": {
+        "kind": "process",
+        "processId": "custom:TemperatureCooling#heat",
+        "recipeIds": [],
+        "temperatureChange": {
+          "materialId": "Petroleum",
+          "heatMode": "normal"
+        }
+      }
+    },
+    {
+      "id": "petroleum-output-x",
+      "type": "material",
+      "position": { "x": 1840, "y": 100 },
+      "data": {
+        "kind": "material",
+        "materialId": "Petroleum",
+        "temperature": {
+          "mode": "variable",
+          "variableId": "tempvar-counterflow-x",
+          "variableName": "x"
+        },
+        "externalPort": { "mode": "pin", "value": 1000 }
+      }
+    },
+    {
+      "id": "exchange-heat-closed",
+      "type": "material",
+      "position": { "x": 900, "y": 360 },
+      "data": {
+        "kind": "material",
+        "materialId": "Heat"
+      }
+    },
+    {
+      "id": "phase-heat-external",
+      "type": "material",
+      "position": { "x": 900, "y": -160 },
+      "data": {
+        "kind": "material",
+        "materialId": "Heat",
+        "externalPort": { "mode": "balance", "dir": "in" }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "crude-input-to-heating",
+      "source": "crude-input-90c",
+      "target": "crude-heating",
+      "type": "rate",
+      "data": { "rate": 1, "continuous": true }
+    },
+    {
+      "id": "exchange-heat-to-heating",
+      "source": "exchange-heat-closed",
+      "target": "crude-heating",
+      "type": "rate",
+      "data": {
+        "rate": 0,
+        "continuous": true,
+        "thermalSide": "吸热",
+        "thermalPending": true
+      }
+    },
+    {
+      "id": "heating-to-crude-x",
+      "source": "crude-heating",
+      "target": "crude-shared-x",
+      "type": "rate",
+      "data": { "rate": 1, "continuous": true }
+    },
+    {
+      "id": "crude-x-to-phase",
+      "source": "crude-shared-x",
+      "target": "crude-to-petroleum",
+      "type": "rate",
+      "data": { "rate": 1, "continuous": true }
+    },
+    {
+      "id": "external-heat-to-phase",
+      "source": "phase-heat-external",
+      "target": "crude-to-petroleum",
+      "type": "rate",
+      "data": {
+        "rate": 0,
+        "continuous": true,
+        "thermalSide": "吸热",
+        "thermalPending": true
+      }
+    },
+    {
+      "id": "phase-to-hot-petroleum",
+      "source": "crude-to-petroleum",
+      "target": "petroleum-hot-402c",
+      "type": "rate",
+      "data": { "rate": 1, "continuous": true }
+    },
+    {
+      "id": "hot-petroleum-to-cooling",
+      "source": "petroleum-hot-402c",
+      "target": "petroleum-cooling",
+      "type": "rate",
+      "data": { "rate": 1, "continuous": true }
+    },
+    {
+      "id": "cooling-to-petroleum-x",
+      "source": "petroleum-cooling",
+      "target": "petroleum-output-x",
+      "type": "rate",
+      "data": { "rate": 1, "continuous": true }
+    },
+    {
+      "id": "cooling-to-exchange-heat",
+      "source": "petroleum-cooling",
+      "target": "exchange-heat-closed",
+      "type": "rate",
+      "data": {
+        "rate": 0,
+        "continuous": true,
+        "thermalSide": "放热",
+        "thermalPending": true
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

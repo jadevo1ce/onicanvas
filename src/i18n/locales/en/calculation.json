@@ -1,0 +1,831 @@
+{
+  "inspector": {
+    "pendingValue": "Pending",
+    "source": "Source: {{source}}",
+    "sourceLabel": "Source",
+    "missingRequiredInput": "Required input is still missing, so a unique value cannot be calculated yet.",
+    "noMainStep": {
+      "needsInput": "Formula status: required input is missing.",
+      "relationshipOnly": "This connection records a relationship only; no numeric formula is available.",
+      "unavailable": "No structured formula is available."
+    },
+    "evidenceMissing": "Formula evidence missing",
+    "compatibilityEvidence": "Compatibility evidence",
+    "closeAria": "Close connection",
+    "returnToBuildMenu": "Return to the Build Menu",
+    "backToCanvas": "Back to Canvas"
+  },
+  "edgeExplanation": {
+    "presentation": {
+      "originalConnection": "Original Connection",
+      "currentConnection": "Current Connection",
+      "unavailable": "No Longer Available",
+      "evidenceMissing": "Evidence Missing",
+      "staleRoute": "Original Connection → No Longer Available",
+      "missingRoute": "Current Connection → Evidence Missing"
+    },
+    "title": {
+      "connectionUnavailable": "Connection No Longer Available",
+      "formulaMissing": "Formula Missing",
+      "formulaEvidenceMissing": "Formula Evidence Missing",
+      "formulaReferenceUnavailable": "Formula Reference No Longer Valid"
+    },
+    "summary": {
+      "edgeNotFound": "This connection no longer exists.",
+      "endpointNotFound": "An endpoint of this connection no longer exists.",
+      "edgeOrEndpointNotFound": "This connection or one of its endpoints no longer exists.",
+      "foldPathChanged": "The Fold path containing this connection has changed.",
+      "referenceUnavailable": "This connection reference is no longer valid."
+    },
+    "legacy": {
+      "insufficientConditions": "There is not enough information to calculate a unique formula result.",
+      "relationshipOnly": "Only relationship facts are available; no replayable formula has been registered yet.",
+      "finalScalingOnly": "Only the final scaling relationship is confirmed; upstream calculations have not yet been migrated to native evidence.",
+      "compatibilityAdapter": "This derivation comes from the compatibility adapter and has not yet been migrated to replayable native evidence."
+    },
+    "provider": {
+      "foldPathChanged": "The Fold path for this formula reference has changed.",
+      "invalidReference": "This connection contains an unrecognized formula reference and must be rebound by a compatible version.",
+      "versionMismatch": "The calculation model version has changed, so this connection's formula reference must be rebound.",
+      "portChanged": "The stored formula port for this connection has changed and must be rebound.",
+      "evidenceUnavailable": "The formula port exists, but its evidence cannot currently be read."
+    }
+  },
+  "edge": {
+    "pending": "Pending",
+    "localResult": "Local value",
+    "priority": "Priority {{priority}}",
+    "maximum": "max {{label}}",
+    "actions": {
+      "viewFormula": "View formula chain",
+      "cut": "Use the Cut Tool to split this connection",
+      "setPriority": "Set Priority to {{priority}}"
+    },
+    "legacyText": {
+      "states": {
+        "pending": "Pending"
+      },
+      "actions": {
+        "hatchAndCull": "Hatch & Cull",
+        "naturalDrop": "Natural Drop",
+        "forcedPhaseChange": "Forced Phase Transition",
+        "phaseChange": "Phase Change",
+        "driver": "Driver",
+        "naturalDeactivation": "Natural Deactivation",
+        "repair": "Repair",
+        "autoCook": "Auto-Cook",
+        "naturalDecay": "Natural Decay",
+        "death": "Death Drop",
+        "volatilization": "Full Volatilization",
+        "explosion": "Explosion",
+        "dig": "Dig",
+        "foodSpoilage": "Food Spoilage",
+        "hatchAdult": "Hatch to Adult",
+        "hatchJuvenile": "Hatch to Juvenile",
+        "butcher": "Butcher"
+      },
+      "units": {
+        "cycle": "cycle",
+        "growth": "growth",
+        "critter": "critter",
+        "plant": "plant",
+        "tree": "tree",
+        "building": "building",
+        "rocket": "rocket",
+        "hex": "hex",
+        "item": "item",
+        "items": "items",
+        "serving": "serving",
+        "duplicant": "Duplicant",
+        "perDriver": "per driver",
+        "uses": "uses",
+        "points": "points",
+        "critters": "critters",
+        "batches": "batches",
+        "visit": "visit",
+        "device": "device"
+      }
+    }
+  },
+  "learning": {
+    "close": "Close {{title}}",
+    "expandCanvas": "Expand canvas",
+    "expandCanvasLabel": "Expand canvas: {{title}}",
+    "backToDocument": "Back to document"
+  },
+  "balanceBreakpoint": {
+    "header": {
+      "eyebrow": "FEATURE GUIDE · MATERIAL BALANCE",
+      "title": "Balance boundaries",
+      "description": "Separate supply and consumption here, leaving surplus at a chosen step and settling shortages required by explicit conditions.",
+      "surplus": "Export earlier: keep surplus at the step where you want it, without processing it further.",
+      "cycle": "Open a loop: settle surplus or a required shortfall at a boundary instead of requiring full self-sufficiency."
+    },
+    "rules": {
+      "title": "How the two sides are calculated",
+      "cut": "Look back at the example: a balance boundary acts like a cut at a material node, allowing each side to calculate separately. A fixed count or an explicit supply or demand amount is a starting condition for that side.",
+      "supply": {
+        "title": "Supply",
+        "description": "The maximum available amount; use as much as other constraints allow."
+      },
+      "demand": {
+        "title": "Demand",
+        "description": "The minimum required amount; it must be met, but production may exceed it."
+      },
+      "limits": {
+        "title": "Limits",
+        "description": "Supply is a maximum, and demand is a minimum. Fixed counts, capacities and integer requirements still apply."
+      },
+      "closed": "Only this material connection is cut for calculation; the other connections still apply.",
+      "implicitTitle": "Passing conditions to a side without its own",
+      "implicit": "First check whether the cut region has a fixed count or an explicit supply or demand. If it does, those conditions drive its calculation; it does not expand just to consume surplus from the other side. Otherwise, it inherits conditions derived through its connections. With both the volcano and the duplicant fixed, ranching follows the duplicant’s food demand. With only the volcano fixed, the rock supply drives ranching.",
+      "unanchored": "With no fixed count and no supply or demand condition anywhere, there is no production target: the current result is all zero. Output that loops back is not counted as fresh supply to keep increasing production.",
+      "context": "All three frames use the same graph: one fixed groomed Rhex, with every other count calculated. Only the boundary settings change.",
+      "cutLabel": "Boundary",
+      "leftTitle": "Production side",
+      "leftDetail": "Produce from its own conditions",
+      "rightTitle": "Consumption side",
+      "rightDetail": "Use material for its own conditions",
+      "own": "If both sides have starting conditions, each follows its own: one determines supply, the other determines consumption. The difference is settled at the boundary.",
+      "fromSupply": {
+        "title": "Only production does",
+        "description": "Pass its output to the consumption side as available supply, to use as far as the other limits allow."
+      },
+      "fromDemand": {
+        "title": "Only consumption does",
+        "description": "Pass its demand to the production side and work out how much production is needed."
+      },
+      "neither": {
+        "title": "Neither side does",
+        "description": "Follow the connections to find an existing starting condition. If the entire graph has none, the result is zero."
+      }
+    },
+    "baseline": {
+      "title": "① Without a boundary",
+      "description": "Keep the original connections. Eggs default to Process all; observe which resources remain.",
+      "frameTitle": "No breakpoint: all eggs processed, 6 Dewdrippers and 2.5 kg/cycle of excess dew",
+      "caption": "The blue egg name marks Process all. Compare the Brine Ice and Dew remainders; expand to inspect the graph.",
+      "plants": "6 plants",
+      "eggs": "0 / cycle",
+      "ice": "About 8.33 kg / cycle",
+      "dew": "2.5 kg / cycle",
+      "reason": "Under the current rules, all eggs enter ranching, producing about 68.33 kg of Brine Ice in total. Six Dewdrippers consume 60 kg of ice and produce 3 kg of dew. Only 0.5 kg of dew is needed to make the adult’s 5 kg of Brackene, leaving 2.5 kg of dew.",
+      "reasonTitle": "All eggs are used; ice and dew remain",
+      "change": "With a Brine Ice breakpoint, growing and pressing follow the adult’s Brackene demand, requiring just 1 plant. Eggs remain Process all; more of the remainder stays as Brine Ice."
+    },
+    "single": {
+      "title": "② Cut at Brine Ice",
+      "description": "Add only a Brine Ice breakpoint. Keep eggs on Process all and compare plant count and ice surplus.",
+      "frameTitle": "Brine Ice breakpoint: all eggs processed, 1 plant and about 58.33 kg/cycle of ice remaining",
+      "caption": "Brine Ice turns orange while eggs stay blue. Fewer plants are needed, leaving more ice at the breakpoint.",
+      "plants": "1 plant",
+      "eggs": "0 / cycle",
+      "ice": "≈58.33 kg / cycle",
+      "dew": "0 kg / cycle",
+      "reason": "The egg requirement stays the same and ranching still produces about 68.33 kg of Brine Ice. The growing side follows the adult’s 5 kg Brackene demand instead of expanding to use more ice.",
+      "calculation": "The downstream side still follows the 5 kg Brackene demand. One plant consumes 10 kg of ice and yields 0.5 kg of Dew, enough to press 5 kg of Brackene. The remaining 58.33 kg of ice stays at the boundary."
+    },
+    "double": {
+      "title": "③ Also cut at Dew",
+      "description": "Keep the Brine Ice boundary and add one at Dew. Observe the plant count, then consider which fixed demand the new boundary separates from the growing region.",
+      "frameTitle": "Brine Ice and Dew boundaries: 6 Dew Drippers and 2.5 kg surplus Dew",
+      "caption": "Brine Ice and Dew both have orange names. Eggs remain Process all, with the same node layout as before.",
+      "plants": "6 plants",
+      "eggs": "0 / cycle",
+      "ice": "≈8.33 kg / cycle",
+      "dew": "2.5 kg / cycle",
+      "reason": "The Dew boundary separates growing from the downstream Brackene demand. The growing region has no fixed condition of its own, so it inherits about 68.33 kg of ice as supply. Six plants consume 60 kg and produce 3 kg of Dew. Downstream uses only 0.5 kg to press 5 kg of Brackene, leaving 2.5 kg of Dew. A seventh plant needs 70 kg of ice in total, more than the supply, so the count rises from 1 to 6."
+    },
+    "metrics": {
+      "plants": "Dew Drippers",
+      "eggs": "Net egg output",
+      "ice": "Net Brine Ice output",
+      "dew": "Net Dew output"
+    },
+    "note": "Other connections and quantity constraints still apply. A side without explicit conditions inherits existing supply; explicit demand can create a shortage, but surplus alone never triggers imports. Click the selected tile again to cancel while retaining entered quantities.",
+    "hatch": {
+      "title": "A single production chain",
+      "description": "A volcano supplies igneous rock to Stone Hatches. Their meat becomes Barbecue for a duplicant.",
+      "controls": "Choose starting conditions",
+      "sourceTitle": "Left: 1 fixed volcano",
+      "sourceDetail": "Supplies 720 kg Igneous Rock / cycle",
+      "caption": "Eggs default to Process all. Coal and eggshell ports are hidden to focus on the food chain. Pan, zoom or expand to inspect the complete chain.",
+      "metrics": {
+        "count": "Stone Hatches",
+        "rock": "Rock surplus / cycle",
+        "food": "Barbecue surplus / cycle"
+      },
+      "demand": {
+        "button": "Volcano and duplicant fixed",
+        "rightTitle": "Right: 1 fixed duplicant",
+        "rightDetail": "Needs 1000 kcal / cycle",
+        "reason": "The right side has its own food demand. Two Stone Hatches are enough: they use 280 kg of rock, leaving 440 kg to be exported at the boundary.",
+        "frameTitle": "Fixed volcano and duplicant: 2 Stone Hatches, 440 kg surplus rock",
+        "count": "2",
+        "rock": "440 kg",
+        "food": "263 kcal"
+      },
+      "supply": {
+        "button": "Only the volcano fixed",
+        "rightTitle": "Right: duplicant count is solved",
+        "rightDetail": "Inherits available supply from the left",
+        "reason": "With no fixed condition on the right, it inherits the 720 kg supply. Each hatch eats 140 kg, so at most 5 can be fed, leaving 20 kg. The supported duplicant count is then derived as well.",
+        "frameTitle": "Only the volcano is fixed: inherit 720 kg of supply and feed 5 Stone Hatches",
+        "count": "5",
+        "rock": "20 kg",
+        "food": "0 kcal"
+      },
+      "goal": "Fix one volcano and one duplicant. Our goal is enough food, with unused rock kept at the boundary.",
+      "observe": "Look at the graph: which counts are fixed, and how many hatches were calculated?",
+      "changeTitle": "Change one fixed condition",
+      "changeDescription": "Both frames below have a boundary at igneous rock. Start with both counts fixed, then let the duplicant count be calculated and compare the results on the right."
+    },
+    "cutDemo": {
+      "joinedTitle": "The chain without a boundary",
+      "splitTitle": "Cut at igneous rock: two sides",
+      "unit": "Flow rates are per cycle",
+      "left": "Production",
+      "right": "Consumption",
+      "cutHere": "Cut",
+      "volcano": "Volcano",
+      "fixedVolcano": "Fixed: 1",
+      "rock": "Igneous rock",
+      "connected": "Joins both sides",
+      "production": "Produces 720 kg",
+      "consumption": "Uses 280 kg",
+      "hatch": "Stone hatch",
+      "twoHatches": "2 hatches",
+      "fiveHatches": "5 hatches",
+      "duplicant": "Duplicant",
+      "fixedDuplicant": "Fixed: 1",
+      "surplus": "440 kg left: export here",
+      "ownDemand": "Sized for 1 duplicant’s food demand",
+      "cut": "Cut at igneous rock",
+      "rejoin": "Reconnect and try again",
+      "joinedDescription": "Without a boundary, this example gives five hatches. Use the scissors to compare the result when the two sides calculate separately.",
+      "splitDescription": "The left side produces 720 kg from 1 volcano. The right side needs 2 hatches for 1 duplicant and uses only 280 kg. The remaining 440 kg exits on the left, without driving more ranching on the right.",
+      "caption": "This illustration omits cooling, butchering and cooking. The full graph and results are shown below.",
+      "prompt": "We only need to feed one duplicant. If we keep the unused rock here, do we still need five hatches?",
+      "joinedSummary": "Use the scissors to compare the connected and cut graph.",
+      "splitSummary": "Two hatches feed one duplicant: use 280 kg and keep 440 kg."
+    },
+    "advanced": {
+      "title": "Further learning: a Rhex loop",
+      "description": "Now connect ranching, growing and pressing into a loop: ranching produces Brine Ice, Dew Drippers use the ice, and their Dew is pressed into Brackene that returns to the groomed Rhex.",
+      "goal": "Keep eggs on Process all and compare how breakpoint locations change plant count and the location of surplus."
+    },
+    "loop": {
+      "title": "External input for a loop",
+      "description": "This loop grows an Exuberant Mealwood using Dirt, then composts the plant’s RotPile back into Dirt. We fix one plant and want it to keep growing.",
+      "amounts": "It needs 15 kg of Dirt per cycle, but produces only about 5.33 kg of RotPile. Composting returns the same 5.33 kg of Dirt.",
+      "observe": "Follow the arrows around the loop: is the returned Dirt enough to sustain this one plant?",
+      "controls": "Compare external input for the loop",
+      "caption": "The graph and fixed plant count stay the same; only the Dirt boundary changes. Narrow screens start at the Dirt input. Drag or zoom to inspect the full loop.",
+      "closed": {
+        "button": "Without a boundary",
+        "frameTitle": "Without a Dirt boundary: the fixed plant cannot be self-sufficient",
+        "reason": "Without a boundary, the loop must supply all its own Dirt. It returns about 5.33 kg but consumes 15 kg, so the fixed one-plant requirement cannot be met. The graph reports a calculation conflict."
+      },
+      "import": {
+        "button": "Set a Dirt boundary",
+        "frameTitle": "Dirt balance boundary: recover about 5.33 kg and import about 9.67 kg",
+        "reason": "With a Dirt boundary, the Compost runs at about 9% utilization and returns 5.33 kg of Dirt. Another 9.67 kg comes from outside, allowing the fixed plant to keep running. The orange input arrow shows the imported amount."
+      },
+      "metrics": {
+        "demand": "Dirt demand / cycle",
+        "recovered": "Returned / cycle",
+        "external": "Imported / cycle"
+      },
+      "values": {
+        "demand": "15 kg",
+        "recovered": "≈5.33 kg",
+        "external": "≈9.67 kg"
+      },
+      "equation": "External input = Dirt demand − returned Dirt = 15 − 5.33 ≈ 9.67 kg / cycle",
+      "cutTitle": "Cut at Dirt and calculate both ends",
+      "cutRule": "The fixed plant sets a demand of 15 kg at the consumption end. Following Mealwood → RotPile → Compost gives only about 5.33 kg back at the other end. The boundary covers the shortfall while preserving the loop’s internal recovery."
+    },
+    "learning": {
+      "setup": "Try it on your canvas: select a material → Material balance → Balance Boundary.",
+      "hatchBrief": "Fix one volcano and one duplicant. Use the scissors to see how keeping surplus rock changes the hatch count.",
+      "rulesMore": "Read more: how the two sides are calculated",
+      "hatchMore": "Read more: remove the fixed count on the right",
+      "loopBrief": "Fix one Exuberant Mealwood and recycle Dirt through Compost. Toggle the Dirt boundary to see whether the loop can run.",
+      "loopMore": "Read more: why 9.67 kg is imported",
+      "loopResults": {
+        "closed": "The returned Dirt is not enough. Try adding a Dirt boundary.",
+        "import": "External input covers the shortfall while the loop keeps recycling its Dirt."
+      },
+      "advancedBrief": "Fix 1 ranched Raptor. Eggs are Process all in all three cases. Change breakpoint locations and observe the plant count and whether ice or dew remains.",
+      "advancedControls": "Choose the Rhex boundary setting",
+      "stages": {
+        "baseline": "① No boundary",
+        "single": "② Brine Ice boundary",
+        "double": "③ Add a Dew boundary"
+      },
+      "results": {
+        "baseline": "All eggs are used: 6 plants leave about 8.33 kg of ice and 2.5 kg of dew.",
+        "single": "All eggs are still used: Brackene demand needs 1 plant, leaving about 58.33 kg of ice.",
+        "double": "Ice supply now drives the growing region: 6 plants, with surplus Dew kept here."
+      },
+      "explanations": {
+        "baseline": "Read more: where the remainder goes after using all eggs",
+        "single": "Read more: why only 1 plant is needed",
+        "double": "Read more: why the count rises from 1 to 6"
+      },
+      "advancedMore": "Open the advanced example: choose where surplus remains"
+    }
+  },
+  "quickStart": {
+    "stepLabel": "STEP {{number}}",
+    "screenshot": {
+      "openOriginal": "Open the full-resolution image in a new window"
+    },
+    "header": {
+      "mobileEyebrow_one": "MOBILE QUICK START · ABOUT {{count}} MINUTE",
+      "mobileEyebrow_other": "MOBILE QUICK START · ABOUT {{count}} MINUTES",
+      "desktopEyebrow_one": "DESKTOP QUICK START · ABOUT {{count}} MINUTE",
+      "desktopEyebrow_other": "DESKTOP QUICK START · ABOUT {{count}} MINUTES",
+      "title": "Complete a calculation in three steps",
+      "description": "Start with one of the objects in your calculation. Place it on the canvas, define how it operates or connects, then lock one value you already know. The canvas fills in the remaining nodes, connections, and results.",
+      "screenshotNote": "The guide selects static UI for the current language, light or dark theme, and device layout. Scroll static UI directly, or select a later screenshot to open the original."
+    },
+    "steps": {
+      "place": {
+        "nav": "Place a node",
+        "title": "Place one of the objects in your calculation",
+        "mobileSummary": "You do not need to build the entire production chain first. Open Add, choose one object you care about, and place it on the canvas.",
+        "desktopSummary": "You do not need to build the entire production chain first. Choose one building, material, plant, or critter you care about and place it on the canvas.",
+        "categoryTitle": "Choose the object's category",
+        "desktopCategoryDescription": "Choose the target object's category at the bottom of the canvas. This example starts with Buildings; Solids, Liquids, Plants, and Critters use their own categories.",
+        "mobileCategoryDescription": "Tap Add at the bottom of the canvas, then choose the target object's category. This example starts with Buildings.",
+        "categoryResourceTitle": "Object category entry points on the Canvas",
+        "categoryCaption": "Categories only help you find an object; they do not change how it is calculated.",
+        "objectTitle": "Find and place the object",
+        "desktopObjectDescription": "Open the category, find the target, and drag its card to an empty area of the canvas. On a touchscreen or pen device, tap the card first, then tap the canvas to place it.",
+        "mobileObjectDescription": "Tap the target in the list. Return to the canvas and tap an empty position to place it.",
+        "objectResourceTitle": "Buildings object picker",
+        "objectCaption": "Scroll the list to see more objects. Pointer hover matches the highlight used in the app.",
+        "knowledgeLabel": "Further reading",
+        "knowledgeTitle": "Why is one object enough to begin?",
+        "driverTerm": "Driver Node",
+        "driverKnowledge": "Buildings, Plants, Critters, and Duplicants usually become Driver Nodes. They describe what is operating and require a recipe, state, or behavior.",
+        "materialTerm": "Material Node",
+        "materialKnowledge": "Solids, Liquids, Gases, Food, and Items usually become Material Nodes. They describe what flows through the calculation and can be extended through Sources and Destinations."
+      },
+      "configure": {
+        "nav": "Configure the node",
+        "title": "Define how it operates or connects",
+        "summary": "Open the node you just placed. Set operating behavior on a Driver Node, or choose Sources, Destinations, and Material Settlement on a Material Node. The canvas adds each relationship as you configure it.",
+        "driverSectionTitle": "Driver Nodes: define how they operate",
+        "driverSectionDescription": "Buildings, Plants, Critters, and Duplicants are Driver Nodes. Their configuration defines what each unit consumes and produces; count or utilization can be locked or left for the canvas to solve.",
+        "driverSelectTitle": "Open the node configuration",
+        "desktopDriverSelectDescription": "Click a Driver Node to open its panel. The white downward triangle above it marks the current selection.",
+        "mobileDriverSelectDescription": "Tap a Driver Node, then tap Configure at the bottom. The white downward triangle above it marks the current selection.",
+        "driverNodeResourceTitle": "Selected critter Driver Node",
+        "driverNodeCaption": "The white downward triangle marks the selected node and keeps its original floating animation.",
+        "driverPanelTitle": "Configure only what this plan needs",
+        "driverPanelDescription": "Options change with the object. Buildings use recipes and operating modes; Critters use tame state, food, and happiness; Plants use growing and tending settings; Duplicants use food and living conditions. Leave anything unrelated to this plan at its default.",
+        "driverNotesTitle": "Confirm two things first",
+        "driverStateTerm": "Its current state",
+        "driverStateDescription": "For example: wild or tame, fed or unfed, tended or unattended. These choices affect whether it operates and which multipliers apply.",
+        "driverTaskTerm": "Its purpose in this plan",
+        "driverTaskDescription": "Choose only the recipes, foods, or facilities needed for the current goal. Fewer unrelated paths make the graph easier to read.",
+        "driverChangeNote": "Inputs, outputs, and connections update as soon as the configuration changes. Leave uncertain options at their defaults and return to them later.",
+        "driverPanelResourceTitle": "Hatch ranching configuration panel",
+        "driverPanelCaption": "Scroll the panel to review food, happiness, and population replenishment settings.",
+        "materialSectionTitle": "Material Nodes: define where they come from and go",
+        "materialSectionDescription": "Resources such as Oxygen, Water, minerals, and Food are Material Nodes. They connect production and demand, and account for net exchange between the canvas and the outside world.",
+        "materialSelectTitle": "Open the Material Node",
+        "desktopMaterialSelectDescription": "Click a Material Node to open its panel. Choose its Sources and Destinations here instead of drawing connections by hand.",
+        "mobileMaterialSelectDescription": "Tap a Material Node, then tap Connect at the bottom. Choose its Sources and Destinations here instead of drawing connections by hand.",
+        "materialNodeResourceTitle": "Selected Oxygen Material Node",
+        "materialNodeCaption": "The white downward triangle shows which material the next action will affect.",
+        "materialPanelTitle": "Choose Sources, Destinations, or Material Settlement",
+        "materialPanelDescription": "Choose an object under Sources or Destinations to add the related node and connection. Material Settlement configures this node's Supply, Demand, or Balance Boundary. Transport Link independently sends to or draws from a virtual pool.",
+        "materialPanelResourceTitle": "Oxygen Material Node configuration panel",
+        "materialPanelCaption": "Sources, Destinations, and transport options vary by material. Scroll the panel to see more.",
+        "knowledgeTitle": "When should each settlement mode be used?",
+        "followTerm": "Follow Connections",
+        "followDescription": "Set no external condition. Current connections determine whether the material is an external input, an external output, or closed within the graph. Use this while extending a production chain.",
+        "fixedInputTerm": "Supply",
+        "fixedInputDescription": "Set the most that can be imported. Use as much as possible while respecting demand, capacity, and integer limits. The calculation may use less and will not add extra supply.",
+        "fixedOutputTerm": "Demand",
+        "fixedOutputDescription": "Set the minimum amount that must leave the graph. More production is allowed to use available supply or satisfy integer limits. When supply and demand are both set, both conditions apply.",
+        "balanceTerm": "Balance Boundary",
+        "balanceDescription": "Split production and consumption, calculate each under its supply and demand conditions, and settle the difference. A side without explicit demand inherits existing supply without importing merely to consume surplus. See “Balance Boundary” under Feature guides for examples.",
+        "transportTerm": "Transport System",
+        "transportDescription": "Send and Draw endpoints with matching material, Primary Element, and color connect through a virtual pool. Without Send endpoints, it imports on demand. With any Send endpoint, it uses only what the graph sends; shortages do not trigger imports. Transfers are not counted again as external exchange. Local Supply, Demand, and Balance Boundaries are configured separately.",
+        "knowledgeFollowUp": "For now, remember what each mode is for. Priorities and Transport Systems will be covered in dedicated guides.",
+        "processAllTerm": "Process all",
+        "processAllDescription": "Require a destination for all actual inflow or production at this node. Missing destinations or incompatible quantities cause a conflict. See the Process all guide for examples."
+      },
+      "solve": {
+        "nav": "Lock a value and solve",
+        "title": "Lock one value and let the canvas solve",
+        "summary": "Connections define how the calculation works; a locked value defines the target. Give the connected chain one clear condition and the remaining scale and flow are solved automatically.",
+        "fixedTitle": "Lock the value you care about most",
+        "desktopFixedDescription": "This example supports {{count}} Duplicants. Click the Duplicant Node, enter {{count}} under Count, and keep the value locked. That count becomes the calculation target.",
+        "mobileFixedDescription": "Tap the Duplicant Node, then tap Configure. Enter {{count}} under Count and keep the value locked. That count becomes the calculation target.",
+        "fixedResourceTitle": "Duplicant configuration panel with a locked count of eight",
+        "fixedCaption": "Count is locked at 8. “Switch to unknown” means this value is currently a known condition.",
+        "knowledgeTitle": "Locked and unknown values",
+        "knowledgeDescription": "You provide locked values, such as Duplicant count, output targets, or input limits. The canvas derives unknown values from the connected relationships.",
+        "knowledgeCaution": "Start with the condition you care about most in a connected chain. You can lock several values, but the canvas reports a conflict when they cannot all be satisfied.",
+        "canvasTitle": "Read outward from the target",
+        "canvasDescription": "With {{count}} Duplicants locked, the canvas works backward through Oxygen and Barbeque demand, then calculates the Electric Grill, Meat, Hatch ranching, and their resource flows. Nodes show count or utilization; connections show unit flow.",
+        "canvasResourceTitle": "Complete solved Canvas for eight Duplicants",
+        "canvasCaption": "Read outward from the Duplicant Node to follow demand, upstream scale, and external flow. Drag the canvas or zoom between 50% and 100% in the lower-right corner.",
+        "summaryTitle": "Check total Input, Output, and Power",
+        "summaryDescription": "The summary shows only exchange between the canvas and the outside world. Input is what the plan still needs; Output is what remains or leaves; Power includes both energy per cycle and average wattage.",
+        "summaryResourceTitle": "Solved Canvas Input, Output, and Power summary",
+        "summaryCaption": "Scroll horizontally to see the full summary. Red is net input or consumption; green is net output or production.",
+        "summaryNote": "Intermediate products fully consumed inside the graph do not appear again in the summary. Meat is entirely used by the Electric Grill; the remaining Barbeque still appears as green Output.",
+        "completeLabel": "You have completed one calculation: ",
+        "completeSequence": "start with one object, configure its relationships, lock a known value, and check the result."
+      }
+    },
+    "screenshots": {
+      "mobilePlaceCategories": {
+        "alt": "Mobile category selection screen for adding an object",
+        "caption": "① Select Add, then choose an object category."
+      },
+      "mobilePlaceObject": {
+        "alt": "Mobile Food selection screen with Berry Sludge in the search results",
+        "caption": "② Find and select the object you want to place."
+      },
+      "mobilePlaceCanvas": {
+        "alt": "Placing a Berry Sludge node in an empty area of the Canvas on mobile",
+        "caption": "③ Return to the Canvas and select an empty area to place it."
+      },
+      "desktopPlace": {
+        "alt": "Static Buildings panel extracted from the current Canvas",
+        "caption": "This static UI was extracted automatically from the real Buildings panel. It does not load the full Canvas, and you can scroll inside it to see more buildings."
+      },
+      "desktopConfigureDriver": {
+        "alt": "Microbe Musher Driver Node detail panel with the Berry Sludge recipe selected",
+        "caption": "Driver Node: configure its operating mode, recipe, food, or state in the detail panel."
+      },
+      "desktopConfigureMaterial": {
+        "alt": "Berry Sludge Material Node detail panel with Microbe Musher as a Source and Duplicant Food as a Destination",
+        "caption": "Material Node: choose a Source or Destination to create the related nodes and connections automatically."
+      },
+      "mobileConfigureDriver": {
+        "alt": "Mobile Microbe Musher configuration screen with the Berry Sludge recipe selected",
+        "caption": "Driver Node: choose a specific recipe or behavior on the configuration screen."
+      },
+      "mobileConfigureMaterial": {
+        "alt": "Mobile Berry Sludge Material detail screen with Sources and Destinations",
+        "caption": "Material Node: choose what produces it and what consumes it."
+      },
+      "desktopSolve": {
+        "alt": "Solved calculation graph with eight Duplicants locked and Input, Output, and Power totals at the top",
+        "caption_one": "Lock the Duplicant count at {{count}}. The calculator works backward through the connected relationships, while external Input, external Output, and Net Power appear in the upper-right corner of the Canvas.",
+        "caption_other": "Lock the Duplicant count at {{count}}. The calculator works backward through the connected relationships, while external Input, external Output, and Net Power appear in the upper-right corner of the Canvas."
+      },
+      "mobileSolveFixed": {
+        "alt": "Mobile configuration screen with the Duplicant count locked at eight",
+        "caption": "① Lock one clear target value."
+      },
+      "mobileSolveSummary": {
+        "alt": "Mobile Input, Output, and Power details after solving",
+        "caption": "② Return to the Canvas and open the summary at the top to review total Input, Output, and Power."
+      }
+    }
+  },
+  "database": {
+    "searchPlaceholder": "Search Database…",
+    "all": "All",
+    "emptySelection": "← Select an entry to view details",
+    "index": "Index",
+    "listSeparator": "; ",
+    "statLabel": "{{label}}:",
+    "entityTypes": {
+      "element": "Elements",
+      "building": "Buildings",
+      "critter": "Critters",
+      "plant": "Plants",
+      "food": "Food",
+      "geyser": "Geysers",
+      "equipment": "Equipment",
+      "disease": "Diseases",
+      "materialClass": "Building Materials",
+      "room": "Rooms",
+      "duplicant": "Duplicants"
+    },
+    "subcategories": {
+      "solid": "Solids",
+      "liquid": "Liquids",
+      "gas": "Gases",
+      "oxygen": "Oxygen",
+      "power": "Power",
+      "refining": "Refinement",
+      "plumbing": "Plumbing",
+      "food": "Food",
+      "medicine": "Medicine",
+      "ventilation": "Ventilation",
+      "furniture": "Furniture",
+      "shipping": "Shipping",
+      "stations": "Stations",
+      "radiation": "Radiation",
+      "decor": "Decor",
+      "automation": "Automation",
+      "base": "Base",
+      "rocketry": "Rocketry",
+      "utilities": "Utilities",
+      "other": "Other"
+    },
+    "states": {
+      "solid": "Solid",
+      "liquid": "Liquid",
+      "gas": "Gas",
+      "other": "Other"
+    },
+    "sections": {
+      "properties": "Properties",
+      "attributes": "Attributes",
+      "transitionsTo": "Transitions To",
+      "transitionsFrom": "Transitions From",
+      "uses": "Uses",
+      "sources": "Sources",
+      "conversion": "Conversion",
+      "parameters": "Parameters",
+      "buildCost": "Build Cost",
+      "effectsGameDatabase": "Effects (Game Database)",
+      "butcherDrops": "Drops (Butchering)",
+      "foodConversion": "Food (Material Conversion)",
+      "growsFrom": "Grows From",
+      "growthRequirements": "Growth Requirements",
+      "foodEffects": "Food Effects",
+      "oilWellSteadyState": "Long-Term Steady State (Machinery 0, No Light)",
+      "pressureRelease": "Pressure Release",
+      "output": "Output",
+      "attributeBonuses": "Attribute Bonuses",
+      "survivalTemperature": "Survival Temperature",
+      "availableMaterials_one": "Available Material ({{count}})",
+      "availableMaterials_other": "Available Materials ({{count}})",
+      "roomEffect": "Room Effect",
+      "biologyPerDuplicant": "Biology (per Duplicant)",
+      "baseAttributes_one": "Base Attribute ({{count}})",
+      "baseAttributes_other": "Base Attributes ({{count}})"
+    },
+    "stats": {
+      "state": "State",
+      "specificHeatCapacity": "Specific Heat Capacity",
+      "thermalConductivity": "Thermal Conductivity",
+      "molarMass": "Molar Mass",
+      "toxicity": "Toxicity",
+      "lightAbsorption": "Light Absorption",
+      "radiationAbsorption": "Radiation Absorption",
+      "maxMass": "Maximum Cell Mass",
+      "powerConsumed": "Power Consumed",
+      "powerGenerated": "Power Generated",
+      "constructionTime": "Build Time",
+      "selfHeat": "Self Heat",
+      "metabolism": "Metabolism",
+      "lifespan": "Lifespan",
+      "comfortTemperature": "Comfort Temperature",
+      "lethalTemperature": "Lethal Temperature",
+      "reproduction": "Reproduction",
+      "decor": "Decor",
+      "spaceRequired": "Space Required",
+      "irrigation": "Irrigation",
+      "fertilization": "Fertilization",
+      "growthTime": "Growth Time",
+      "livableTemperature": "Livable Temperature",
+      "light": "Light",
+      "atmosphere": "Atmosphere",
+      "calories": "Calories",
+      "quality": "Quality",
+      "freshness": "Freshness",
+      "averageOutput": "Average Output",
+      "averageWaterConsumption": "Average Water Consumption",
+      "oilProductionUptime": "Oil Production Uptime",
+      "averagePowerConsumption": "Average Power Consumption",
+      "duplicantReleaseLabor": "Duplicant Release Labor",
+      "releaseThreshold": "Release Request Threshold",
+      "pressurizationTime": "Pressurization Time",
+      "baseReleaseTime": "Base Release Time",
+      "oilProductionPhase": "Oil Production Phase",
+      "temperatureSemantics": "Temperature Semantics",
+      "maintenanceConsumption": "Maintenance Consumption",
+      "primaryEruptionAverage": "Primary Output Eruption Average",
+      "primaryEruptionPeak": "Primary Output Eruption Peak",
+      "eruptionTemperature": "Eruption Temperature",
+      "yearlyActiveFraction": "Yearly Active Fraction",
+      "eruptionWindowFraction": "Eruption Window Fraction",
+      "actualOutputFraction": "Actual Output Fraction",
+      "activeTimePerCycle": "Active Time per Cycle",
+      "eruptionTimePerCycle": "Eruption Time per Cycle",
+      "singleEruption": "Single Eruption",
+      "slot": "Slot",
+      "mass": "Mass",
+      "minimumSurvival": "Minimum Survival",
+      "maximumSurvival": "Maximum Survival",
+      "oxygenConsumption": "Oxygen Consumption",
+      "carbonDioxideOutput": "Carbon Dioxide Output",
+      "foodRequirement": "Food Requirement",
+      "bladder": "Bladder"
+    },
+    "units": {
+      "kgPerCycle": "{{value}} kg/cycle",
+      "kcalPerCycle": "{{value}} kcal/cycle",
+      "cycles_one": "{{count}} cycle",
+      "cycles_other": "{{count}} cycles",
+      "tiles_one": "{{count}} tile",
+      "tiles_other": "{{count}} tiles",
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds",
+      "gramsPerSecond": "{{value}} g/s"
+    },
+    "values": {
+      "sublimation": "Sublimation",
+      "primaryElement": "Primary Element: {{name}}",
+      "primaryElementParenthetical": " (Primary Element: {{name}})",
+      "powerConsumed": "Consumed {{power}} W",
+      "powerGenerated": "Generated {{power}} W",
+      "everyCycles_one": " (every {{count}} cycle)",
+      "everyCycles_other": " (every {{count}} cycles)",
+      "decorRange": "{{value}} (range {{range}} tiles)",
+      "quality": "Quality {{quality}}",
+      "neverSpoils": "Never Spoils",
+      "oilWellOutput": "{{crudeOil}} {{crudeOilRate}}; {{naturalGas}} {{naturalGasRate}} @ {{temperature}}°C",
+      "nameplatePower": "{{value}} W (nameplate {{nameplate}} W)",
+      "laborPerCyclePerWell": "{{value}} sec/cycle/well",
+      "releaseThreshold": "{{mass}} kg / 80 kg ({{percentage}}%)",
+      "baseReleaseTime_one": "{{count}} second (reduced by Machinery and Light)",
+      "baseReleaseTime_other": "{{count}} seconds (reduced by Machinery and Light)",
+      "oilProductionPhase": "1 kg/s {{water}} → 3.333333 kg/s {{crudeOil}} + 33.333333 g/s {{naturalGas}}",
+      "oilWellTemperature": "{{naturalGas}} fixed at {{naturalGasTemperature}}°C; {{crudeOil}} minimum {{crudeOilTemperature}}°C",
+      "perCycle": "{{value}}/cycle",
+      "cyclesUntilFull": "Full after {{value}} cycles"
+    },
+    "notes": {
+      "oilWell": "Production and Power consumption stop during pressure release. The current thermal ledger removes the incorrect fixed 90°C Crude Oil temperature, but does not automatically propagate input Water temperature or enforce the minimum output temperature. Long-term values exclude travel, queues, schedules, and time spent waiting at maximum pressure.",
+      "geyserAverage": "Average output rate = eruption peak × eruption window fraction × yearly active fraction (including dormancy). Explicit multi-port entities are normalized over their maintenance cycle."
+    }
+  },
+  "ignoredPortsGuide": {
+    "header": {
+      "eyebrow": "Feature guide",
+      "title": "Ignore inputs and outputs",
+      "description": "Ignore materials or by-products you do not need to track so the canvas focuses on the production relationships you are planning. Ignored ports stop participating in calculations and connections, while their actual flows remain in the top summary."
+    },
+    "use": {
+      "title": "Set a port to ignored",
+      "open": "Select a driver node and open its configuration panel, or click a material conversion edge to open input and output settings. On mobile, select the driver node and tap Configure.",
+      "toggle": "Click a material icon or amount in the input/output preview to ignore it. The port dims. Conversion outputs can be configured independently; their shared input is configured once.",
+      "restore": "Click the dimmed icon again to include that input or output in calculations.",
+      "scope": "The setting applies only to that material and direction on this node. Inputs and outputs of the same material can be toggled separately, without changing other nodes."
+    },
+    "example": {
+      "title": "Try clicking an icon",
+      "description": "This example uses a fixed population of eight {{critter}}. Click any input or output icon or amount in the configuration preview and compare the canvas with the top summary below. Preview rates are per critter; summary rates cover all eight.",
+      "configuration": "Configuration preview",
+      "quantity": "Fixed: {{count}} critters",
+      "instruction": "Click any material icon or amount to dim it. Click again to restore it.",
+      "included": "All inputs and outputs participate in calculations and appear on the canvas.",
+      "ignored": "Ignored ports: {{count}}. Their canvas ports are hidden, while their actual flows remain in the top summary.",
+      "canvas": "Inputs and outputs on the canvas",
+      "summary": "Top summary",
+      "localOnly": "You can toggle this example freely. It does not change your canvas.",
+      "fitGraph": "Fit graph",
+      "graphHint": "Drag to pan and zoom for detail. Ignored material nodes and their connections are hidden."
+    },
+    "calculation": {
+      "title": "Effects on calculations and totals",
+      "solver": {
+        "title": "Supply and demand stop at this port",
+        "description": "The port no longer balances supply and demand. Its requirements and output cannot determine or drive the scale of connected nodes. Other included ports continue to participate normally."
+      },
+      "canvas": {
+        "title": "Remove the connection and keep materials that are still in use",
+        "description": "The connection is removed, along with an ordinary material node that becomes isolated. Materials still used by other nodes, or with their own external input/output or transport settings, are retained."
+      },
+      "summary": {
+        "title": "Keep the flow at the actual operating scale",
+        "description": "The input or output is still included in the top summary at the final solved operating scale and combined with other flows of the same material. In capacity mode, this uses actual operation, rather than treating the maximum count as production."
+      },
+      "pending": "If the operating scale is undetermined, no definite total is shown for that port. Changing the count, recipes or configuration updates the summary when new results are available.",
+      "game": "Ignoring a port changes this planning model. It does not remove ingredient consumption or by-products from the game."
+    },
+    "restore": {
+      "title": "Restore and save",
+      "connections": "Click the icon again to restore the port. If its original material node still exists and is compatible, the connection is restored. Otherwise, a material node is created as needed. View calculation opens the second level of the input/output panel.",
+      "persistence": "The setting is saved with the canvas and supports undo and redo. You can also configure ports on driver nodes inside folded systems.",
+      "when": "Use this to put aside by-products you are not planning yet, or to focus on the main production chain. Restore the port when you need its material to meet another node’s demand."
+    }
+  },
+  "edgeSettings": {
+    "title": "Input and output settings",
+    "hint": "Click a material icon or amount to ignore that port. Click again to restore it.",
+    "input": "Input",
+    "outputs": "Outputs",
+    "groupHint": "Rates show the output for one unit of input. Outputs of the same conversion share that input and can be ignored separately.",
+    "restoreHint": "Ignored ports do not constrain or transfer flow; their actual flows remain in the top summary.",
+    "viewCalculation": "View calculation",
+    "back": "Back to input and output settings",
+    "ignoredFormula": "This port is ignored. The formula below describes the conversion relationship, not a current calculation result for this port.",
+    "open": "Configure conversion inputs and outputs: {{label}}"
+  },
+  "settlementGuide": {
+    "breakpoint": {
+      "title": "Balance breakpoint",
+      "description": "Supply and consumption may differ. Settle the remainder or an eligible shortage at this node."
+    },
+    "all": {
+      "title": "Process all",
+      "description": "All actual inflow or production of this resource must have a destination, with no remainder."
+    },
+    "setup": "Select a resource node, then choose a tile under Material Settlement. On mobile, tap Connect first. Orange names mark breakpoints; blue names mark Process all.",
+    "cancel": "The two settings are mutually exclusive. Click the selected tile again to cancel while keeping entered quantities. Follow Connections also clears entered supply or demand quantities.",
+    "download": "Download this example to import and try in your canvas"
+  },
+  "processAll": {
+    "eyebrow": "Feature guide · Material settlement",
+    "title": "Process all",
+    "description": "“Hatch and cull every egg” or “treat all this polluted water”: select Process all on that resource to require a destination for its actual inflow.",
+    "eggs": {
+      "title": "Start with the eggs from 6 Hatches",
+      "setup": "Fix 6 tame Hatches at happiness 8, replenished as adults. Eggs have a Process All preset, which takes effect once both a source and a destination are connected. Start with no destination, then add hatch-and-slaughter.",
+      "controls": "Compare before and after adding a destination",
+      "caption": "The Hatch count and node positions stay the same. On phones, the view starts at the Hatch-to-egg route. Pan, zoom or expand to see meat, coal and eggshell balances. Fractional egg counts are long-term averages per cycle.",
+      "metrics": {
+        "count": "Entered Hatch count",
+        "processed": "Hatched and culled / cycle",
+        "surplus": "Eggs remaining / cycle"
+      },
+      "held": {
+        "button": "① No destination yet",
+        "action": "Keep the egg preset without a destination. This endpoint currently follows its connections.",
+        "frameTitle": "6 Hatches: about 1.83 eggs per cycle as an ordinary output",
+        "count": "6",
+        "processed": "0",
+        "surplus": "About 1.83",
+        "reason": "With no egg destination connected, about 1.83 eggs leave the graph here. They represent eggs kept in storage or handled outside this graph."
+      },
+      "used": {
+        "button": "② Add a destination",
+        "action": "Add hatch-and-slaughter as the egg destination. Both sides are now connected, so the Process All preset takes effect.",
+        "frameTitle": "6 Hatches: every egg is hatched and culled, leaving no eggs",
+        "count": "6",
+        "processed": "About 1.83",
+        "surplus": "0",
+        "reason": "Every egg enters hatch-and-cull, so no eggs remain and the Hatch count stays at 6. Meat and eggshells are settled separately; set their own nodes if you also want to use all of them."
+      }
+    },
+    "scope": {
+      "title": "Only this resource must be used up",
+      "description": "For example, 2 Stone Hatches feed 1 Duplicant. With Process all on Barbecue, the grill cooks only enough to feed that Duplicant, leaving some raw meat. All quantities below are per cycle.",
+      "columns": {
+        "material": "Resource",
+        "production": "Produced",
+        "consumption": "Consumed",
+        "surplus": "Remaining"
+      },
+      "meat": {
+        "material": "Meat",
+        "production": "About 1011 kcal",
+        "consumption": "800 kcal",
+        "surplus": "About 211 kcal"
+      },
+      "barbecue": {
+        "material": "Barbecue",
+        "production": "1000 kcal",
+        "consumption": "1000 kcal",
+        "surplus": "0"
+      },
+      "reason": "All Barbecue is eaten, so the graph has a valid solution. The edge label 96000 kcal/cycle/unit is the per-unit production coefficient; actual output also depends on operating quantity. Process all can increase downstream processing or reduce upstream processing.",
+      "more": "View the calculation: what if all meat must be used too?",
+      "controls": "Compare Process all on Barbecue and Meat",
+      "oneButton": "Process all Barbecue only",
+      "bothButton": "Process all Meat and Barbecue",
+      "caption": "Keep 1 volcano, 1 Duplicant and the Igneous Rock breakpoint; change only the Meat handling setting.",
+      "oneResult": "The grill makes 1000 kcal of Barbecue and all of it is eaten. About 211 kcal of Meat remains at the Meat node.",
+      "bothResult": "The graph now conflicts: whole-animal counts produce meat that must all be cooked, but 1 Duplicant cannot eat all the resulting Barbecue. Add a destination, change an entered quantity, or allow one resource to remain."
+    },
+    "rules": {
+      "title": "Things to keep in mind",
+      "actual": {
+        "title": "Applies to actual inflow; it does not create a production target",
+        "description": "Enter your known source quantity or demand, then choose the resources that must be used up. Supply quantity means the maximum available. Process all does not turn that limit into a mandatory fixed inflow. A graph without quantities or demand may also yield zero."
+      },
+      "scope": {
+        "title": "The setting belongs to this node",
+        "description": "Balance Breakpoint and Process All apply only to intermediate resources with both a source and a destination. Endpoints follow their connections; stored handling resumes when both sides are connected. Heat follows the same rule."
+      },
+      "destination": {
+        "title": "Provide a destination",
+        "description": "Connect a consumer, processing step or conversion. Explicitly entered external deliveries also count as destinations; no additional surplus may remain beyond them. A loop alone does not necessarily consume new inflow."
+      },
+      "conflict": {
+        "title": "When conditions conflict, inspect the highlighted settings",
+        "description": "Check for a missing destination, a fixed downstream quantity or an unbalanced loop. Add a destination, adjust fixed quantities, or use a breakpoint where surplus is acceptable."
+      },
+      "defaults": {
+        "title": "Some resources already have defaults",
+        "description": "Critter eggs and facility-use requests such as toilet and handwashing visits default to Process all. Decide separately whether polluted water must be treated. Mimika tending, micronutrient fertilizer and microchips default to breakpoints. You can cancel and save any default."
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "hint": {
+    "dismissSystemNotice": "关闭系统提示",
+    "placeOnCanvas": "点击画布放置",
+    "connectionOnboarding": "点击节点，在「来源 / 去处」中选择关系，相关节点和连线会自动生成",
+    "paletteClick": "点击选项，再点击画布放置",
+    "paletteDrag": "拖动选项到画布放置",
+    "mergeMaterials": "拖动两个同名物质节点到一起即可合并",
+    "boxSelect": "+ 拖拽框选",
+    "zoom": "鼠标滚轮缩放"
+  },
+  "empty": {
+    "ariaLabel": "空画布快速入口",
+    "unofficialDescription": "由玩家独立开发和维护的缺氧非官方计算工具。",
+    "guides": {
+      "menu": "打开、保存、导出与分享",
+      "add": "从这里添加物质、建筑、植物或小动物",
+      "tools": "框选、调整优先度或拆分物质关系",
+      "balance": "全图的输入、输出与电力会汇总在这里"
+    },
+    "preview": {
+      "input": "输入",
+      "water": "水",
+      "output": "输出",
+      "oxygen": "氧气",
+      "hydrogen": "氢气",
+      "power": "电力"
+    },
+    "introDrag": "从一个节点开始，把它拖进画布。",
+    "introClick": "从一个节点开始，选择它并放进画布。",
+    "configure": "在节点面板中配置运行方式，或选择「来源 / 去处」。",
+    "automaticConnections": "相关节点与连线会自动生成，无需手动画线。",
+    "open": "打开",
+    "help": "帮助",
+    "documentation": "文档"
+  },
+  "persistence": {
+    "fatalTitle": "画布启动保护未能完成",
+    "fatalDescription": "当前缓存没有进入画布。请重新加载；若问题持续，可清除本地缓存后从空白画布启动。",
+    "reload": "重新加载",
+    "clearAndRetry": "清除缓存并重试",
+    "clearRejected": "浏览器拒绝清除本地缓存。请在浏览器站点设置中手动清除后重试。",
+    "slowTitle": "画布数据校验耗时较长",
+    "slowContinuing": "校验仍在继续，完成后会自动进入画布。",
+    "slowPossibleCause": "若长时间没有响应，可能是本地画布缓存异常。",
+    "clearAndReload": "清空画布缓存并重新加载",
+    "clearWarning": "此操作会删除浏览器中尚未导出的当前画布。",
+    "validating": "正在校验画布数据…",
+    "storageFailure": "本地保存失败。请及时从菜单导出画布文件。",
+    "recovered": "本地画布未通过当前版本校验，已清除缓存并使用空白画布。",
+    "cachePreserved": "本地画布暂时无法恢复，原缓存已保留。本次改动仅保留在内存中，请及时导出；刷新页面可重试恢复。",
+    "newerVersion": "本地画布由更新版本保存，原存档已保留，请使用更新版本打开。本次改动仅保留在内存中，请及时导出。",
+    "pausedExperiment": "此存档含已暂停的“关联数量”实验，原存档已保留。请在实验分支解除关联后再打开；本次改动仅保留在内存中，请及时导出。"
+  },
+  "errorBoundary": {
+    "unknownError": "未知错误",
+    "title": "画布遇到无法恢复的错误",
+    "description": "当前数据没有继续渲染，以避免错误扩散。可先重新加载；若问题持续，可清除活动缓存后从空白画布启动。",
+    "details": "错误信息"
+  },
+  "testNotice": {
+    "eyebrow": "测试版本",
+    "title": "测试版本说明",
+    "welcome": "欢迎使用「缺氧计算画布」测试版！",
+    "development": "当前版本仍在快速开发。本次更新会在保留旧版浏览器存档的同时，单独保存新版副本；新旧页面中的修改不会自动合并。重要画布建议定期导出备份，遇到存档恢复或保存提示时，请按提示操作。",
+    "accuracy": "部分数据、公式和计算结果仍可能存在错误。点击画布中的连线可以查看完整计算过程；发现错误、想到建议或希望加入新的计算场景，欢迎通过右上角或菜单中的<feedback>「反馈与交流」</feedback>告诉我们。如能附上截图或画布分享链接，会更容易定位问题。",
+    "support": "缺氧计算画布由玩家独立开发并持续维护，开发记录、设计思路和更新说明会发布在 B 站开发者专栏。如果它对你有帮助，也欢迎关注专栏、顺手为公开测试动态点个赞，帮助它被更多《缺氧》玩家看见。",
+    "developerAction": "开发者专栏",
+    "enter": "进入画布"
+  },
+  "help": {
+    "title": "帮助说明",
+    "close": "关闭帮助说明",
+    "intro": "从侧边栏放置节点，再在节点的「来源 / 去处」中选择关系。相关节点与连线会自动生成，无需手动画线。",
+    "or": "或",
+    "gestures": {
+      "wheel": "滚轮",
+      "drag": "拖动"
+    },
+    "sections": {
+      "tools": "工具",
+      "canvas": "画布",
+      "document": "文件与历史"
+    },
+    "shortcuts": {
+      "hand": { "label": "拖手", "detail": "平移画布并选择节点" },
+      "box": { "label": "框选", "detail": "拖出矩形选择多个节点" },
+      "priority": { "label": "优先度", "detail": "为边和端口设置求解顺序" },
+      "cut": { "label": "剪刀", "detail": "拆分共享的物质关系" },
+      "pan-view": { "label": "移动画布视角" },
+      "add-panel": { "label": "打开 / 关闭添加面板" },
+      "reset-zoom": { "label": "重置为 100% 缩放" },
+      "zoom-wheel": { "label": "快速缩放画布" },
+      "zoom-in": { "label": "放大画布" },
+      "zoom-out": { "label": "缩小画布" },
+      "temporary-box": { "label": "临时框选", "detail": "无需切换工具" },
+      "priority-level": { "label": "选择优先度等级", "detail": "优先度工具开启时" },
+      "duplicate": { "label": "复制选中的物质节点" },
+      "delete": { "label": "删除选中节点" },
+      "cancel": { "label": "取消当前操作 / 返回拖手" },
+      "undo": { "label": "撤销" },
+      "redo": { "label": "重做" },
+      "open": { "label": "打开画布" },
+      "save": { "label": "保存到文件" },
+      "help": { "label": "打开帮助说明" }
+    }
+  }
+}

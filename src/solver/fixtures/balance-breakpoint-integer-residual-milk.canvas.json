@@ -1,0 +1,1272 @@
+{
+  "format": "oni-canvas",
+  "version": 10,
+  "nodes": [
+    {
+      "id": "proc_655",
+      "type": "process",
+      "position": {
+        "x": -234.32437284397702,
+        "y": 2992.474942771712
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:ParrotFish:Phosphorite",
+        "recipeIds": [],
+        "count": 7,
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 7,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true,
+            "freshAir": true,
+            "condo": true
+          },
+          "foodIds": [
+            "Phosphorite"
+          ]
+        },
+        "pinned": false
+      }
+    },
+    {
+      "id": "mat_656",
+      "type": "material",
+      "position": {
+        "x": -384.47556829782116,
+        "y": 3026.8940700332178
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Phosphorite"
+      }
+    },
+    {
+      "id": "mat_658",
+      "type": "material",
+      "position": {
+        "x": 64.67562715602298,
+        "y": 2882.474942771712
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Lime"
+      }
+    },
+    {
+      "id": "mat_660",
+      "type": "material",
+      "position": {
+        "x": 64.67562715602298,
+        "y": 2992.474942771712
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "ParrotFishEgg"
+      }
+    },
+    {
+      "id": "mat_662",
+      "type": "material",
+      "position": {
+        "x": 64.67562715602298,
+        "y": 3102.474942771712
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FishMeat"
+      }
+    },
+    {
+      "id": "proc_664",
+      "type": "process",
+      "position": {
+        "x": -693.4755682978212,
+        "y": 3011.8357018563092
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:PlanktonCoral",
+        "recipeIds": [],
+        "plant": {
+          "wild": true,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        },
+        "count": 4,
+        "pinned": false
+      }
+    },
+    {
+      "id": "proc_688",
+      "type": "process",
+      "position": {
+        "x": 263.675627156023,
+        "y": 2869.04119070659
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:OxyCoral",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null,
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null,
+          "output": "crop",
+          "considerSeeds": false,
+          "considerShell": false
+        },
+        "count": 7
+      }
+    },
+    {
+      "id": "mat_692",
+      "type": "material",
+      "position": {
+        "x": 539.675627156023,
+        "y": 2882.474942771712
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      }
+    },
+    {
+      "id": "proc_695",
+      "type": "process",
+      "position": {
+        "x": 687.675627156023,
+        "y": 2882.474942771712
+      },
+      "data": {
+        "kind": "process",
+        "processId": "d:standard",
+        "recipeIds": [
+          "d:standard"
+        ],
+        "count": 8,
+        "pinned": true,
+        "foodIds": [
+          "CookedFish"
+        ]
+      }
+    },
+    {
+      "id": "mat_699",
+      "type": "material",
+      "position": {
+        "x": 1009.675627156023,
+        "y": 2882.474942771712
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CarbonDioxide"
+      }
+    },
+    {
+      "id": "mat_741",
+      "type": "material",
+      "position": {
+        "x": -622.4398485361542,
+        "y": 2848.4091050683983
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RotPile"
+      }
+    },
+    {
+      "id": "mat_772",
+      "type": "material",
+      "position": {
+        "x": 773.5617588830191,
+        "y": 3086.149834264787
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CookedFish",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      }
+    },
+    {
+      "id": "proc_774",
+      "type": "process",
+      "position": {
+        "x": 296.9066272615889,
+        "y": 3065.51634503317
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:CookingStation_I_FishMeat_O_CookedFish",
+        "recipeIds": [
+          "cr:CookingStation_I_FishMeat_O_CookedFish"
+        ],
+        "count": 0.32083333333333336
+      }
+    },
+    {
+      "id": "mat_777",
+      "type": "material",
+      "position": {
+        "x": 82.40320311087024,
+        "y": 2748.0848125634025
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SaltWater",
+        "transport": {
+          "channel": "#e85f5c",
+          "role": "withdraw"
+        }
+      }
+    },
+    {
+      "id": "proc_783",
+      "type": "process",
+      "position": {
+        "x": -496.1655750162979,
+        "y": 3402.422073104251
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Raptor:DinosaurMeat",
+        "recipeIds": [],
+        "count": 4,
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 10,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true,
+            "condo": true
+          },
+          "foodIds": [
+            "DinosaurMeat"
+          ],
+          "feeder": "milk"
+        }
+      }
+    },
+    {
+      "id": "mat_784",
+      "type": "material",
+      "position": {
+        "x": -684.2081816164211,
+        "y": 3491.5336401927216
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DinosaurMeat"
+      }
+    },
+    {
+      "id": "mat_786",
+      "type": "material",
+      "position": {
+        "x": -135.3728256531124,
+        "y": 3377.1475548489025
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BrineIce"
+      }
+    },
+    {
+      "id": "mat_788",
+      "type": "material",
+      "position": {
+        "x": -713.6608983123122,
+        "y": 3357.9867655270054
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RaptorEgg"
+      }
+    },
+    {
+      "id": "mat_791",
+      "type": "material",
+      "position": {
+        "x": -574.6372844724424,
+        "y": 3288.261344119129
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      }
+    },
+    {
+      "id": "mat_793",
+      "type": "material",
+      "position": {
+        "x": -373.8297237719971,
+        "y": 3262.9399716669263
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FeatherFabric"
+      }
+    },
+    {
+      "id": "proc_801",
+      "type": "process",
+      "position": {
+        "x": -2.883198636533166,
+        "y": 3377.1475548489025
+      },
+      "data": {
+        "kind": "process",
+        "processId": "t:BrineIce>Brine",
+        "recipeIds": [
+          "t:BrineIce>Brine"
+        ],
+        "transition": {
+          "heatMode": "ignore",
+          "fromCMode": "manual",
+          "phaseCMode": "manual"
+        },
+        "count": 310.00000000000006
+      }
+    },
+    {
+      "id": "mat_803",
+      "type": "material",
+      "position": {
+        "x": 143.81367901686053,
+        "y": 3377.1475548489025
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Brine"
+      }
+    },
+    {
+      "id": "proc_805",
+      "type": "process",
+      "position": {
+        "x": 272.906931351847,
+        "y": 3351.1086822900247
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:Desalinator#1",
+        "recipeIds": [
+          "b:Desalinator#1"
+        ],
+        "count": 0.06200000000000001
+      }
+    },
+    {
+      "id": "mat_807",
+      "type": "material",
+      "position": {
+        "x": 636.8136790168605,
+        "y": 3337.1475548489025
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water"
+      }
+    },
+    {
+      "id": "mat_809",
+      "type": "material",
+      "position": {
+        "x": 636.8136790168605,
+        "y": 3441.1475548489025
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Salt"
+      }
+    },
+    {
+      "id": "proc_811",
+      "type": "process",
+      "position": {
+        "x": 784.8136790168605,
+        "y": 3337.1475548489025
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater",
+        "recipeIds": [
+          "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater"
+        ],
+        "count": 0.01037037037037037
+      }
+    },
+    {
+      "id": "mat_814",
+      "type": "material",
+      "position": {
+        "x": 1144.191927106417,
+        "y": 3371.1113016648296
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SaltWater",
+        "transport": {
+          "channel": "#e85f5c",
+          "role": "deposit"
+        }
+      }
+    },
+    {
+      "id": "mat_816",
+      "type": "material",
+      "position": {
+        "x": -385.4239452347392,
+        "y": 3712.0880356595767
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Milk",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      }
+    },
+    {
+      "id": "proc_818",
+      "type": "process",
+      "position": {
+        "x": -34.15981541122619,
+        "y": 3539.278419447334
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:DewDripperPlant",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        },
+        "count": 1,
+        "pinned": false
+      }
+    },
+    {
+      "id": "mat_820",
+      "type": "material",
+      "position": {
+        "x": 56.598839064382446,
+        "y": 3710.129345089897
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DewDrip"
+      }
+    },
+    {
+      "id": "proc_822",
+      "type": "process",
+      "position": {
+        "x": -221.76691211622233,
+        "y": 3686.1194658484037
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:MilkPress_I_DewDrip_O_Milk",
+        "recipeIds": [
+          "cr:MilkPress_I_DewDrip_O_Milk"
+        ],
+        "count": 0.022222222222222227
+      }
+    },
+    {
+      "id": "mat_827",
+      "type": "material",
+      "position": {
+        "x": 275.8401845887738,
+        "y": 3594.278419447334
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RotPile"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_657",
+      "source": "mat_656",
+      "target": "proc_655",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "10 kg/周期·只",
+        "rate": 16.666666666666668,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_655",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Phosphorite/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_659",
+      "source": "proc_655",
+      "target": "mat_658",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·只",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_655",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/Lime/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_661",
+      "source": "proc_655",
+      "target": "mat_660",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.05 个/周期·只",
+        "rate": 1.3125000000000002,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_655",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/output/ParrotFishEgg/self-net"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_663",
+      "source": "proc_655",
+      "target": "mat_662",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "50 kcal/周期·只",
+        "rate": 0.08333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_655",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/FishMeat/2"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_665",
+      "source": "proc_664",
+      "target": "mat_656",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.333333333333336,
+        "label": "20 kg/周期·株",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_664",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/Phosphorite/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_669",
+      "source": "proc_664",
+      "target": "mat_741",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1 kg/周期·株",
+        "rate": 1.6666666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_664",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/RotPile/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_693",
+      "source": "proc_688",
+      "target": "mat_692",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "90 kg/周期·株",
+        "rate": 150,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_688",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/Oxygen/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_694",
+      "source": "mat_660",
+      "target": "mat_662",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1.3333333333333333,
+          "short": "孵化屠宰",
+          "group": "cull:ParrotFishEgg#mat_660",
+          "nameOnly": true,
+          "sub": "1000 kcal/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_696",
+      "source": "mat_692",
+      "target": "proc_695",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "60 kg/周期·人",
+        "rate": 100,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_695",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/input/Oxygen/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_700",
+      "source": "proc_695",
+      "target": "mat_699",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.2 kg/周期·人",
+        "rate": 2,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_695",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/output/CarbonDioxide/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_773",
+      "source": "mat_772",
+      "target": "proc_695",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1000 kcal/周期·人",
+        "rate": 1.0416666666666667,
+        "continuous": true,
+        "food": true,
+        "maxAlternative": false,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_695",
+          "providerId": "duplicant",
+          "providerVersion": 13,
+          "portKey": "d:standard/input/CookedFish/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_775",
+      "source": "proc_774",
+      "target": "mat_772",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "38400 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_774",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:CookingStation_I_FishMeat_O_CookedFish/output/CookedFish/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_776",
+      "source": "mat_662",
+      "target": "proc_774",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "24000 kcal/周期·台",
+        "rate": 40,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_774",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:CookingStation_I_FishMeat_O_CookedFish/input/FishMeat/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_778",
+      "source": "mat_777",
+      "target": "proc_688",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "20 kg/周期·株",
+        "rate": 33.333333333333336,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_688",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/SaltWater/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_779",
+      "source": "mat_658",
+      "target": "proc_688",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·株",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_688",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/Lime/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_780",
+      "source": "mat_692",
+      "target": "proc_655",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "18 kg/周期·只",
+        "rate": 30,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_655",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Oxygen/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_785",
+      "source": "mat_784",
+      "target": "proc_783",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.5 kg/周期·只",
+        "rate": 0.8333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/DinosaurMeat/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_787",
+      "source": "proc_783",
+      "target": "mat_786",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "64 kg/周期·只",
+        "rate": 106.66666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/BrineIce/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_789",
+      "source": "proc_783",
+      "target": "mat_788",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.19 个/周期·只",
+        "rate": 2.52991452991453,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/output/RaptorEgg/self-net"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_790",
+      "source": "proc_783",
+      "target": "mat_784",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.03 kg/周期·只",
+        "rate": 0.042735042735042736,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/DinosaurMeat/2"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_792",
+      "source": "proc_783",
+      "target": "mat_791",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.02 kg/周期·只",
+        "rate": 0.03418803418803419,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/EggShell/3"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_794",
+      "source": "proc_783",
+      "target": "mat_793",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.01 kg/周期·只",
+        "rate": 1.6752136752136753,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/FeatherFabric/4"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_795",
+      "source": "mat_788",
+      "target": "mat_784",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.625,
+          "short": "孵化屠宰",
+          "group": "cull:RaptorEgg#mat_788",
+          "nameOnly": true,
+          "sub": "5 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_796",
+      "source": "mat_788",
+      "target": "mat_791",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:RaptorEgg#mat_788",
+          "nameOnly": true,
+          "sub": "4 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_802",
+      "source": "mat_786",
+      "target": "proc_801",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 1,
+        "label": "100%",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_801",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/input/BrineIce/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_804",
+      "source": "proc_801",
+      "target": "mat_803",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "100%",
+        "rate": 1,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_801",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/output/Brine/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_806",
+      "source": "mat_803",
+      "target": "proc_805",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "3000 kg/周期·台",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_805",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:Desalinator#1/input/Brine/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_808",
+      "source": "proc_805",
+      "target": "mat_807",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "2100 kg/周期·台",
+        "rate": 3500,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_805",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:Desalinator#1/output/Water/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_810",
+      "source": "proc_805",
+      "target": "mat_809",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "900 kg/周期·台",
+        "rate": 1500,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_805",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:Desalinator#1/output/Salt/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_812",
+      "source": "mat_807",
+      "target": "proc_811",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "12555 kg/周期·台",
+        "rate": 20925,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_811",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater/input/Water/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_813",
+      "source": "mat_809",
+      "target": "proc_811",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "945 kg/周期·台",
+        "rate": 1575,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_811",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater/input/Salt/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_815",
+      "source": "proc_811",
+      "target": "mat_814",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "13500 kg/周期·台",
+        "rate": 22500,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_811",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater/output/SaltWater/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_817",
+      "source": "mat_816",
+      "target": "proc_783",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·只",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_783",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Milk/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_819",
+      "source": "mat_786",
+      "target": "proc_818",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 25.00000185,
+        "label": "15 kg/周期·株",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_818",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/input/BrineIce/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_821",
+      "source": "proc_818",
+      "target": "mat_820",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "2 kg/周期·株",
+        "rate": 3.3333333333333335,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_818",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/DewDrip/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_823",
+      "source": "mat_820",
+      "target": "proc_822",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "90 kg/周期·台",
+        "rate": 150,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_822",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:MilkPress_I_DewDrip_O_Milk/input/DewDrip/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_824",
+      "source": "proc_822",
+      "target": "mat_816",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "900 kg/周期·台",
+        "rate": 1500,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_822",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:MilkPress_I_DewDrip_O_Milk/output/Milk/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_828",
+      "source": "proc_818",
+      "target": "mat_827",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "8 kg/周期·株",
+        "rate": 13.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_818",
+          "providerId": "plant",
+          "providerVersion": 11,
+          "portKey": "plant/output/RotPile/material/1"
+        },
+        "undetermined": false
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

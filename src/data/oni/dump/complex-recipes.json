@@ -1,0 +1,9343 @@
+[
+  {
+    "id": "AdvancedCraftingTable_I_Katairite_O_EmptyElectrobank",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "Katairite",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EmptyElectrobank",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "AdvancedCraftingTable_I_Polypropylene_O_FetchDrone",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 120.0,
+    "ingredients": [
+      {
+        "material": "Polypropylene",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FetchDrone",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "AdvancedCraftingTable_I_HardPolypropylene_O_FetchDrone",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 120.0,
+    "ingredients": [
+      {
+        "material": "HardPolypropylene",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FetchDrone",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ChemicalRefinery_I_Water_Salt_O_SaltWater",
+    "fabricators": [
+      "ChemicalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Water",
+        "amount": 93.0
+      },
+      {
+        "material": "Salt",
+        "amount": 7.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SaltWater",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "ChemicalRefinery_I_PhytoOil_BleachStone_O_RefinedLipid",
+    "fabricators": [
+      "ChemicalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "PhytoOil",
+        "amount": 160.0
+      },
+      {
+        "material": "BleachStone",
+        "amount": 40.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ]
+  },
+  {
+    "id": "ChemicalRefinery_I_Fullerene_Gold_Petroleum_O_SuperCoolant",
+    "fabricators": [
+      "ChemicalRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Fullerene",
+        "amount": 1.0
+      },
+      {
+        "material": "Gold",
+        "amount": 49.5
+      },
+      {
+        "material": "Petroleum",
+        "amount": 49.5
+      }
+    ],
+    "results": [
+      {
+        "material": "SuperCoolant",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "ChemicalRefinery_I_Isoresin_Petroleum_O_ViscoGel",
+    "fabricators": [
+      "ChemicalRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Isoresin",
+        "amount": 35.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 65.0
+      }
+    ],
+    "results": [
+      {
+        "material": "ViscoGel",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Chlorinator_I_Salt_Gold_O_BleachStone_Sand",
+    "fabricators": [
+      "Chlorinator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Salt",
+        "amount": 30.0
+      },
+      {
+        "material": "Gold",
+        "amount": 0.5
+      }
+    ],
+    "results": [
+      {
+        "material": "BleachStone",
+        "amount": 10.0
+      },
+      {
+        "material": "Sand",
+        "amount": 19.9999981
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_clubshirt",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_clubshirt",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_cummerbund",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_cummerbund",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_decor_02",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_decor_02",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_decor_03",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_decor_03",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_decor_04",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_decor_04",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_decor_05",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_decor_05",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_gaudysweater",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_gaudysweater",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_limone",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_limone",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_mondrian",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_mondrian",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_overalls",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_overalls",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_triangles",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_triangles",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_BasicFabric_O_CustomClothing_workout",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingAlterationStation_I_Funky_Vest_FeatherFabric_O_CustomClothing_workout",
+    "fabricators": [
+      "ClothingAlterationStation"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CustomClothing",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_BasicFabric_O_Warm_Vest",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "BasicFabric",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Warm_Vest",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_FeatherFabric_O_Warm_Vest",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "FeatherFabric",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Warm_Vest",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_BasicFabric_O_Funky_Vest",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "BasicFabric",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_FeatherFabric_O_Funky_Vest",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "FeatherFabric",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Funky_Vest",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_Rubber_BasicFabric_O_DrySuit",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Rubber",
+        "amount": 100.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DrySuit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_Rubber_FeatherFabric_O_DrySuit",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 180.0,
+    "ingredients": [
+      {
+        "material": "Rubber",
+        "amount": 100.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DrySuit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "ClothingFabricator_I_Rubber_O_RubberBoots",
+    "fabricators": [
+      "ClothingFabricator"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "Rubber",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RubberBoots",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_BasicPlantFood_O_PickledMeal",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "BasicPlantFood",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "PickledMeal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_MushBar_O_FriedMushBar",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "MushBar",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FriedMushBar",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_Mushroom_O_FriedMushroom",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Mushroom",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FriedMushroom",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_RawEgg_ColdWheatSeed_O_Pancakes",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      },
+      {
+        "material": "ColdWheatSeed",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Pancakes",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_RawEgg_FernFood_O_Pancakes",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      },
+      {
+        "material": "FernFood",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Pancakes",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_Meat_O_CookedMeat",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Meat",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CookedMeat",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_FishMeat_O_CookedFish",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CookedFish",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_ShellfishMeat_O_CookedFish",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ShellfishMeat",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CookedFish",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_PrickleFruit_O_GrilledPrickleFruit",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "PrickleFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "GrilledPrickleFruit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_SwampFruit_O_SwampDelights",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "SwampFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SwampDelights",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_ColdWheatSeed_O_ColdWheatBread",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "ColdWheatBread",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_FernFood_O_ColdWheatBread",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 3.0
+      }
+    ],
+    "results": [
+      {
+        "material": "ColdWheatBread",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_RawEgg_O_CookedEgg",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CookedEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_WormBasicFruit_O_WormBasicFood",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "WormBasicFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "WormBasicFood",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_WormSuperFruit_Sucrose_O_WormSuperFood",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "WormSuperFruit",
+        "amount": 8.0
+      },
+      {
+        "material": "Sucrose",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "WormSuperFood",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_HardSkinBerry_O_CookedPikeapple",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "HardSkinBerry",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "CookedPikeapple",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CookingStation_I_ButterflyPlantSeed_O_ButterflyFood",
+    "fabricators": [
+      "CookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ButterflyPlantSeed",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "ButterflyFood",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_ZincOre_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "ZincOre",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Cuprite_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "Cuprite",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Cobaltite_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "Cobaltite",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_AluminumOre_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "AluminumOre",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_NickelOre_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "NickelOre",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Cinnabar_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "Cinnabar",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_IronOre_O_DisposableElectrobank_RawMetal",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "IronOre",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_RawMetal",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_UraniumOre_O_DisposableElectrobank_UraniumOre",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "UraniumOre",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DisposableElectrobank_UraniumOre",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_ZincOre_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "ZincOre",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Cuprite_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "Cuprite",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Cobaltite_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "Cobaltite",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_AluminumOre_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "AluminumOre",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_NickelOre_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "NickelOre",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Cinnabar_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "Cinnabar",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_IronOre_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "IronOre",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Worn_Oxygen_Mask_O_Oxygen_Mask",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "Worn_Oxygen_Mask",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Oxygen_Mask",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Rubber_O_RubberGasket",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "Rubber",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RubberGasket",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "CraftingTable_I_Polypropylene_O_PlasticGasket",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "Polypropylene",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "PlasticGasket",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "DataMiner_I_Polypropylene_O_OrbitalResearchDatabank",
+    "fabricators": [
+      "DataMiner"
+    ],
+    "time_s": 200.0,
+    "ingredients": [
+      {
+        "material": "Polypropylene",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "OrbitalResearchDatabank",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Deepfryer_I_Carrot_Tallow_O_FriesCarrot",
+    "fabricators": [
+      "Deepfryer"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Carrot",
+        "amount": 1.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FriesCarrot",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Deepfryer_I_BeanPlantSeed_Tallow_O_DeepFriedNosh",
+    "fabricators": [
+      "Deepfryer"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DeepFriedNosh",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Deepfryer_I_FishMeat_Tallow_ColdWheatSeed_O_DeepFriedFish",
+    "fabricators": [
+      "Deepfryer"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 1.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 2.4
+      },
+      {
+        "material": "ColdWheatSeed",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DeepFriedFish",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Deepfryer_I_FishMeat_Tallow_FernFood_O_DeepFriedFish",
+    "fabricators": [
+      "Deepfryer"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 1.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 2.4
+      },
+      {
+        "material": "FernFood",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DeepFriedFish",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Deepfryer_I_ShellfishMeat_Tallow_ColdWheatSeed_O_DeepFriedShellfish",
+    "fabricators": [
+      "Deepfryer"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ShellfishMeat",
+        "amount": 1.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 2.4
+      },
+      {
+        "material": "ColdWheatSeed",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DeepFriedShellfish",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Deepfryer_I_ShellfishMeat_Tallow_FernFood_O_DeepFriedShellfish",
+    "fabricators": [
+      "Deepfryer"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ShellfishMeat",
+        "amount": 1.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 2.4
+      },
+      {
+        "material": "FernFood",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DeepFriedShellfish",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "DiamondPress_I_RefinedCarbon_O_Diamond",
+    "fabricators": [
+      "DiamondPress"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "RefinedCarbon",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Diamond",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "FabricatedWoodMaker_I_PlantFiber_NaturalResin_O_FabricatedWood",
+    "fabricators": [
+      "FabricatedWoodMaker"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "PlantFiber",
+        "amount": 90.0
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_Salsa_Polypropylene_O_DehydratedSalsa_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "Salsa",
+        "amount": 1.36363637
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedSalsa",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_MushroomWrap_Polypropylene_O_DehydratedMushroomWrap_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "MushroomWrap",
+        "amount": 1.25
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedMushroomWrap",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_SurfAndTurf_Polypropylene_O_DehydratedSurfAndTurf_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "SurfAndTurf",
+        "amount": 1.0
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedSurfAndTurf",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_SpiceBread_Polypropylene_O_DehydratedSpiceBread_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "SpiceBread",
+        "amount": 1.5
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedSpiceBread",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_Quiche_Polypropylene_O_DehydratedQuiche_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "Quiche",
+        "amount": 0.9375
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedQuiche",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_Curry_Polypropylene_O_DehydratedCurry_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "Curry",
+        "amount": 1.2
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedCurry",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_SpicyTofu_Polypropylene_O_DehydratedSpicyTofu_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "SpicyTofu",
+        "amount": 1.5
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedSpicyTofu",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_Burger_Polypropylene_O_DehydratedFoodPackage_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "Burger",
+        "amount": 1.0
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedFoodPackage",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FoodDehydrator_I_BerryPie_Polypropylene_O_DehydratedBerryPie_Water",
+    "fabricators": [
+      "FoodDehydrator"
+    ],
+    "time_s": 250.0,
+    "ingredients": [
+      {
+        "material": "BerryPie",
+        "amount": 1.42857146
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 12.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DehydratedBerryPie",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "FossilDig_I_Diamond_O_Fossil",
+    "fabricators": [
+      "FossilDig"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Diamond",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Fossil",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "GlassForge_I_Sand_O_MoltenGlass",
+    "fabricators": [
+      "GlassForge"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MoltenGlass",
+        "amount": 25.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_GrilledPrickleFruit_SpiceNut_O_Salsa",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "GrilledPrickleFruit",
+        "amount": 2.0
+      },
+      {
+        "material": "SpiceNut",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Salsa",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_FriedMushroom_Lettuce_O_MushroomWrap",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FriedMushroom",
+        "amount": 1.0
+      },
+      {
+        "material": "Lettuce",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MushroomWrap",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_CookedMeat_CookedFish_O_SurfAndTurf",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "CookedMeat",
+        "amount": 1.0
+      },
+      {
+        "material": "CookedFish",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SurfAndTurf",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_ColdWheatSeed_SpiceNut_O_SpiceBread",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 10.0
+      },
+      {
+        "material": "SpiceNut",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SpiceBread",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_FernFood_SpiceNut_O_SpiceBread",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 10.0
+      },
+      {
+        "material": "SpiceNut",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SpiceBread",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_Tofu_SpiceNut_O_SpicyTofu",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Tofu",
+        "amount": 1.0
+      },
+      {
+        "material": "SpiceNut",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SpicyTofu",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_GingerConfig_BeanPlantSeed_O_Curry",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "GingerConfig",
+        "amount": 4.0
+      },
+      {
+        "material": "BeanPlantSeed",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Curry",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_CookedEgg_Lettuce_FriedMushroom_O_Quiche",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "CookedEgg",
+        "amount": 1.0
+      },
+      {
+        "material": "Lettuce",
+        "amount": 1.0
+      },
+      {
+        "material": "FriedMushroom",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Quiche",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_ColdWheatBread_Lettuce_CookedMeat_O_Burger",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatBread",
+        "amount": 1.0
+      },
+      {
+        "material": "Lettuce",
+        "amount": 1.0
+      },
+      {
+        "material": "CookedMeat",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Burger",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_ColdWheatSeed_WormSuperFruit_GrilledPrickleFruit_O_BerryPie",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 3.0
+      },
+      {
+        "material": "WormSuperFruit",
+        "amount": 4.0
+      },
+      {
+        "material": "GrilledPrickleFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BerryPie",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_ColdWheatSeed_WormSuperFruit_CookedPikeapple_O_BerryPie",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 3.0
+      },
+      {
+        "material": "WormSuperFruit",
+        "amount": 4.0
+      },
+      {
+        "material": "CookedPikeapple",
+        "amount": 1.6667
+      }
+    ],
+    "results": [
+      {
+        "material": "BerryPie",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_ColdWheatSeed_WormSuperFruit_VineFruit_O_BerryPie",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 3.0
+      },
+      {
+        "material": "WormSuperFruit",
+        "amount": 4.0
+      },
+      {
+        "material": "VineFruit",
+        "amount": 6.153
+      }
+    ],
+    "results": [
+      {
+        "material": "BerryPie",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_FernFood_WormSuperFruit_GrilledPrickleFruit_O_BerryPie",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 3.0
+      },
+      {
+        "material": "WormSuperFruit",
+        "amount": 4.0
+      },
+      {
+        "material": "GrilledPrickleFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BerryPie",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_FernFood_WormSuperFruit_CookedPikeapple_O_BerryPie",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 3.0
+      },
+      {
+        "material": "WormSuperFruit",
+        "amount": 4.0
+      },
+      {
+        "material": "CookedPikeapple",
+        "amount": 1.6667
+      }
+    ],
+    "results": [
+      {
+        "material": "BerryPie",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "GourmetCookingStation_I_FernFood_WormSuperFruit_VineFruit_O_BerryPie",
+    "fabricators": [
+      "GourmetCookingStation"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 3.0
+      },
+      {
+        "material": "WormSuperFruit",
+        "amount": 4.0
+      },
+      {
+        "material": "VineFruit",
+        "amount": 6.153
+      }
+    ],
+    "results": [
+      {
+        "material": "BerryPie",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Clay_WoodLog_O_Ceramic",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Clay",
+        "amount": 100.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 25.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Ceramic",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Clay_FabricatedWood_O_Ceramic",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Clay",
+        "amount": 100.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 25.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Ceramic",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Clay_PalmWood_O_Ceramic",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Clay",
+        "amount": 100.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 25.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Ceramic",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Clay_Carbon_O_Ceramic",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Clay",
+        "amount": 100.0
+      },
+      {
+        "material": "Carbon",
+        "amount": 25.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Ceramic",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Clay_Peat_O_Ceramic",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Clay",
+        "amount": 100.0
+      },
+      {
+        "material": "Peat",
+        "amount": 25.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Ceramic",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_WoodLog_O_RefinedCarbon",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "WoodLog",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RefinedCarbon",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_FabricatedWood_O_RefinedCarbon",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "FabricatedWood",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RefinedCarbon",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_PalmWood_O_RefinedCarbon",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "PalmWood",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RefinedCarbon",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Carbon_O_RefinedCarbon",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Carbon",
+        "amount": 125.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RefinedCarbon",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "Kiln_I_Peat_O_RefinedCarbon",
+    "fabricators": [
+      "Kiln"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Peat",
+        "amount": 300.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RefinedCarbon",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "ManualHighEnergyParticleSpawner_I_UraniumOre_O_DepletedUranium",
+    "fabricators": [
+      "ManualHighEnergyParticleSpawner"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "UraniumOre",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DepletedUranium",
+        "amount": 0.5
+      }
+    ]
+  },
+  {
+    "id": "ManualHighEnergyParticleSpawner_I_EnrichedUranium_O_DepletedUranium",
+    "fabricators": [
+      "ManualHighEnergyParticleSpawner"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "EnrichedUranium",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "DepletedUranium",
+        "amount": 0.8
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_ZincOre_O_Zinc",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "ZincOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Zinc",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Cuprite_O_Copper",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cuprite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Copper",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Cobaltite_O_Cobalt",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cobaltite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Cobalt",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Wolframite_O_Tungsten",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Wolframite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Tungsten",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Electrum_O_Gold",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Electrum",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Gold",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_AluminumOre_O_Aluminum",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "AluminumOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Aluminum",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_GoldAmalgam_O_Gold",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "GoldAmalgam",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Gold",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_NickelOre_O_Nickel",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "NickelOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Nickel",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_TempConductorSolid_O_Niobium",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "TempConductorSolid",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Niobium",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_IronOre_O_Iron",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "IronOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Iron",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Cinnabar_O_Mercury",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cinnabar",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Mercury",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_FoolsGold_O_Iron",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "FoolsGold",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Iron",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Galena_O_Lead_Sulfur",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Galena",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead",
+        "amount": 87.0
+      },
+      {
+        "material": "Sulfur",
+        "amount": 13.0
+      }
+    ]
+  },
+  {
+    "id": "MetalRefinery_I_Iron_RefinedCarbon_Lime_O_Steel",
+    "fabricators": [
+      "MetalRefinery"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 70.0
+      },
+      {
+        "material": "RefinedCarbon",
+        "amount": 20.0
+      },
+      {
+        "material": "Lime",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Steel",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_Dirt_Water_O_MushBar",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Dirt",
+        "amount": 75.0
+      },
+      {
+        "material": "Water",
+        "amount": 75.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MushBar",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_Dirt_Mucus_O_MushBar",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Dirt",
+        "amount": 75.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 75.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MushBar",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BasicPlantFood_Water_O_BasicPlantBar",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BasicPlantFood",
+        "amount": 2.0
+      },
+      {
+        "material": "Water",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BasicPlantBar",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BasicPlantFood_Mucus_O_BasicPlantBar",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BasicPlantFood",
+        "amount": 2.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BasicPlantBar",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BeanPlantSeed_Water_O_Tofu",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Tofu",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_ColdWheatSeed_PrickleFruit_O_FruitCake",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 5.0
+      },
+      {
+        "material": "PrickleFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FruitCake",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_ColdWheatSeed_HardSkinBerry_O_FruitCake",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 5.0
+      },
+      {
+        "material": "HardSkinBerry",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FruitCake",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_FernFood_PrickleFruit_O_FruitCake",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 5.0
+      },
+      {
+        "material": "PrickleFruit",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FruitCake",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_FernFood_HardSkinBerry_O_FruitCake",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "FernFood",
+        "amount": 5.0
+      },
+      {
+        "material": "HardSkinBerry",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FruitCake",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_Meat_Tallow_O_Pemmican",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Meat",
+        "amount": 1.0
+      },
+      {
+        "material": "Tallow",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Pemmican",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BasicSingleHarvestPlantSeed_Water_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "BasicSingleHarvestPlantSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BasicSingleHarvestPlantSeed_Mucus_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "BasicSingleHarvestPlantSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_PrickleFlowerSeed_Water_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PrickleFlowerSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_PrickleFlowerSeed_Mucus_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PrickleFlowerSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_MushroomSeed_Water_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "MushroomSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_MushroomSeed_Mucus_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "MushroomSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_SeaLettuceSeed_Water_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "SeaLettuceSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_SeaLettuceSeed_Mucus_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "SeaLettuceSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BeanPlantSeed_Water_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_BeanPlantSeed_Mucus_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_ColdWheatSeed_Water_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Water",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MicrobeMusher_I_ColdWheatSeed_Mucus_O_FishFood",
+    "fabricators": [
+      "MicrobeMusher"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 6.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 30.0
+      }
+    ],
+    "results": [
+      {
+        "material": "FishFood",
+        "amount": 6.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_ColdWheatSeed_Water_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 10.0
+      },
+      {
+        "material": "Water",
+        "amount": 15.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_ColdWheatSeed_Mucus_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "ColdWheatSeed",
+        "amount": 10.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 15.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_SpiceNut_Water_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SpiceNut",
+        "amount": 3.0
+      },
+      {
+        "material": "Water",
+        "amount": 17.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_SpiceNut_Mucus_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SpiceNut",
+        "amount": 3.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 17.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_BeanPlantSeed_Water_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 2.0
+      },
+      {
+        "material": "Water",
+        "amount": 18.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_BeanPlantSeed_Mucus_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 2.0
+      },
+      {
+        "material": "Mucus",
+        "amount": 18.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_DewDrip_O_Milk",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "DewDrip",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Milk",
+        "amount": 20.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_SlimeMold_O_PhytoOil_Dirt",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SlimeMold",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "PhytoOil",
+        "amount": 70.0
+      },
+      {
+        "material": "Dirt",
+        "amount": 30.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_Kelp_Water_O_PhytoOil",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Kelp",
+        "amount": 25.0
+      },
+      {
+        "material": "Water",
+        "amount": 75.0
+      }
+    ],
+    "results": [
+      {
+        "material": "PhytoOil",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_Amber_O_NaturalResin_Fossil_Sand",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Amber",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "NaturalResin",
+        "amount": 50.0
+      },
+      {
+        "material": "Fossil",
+        "amount": 25.0
+      },
+      {
+        "material": "Sand",
+        "amount": 25.0
+      }
+    ]
+  },
+  {
+    "id": "MilkPress_I_PalmWood_O_Latex",
+    "fabricators": [
+      "MilkPress"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Latex",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Petroleum_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 25.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_RefinedLipid_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 25.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Petroleum_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 25.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_RefinedLipid_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 25.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Petroleum_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 25.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_RefinedLipid_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 25.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Petroleum_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 25.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_RefinedLipid_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 25.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Petroleum_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 25.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_RefinedLipid_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 25.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Petroleum_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 25.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_RefinedLipid_O_MissileBasic",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 25.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 50.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileBasic",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Nickel_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Copper_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Cobalt_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Zinc_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Aluminum_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Fertilizer_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Fertilizer_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Fertilizer",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Peat_Petroleum_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "Petroleum",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "MissileFabricator_I_Iron_Peat_RefinedLipid_O_MissileLongRange",
+    "fabricators": [
+      "MissileFabricator"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      },
+      {
+        "material": "RefinedLipid",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "MissileLongRange",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "OrbitalResearchCenter_I_Polypropylene_O_OrbitalResearchDatabank",
+    "fabricators": [
+      "OrbitalResearchCenter"
+    ],
+    "time_s": 33.0,
+    "ingredients": [
+      {
+        "material": "Polypropylene",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "OrbitalResearchDatabank",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_SuperInsulator_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SuperInsulator",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Shale_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Shale",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Ceramic_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Ceramic",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Coquina_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Coquina",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Obsidian_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Obsidian",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_IgneousRock_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "IgneousRock",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_SiltStone_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SiltStone",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Granite_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Granite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_SedimentaryRock_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SedimentaryRock",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_SandStone_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SandStone",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Basalt_O_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Basalt",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Sand",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_ZincOre_O_Zinc_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "ZincOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Zinc",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Cuprite_O_Copper_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cuprite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Copper",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Cobaltite_O_Cobalt_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cobaltite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Cobalt",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Wolframite_O_Tungsten_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Wolframite",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Tungsten",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Electrum_O_Gold_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Electrum",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Gold",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_AluminumOre_O_Aluminum_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "AluminumOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Aluminum",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_GoldAmalgam_O_Gold_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "GoldAmalgam",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Gold",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_NickelOre_O_Nickel_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "NickelOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Nickel",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_TempConductorSolid_O_Niobium_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "TempConductorSolid",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Niobium",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_IronOre_O_Iron_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "IronOre",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Cinnabar_O_Mercury_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cinnabar",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Mercury",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_FoolsGold_O_Iron_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "FoolsGold",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Iron",
+        "amount": 50.0
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Galena_O_Lead_Sulfur_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Galena",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead",
+        "amount": 43.5
+      },
+      {
+        "material": "Sulfur",
+        "amount": 6.5
+      },
+      {
+        "material": "Sand",
+        "amount": 50.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_EggShell_O_Lime",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "EggShell",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lime",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_CrabShell_O_Lime",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "CrabShell",
+        "amount": 60.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lime",
+        "amount": 60.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_CrabWoodShell_O_WoodLog",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "CrabWoodShell",
+        "amount": 500.0
+      }
+    ],
+    "results": [
+      {
+        "material": "WoodLog",
+        "amount": 500.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_SnailShell_O_Lime",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SnailShell",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lime",
+        "amount": 10.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_SnailIronShell_O_GoldAmalgam",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "SnailIronShell",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "GoldAmalgam",
+        "amount": 10.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Fossil_O_Lime_SedimentaryRock",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Fossil",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lime",
+        "amount": 5.0
+      },
+      {
+        "material": "SedimentaryRock",
+        "amount": 95.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Corallium_O_Lime_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Corallium",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lime",
+        "amount": 10.0
+      },
+      {
+        "material": "Sand",
+        "amount": 90.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_GarbageElectrobank_O_Katairite",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "GarbageElectrobank",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Katairite",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Salt_O_TableSalt_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Salt",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "TableSalt",
+        "amount": 0.005
+      },
+      {
+        "material": "Sand",
+        "amount": 99.995
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Fullerene_O_Graphite_Sand",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Fullerene",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Graphite",
+        "amount": 90.0
+      },
+      {
+        "material": "Sand",
+        "amount": 10.0000019
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_IceBellyPoop_O_Phosphorite_Clay",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "IceBellyPoop",
+        "amount": 120.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Phosphorite",
+        "amount": 32.004
+      },
+      {
+        "material": "Clay",
+        "amount": 87.996
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_Urchin_O_Diamond",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Urchin",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Diamond",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "RockCrusher_I_GoldBellyCrown_O_GoldAmalgam",
+    "fabricators": [
+      "RockCrusher"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "GoldBellyCrown",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "GoldAmalgam",
+        "amount": 250.0
+      }
+    ]
+  },
+  {
+    "id": "RubberMaker_I_Latex_O_Rubber",
+    "fabricators": [
+      "RubberMaker"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Latex",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Rubber",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "SludgePress_I_ToxicMud_O_ToxicSand_DirtyWater",
+    "fabricators": [
+      "SludgePress"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "ToxicMud",
+        "amount": 150.0
+      }
+    ],
+    "results": [
+      {
+        "material": "ToxicSand",
+        "amount": 60.0
+      },
+      {
+        "material": "DirtyWater",
+        "amount": 90.0
+      }
+    ]
+  },
+  {
+    "id": "SludgePress_I_Mud_O_Dirt_Water",
+    "fabricators": [
+      "SludgePress"
+    ],
+    "time_s": 20.0,
+    "ingredients": [
+      {
+        "material": "Mud",
+        "amount": 150.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Dirt",
+        "amount": 60.0
+      },
+      {
+        "material": "Water",
+        "amount": 90.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_DinosaurMeat_WoodLog_O_SmokedDinosaurMeat",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "DinosaurMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedDinosaurMeat",
+        "amount": 3.2
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_DinosaurMeat_FabricatedWood_O_SmokedDinosaurMeat",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "DinosaurMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedDinosaurMeat",
+        "amount": 3.2
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_DinosaurMeat_PalmWood_O_SmokedDinosaurMeat",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "DinosaurMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedDinosaurMeat",
+        "amount": 3.2
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_DinosaurMeat_Peat_O_SmokedDinosaurMeat",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "DinosaurMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedDinosaurMeat",
+        "amount": 3.2
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_FishMeat_WoodLog_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_FishMeat_FabricatedWood_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_FishMeat_PalmWood_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_FishMeat_Peat_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "FishMeat",
+        "amount": 6.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_PrehistoricPacuFillet_WoodLog_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "PrehistoricPacuFillet",
+        "amount": 6.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_PrehistoricPacuFillet_FabricatedWood_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "PrehistoricPacuFillet",
+        "amount": 6.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_PrehistoricPacuFillet_PalmWood_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "PrehistoricPacuFillet",
+        "amount": 6.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_PrehistoricPacuFillet_Peat_O_SmokedFish",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "PrehistoricPacuFillet",
+        "amount": 6.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedFish",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_GardenFoodPlantFood_WoodLog_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "GardenFoodPlantFood",
+        "amount": 7.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_GardenFoodPlantFood_FabricatedWood_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "GardenFoodPlantFood",
+        "amount": 7.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_GardenFoodPlantFood_PalmWood_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "GardenFoodPlantFood",
+        "amount": 7.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_GardenFoodPlantFood_Peat_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "GardenFoodPlantFood",
+        "amount": 7.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_HardSkinBerry_WoodLog_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "HardSkinBerry",
+        "amount": 7.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_HardSkinBerry_FabricatedWood_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "HardSkinBerry",
+        "amount": 7.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_HardSkinBerry_PalmWood_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "HardSkinBerry",
+        "amount": 7.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_HardSkinBerry_Peat_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "HardSkinBerry",
+        "amount": 7.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_WormBasicFruit_WoodLog_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "WormBasicFruit",
+        "amount": 7.0
+      },
+      {
+        "material": "WoodLog",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_WormBasicFruit_FabricatedWood_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "WormBasicFruit",
+        "amount": 7.0
+      },
+      {
+        "material": "FabricatedWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_WormBasicFruit_PalmWood_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "WormBasicFruit",
+        "amount": 7.0
+      },
+      {
+        "material": "PalmWood",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "Smoker_I_WormBasicFruit_Peat_O_SmokedVegetables",
+    "fabricators": [
+      "Smoker"
+    ],
+    "time_s": 600.0,
+    "ingredients": [
+      {
+        "material": "WormBasicFruit",
+        "amount": 7.0
+      },
+      {
+        "material": "Peat",
+        "amount": 100.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SmokedVegetables",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Nickel_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 300.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Nickel_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Nickel",
+        "amount": 300.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Copper_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 300.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Copper_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Copper",
+        "amount": 300.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Cobalt_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 300.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Cobalt_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Cobalt",
+        "amount": 300.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Zinc_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 300.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Zinc_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Zinc",
+        "amount": 300.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Aluminum_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 300.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Aluminum_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Aluminum",
+        "amount": 300.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Iron_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 300.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Iron_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Iron",
+        "amount": 300.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Atmo_Suit_BasicFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Atmo_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Atmo_Suit_FeatherFabric_O_Atmo_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Atmo_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Atmo_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Steel_BasicFabric_O_Jet_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Steel",
+        "amount": 200.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Jet_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Steel_FeatherFabric_O_Jet_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Steel",
+        "amount": 200.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Jet_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Jet_Suit_BasicFabric_O_Jet_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Jet_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Jet_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Jet_Suit_FeatherFabric_O_Jet_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Jet_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Jet_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Lead_Glass_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Lead",
+        "amount": 200.0
+      },
+      {
+        "material": "Glass",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Lead_Amber_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Lead",
+        "amount": 200.0
+      },
+      {
+        "material": "Amber",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Lead_Diamond_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Lead",
+        "amount": 200.0
+      },
+      {
+        "material": "Diamond",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Lead_Pearl_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Lead",
+        "amount": 200.0
+      },
+      {
+        "material": "Pearl",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Lead_Suit_Glass_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Lead_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "Glass",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Lead_Suit_Amber_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Lead_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "Amber",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Lead_Suit_Diamond_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Lead_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "Diamond",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SuitFabricator_I_Worn_Lead_Suit_Pearl_O_Lead_Suit",
+    "fabricators": [
+      "SuitFabricator"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "Worn_Lead_Suit",
+        "amount": 1.0
+      },
+      {
+        "material": "Pearl",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Lead_Suit",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SupermaterialRefinery_I_Graphite_Sulfur_Aluminum_O_Fullerene",
+    "fabricators": [
+      "SupermaterialRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Graphite",
+        "amount": 90.0
+      },
+      {
+        "material": "Sulfur",
+        "amount": 5.000001
+      },
+      {
+        "material": "Aluminum",
+        "amount": 5.000001
+      }
+    ],
+    "results": [
+      {
+        "material": "Fullerene",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "SupermaterialRefinery_I_TempConductorSolid_Polypropylene_MilkFat_O_HardPolypropylene",
+    "fabricators": [
+      "SupermaterialRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "TempConductorSolid",
+        "amount": 15.000001
+      },
+      {
+        "material": "Polypropylene",
+        "amount": 70.0
+      },
+      {
+        "material": "MilkFat",
+        "amount": 15.000001
+      }
+    ],
+    "results": [
+      {
+        "material": "HardPolypropylene",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "SupermaterialRefinery_I_Isoresin_Katairite_BasicFabric_O_SuperInsulator",
+    "fabricators": [
+      "SupermaterialRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Isoresin",
+        "amount": 15.000001
+      },
+      {
+        "material": "Katairite",
+        "amount": 80.0
+      },
+      {
+        "material": "BasicFabric",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SuperInsulator",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "SupermaterialRefinery_I_Isoresin_Katairite_FeatherFabric_O_SuperInsulator",
+    "fabricators": [
+      "SupermaterialRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Isoresin",
+        "amount": 15.000001
+      },
+      {
+        "material": "Katairite",
+        "amount": 80.0
+      },
+      {
+        "material": "FeatherFabric",
+        "amount": 5.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SuperInsulator",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "SupermaterialRefinery_I_Niobium_Tungsten_O_TempConductorSolid",
+    "fabricators": [
+      "SupermaterialRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "Niobium",
+        "amount": 5.0
+      },
+      {
+        "material": "Tungsten",
+        "amount": 95.0
+      }
+    ],
+    "results": [
+      {
+        "material": "TempConductorSolid",
+        "amount": 100.0
+      }
+    ]
+  },
+  {
+    "id": "SupermaterialRefinery_I_EnrichedUranium_O_SelfChargingElectrobank",
+    "fabricators": [
+      "SupermaterialRefinery"
+    ],
+    "time_s": 80.0,
+    "ingredients": [
+      {
+        "material": "EnrichedUranium",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "SelfChargingElectrobank",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SushiBar_I_BeanPlantSeed_SaltySticksFood_O_Edamame",
+    "fabricators": [
+      "SushiBar"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BeanPlantSeed",
+        "amount": 1.0
+      },
+      {
+        "material": "SaltySticksFood",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Edamame",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SushiBar_I_BasicPlantBar_Nori_FishMeat_O_Maki",
+    "fabricators": [
+      "SushiBar"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BasicPlantBar",
+        "amount": 1.0
+      },
+      {
+        "material": "Nori",
+        "amount": 1.0
+      },
+      {
+        "material": "FishMeat",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Maki",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SushiBar_I_Urchin_O_UrchinMeat",
+    "fabricators": [
+      "SushiBar"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Urchin",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "UrchinMeat",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "SushiBar_I_BasicPlantBar_Nori_SquidMeat_O_Nigiri",
+    "fabricators": [
+      "SushiBar"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "BasicPlantBar",
+        "amount": 1.0
+      },
+      {
+        "material": "Nori",
+        "amount": 1.0
+      },
+      {
+        "material": "SquidMeat",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Nigiri",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "UraniumCentrifuge_I_UraniumOre_O_EnrichedUranium_MoltenUranium",
+    "fabricators": [
+      "UraniumCentrifuge"
+    ],
+    "time_s": 40.0,
+    "ingredients": [
+      {
+        "material": "UraniumOre",
+        "amount": 10.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EnrichedUranium",
+        "amount": 2.0
+      },
+      {
+        "material": "MoltenUranium",
+        "amount": 8.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_Tallow_Water_O_TallowLubricationStick",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 100.0,
+    "ingredients": [
+      {
+        "material": "Tallow",
+        "amount": 10.0
+      },
+      {
+        "material": "Water",
+        "amount": 70.0
+      }
+    ],
+    "results": [
+      {
+        "material": "TallowLubricationStick",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_LiquidGunk_Water_O_LubricationStick_DirtyWater",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 100.0,
+    "ingredients": [
+      {
+        "material": "LiquidGunk",
+        "amount": 80.0
+      },
+      {
+        "material": "Water",
+        "amount": 200.0
+      }
+    ],
+    "results": [
+      {
+        "material": "LubricationStick",
+        "amount": 1.0
+      },
+      {
+        "material": "DirtyWater",
+        "amount": 200.0
+      }
+    ]
+  },
+  {
+    "id": "AdvancedApothecary_I_Carbon_O_IntermediateRadPill",
+    "fabricators": [
+      "AdvancedApothecary"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Carbon",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "IntermediateRadPill",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_SwampLilyFlower_Phosphorite_O_IntermediateCure",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 100.0,
+    "ingredients": [
+      {
+        "material": "SwampLilyFlower",
+        "amount": 1.0
+      },
+      {
+        "material": "Phosphorite",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "IntermediateCure",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_SpiceNut_O_IntermediateBooster",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 100.0,
+    "ingredients": [
+      {
+        "material": "SpiceNut",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "IntermediateBooster",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_Carbon_O_BasicRadPill",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Carbon",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BasicRadPill",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_Carbon_O_BasicBooster",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Carbon",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BasicBooster",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_PrickleFlowerSeed_Dirt_O_Antihistamine",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 100.0,
+    "ingredients": [
+      {
+        "material": "PrickleFlowerSeed",
+        "amount": 1.0
+      },
+      {
+        "material": "Dirt",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Antihistamine",
+        "amount": 10.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_Kelp_Dirt_O_Antihistamine",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 100.0,
+    "ingredients": [
+      {
+        "material": "Kelp",
+        "amount": 10.0
+      },
+      {
+        "material": "Dirt",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Antihistamine",
+        "amount": 10.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_Steel_LightBugOrangeEgg_O_AdvancedCure",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 200.0,
+    "ingredients": [
+      {
+        "material": "Steel",
+        "amount": 1.0
+      },
+      {
+        "material": "LightBugOrangeEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "AdvancedCure",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Apothecary_I_Carbon_Water_O_BasicCure",
+    "fabricators": [
+      "Apothecary"
+    ],
+    "time_s": 50.0,
+    "ingredients": [
+      {
+        "material": "Carbon",
+        "amount": 1.0
+      },
+      {
+        "material": "Water",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "BasicCure",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Dig1",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Dig1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Construct1",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Construct1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Carry1",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Carry1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Research1",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Research1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Medicine1",
+    "fabricators": [
+      "CraftingTable"
+    ],
+    "time_s": 60.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 2.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Medicine1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Dig2",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Dig2",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Farm1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Farm1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Ranch1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Ranch1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Cook1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Cook1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Art1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Art1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Research2",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Research2",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Research3",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Research3",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Pilot1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Pilot1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Suits1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Suits1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Tidy1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Tidy1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Op1",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Op1",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_PowerStationTools_O_Booster_Op2",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "PowerStationTools",
+        "amount": 8.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Op2",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "Booster_I_Booster_Suits1_PowerStationTools_O_Booster_Mod_Swim",
+    "fabricators": [
+      "AdvancedCraftingTable"
+    ],
+    "time_s": 30.0,
+    "ingredients": [
+      {
+        "material": "Booster_Suits1",
+        "amount": 1.0
+      },
+      {
+        "material": "PowerStationTools",
+        "amount": 4.0
+      }
+    ],
+    "results": [
+      {
+        "material": "Booster_Mod_Swim",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PuftEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PuftEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.25
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PuftBleachstoneEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PuftBleachstoneEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.25
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PuftOxyliteEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PuftOxyliteEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.25
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PuftAlphaEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PuftAlphaEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.25
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_OilfloaterEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "OilfloaterEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_OilfloaterHighTempEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "OilfloaterHighTempEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_OilfloaterDecorEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "OilfloaterDecorEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_MoleEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "MoleEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_MoleDelicacyEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "MoleDelicacyEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugPurpleEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugPurpleEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugPinkEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugPinkEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugOrangeEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugOrangeEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugCrystalEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugCrystalEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugBlueEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugBlueEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_LightBugBlackEgg_O_EggShell_RawEgg_NaturalResin",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "LightBugBlackEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 0.1
+      },
+      {
+        "material": "RawEgg",
+        "amount": 0.1
+      },
+      {
+        "material": "NaturalResin",
+        "amount": 5.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_ChameleonEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "ChameleonEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_DreckoEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "DreckoEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_DreckoPlasticEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "DreckoPlasticEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SealEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SealEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_WoodDeerEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "WoodDeerEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_GlassDeerEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "GlassDeerEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_StaterpillarEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "StaterpillarEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_StaterpillarLiquidEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "StaterpillarLiquidEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_StaterpillarGasEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "StaterpillarGasEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SquirrelEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SquirrelEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SquirrelHugEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SquirrelHugEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PrehistoricPacuEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PrehistoricPacuEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.99999988
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PufferFishEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PufferFishEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PacuEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PacuEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 0.75
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PacuCleanerEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PacuCleanerEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 0.75
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_PacuTropicalEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "PacuTropicalEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 0.75
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_HatchEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "HatchEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_HatchHardEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "HatchHardEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_HatchVeggieEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "HatchVeggieEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_HatchMetalEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "HatchMetalEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_RaptorEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "RaptorEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 4.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_ParrotFishEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "ParrotFishEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 0.75
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_IceBellyEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "IceBellyEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 4.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_GoldBellyEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "GoldBellyEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 4.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_DivergentWormEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "DivergentWormEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_DivergentBeetleEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "DivergentBeetleEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_StegoEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "StegoEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 4.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_AlgaeStegoEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "AlgaeStegoEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 4.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 4.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_CrabEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "CrabEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_CrabWoodEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "CrabWoodEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_CrabFreshWaterEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "CrabFreshWaterEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SquidEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SquidEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 2.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SeaHorseEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SeaHorseEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.0
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SeaTurtleEgg_O_EggShell_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SeaTurtleEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "EggShell",
+        "amount": 1.0
+      },
+      {
+        "material": "RawEgg",
+        "amount": 1.99999988
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SnailEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SnailEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 0.5
+      }
+    ]
+  },
+  {
+    "id": "EggCracker_I_SnailIronEgg_O_RawEgg",
+    "fabricators": [
+      "EggCracker"
+    ],
+    "time_s": 5.0,
+    "ingredients": [
+      {
+        "material": "SnailIronEgg",
+        "amount": 1.0
+      }
+    ],
+    "results": [
+      {
+        "material": "RawEgg",
+        "amount": 0.5
+      }
+    ]
+  }
+]

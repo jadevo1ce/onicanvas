@@ -1,0 +1,574 @@
+{
+  "Puft": {
+    "massKg": 50.0,
+    "source": "PuftConfig"
+  },
+  "Moo": {
+    "massKg": 50.0,
+    "source": "MooConfig"
+  },
+  "Mole": {
+    "massKg": 25.0,
+    "source": "MoleConfig"
+  },
+  "LightBug": {
+    "massKg": 5.0,
+    "source": "LightBugConfig"
+  },
+  "Chameleon": {
+    "massKg": 50.0,
+    "source": "ChameleonConfig"
+  },
+  "Drecko": {
+    "massKg": 200.0,
+    "source": "DreckoConfig"
+  },
+  "Seal": {
+    "massKg": 100.0,
+    "source": "SealConfig"
+  },
+  "WoodDeer": {
+    "massKg": 100.0,
+    "source": "WoodDeerConfig"
+  },
+  "Staterpillar": {
+    "massKg": 200.0,
+    "source": "StaterpillarConfig"
+  },
+  "Squirrel": {
+    "massKg": 100.0,
+    "source": "SquirrelConfig"
+  },
+  "PrehistoricPacu": {
+    "massKg": 200.0,
+    "source": "PrehistoricPacuConfig"
+  },
+  "Pacu": {
+    "massKg": 200.0,
+    "source": "PacuConfig"
+  },
+  "Hatch": {
+    "massKg": 100.0,
+    "source": "HatchConfig"
+  },
+  "Raptor": {
+    "massKg": 400.0,
+    "source": "RaptorConfig"
+  },
+  "IceBelly": {
+    "massKg": 400.0,
+    "source": "IceBellyConfig"
+  },
+  "Stego": {
+    "massKg": 400.0,
+    "source": "StegoConfig"
+  },
+  "Crab": {
+    "massKg": 100.0,
+    "source": "CrabConfig"
+  },
+  "Squid": {
+    "massKg": 200.0,
+    "source": "SquidConfig"
+  },
+  "SeaHorse": {
+    "massKg": 200.0,
+    "source": "SeaHorseConfig"
+  },
+  "SeaTurtle": {
+    "massKg": 200.0,
+    "source": "SeaTurtleConfig"
+  },
+  "Snail": {
+    "massKg": 75.0,
+    "source": "SnailConfig"
+  },
+  "HatchHard": {
+    "massKg": 100.0,
+    "source": "HatchHardConfig"
+  },
+  "GlassDeer": {
+    "massKg": 100.0,
+    "source": "GlassDeerConfig"
+  },
+  "AlgaeStego": {
+    "massKg": 400.0,
+    "source": "AlgaeStegoConfig"
+  },
+  "MoleDelicacy": {
+    "massKg": 25.0,
+    "source": "MoleDelicacyConfig"
+  },
+  "LightBugPurple": {
+    "massKg": 5.0,
+    "source": "LightBugPurpleConfig"
+  },
+  "LightBugPink": {
+    "massKg": 5.0,
+    "source": "LightBugPinkConfig"
+  },
+  "LightBugOrange": {
+    "massKg": 5.0,
+    "source": "LightBugOrangeConfig"
+  },
+  "GoldBelly": {
+    "massKg": 400.0,
+    "source": "GoldBellyConfig"
+  },
+  "LightBugCrystal": {
+    "massKg": 5.0,
+    "source": "LightBugCrystalConfig"
+  },
+  "LightBugBlue": {
+    "massKg": 5.0,
+    "source": "LightBugBlueConfig"
+  },
+  "DreckoPlastic": {
+    "massKg": 200.0,
+    "source": "DreckoPlasticConfig"
+  },
+  "CrabWood": {
+    "massKg": 100.0,
+    "source": "CrabWoodConfig"
+  },
+  "DieselMoo": {
+    "massKg": 50.0,
+    "source": "DieselMooConfig"
+  },
+  "HatchVeggie": {
+    "massKg": 100.0,
+    "source": "HatchVeggieConfig"
+  },
+  "HatchMetal": {
+    "massKg": 100.0,
+    "source": "HatchMetalConfig"
+  },
+  "CrabFreshWater": {
+    "massKg": 100.0,
+    "source": "CrabFreshWaterConfig"
+  },
+  "LightBugBlack": {
+    "massKg": 5.0,
+    "source": "LightBugBlackConfig"
+  },
+  "PuftBleachstone": {
+    "massKg": 50.0,
+    "source": "PuftBleachstoneConfig"
+  },
+  "SquirrelHug": {
+    "massKg": 100.0,
+    "source": "SquirrelHugConfig"
+  },
+  "PacuCleaner": {
+    "massKg": 200.0,
+    "source": "PacuCleanerConfig"
+  },
+  "PacuTropical": {
+    "massKg": 200.0,
+    "source": "PacuTropicalConfig"
+  },
+  "PuftOxylite": {
+    "massKg": 50.0,
+    "source": "PuftOxyliteConfig"
+  },
+  "SnailIron": {
+    "massKg": 75.0,
+    "source": "SnailIronConfig"
+  },
+  "StaterpillarLiquid": {
+    "massKg": 200.0,
+    "source": "StaterpillarLiquidConfig"
+  },
+  "PuftAlpha": {
+    "massKg": 50.0,
+    "source": "PuftAlphaConfig"
+  },
+  "StaterpillarGas": {
+    "massKg": 200.0,
+    "source": "StaterpillarGasConfig"
+  },
+  "LightBugBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugConfig"
+  },
+  "LightBugPurpleBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugPurpleConfig"
+  },
+  "LightBugPinkBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugPinkConfig"
+  },
+  "LightBugOrangeBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugOrangeConfig"
+  },
+  "LightBugBlueBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugBlueConfig"
+  },
+  "LightBugBlackBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugBlackConfig"
+  },
+  "LightBugCrystalBaby": {
+    "massKg": 5.0,
+    "source": "BabyLightBugCrystalConfig"
+  },
+  "FlyTrapPlant": {
+    "massKg": 1.0,
+    "source": "FlyTrapPlantConfig"
+  },
+  "FilterPlant": {
+    "massKg": 2.0,
+    "source": "FilterPlantConfig"
+  },
+  "Dinofern": {
+    "massKg": 1.0,
+    "source": "DinofernConfig"
+  },
+  "DewDripperPlant": {
+    "massKg": 1.0,
+    "source": "DewDripperPlantConfig"
+  },
+  "CritterTrapPlant": {
+    "massKg": 4.0,
+    "source": "CritterTrapPlantConfig"
+  },
+  "ColdWheat": {
+    "massKg": 1.0,
+    "source": "ColdWheatConfig"
+  },
+  "DewPalm": {
+    "massKg": 100.0,
+    "source": "DewPalmConfig"
+  },
+  "Clam": {
+    "massKg": 1.0,
+    "source": "ClamConfig"
+  },
+  "ForestTreeBranch": {
+    "massKg": 8.0,
+    "source": "ForestTreeBranchConfig"
+  },
+  "KelpPlant": {
+    "massKg": 4.0,
+    "source": "KelpPlantConfig"
+  },
+  "HardSkinBerryPlant": {
+    "massKg": 1.0,
+    "source": "HardSkinBerryPlantConfig"
+  },
+  "ForestTree": {
+    "massKg": 2.0,
+    "source": "ForestTreeConfig"
+  },
+  "GasGrass": {
+    "massKg": 1.0,
+    "source": "GasGrassConfig"
+  },
+  "GardenFoodPlant": {
+    "massKg": 1.0,
+    "source": "GardenFoodPlantConfig"
+  },
+  "CarrotPlant": {
+    "massKg": 1.0,
+    "source": "CarrotPlantConfig"
+  },
+  "ButterflyPlant": {
+    "massKg": 1.0,
+    "source": "ButterflyPlantConfig"
+  },
+  "BlueGrass": {
+    "massKg": 2.0,
+    "source": "BlueGrassConfig"
+  },
+  "BeanPlant": {
+    "massKg": 2.0,
+    "source": "BeanPlantConfig"
+  },
+  "BasicSingleHarvestPlant": {
+    "massKg": 1.0,
+    "source": "BasicSingleHarvestPlantConfig"
+  },
+  "MushroomPlant": {
+    "massKg": 1.0,
+    "source": "MushroomPlantConfig"
+  },
+  "SaltySticksPlant": {
+    "massKg": 1.0,
+    "source": "SaltySticksPlantConfig"
+  },
+  "SpiceVine": {
+    "massKg": 2.0,
+    "source": "SpiceVineConfig"
+  },
+  "SeaLettuce": {
+    "massKg": 1.0,
+    "source": "SeaLettuceConfig"
+  },
+  "PrickleFlower": {
+    "massKg": 1.0,
+    "source": "PrickleFlowerConfig"
+  },
+  "PlanktonCoral": {
+    "massKg": 1.0,
+    "source": "PlanktonCoralConfig"
+  },
+  "SuperWormPlant": {
+    "massKg": 1.0,
+    "source": "SuperWormPlantConfig"
+  },
+  "SpaceTree": {
+    "massKg": 1.0,
+    "source": "SpaceTreeConfig"
+  },
+  "WormPlant": {
+    "massKg": 1.0,
+    "source": "WormPlantConfig"
+  },
+  "SaltPlant": {
+    "massKg": 2.0,
+    "source": "SaltPlantConfig"
+  },
+  "UrchinPlant": {
+    "massKg": 4.0,
+    "source": "UrchinPlantConfig"
+  },
+  "TubeWorm": {
+    "massKg": 1.0,
+    "source": "TubeWormConfig"
+  },
+  "SwampLily": {
+    "massKg": 1.0,
+    "source": "SwampLilyConfig"
+  },
+  "SwampHarvestPlant": {
+    "massKg": 1.0,
+    "source": "SwampHarvestPlantConfig"
+  },
+  "Mosquito": {
+    "massKg": 5.0,
+    "source": "MosquitoConfig"
+  },
+  "Bee": {
+    "massKg": 5.0,
+    "source": "BeeConfig"
+  },
+  "BeeBaby": {
+    "massKg": 5.0,
+    "source": "BabyBeeConfig"
+  },
+  "Glom": {
+    "massKg": 25.0,
+    "source": "GlomConfig"
+  },
+  "Oxyfern": {
+    "massKg": 1.0,
+    "source": "OxyfernConfig"
+  },
+  "ColdBreather": {
+    "massKg": 400.0,
+    "source": "ColdBreatherConfig"
+  },
+  "Oilfloater": {
+    "massKg": 50,
+    "source": "OilFloaterConfig"
+  },
+  "OilfloaterHighTemp": {
+    "massKg": 50,
+    "source": "OilFloaterHighTempConfig"
+  },
+  "OilfloaterDecor": {
+    "massKg": 50,
+    "source": "OilFloaterDecorConfig"
+  },
+  "PufferFish": {
+    "massKg": 200,
+    "source": "PufferFishConfig"
+  },
+  "ParrotFish": {
+    "massKg": 200,
+    "source": "ParrotFishConfig"
+  },
+  "DivergentBeetle": {
+    "massKg": 50,
+    "source": "DivergentBeetleConfig"
+  },
+  "DivergentWorm": {
+    "massKg": 200,
+    "source": "DivergentWormConfig"
+  },
+  "DivergentBeetleBaby": {
+    "massKg": 50,
+    "source": "BabyDivergentBeetleConfig"
+  },
+  "RaptorBaby": {
+    "massKg": 400.0,
+    "source": "BabyRaptorConfig"
+  },
+  "DreckoBaby": {
+    "massKg": 200.0,
+    "source": "BabyDreckoConfig"
+  },
+  "SeaHorseBaby": {
+    "massKg": 200.0,
+    "source": "BabySeaHorseConfig"
+  },
+  "DivergentWormBaby": {
+    "massKg": 200,
+    "source": "BabyDivergentWormConfig"
+  },
+  "SeaTurtleBaby": {
+    "massKg": 200.0,
+    "source": "BabySeaTurtleConfig"
+  },
+  "SealBaby": {
+    "massKg": 100.0,
+    "source": "BabySealConfig"
+  },
+  "OilfloaterBaby": {
+    "massKg": 50,
+    "source": "BabyOilfloaterConfig"
+  },
+  "SquidBaby": {
+    "massKg": 200.0,
+    "source": "BabySquidConfig"
+  },
+  "CrabBaby": {
+    "massKg": 100.0,
+    "source": "BabyCrabConfig"
+  },
+  "SquirrelBaby": {
+    "massKg": 100.0,
+    "source": "BabySquirrelConfig"
+  },
+  "ChameleonBaby": {
+    "massKg": 50.0,
+    "source": "BabyChameleonConfig"
+  },
+  "StaterpillarBaby": {
+    "massKg": 200.0,
+    "source": "BabyStaterpillarConfig"
+  },
+  "StegoBaby": {
+    "massKg": 400.0,
+    "source": "BabyStegoConfig"
+  },
+  "HatchBaby": {
+    "massKg": 100.0,
+    "source": "BabyHatchConfig"
+  },
+  "PuftBaby": {
+    "massKg": 50.0,
+    "source": "BabyPuftConfig"
+  },
+  "WoodDeerBaby": {
+    "massKg": 100.0,
+    "source": "BabyWoodDeerConfig"
+  },
+  "ParrotFishBaby": {
+    "massKg": 200,
+    "source": "BabyParrotFishConfig"
+  },
+  "IceBellyBaby": {
+    "massKg": 400.0,
+    "source": "BabyIceBellyConfig"
+  },
+  "PufferFishBaby": {
+    "massKg": 200,
+    "source": "BabyPufferFishConfig"
+  },
+  "PrehistoricPacuBaby": {
+    "massKg": 200.0,
+    "source": "BabyPrehistoricPacuConfig"
+  },
+  "MoleBaby": {
+    "massKg": 25.0,
+    "source": "BabyMoleConfig"
+  },
+  "PacuBaby": {
+    "massKg": 200.0,
+    "source": "BabyPacuConfig"
+  },
+  "AlgaeStegoBaby": {
+    "massKg": 400.0,
+    "source": "BabyAlgaeStegoConfig"
+  },
+  "StaterpillarGasBaby": {
+    "massKg": 200.0,
+    "source": "BabyStaterpillarGasConfig"
+  },
+  "PacuCleanerBaby": {
+    "massKg": 200.0,
+    "source": "BabyPacuCleanerConfig"
+  },
+  "OilfloaterDecorBaby": {
+    "massKg": 50,
+    "source": "BabyOilfloaterDecorConfig"
+  },
+  "StaterpillarLiquidBaby": {
+    "massKg": 200.0,
+    "source": "BabyStaterpillarLiquidConfig"
+  },
+  "OilfloaterHighTempBaby": {
+    "massKg": 50,
+    "source": "BabyOilfloaterHighTempConfig"
+  },
+  "SquirrelHugBaby": {
+    "massKg": 100.0,
+    "source": "BabySquirrelHugConfig"
+  },
+  "MoleDelicacyBaby": {
+    "massKg": 25.0,
+    "source": "BabyMoleDelicacyConfig"
+  },
+  "CrabFreshWaterBaby": {
+    "massKg": 100.0,
+    "source": "BabyCrabFreshWaterConfig"
+  },
+  "PuftAlphaBaby": {
+    "massKg": 50.0,
+    "source": "BabyPuftAlphaConfig"
+  },
+  "CrabWoodBaby": {
+    "massKg": 100.0,
+    "source": "BabyCrabWoodConfig"
+  },
+  "PacuTropicalBaby": {
+    "massKg": 200.0,
+    "source": "BabyPacuTropicalConfig"
+  },
+  "HatchVeggieBaby": {
+    "massKg": 100.0,
+    "source": "BabyHatchVeggieConfig"
+  },
+  "DreckoPlasticBaby": {
+    "massKg": 200.0,
+    "source": "BabyDreckoPlasticConfig"
+  },
+  "PuftOxyliteBaby": {
+    "massKg": 50.0,
+    "source": "BabyPuftOxyliteConfig"
+  },
+  "GlassDeerBaby": {
+    "massKg": 100.0,
+    "source": "BabyGlassDeerConfig"
+  },
+  "HatchMetalBaby": {
+    "massKg": 100.0,
+    "source": "BabyHatchMetalConfig"
+  },
+  "HatchHardBaby": {
+    "massKg": 100.0,
+    "source": "BabyHatchHardConfig"
+  },
+  "GoldBellyBaby": {
+    "massKg": 400.0,
+    "source": "BabyGoldBellyConfig"
+  },
+  "PuftBleachstoneBaby": {
+    "massKg": 50.0,
+    "source": "BabyPuftBleachstoneConfig"
+  }
+}

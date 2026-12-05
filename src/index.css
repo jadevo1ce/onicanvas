@@ -1,0 +1,3016 @@
+@import '@xyflow/react/dist/style.css';
+@import 'tailwindcss' source(none);
+@source './';
+@source '../release/tailwind-candidates.txt';
+
+.oni-mobile-only {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oni-app-shell,
+  .oni-app-shell *,
+  .oni-app-shell *::before,
+  .oni-app-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .oni-select-caret {
+    animation: none;
+  }
+}
+
+.oni-mobile-page {
+  display: none;
+}
+
+/* ── 设计语言（统一）─────────────────────────────────────────────
+   两套语言共一套 token：
+   ① Chrome（顶栏 / 调色板 / 数据库）= 游戏 codex 美术（深 slate + maroon + magenta，采样自游戏截图）
+   ② Canvas（计算画布）= Excalidraw 轻盈纸面（paper 底 + ink 细线 + 游戏图标点缀）
+   maroon 作为两者共享的唯一交互强调色（目标 / 钉死 / 选中）。 */
+@theme {
+  /* 字体：Assistant（Excalidraw 同款 UI 字体,干净轻盈)承载拉丁/数字;中文回退干净系统字体。全局生效。 */
+  --font-sans: 'Assistant', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+
+  /* ① 游戏 codex 调色板 */
+  --color-codex-maroon: #803d5f;       /* 标题条 / 卡片头 / 导航条 / 交互强调 */
+  --color-codex-maroon-dark: #5e2f49;  /* 导航条非激活态 */
+  --color-codex-maroon-deep: #6e2f50;  /* maroon 渐变底 */
+  --color-codex-slate: #3d4357;        /* 瓦片 / 面板 */
+  --color-codex-nav: #3e4153;          /* 左右导航侧栏底 */
+  --color-codex-well: #2c2f38;         /* 搜索框等凹槽 */
+  --color-codex-lavender: #595f7d;     /* 悬停 / 选中瓦片 */
+  --color-codex-link: #c84a86;         /* 面包屑 / 材料类型链接 */
+  --color-codex-hot: #e63e41;          /* 升温（熔化/沸腾） */
+  --color-codex-cool: #1f86ff;         /* 降温（凝固/冷凝） */
+  --color-temperature-variable: #0f766e; /* 具名等温关系：避开待求紫、固定蓝、输出绿与警告橙 */
+  --color-codex-ink: #1f1f1f;          /* 白底正文 / 粗黑下划线 */
+  --color-codex-cream: #f0eef0;        /* 深底上的文字 */
+
+  /* ② 画布与应用 UI 的语义色。这些声明同时为 Tailwind 注册
+     bg-surface / text-fg / border-divider 等工具类；实际主题值由下方
+     html[data-theme] 覆盖。 */
+  --color-canvas: #fcfcfa;
+  --color-paper: #fcfcfa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-subtle: #f6f5f2;
+  --color-surface-hover: #f1efeb;
+  --color-surface-glass: rgba(255, 255, 255, 0.55);
+  --color-control: #ffffff;
+  --color-fg: #2b2b29;
+  --color-ink: #2b2b29;
+  --color-fg-muted: #6f6f69;
+  --color-ink-soft: #8a8a84;
+  --color-fg-subtle: #8a8a84;
+  --color-fg-inverse: #fcfcfa;
+  --color-border: #d9d7d0;
+  --color-border-strong: #b9b7af;
+  --color-divider: #e4e2dc;
+  --color-focus-ring: #9f5278;
+  --color-accent: #803d5f;
+  --color-accent-hover: #6e2f50;
+  --color-accent-surface: #f7eef3;
+  --color-accent-fill: #803d5f;
+  --color-on-accent: #ffffff;
+  --color-switch-on: #803d5f;
+  --color-switch-on-border: #5e2f49;
+  --color-switch-thumb: #ffffff;
+  --color-danger: #be123c;
+  --color-danger-surface: #fff1f2;
+  --color-danger-border: #fda4af;
+  --color-warning: #92400e;
+  --color-warning-surface: #fffbeb;
+  --color-warning-border: #fcd34d;
+  --color-success: #047857;
+  --color-success-surface: #ecfdf5;
+  --color-success-border: #6ee7b7;
+  --color-info: #1d4ed8;
+  --color-info-surface: #eff6ff;
+  --color-info-border: #93c5fd;
+  --color-canvas-grid: #e6e4dc;
+  --color-grid: #e6e4dc;
+  --color-canvas-line: #b9b7af;
+  --color-line: #b9b7af;
+  --color-overlay: rgba(24, 24, 27, 0.45);
+  --color-shadow: rgba(43, 43, 41, 0.18);
+}
+
+:root {
+  --oni-detail-grid-gap: 0.5rem;
+  /* 三等分后的间距补偿只在 token 层定义；业务组件不再携带公式。 */
+  --oni-detail-card-width: calc(33.333333% - 0.333333rem);
+  --oni-detail-two-card-width: calc(66.666667% - 0.166667rem);
+  --oni-detail-control-height: 2rem;
+}
+
+/* 语义颜色是唯一的明/暗主题分岔。旧 paper / ink / ink-soft / line /
+   grid 只是兼容别名，不再拥有独立色值。 */
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-canvas: #fcfcfa;
+  --color-paper: var(--color-canvas);
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-subtle: #f6f5f2;
+  --color-surface-hover: #f1efeb;
+  --color-surface-glass: rgba(255, 255, 255, 0.55);
+  --color-control: #ffffff;
+  --color-fg: #2b2b29;
+  --color-ink: var(--color-fg);
+  --color-fg-muted: #6f6f69;
+  --color-ink-soft: #8a8a84;
+  --color-fg-subtle: var(--color-ink-soft);
+  --color-fg-inverse: #fcfcfa;
+  --color-border: #d9d7d0;
+  --color-border-strong: #b9b7af;
+  --color-divider: #e4e2dc;
+  --color-focus-ring: #9f5278;
+  --color-accent: #803d5f;
+  --color-accent-hover: #6e2f50;
+  --color-accent-surface: #f7eef3;
+  --color-accent-fill: #803d5f;
+  --color-on-accent: #ffffff;
+  --color-switch-on: #803d5f;
+  --color-switch-on-border: #5e2f49;
+  --color-switch-thumb: #ffffff;
+  --color-danger: #be123c;
+  --color-danger-surface: #fff1f2;
+  --color-danger-border: #fda4af;
+  --color-warning: #92400e;
+  --color-warning-surface: #fffbeb;
+  --color-warning-border: #fcd34d;
+  --color-success: #047857;
+  --color-success-surface: #ecfdf5;
+  --color-success-border: #6ee7b7;
+  --color-info: #1d4ed8;
+  --color-info-surface: #eff6ff;
+  --color-info-border: #93c5fd;
+  --color-canvas-grid: #e6e4dc;
+  --color-grid: var(--color-canvas-grid);
+  --color-canvas-line: #b9b7af;
+  --color-line: var(--color-canvas-line);
+  --color-overlay: rgba(24, 24, 27, 0.45);
+  --color-shadow: rgba(43, 43, 41, 0.18);
+  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 16px 48px rgba(0, 0, 0, 0.18);
+  --shadow-dialog: 0 24px 70px rgba(43, 43, 41, 0.22);
+  --shadow-control: 0 2px 7px rgba(43, 43, 41, 0.13);
+  --shadow-icon: 0 1px 2px rgba(43, 43, 41, 0.28);
+  --accent-header: linear-gradient(180deg, #8d4668, #7a3a59);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #202124;
+  --color-paper: var(--color-canvas);
+  --color-surface: #292b30;
+  --color-surface-raised: #303238;
+  --color-surface-subtle: #25272b;
+  --color-surface-hover: #383a41;
+  --color-surface-glass: rgba(45, 47, 53, 0.86);
+  --color-control: #24262b;
+  --color-fg: #f1f1ee;
+  --color-ink: var(--color-fg);
+  --color-fg-muted: #b7b8bd;
+  --color-ink-soft: #9b9da3;
+  --color-fg-subtle: var(--color-ink-soft);
+  --color-fg-inverse: #202124;
+  --color-border: #44474f;
+  --color-border-strong: #5d606a;
+  --color-divider: #393c43;
+  --color-focus-ring: #df9fc1;
+  --color-accent: #dfa0c0;
+  --color-accent-hover: #efbad4;
+  --color-accent-surface: #4a2d3c;
+  --color-accent-fill: #9f5278;
+  --color-on-accent: #fff8fb;
+  --color-switch-on: #bc6f98;
+  --color-switch-on-border: #e0a1c2;
+  --color-switch-thumb: #fff8fb;
+  --color-danger: #ff9ca2;
+  --color-danger-surface: #4a292d;
+  --color-danger-border: #815057;
+  --color-warning: #efc675;
+  --color-warning-surface: #433720;
+  --color-warning-border: #745f35;
+  --color-success: #7bd5aa;
+  --color-success-surface: #203c31;
+  --color-success-border: #3b6b53;
+  --color-info: #8dbdff;
+  --color-info-surface: #25364d;
+  --color-info-border: #42618a;
+  --color-canvas-grid: #383a40;
+  --color-grid: var(--color-canvas-grid);
+  --color-canvas-line: #91949d;
+  --color-line: var(--color-canvas-line);
+  --color-overlay: rgba(8, 9, 11, 0.68);
+  --color-shadow: rgba(0, 0, 0, 0.46);
+  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 18px 52px rgba(0, 0, 0, 0.4);
+  --shadow-dialog: 0 26px 78px rgba(0, 0, 0, 0.52);
+  --shadow-control: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-icon: 0 1px 2px rgba(0, 0, 0, 0.56);
+  --accent-header: linear-gradient(180deg, #9f5278, #7f3f60);
+}
+
+/* 仅居中的对话框使用柔角；贴边菜单、侧栏和节点内浮层沿用画布的直角语言。 */
+.oni-floating-window {
+  border-radius: 12px;
+}
+
+.oni-floating-panel {
+  border-radius: 0;
+}
+
+/* 持久化恢复页与错误边界在 React 主树外也能共享主题外壳。 */
+.oni-system-page {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+}
+
+.oni-system-card {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-dialog);
+}
+
+.oni-system-button {
+  border-color: var(--color-border-strong);
+  background: var(--color-control);
+  color: var(--color-fg);
+  box-shadow: var(--shadow-control);
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.oni-system-button:hover {
+  background: var(--color-surface-hover);
+}
+
+.oni-system-button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.oni-system-button--danger {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+.oni-system-button--danger:hover {
+  background: color-mix(in srgb, var(--color-danger-surface) 82%, var(--color-danger) 18%);
+}
+
+/* 浮窗关闭动作保持安静：不出现第二层按钮方框，只用图标颜色反馈悬停。 */
+.oni-floating-close {
+  border: 0;
+  background: transparent;
+}
+
+.oni-floating-close:hover {
+  background: transparent;
+}
+
+/* 桌面输入输出浮窗沿用手机详情的条目结构，但使用更宽的无边框方格。 */
+.oni-desktop-balance-dialog .oni-mobile-square-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 88px);
+  align-content: start;
+  justify-content: space-between;
+  column-gap: 12px;
+  row-gap: 16px;
+}
+
+.oni-desktop-balance-dialog .oni-mobile-square-tile {
+  box-sizing: border-box;
+  width: 88px;
+  min-width: 88px;
+  height: 88px;
+  min-height: 88px;
+}
+
+/* 画中画没有独立顶栏；名称与操作作为不遮挡主内容的轻量画布浮层。 */
+.oni-fold-preview-title,
+.oni-fold-preview-actions {
+  position: absolute;
+  top: 8px;
+  z-index: 12;
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.11);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.oni-fold-preview-title {
+  left: 8px;
+  max-width: min(56%, 360px);
+  padding: 0 8px;
+}
+
+.oni-fold-preview-actions {
+  right: 8px;
+  padding: 0 2px;
+}
+
+.oni-fold-preview-control {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  line-height: 1;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.oni-fold-preview-control:hover,
+.oni-fold-preview-control:focus-visible {
+  background: rgba(0, 0, 0, 0.045);
+  color: var(--color-accent);
+}
+
+.oni-fold-preview-control:focus-visible {
+  outline: 2px solid rgba(128, 61, 95, 0.35);
+  outline-offset: -2px;
+}
+
+/* 详情面板设置行共享同一个三列基线；一卡/两卡宽不再由各组件重复百分比公式。 */
+.oni-setting-row {
+  min-width: 0;
+}
+
+.oni-setting-row.is-single-line {
+  min-height: 2.5rem;
+  align-items: center;
+}
+
+.oni-setting-row.is-multiline {
+  align-items: start;
+}
+
+.oni-setting-row--span-1,
+.oni-setting-row--span-2 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--oni-detail-grid-gap);
+}
+
+.oni-setting-row--span-1 > .oni-setting-label {
+  grid-column: 1 / span 2;
+}
+
+.oni-setting-row--span-1 > .oni-setting-value {
+  grid-column: 3;
+}
+
+.oni-setting-row--span-2 > .oni-setting-label {
+  grid-column: 1;
+}
+
+.oni-setting-row--span-2 > .oni-setting-value {
+  grid-column: 2 / span 2;
+}
+
+.oni-setting-row--auto,
+.oni-setting-row--fill {
+  display: flex;
+  gap: var(--oni-detail-grid-gap);
+}
+
+.oni-setting-row--auto {
+  justify-content: space-between;
+}
+
+.oni-setting-row--auto > .oni-setting-value {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.oni-setting-row--fill > .oni-setting-value {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* 人数/数量保留更大的标签与控件，但容器紧贴 48px 内容，不额外留底部空白。 */
+.oni-setting-row.is-prominent {
+  min-height: 3rem;
+}
+
+.oni-setting-row.is-prominent input[type='number'] {
+  height: 2.75rem;
+  font-size: 1rem;
+}
+
+.oni-setting-row .oni-setting-label {
+  min-width: 0;
+  line-height: 1.25rem;
+}
+
+.oni-setting-row .oni-setting-label.is-compact {
+  width: 3rem;
+  flex: 0 0 3rem;
+  color: var(--color-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.oni-setting-row .oni-setting-label.is-prominent-label {
+  display: flex;
+  width: 3.5rem;
+  height: 3rem;
+  flex-basis: 3.5rem;
+  align-items: center;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.oni-setting-row.is-multiline .oni-setting-label {
+  margin-top: 0.25rem;
+}
+
+.oni-one-card-width {
+  width: var(--oni-detail-card-width);
+}
+
+.oni-two-card-width {
+  width: var(--oni-detail-two-card-width);
+}
+
+:where(
+  .oni-setting-row input[type='number'],
+  .oni-setting-row input[type='text'],
+  .oni-setting-row input[type='search'],
+  .oni-setting-row select,
+  .oni-field
+) {
+  box-sizing: border-box;
+  height: var(--oni-detail-control-height);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 0;
+  background-color: rgba(255, 255, 255, 0.78);
+  padding-block: 0;
+  padding-inline: 0.5rem;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+:where(.oni-field.is-compact) {
+  height: 1.75rem;
+  font-size: 0.6875rem;
+}
+
+:where(.oni-field.is-prominent) {
+  height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+:where(.oni-field.is-accent) {
+  color: var(--color-accent);
+}
+
+:where(.oni-field.is-fixed) {
+  color: #2563eb;
+}
+
+:where(.oni-field.is-variable) {
+  color: var(--color-temperature-variable);
+}
+
+:where(.oni-field.is-muted) {
+  color: var(--color-ink-soft);
+}
+
+:where(.oni-setting-row input[type='number'], .oni-number-field) {
+  appearance: textfield;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(.oni-setting-row input[type='number'], .oni-number-field)::-webkit-inner-spin-button,
+:where(.oni-setting-row input[type='number'], .oni-number-field)::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+:where(.oni-setting-row select, .oni-select-field) {
+  appearance: none;
+  padding-right: 1.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' stroke='%236f6f69' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 0.875rem;
+}
+
+:where(
+  .oni-setting-row input[type='number'],
+  .oni-setting-row input[type='text'],
+  .oni-setting-row input[type='search'],
+  .oni-setting-row select,
+  .oni-field
+):focus {
+  border-color: rgba(128, 61, 95, 0.72);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 2px rgba(128, 61, 95, 0.08);
+}
+
+:where(.oni-field.is-variable):focus {
+  border-color: rgba(15, 118, 110, 0.72);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.1);
+}
+
+.oni-setting-row input[type='checkbox'],
+.oni-checkbox {
+  box-sizing: border-box;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.48);
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.82);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem;
+  outline: none;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.oni-setting-row input[type='checkbox']:checked,
+.oni-checkbox:checked {
+  border-color: rgb(128, 61, 95);
+  background-color: rgb(128, 61, 95);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.25 8.1 3 3.05 6.5-6.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.oni-setting-row input[type='checkbox']:focus-visible,
+.oni-checkbox:focus-visible {
+  box-shadow: 0 0 0 3px rgba(128, 61, 95, 0.14);
+}
+
+:where(.oni-setting-row input, .oni-setting-row select, .oni-field):disabled {
+  cursor: not-allowed;
+  border-color: rgba(0, 0, 0, 0.08);
+  background-color: rgba(0, 0, 0, 0.035);
+  color: var(--color-ink-soft);
+}
+
+/* 数字框负责精确输入，拖条负责快速感知与连续调整。
+ * 灰轨是固定的完整标尺，浅紫带是当前条件下可调区间，实紫段是区间起点到当前值。 */
+.oni-range-field {
+  --oni-range-allowed-start: 0%;
+  --oni-range-allowed-end: 100%;
+  --oni-range-progress: 0%;
+  --oni-range-input-left: 0%;
+  --oni-range-input-width: 100%;
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--oni-detail-control-height);
+  margin: 0;
+  padding: 0;
+}
+
+.oni-range-field__track,
+.oni-range-field__allowed,
+.oni-range-field__progress {
+  position: absolute;
+  top: 50%;
+  height: 0.25rem;
+  border-radius: 999px;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.oni-range-field__track {
+  left: 0;
+  width: 100%;
+  background: rgba(65, 69, 82, 0.22);
+}
+
+.oni-range-field__allowed {
+  left: var(--oni-range-allowed-start);
+  width: calc(var(--oni-range-allowed-end) - var(--oni-range-allowed-start));
+  background: rgba(128, 61, 95, 0.22);
+}
+
+.oni-range-field__progress {
+  left: var(--oni-range-allowed-start);
+  width: calc(var(--oni-range-progress) - var(--oni-range-allowed-start));
+  background: var(--color-accent-fill);
+}
+
+.oni-range-field__input {
+  position: absolute;
+  /* 原生 range 会把抓手中心内缩半个抓手宽；向两侧补偿后，端点才与可调带严格重合。 */
+  left: calc(var(--oni-range-input-left) - 0.5rem);
+  top: 0;
+  box-sizing: border-box;
+  width: calc(var(--oni-range-input-width) + 1rem);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.oni-range-field__input::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  background: transparent;
+}
+
+.oni-range-field__input::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.375rem;
+  appearance: none;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--color-accent-fill);
+  box-shadow: 0 0 0 1px rgba(128, 61, 95, 0.34), 0 1px 2px rgba(42, 43, 46, 0.2);
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.oni-range-field__input::-moz-range-track {
+  height: 0.25rem;
+  border: 0;
+  background: transparent;
+}
+
+.oni-range-field__input::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--color-accent-fill);
+  box-shadow: 0 0 0 1px rgba(128, 61, 95, 0.34), 0 1px 2px rgba(42, 43, 46, 0.2);
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.oni-range-field__input:focus-visible::-webkit-slider-thumb {
+  filter: drop-shadow(0 0 0.25rem rgba(128, 61, 95, 0.48));
+}
+
+.oni-range-field__input:focus-visible::-moz-range-thumb {
+  filter: drop-shadow(0 0 0.25rem rgba(128, 61, 95, 0.48));
+}
+
+.oni-range-field__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.oni-range-field__fixed-point {
+  position: absolute;
+  left: var(--oni-range-progress);
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid white;
+  border-radius: 999px;
+  background: var(--color-accent-fill);
+  box-shadow: 0 0 0 1px rgba(128, 61, 95, 0.34), 0 1px 2px rgba(42, 43, 46, 0.2);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* 数字与单位共享一个边框；数字在去除单位列后的区域内真正居中。 */
+.oni-unit-field {
+  display: grid;
+  width: 100%;
+  height: var(--oni-detail-control-height);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-ink);
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.oni-unit-field.is-compact { height: 1.75rem; }
+.oni-unit-field.is-prominent { height: 2.75rem; }
+.oni-unit-field.is-accent { color: var(--color-accent); }
+.oni-unit-field.is-fixed { color: #2563eb; }
+.oni-unit-field.is-muted { color: var(--color-ink-soft); }
+
+.oni-unit-field:focus-within {
+  border-color: rgba(128, 61, 95, 0.72);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 0 2px rgba(128, 61, 95, 0.08);
+}
+
+.oni-unit-field > .oni-unit-field__input,
+.oni-unit-field > .oni-unit-field__input:focus {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+
+.oni-unit-field__unit {
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem 0 0.25rem;
+  color: var(--color-ink-soft);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.oni-unit-field.is-disabled {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--color-ink-soft);
+}
+
+.oni-setting-row .oni-segmented-control:not(.is-wrap) {
+  min-height: 2rem;
+}
+
+.oni-setting-row .oni-segmented-control:not(.is-wrap) > button {
+  min-height: 1.75rem;
+  padding-block: 0;
+}
+
+/* 手机端占满视口的文档/帮助页不保留外轮廓圆角。 */
+@media (max-width: 767px) {
+  .oni-floating-window.oni-mobile-fullscreen {
+    border-radius: 0;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  /* 触控板横向平移留在应用内，避免触发浏览器的后退/前进手势。 */
+  overscroll-behavior-x: none;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+}
+
+/* 画布应用默认不参与浏览器原生文本/图片拖选，避免框选节点时把顶栏、品牌或节点标签刷成蓝色。
+   输入框和计算原理正文显式回开文本选择，复制能力不受影响。 */
+.oni-app-shell {
+  /* Android Firefox 的自动字体放大会单独放大节点文字，却不同比调整 React Flow
+     卡片和间距，横屏时容易发生文字重叠。画布本身已有缩放能力，因此在应用外壳
+     内固定设计字号；浏览器页面缩放和画布缩放仍可正常使用。 */
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  background: var(--color-canvas);
+  color: var(--color-fg);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.oni-app-shell input,
+.oni-app-shell textarea,
+.oni-app-shell [contenteditable="true"],
+.oni-app-shell [data-copyable],
+.oni-app-shell [data-copyable] * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.oni-app-shell img {
+  -webkit-user-drag: none;
+}
+
+/* React Flow 画布纸面化 */
+.react-flow {
+  background-color: var(--color-paper);
+  overscroll-behavior-x: none;
+}
+
+/* 选中标记 = 纯游戏感：只用 click_marker 三角贴图 + 图标发白高亮，不再叠 maroon 虚线选框
+   (虚线选框在节点合成层 promote/demote 时会闪一帧残影，且偏离游戏观感，已删) */
+
+/* 游戏内选中标记：直接用游戏 click_marker 贴图(白▼黑边)，悬在物体上方上下轻浮 */
+@keyframes oni-select-bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+.oni-select-caret {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  width: 17px;
+  height: auto;
+  animation: oni-select-bob 1.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* 物质图标：默认细投影；hover / 选中 → 提亮 + 白色光晕（照搬游戏内发白高亮），平滑过渡 */
+.oni-mat-icon {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+  transition: filter 0.14s ease;
+}
+/* 处理方式沿用节点名称的语义色，不在游戏图标外叠加边框。 */
+.oni-material-name[data-material-settlement='breakpoint'] { color: var(--color-warning); }
+.oni-material-name[data-material-settlement='all'] { color: var(--color-info); }
+.react-flow__node-material:hover .oni-mat-icon,
+.react-flow__node-material.selected .oni-mat-icon,
+.react-flow__node-process:hover .oni-mat-icon,
+.react-flow__node-process.selected .oni-mat-icon {
+  filter: brightness(1.35) drop-shadow(0 0 2px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+}
+
+/* 详情面板卡片内图标:默认细投影;.lit(= 选中卡)→ 提亮 + 白光晕。
+   照搬画布上「选中即发光」的语言:面板里的「选中」也由图标本身发亮承载(glow 为主),
+   卡片只补一抹极淡 maroon 底 + 细边,让面板和画布同属一个世界。 */
+.oni-icon {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12));
+  transition: filter 0.16s ease;
+}
+.oni-icon.lit {
+  filter: brightness(1.3) drop-shadow(0 0 2px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+}
+
+/* 计算器物质选择面板 = 直接用游戏本体 UI 贴图（建造菜单原味）：
+   瓦片 = skin_button_plan 九宫格；分类页签 = submenu_square_button（选中用 _selected 亮版）。 */
+/* 白玻璃瓦片：半透明白卡片 + 细边 + 柔影，hover 提亮上浮，按下内凹 */
+.oni-plan-tile {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.oni-plan-tile:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(128, 61, 95, 0.35);
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.12);
+}
+.oni-plan-tile:active {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.oni-plan-tile:focus {
+  outline: none;
+}
+.oni-plan-tile:focus-visible {
+  outline: 2px solid rgba(128, 61, 95, 0.42);
+  outline-offset: 1px;
+}
+.oni-plan-tile.on,
+.oni-plan-tile.on:hover {
+  background: rgba(128, 61, 95, 0.07);
+  border-color: rgba(128, 61, 95, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(128, 61, 95, 0.18), 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+/* 详情面板标准方卡。内容按钮与移除/排序按钮为兄弟节点，避免嵌套交互元素。 */
+.oni-square-card-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--oni-detail-grid-gap);
+}
+
+/* Match the happiness tile rail at normal panel widths; wrap rather than squeeze the labels. */
+.oni-square-card-grid.oni-work-condition-grid {
+  grid-template-columns: repeat(auto-fill, minmax(max(calc((100% - 2 * var(--oni-detail-grid-gap)) / 3), min(100%, 6rem)), 1fr));
+}
+
+.oni-work-condition-grid .oni-square-card__content {
+  padding: 0.25rem;
+}
+
+/* Study Tools keeps a separate footer hit area without changing the square footprint. */
+.oni-study-tools-tile {
+  --oni-study-tools-footer-height: 1.5rem;
+}
+.oni-work-condition-grid .oni-study-tools-tile .oni-square-card__content {
+  bottom: var(--oni-study-tools-footer-height);
+  height: auto;
+  gap: 0.25rem;
+  padding-block: 0.125rem;
+}
+.oni-study-tools-tile .oni-square-card__content img {
+  width: 2rem;
+  height: 2rem;
+}
+.oni-study-tools-tile .oni-square-card__footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--oni-study-tools-footer-height);
+}
+.oni-study-tools-stepper {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.5rem;
+  width: min(100%, 5.5rem);
+  height: 100%;
+  margin-inline: auto;
+}
+.oni-study-tools-stepper :is(button, input) {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  color: inherit;
+}
+.oni-study-tools-stepper button {
+  font-weight: 700;
+}
+.oni-study-tools-stepper button:disabled {
+  opacity: .35;
+}
+.oni-study-tools-stepper button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.oni-study-tools-stepper input {
+  appearance: textfield;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.oni-study-tools-stepper input::-webkit-inner-spin-button,
+.oni-study-tools-stepper input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.oni-study-tools-stepper :is(button, input):focus-visible {
+  outline: none;
+  box-shadow: inset 0 -2px currentColor;
+}
+
+.oni-square-card {
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.oni-square-card__content {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem;
+  color: inherit;
+  text-align: center;
+}
+
+.oni-square-card__content:focus {
+  outline: none;
+}
+
+.oni-square-card:has(.oni-square-card__content:focus-visible) {
+  outline: 2px solid rgba(128, 61, 95, 0.42);
+  outline-offset: 1px;
+}
+
+.oni-square-card__badge {
+  position: absolute;
+  top: 0.375rem;
+  left: 0.5rem;
+  z-index: 3;
+  color: rgba(128, 61, 95, 0.72);
+  font-size: 0.625rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.oni-square-card__remove {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  z-index: 3;
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: rgba(138, 138, 132, 0.76);
+}
+
+.oni-square-card__remove:hover,
+.oni-square-card__remove:focus-visible {
+  color: var(--color-accent);
+}
+
+.oni-square-card__remove:focus-visible,
+.oni-square-card__reorder button:focus-visible {
+  outline: 2px solid rgba(128, 61, 95, 0.36);
+  outline-offset: -2px;
+}
+
+.oni-square-card__reorder {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  z-index: 3;
+  display: flex;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.oni-square-card:hover .oni-square-card__reorder,
+.oni-square-card:focus-within .oni-square-card__reorder {
+  opacity: 1;
+}
+
+.oni-square-card__reorder button {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.oni-square-card__reorder button:disabled {
+  color: rgba(138, 138, 132, 0.35);
+  box-shadow: none;
+}
+
+.oni-square-card.is-expanded,
+.oni-square-card.is-expanded:hover {
+  border-color: rgba(128, 61, 95, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(128, 61, 95, 0.12), 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+.oni-square-card.is-muted,
+.oni-square-card.is-disabled {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.045);
+}
+
+.oni-square-card.is-muted::after,
+.oni-square-card.is-disabled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(218, 219, 216, 0.2);
+  pointer-events: none;
+}
+
+.oni-square-card.is-muted:hover::after {
+  background: rgba(218, 219, 216, 0.11);
+}
+
+.oni-square-card.is-muted .oni-icon,
+.oni-square-card.is-disabled .oni-icon {
+  filter: grayscale(0.45) saturate(0.72) opacity(0.84) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.08));
+}
+
+.oni-square-card.is-dragged {
+  opacity: 0.35;
+}
+
+.oni-square-card.is-drop-target {
+  outline: 2px solid rgba(128, 61, 95, 0.45);
+  outline-offset: -2px;
+}
+
+.oni-square-card.is-draggable {
+  cursor: grab;
+}
+
+.oni-square-card.is-draggable:active {
+  cursor: grabbing;
+}
+
+/* 折叠系统的方卡只是入口；完整配置在同一行卡片下自然展开。 */
+.oni-fold-driver-editor {
+  min-width: 0;
+  scroll-margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.018);
+}
+
+.oni-embedded-driver-panel {
+  min-width: 0;
+}
+
+.oni-embedded-driver-panel > :first-child {
+  margin-top: 0;
+}
+
+.oni-square-add-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-style: dashed;
+  color: var(--color-ink-soft);
+}
+
+.oni-square-add-card:hover {
+  color: var(--color-accent);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .oni-square-card__reorder {
+    opacity: 1;
+  }
+}
+
+/* 二级配置入口不代表选中项：已启用保持白卡，未启用覆一层轻灰蒙版。 */
+.oni-addon-module-tile {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, 0.82);
+}
+.oni-addon-module-tile.is-unconfigured,
+.oni-addon-module-tile.is-unconfigured:active {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.045);
+}
+.oni-addon-module-tile.is-unconfigured:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(128, 61, 95, 0.28);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.09);
+}
+.oni-addon-module-tile.is-unconfigured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(218, 219, 216, 0.2);
+  pointer-events: none;
+  transition: background 0.12s ease;
+}
+.oni-addon-module-tile.is-unconfigured:hover::after {
+  background: rgba(218, 219, 216, 0.11);
+}
+.oni-addon-module-tile.is-expanded,
+.oni-addon-module-tile.is-expanded:hover {
+  border-color: rgba(128, 61, 95, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(128, 61, 95, 0.12), 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+.oni-addon-module-tile.is-unconfigured.is-expanded::after {
+  background: rgba(218, 219, 216, 0.13);
+}
+.oni-addon-module-tile.is-unconfigured .oni-icon {
+  filter: grayscale(0.45) saturate(0.72) opacity(0.84) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.08));
+}
+.oni-addon-disabled-editor,
+.oni-disabled-settings {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.oni-addon-disabled-editor,
+.oni-disabled-settings.is-disabled {
+  filter: grayscale(0.25) saturate(0.82);
+  pointer-events: none;
+  user-select: none;
+}
+.oni-addon-disabled-editor::after,
+.oni-disabled-settings.is-disabled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(218, 219, 216, 0.18);
+  pointer-events: none;
+}
+
+.recipe-count-badge {
+  position: absolute;
+  right: 0.45rem;
+  bottom: 0.35rem;
+  color: rgb(128, 61, 95);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 2px rgba(255, 255, 255, 0.95);
+}
+
+.oni-brand-wordmark {
+  align-items: flex-start;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 5px rgba(43, 43, 41, 0.07);
+}
+
+.oni-brand-wordmark-main {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+  font-size: 29px;
+  line-height: 0.98;
+}
+
+.oni-brand-wordmark-oni {
+  color: rgba(128, 61, 95, 0.94);
+  font-weight: 900;
+}
+
+.oni-brand-wordmark-canvas {
+  color: rgba(73, 69, 71, 0.8);
+  font-weight: 750;
+}
+
+.oni-brand-wordmark-domain {
+  color: rgba(64, 61, 63, 0.5);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  margin-left: 2px;
+  margin-top: 4px;
+}
+
+/* 悬浮分类按钮 = 白玻璃方键（配白玻璃面板，浮在画布底部）；选中 = 白底 + maroon 描边 */
+.oni-cat-float {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.oni-cat-float:hover {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+}
+.oni-cat-float.on {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent), 0 4px 10px rgba(0, 0, 0, 0.17);
+}
+
+/* 底部中央单一纯文字操作：回到内容优先，待求时复用为蓝色“开始计算”。 */
+.oni-canvas-center-action {
+  position: absolute;
+  bottom: 96px;
+  left: 50%;
+  z-index: 30;
+  display: inline-flex;
+  height: 33px;
+  transform: translateX(-50%);
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 28px;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
+  transition: color 0.12s ease, opacity 0.12s ease;
+}
+
+.oni-canvas-center-action:active {
+  transform: translateX(-50%) translateY(1px);
+}
+
+.oni-scroll-back {
+  color: var(--color-accent);
+}
+.oni-scroll-back:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.oni-solve-now-text {
+  color: #2563eb;
+}
+
+.oni-solve-incomplete-text {
+  color: #b45309;
+  pointer-events: none;
+}
+
+.oni-solve-now-text:hover:not(:disabled),
+.oni-solve-now-text:focus-visible {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.oni-solve-now-text:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+
+.oni-solve-now-text:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+/* 后台计算只锁定会改变求解输入的控件；面板仍可滚动、关闭和查看。 */
+.oni-detail-panel-body fieldset:disabled :is(input, select, textarea, button),
+.oni-solving .oni-plan-tile:disabled,
+.oni-solving .oni-touch-place-item:disabled,
+.oni-solving .oni-tool:disabled,
+.oni-solving .oni-mobile-tool-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.oni-solving .oni-tool:disabled .oni-tool-ico {
+  filter: grayscale(0.55);
+}
+
+/* 缩放控件：纯文字、无容器和按钮外框；中间比例可点击回到 100%。 */
+.oni-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 96px;              /* 与「滚动回到内容」保持同一基线。 */
+  z-index: 5;
+  display: flex;
+  height: 33px;
+  align-items: center;
+  gap: 4px;
+}
+
+.oni-zoom button {
+  height: 33px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(43, 43, 41, 0.62);
+  font-family: inherit;
+  line-height: 1;
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
+  transition: color 140ms ease, opacity 140ms ease;
+}
+
+.oni-zoom button:hover:not(:disabled),
+.oni-zoom button:focus-visible {
+  color: var(--color-accent);
+}
+
+.oni-zoom button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
+
+.oni-zoom button:disabled {
+  cursor: default;
+  opacity: 0.28;
+}
+
+.oni-zoom-step {
+  width: 34px;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.oni-zoom-reset {
+  width: 58px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.oni-zoom .oni-auto-solve-text {
+  width: auto;
+  min-width: 116px;
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 33px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.oni-zoom .oni-auto-solve-text.is-on {
+  color: var(--color-accent);
+}
+
+/* 开关不使用 hover 反馈：鼠标经过时保持当前开关状态的原色。 */
+.oni-zoom .oni-auto-solve-text:hover:not(:disabled) {
+  color: rgba(43, 43, 41, 0.62);
+}
+
+.oni-zoom .oni-auto-solve-text.is-on:hover:not(:disabled) {
+  color: var(--color-accent);
+}
+
+.oni-auto-solve-switch {
+  display: block;
+  width: 40px;
+  height: 24px;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.oni-auto-solve-track {
+  fill: transparent;
+  stroke: rgba(43, 43, 41, 0.2);
+  stroke-width: 1.5;
+  transition: fill 140ms ease, stroke 140ms ease;
+}
+
+.oni-auto-solve-thumb {
+  fill: #fff;
+  stroke: rgba(43, 43, 41, 0.08);
+  stroke-width: 1;
+  filter: drop-shadow(0 1px 1.5px rgba(43, 43, 41, 0.24));
+  transition: transform 140ms ease;
+}
+
+.oni-auto-solve-text.is-on .oni-auto-solve-track {
+  fill: var(--color-switch-on);
+  stroke: var(--color-switch-on-border);
+}
+
+.oni-auto-solve-text.is-on .oni-auto-solve-thumb {
+  transform: translateX(16px);
+  fill: var(--color-switch-thumb);
+  stroke: var(--color-switch-on-border);
+}
+
+/* 设置窗口开关：与画布自动计算开关共用颜色语义，但提供完整的触控区域。 */
+.oni-settings-switch {
+  display: grid;
+  min-height: 44px;
+  min-width: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.oni-settings-switch-track {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 24px;
+  border: 1.5px solid rgba(43, 43, 41, 0.2);
+  border-radius: 12px;
+  background: transparent;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.oni-settings-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: block;
+  width: 17px;
+  height: 17px;
+  border: 1px solid rgba(43, 43, 41, 0.08);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 1.5px rgba(43, 43, 41, 0.24);
+  transition: transform 140ms ease;
+}
+
+.oni-settings-switch.is-on .oni-settings-switch-track {
+  border-color: var(--color-switch-on-border);
+  background: var(--color-switch-on);
+}
+
+.oni-settings-switch.is-on .oni-settings-switch-thumb {
+  transform: translateX(16px);
+  border-color: var(--color-switch-on-border);
+  background: var(--color-switch-thumb);
+}
+
+.oni-settings-switch:focus-visible {
+  outline: 1px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.oni-auto-solve-divider {
+  width: 1px;
+  height: 20px;
+  flex: 0 0 auto;
+  margin: 0 6px;
+  background: rgba(43, 43, 41, 0.17);
+}
+
+/* 画中画有自己的边界，缩放条贴住该边界右下角；不沿用主画布为底部工具栏预留的 96px。 */
+.oni-fold-preview .oni-zoom {
+  right: 12px;
+  bottom: 12px;
+}
+
+/* 电脑和平板的选中操作融入计算、缩放工具行；手机继续使用底部节点操作栏。 */
+.oni-selection-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oni-zoom .oni-selection-control {
+  display: inline-flex;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  color: var(--color-fg-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.oni-selection-control svg {
+  flex: 0 0 auto;
+}
+
+.oni-zoom .oni-selection-control.danger {
+  color: var(--color-danger);
+}
+
+@media (min-width: 768px) {
+  .oni-touch-zoom,
+  .oni-touch-zoom button,
+  .oni-touch-zoom .oni-auto-solve-text {
+    height: 44px;
+  }
+
+  .oni-touch-zoom button {
+    min-width: 44px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* 窄屏的工具行会延伸到左侧，详情面板为完整操作区域留出间距。 */
+  .oni-app-shell:has(.oni-selection-controls) .oni-detail-panel {
+    bottom: 152px;
+  }
+}
+
+/* 工具菱形键帽 = 白玻璃方键旋转 45°(配左下角分类方键,浮在画布右下角)。
+   旋转的是底板,图标正立叠在上面;白底=可选,maroon=当前激活。 */
+.oni-tool-diamond {
+  border-radius: 0; /* 方角:与左下角分类方键一致(锐利菱形,游戏感更强) */
+  background: rgba(255, 255, 255, 0.66);
+  /* 无外框:去掉深色描边,只留柔影 + 高光,做成漂浮玻璃片 */
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.9), 0 3px 9px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.oni-tool.group:hover .oni-tool-diamond {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 5px 12px rgba(0, 0, 0, 0.22);
+}
+/* 选中:无外框,直接 maroon 实心填充(合并 hover 选择器,确保 hover 时不被覆盖) */
+.oni-tool .oni-tool-diamond.on,
+.oni-tool.group:hover .oni-tool-diamond.on {
+  background: linear-gradient(135deg, #8d4668, #7a3a59);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(122, 58, 89, 0.42);
+}
+
+/* 无卡片版:图标直接浮在画布上(无菱形底板)。默认柔影抬离纸面,hover 提亮上浮,选中=maroon 辉光。 */
+.oni-tool-ico {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.22));
+  transition: filter 0.12s ease, transform 0.12s ease;
+}
+.oni-tool.group:hover .oni-tool-ico {
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28)) brightness(1.06);
+  transform: translateY(-1px);
+}
+.oni-tool-ico.on,
+.oni-tool.group:hover .oni-tool-ico.on {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-accent) 90%, transparent)) drop-shadow(0 1px 2px color-mix(in srgb, var(--color-accent) 70%, transparent));
+  transform: none;
+}
+
+/* 电脑端窄视口：分类栏只使用工具栏左侧的空间，内容过长时在自身区域横向滚动。 */
+.oni-desktop-category-bar {
+  right: 312px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+  overscroll-behavior-x: contain;
+  scrollbar-color: rgba(43, 43, 41, 0.22) transparent;
+  scrollbar-width: thin;
+}
+
+.oni-desktop-category-bar > button {
+  flex: 0 0 auto;
+}
+
+.oni-desktop-category-bar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.oni-desktop-category-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.oni-desktop-category-bar::-webkit-scrollbar-thumb {
+  background: rgba(43, 43, 41, 0.22);
+}
+
+/* ── 空画布入口：Excalidraw 式安静空状态 ─────────────────────── */
+.oni-empty-entry {
+  width: min(520px, calc(100vw - 48px));
+}
+
+.oni-empty-entry-wordmark {
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 950;
+  letter-spacing: -0.055em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.oni-empty-entry-copy,
+.oni-empty-guide {
+  color: rgba(43, 43, 41, 0.29);
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
+}
+
+.oni-empty-entry-copy {
+  color: rgba(43, 43, 41, 0.34);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+}
+
+.oni-empty-entry-action {
+  border: 0;
+  background: transparent;
+  color: rgba(43, 43, 41, 0.58);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
+  transition: color 140ms ease;
+}
+
+.oni-empty-entry-action:hover,
+.oni-empty-entry-action:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+}
+
+.oni-empty-guide {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.oni-empty-guide svg {
+  display: block;
+  overflow: visible;
+}
+
+.oni-empty-guide-arrow-line,
+.oni-empty-guide-arrow-head {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.oni-empty-guide-menu {
+  left: 54px;
+  top: 32px;
+  height: 32px;
+  width: 320px;
+}
+
+.oni-empty-guide-menu svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 32px;
+  width: 60px;
+}
+
+.oni-empty-guide-menu > span {
+  position: absolute;
+  top: 8px;
+  left: 68px;
+  white-space: nowrap;
+}
+
+.oni-empty-guide-add {
+  left: 28px;
+  bottom: 94px;
+  height: 90px;
+  width: 370px;
+}
+
+.oni-empty-guide-add > span {
+  position: absolute;
+  top: 8px;
+  left: 75px;
+  white-space: nowrap;
+}
+
+.oni-empty-guide-add .oni-empty-guide-arrow-desktop {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  height: 70px;
+  width: 70px;
+}
+
+.oni-empty-guide-tools {
+  right: 24px;
+  bottom: 83px;
+  height: 90px;
+  width: min(500px, 58vw);
+  text-align: right;
+}
+
+.oni-empty-guide-tools > span {
+  position: absolute;
+  top: 0;
+  right: 224px;
+  white-space: nowrap;
+}
+
+.oni-empty-guide-tools .oni-empty-guide-arrow-desktop {
+  position: absolute;
+  top: 12px;
+  right: 171px;
+  height: 70px;
+  width: 54px;
+}
+
+.oni-empty-guide-balance {
+  top: 18px;
+  right: 254px;
+  width: 320px;
+  height: 72px;
+}
+
+.oni-empty-guide-balance > span {
+  position: absolute;
+  top: 48px;
+  right: 78px;
+  white-space: nowrap;
+}
+
+.oni-empty-guide-balance svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 58px;
+}
+
+/* 空画布结果栏预览：与顶部栏使用同一尺寸算法，静态紧凑排列。 */
+.oni-empty-balance-preview {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+}
+
+.oni-empty-balance-preview-item {
+  display: flex;
+  width: 32px;
+  flex: 0 0 32px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-ink-soft);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
+}
+
+.oni-empty-balance-preview-item img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* 剪刀模式:整个画布(含节点、边)换成游戏式橙色剪刀光标(取游戏断开工具 disconnect_icon
+   去掉虚线框、上成游戏琥珀橙)→ 一看就懂「正在裁剪边」。逻辑尺寸 17×30,热点≈刀刃交叉处(8,19)。
+   两行渐进增强:① 纯 url 1x 兜底;② --cut-cur 由 Canvas 写入 image-set,让 Retina(2x 屏)取 @2x 图。
+   末尾 crosshair = 完全不支持 PNG 光标时的回退。 */
+.oni-cut .react-flow__pane,
+.oni-cut .react-flow__node,
+.oni-cut .react-flow__edge,
+.oni-cut .react-flow__edge-path,
+.oni-cut .react-flow__edge .react-flow__edge-interaction {
+  cursor: url('/oni-icons/ui/tool/scissors-cursor.png') 8 19, crosshair !important;
+  cursor: var(--cut-cur), crosshair !important;
+}
+
+/* 优先度模式:指针变成「当前选中的优先级数字」(游戏风格化图标,随选级 1-9 变;5=灰)。
+   逻辑尺寸 22×32、热点=中心(11,16)、image-set 让 Retina 取 @2x 不糊。
+   整条 image-set 值随选级变 → 由 Canvas 写进内联 CSS 变量 --prio-cur,这里只引用。 */
+.oni-prio .react-flow__pane,
+.oni-prio .react-flow__node,
+.oni-prio .react-flow__edge,
+.oni-prio .react-flow__edge-path,
+.oni-prio .react-flow__edge .react-flow__edge-interaction {
+  cursor: var(--prio-cur), crosshair !important;
+}
+
+/* 子图已支持剪刀；优先度工具尚未开放时，内部边继续显示禁止光标。 */
+.oni-prio .oni-fold-preview .react-flow__edge,
+.oni-prio .oni-fold-preview .react-flow__edge-path,
+.oni-prio .oni-fold-preview .react-flow__edge .react-flow__edge-interaction {
+  cursor: not-allowed !important;
+}
+
+/* 框选模式:画布十字光标(提示「拖拽框选」) */
+.oni-box .react-flow__pane {
+  cursor: crosshair;
+}
+
+/* 始终为滚动条预留固定槽位 → 出现/消失滚动条时内容宽度不变、不被挤压左移(消除滚动态与非滚动态的视觉跳动) */
+.oni-scroll {
+  scrollbar-gutter: stable;
+}
+
+/* 可横向滚动但**隐藏滚动条**(顶部净流条用):仍可触控板/Shift+滚轮滚动,只是不显灰条。 */
+.oni-hide-scroll {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* 旧 Edge/IE */
+}
+.oni-hide-scroll::-webkit-scrollbar {
+  display: none;                  /* WebKit/Chrome/Safari */
+}
+
+/* 大屏触摸设备沿用桌面选项面板，但卡片使用点击后放置，避免长按触发浏览器图片菜单。 */
+.oni-touch-place-item {
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+
+/* 浅色滑槽 */
+.oni-scroll::-webkit-scrollbar {
+  width: 12px;
+}
+.oni-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.oni-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border: 3px solid transparent;
+  border-radius: 0;
+  background-clip: padding-box;
+}
+.oni-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+/* ── 手机端：画布主页 + 全屏任务页 ────────────────────────────── */
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* iOS Safari 会在聚焦小于 16px 的表单控件时自动放大页面。
+     保持实际字号至少 16px，避免键盘收起后画布仍停留在放大状态。 */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  .oni-app-shell {
+    height: 100dvh !important;
+  }
+
+  .oni-mobile-only {
+    display: flex !important;
+  }
+
+  .oni-menu-shortcut {
+    display: none;
+  }
+
+  .oni-desktop-only,
+  .oni-desktop-panel-close,
+  .oni-feedback-entry,
+  .oni-selection-controls,
+  .oni-zoom:not(.oni-main-zoom) {
+    display: none !important;
+  }
+
+  /* 手机端沿用同一纯文字计算开关；缩放操作由触摸手势承担，不重复显示加减号。 */
+  .oni-main-zoom {
+    right: auto;
+    left: 12px;
+    bottom: calc(91px + env(safe-area-inset-bottom, 0px));
+    display: flex !important;
+    height: 44px;
+  }
+
+  .oni-main-zoom .oni-zoom-step,
+  .oni-main-zoom .oni-zoom-reset,
+  .oni-main-zoom .oni-auto-solve-divider {
+    display: none;
+  }
+
+  .oni-main-zoom .oni-auto-solve-text {
+    min-width: 0;
+    margin-left: 0;
+    height: 44px;
+  }
+
+  /* 选中节点时，自动计算与删除进入同一条左侧布局流；右侧保留取消 / 配置。
+     自动计算在设置中隐藏后，删除会自然回到行首，不再依赖固定坐标。 */
+  .oni-mobile-selection-active .oni-main-zoom {
+    display: none !important;
+  }
+
+  .oni-canvas-center-action {
+    bottom: calc(91px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .oni-placement-active .oni-main-zoom,
+  .oni-placement-active .oni-canvas-center-action {
+    display: none !important;
+  }
+
+  .oni-canvas-hint {
+    top: calc(60px + env(safe-area-inset-top, 0px));
+    width: calc(100% - 24px);
+    white-space: normal !important;
+    text-align: center;
+  }
+
+  /* 放置节点时，底部工具按钮已经隐藏；用同一块醒目且顺手的区域承载放置目标与取消操作。 */
+  .oni-placement-active .oni-canvas-hint {
+    top: auto;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    z-index: 84;
+    width: auto;
+    min-height: 66px;
+    translate: none !important;
+    transform: none !important;
+    align-items: stretch;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .oni-placement-active .oni-canvas-placement-active-hint {
+    width: 100%;
+    max-width: none !important;
+    min-height: 66px;
+  }
+
+  .oni-placement-active .oni-canvas-placement-active-hint > button {
+    min-height: 44px;
+    min-width: 52px;
+    margin-left: auto;
+    font-size: 14px;
+  }
+
+  .oni-canvas-shortcut-hint {
+    display: none !important;
+  }
+
+  .oni-empty-entry {
+    top: 40%;
+    width: calc(100% - 40px);
+  }
+
+  .oni-empty-entry-wordmark {
+    font-size: clamp(28px, 10vw, 38px);
+  }
+
+  .oni-empty-entry > p {
+    max-width: 270px;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .oni-empty-entry-actions {
+    gap: 24px;
+  }
+
+  .oni-empty-guide {
+    font-size: 11px;
+  }
+
+  .oni-empty-guide-menu {
+    display: none;
+  }
+
+  .oni-empty-guide-add,
+  .oni-empty-guide-tools,
+  .oni-empty-guide-balance {
+    display: none;
+  }
+
+  .oni-empty-balance-preview {
+    display: none;
+  }
+
+  .oni-mobile-page {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--color-paper);
+  }
+
+  .oni-feedback-backdrop {
+    align-items: stretch;
+    padding: 0;
+    background: var(--color-paper);
+    backdrop-filter: none;
+  }
+
+  .oni-feedback-dialog {
+    height: 100%;
+    max-height: none;
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .oni-mobile-page-header {
+    display: flex;
+    min-height: 58px;
+    flex-shrink: 0;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.82);
+    padding: 0 12px;
+  }
+
+  .oni-mobile-back {
+    display: grid;
+    height: 44px;
+    width: 44px;
+    place-items: center;
+    color: var(--color-ink);
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .oni-mobile-category-card {
+    border: 1px solid rgba(0, 0, 0, 0.075);
+    background: rgba(255, 255, 255, 0.58);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.055);
+  }
+
+  .oni-mobile-category-card:active,
+  .oni-mobile-category-card.on {
+    border-color: rgba(128, 61, 95, 0.48);
+    background: rgba(128, 61, 95, 0.07);
+  }
+
+  /* 添加分类与节点列表固定三列，卡片始终按列宽保持标准正方形。 */
+  .oni-mobile-add-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 10px;
+  }
+
+  .oni-mobile-add-tile {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  /* 输入、输出和电力统计保留固定 80px 方格，屏幕宽度只决定每行能排几格。 */
+  .oni-mobile-square-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 80px);
+    align-content: start;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+
+  .oni-mobile-square-tile {
+    box-sizing: border-box;
+    width: 80px;
+    min-width: 80px;
+    height: 80px;
+    min-height: 80px;
+  }
+
+  .oni-mobile-square-grid-empty {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .oni-mobile-primary-action {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(94, 47, 73, 0.35);
+    background: linear-gradient(180deg, #8d4668, #7a3a59);
+    padding: 0 22px;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 5px 18px rgba(94, 47, 73, 0.28);
+  }
+
+  .oni-mobile-page-action,
+  .oni-mobile-panel-action {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 96;
+  }
+
+  .oni-mobile-add-button {
+    position: absolute;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 42;
+    height: 66px;
+    width: 52px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    box-shadow: none;
+  }
+
+  .oni-mobile-add-disc {
+    display: grid;
+    height: 46px;
+    width: 46px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 0;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(244, 241, 239, 0.68));
+    color: var(--color-accent);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1;
+    box-shadow: 0 5px 16px rgba(43, 43, 41, 0.16);
+    backdrop-filter: blur(10px) saturate(1.08);
+    -webkit-backdrop-filter: blur(10px) saturate(1.08);
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+
+  .oni-mobile-add-label {
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 1px 2px var(--color-paper), 0 0 2px var(--color-paper);
+  }
+
+  .oni-mobile-add-button:active .oni-mobile-add-disc {
+    transform: scale(0.94);
+    box-shadow: 0 2px 9px rgba(43, 43, 41, 0.14);
+  }
+
+  .oni-mobile-tool-dock {
+    position: absolute;
+    left: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 42;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .oni-mobile-selection-actions {
+    position: fixed;
+    right: 14px;
+    bottom: calc(91px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    /* 折叠图在手机端是 z-index: 80 的全屏画布。内部节点沿用这组全局操作，
+       因此操作栏必须浮在折叠图上方，否则按钮虽已渲染却会被画布拦截触摸。 */
+    z-index: 84;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .oni-mobile-selection-action-group {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .oni-mobile-selection-leading-actions {
+    flex: 1 1 auto;
+  }
+
+  .oni-mobile-selection-trailing-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  .oni-mobile-selection-action {
+    display: inline-flex;
+    width: auto;
+    min-width: 52px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    padding: 0 4px;
+    font-size: 14px;
+    font-weight: 800;
+    text-shadow: 0 1px 2px var(--color-paper), 0 0 4px var(--color-paper);
+    pointer-events: auto;
+  }
+
+  .oni-mobile-selection-action.primary {
+    color: var(--color-accent);
+  }
+
+  .oni-mobile-selection-action.danger {
+    color: #be123c;
+  }
+
+  .oni-mobile-selection-auto-solve {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 44px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: rgba(43, 43, 41, 0.62);
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px var(--color-paper), 0 0 4px var(--color-paper);
+    pointer-events: auto;
+  }
+
+  .oni-mobile-selection-auto-solve.is-on {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 399px) {
+    .oni-mobile-selection-auto-solve > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .oni-mobile-selection-active .oni-mobile-priority-picker {
+    display: none !important;
+  }
+
+  .oni-mobile-detail-open .oni-mobile-selection-actions {
+    display: none !important;
+  }
+
+  .oni-mobile-priority-picker {
+    position: absolute;
+    left: 12px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    z-index: 43;
+  }
+
+  .oni-mobile-priority-picker > div {
+    margin-bottom: 0;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.14);
+  }
+
+  .oni-mobile-tool-button {
+    display: flex;
+    height: 66px;
+    width: 52px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .oni-mobile-tool-button > span {
+    color: var(--color-ink);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 1px 2px var(--color-paper), 0 0 2px var(--color-paper);
+  }
+
+  .oni-mobile-tool-button img {
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22));
+    transition: filter 140ms ease, transform 140ms ease;
+  }
+
+  .oni-mobile-tool-button:active img {
+    transform: scale(0.94);
+  }
+
+  .oni-mobile-tool-button.on img {
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--color-accent) 62%, transparent)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22));
+  }
+
+  .oni-mobile-tool-button.on > span {
+    color: var(--color-accent);
+  }
+
+  .oni-mobile-balance-strip {
+    position: absolute;
+    right: 8px;
+    left: 64px;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    z-index: 42;
+    height: 44px;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 3px;
+    background: transparent;
+    box-shadow: none;
+    touch-action: pan-x;
+    cursor: pointer;
+  }
+
+  .oni-mobile-balance-strip > div {
+    gap: 7px !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-entry {
+    gap: 1px !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-marker > img,
+  .oni-mobile-balance-strip .oni-balance-item > img,
+  .oni-mobile-balance-strip .oni-balance-power .oni-balance-entry > img {
+    height: 26px !important;
+    width: 26px !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-marker > span,
+  .oni-mobile-balance-strip .oni-balance-item > span,
+  .oni-mobile-balance-strip .oni-balance-pool-item > span:not(:first-child),
+  .oni-mobile-balance-strip .oni-balance-power-marker > span,
+  .oni-mobile-balance-strip .oni-balance-power-metric > span {
+    font-size: 9px !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-value {
+    font-size: 9px !important;
+    line-height: 1 !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-unit {
+    font-size: 7px !important;
+    line-height: 1 !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-hover-label {
+    min-height: 17px !important;
+  }
+
+  /* 物流池条目在顶部紧凑条中依靠合成图标区分渠道；隐藏第三行渠道名，避免输出组被额外撑高。 */
+  .oni-mobile-balance-strip .oni-balance-pool-channel {
+    display: none !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-pool-item > span:first-child {
+    height: 26px !important;
+    width: 32px !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-pool-item > span:first-child > span {
+    height: 26px !important;
+    width: 26px !important;
+  }
+
+  .oni-mobile-balance-strip .oni-balance-pool-item > span:first-child > img {
+    height: 14px !important;
+    width: 14px !important;
+  }
+
+  .oni-placement-active .oni-mobile-add-button,
+  .oni-placement-active .oni-mobile-tool-dock {
+    display: none !important;
+  }
+
+  .oni-detail-panel {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 80 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    border: 0 !important;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--color-paper) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+  }
+
+  .oni-detail-panel-header {
+    min-height: 58px;
+    flex-shrink: 0;
+    padding-right: 16px;
+    padding-left: 16px;
+    background: rgba(255, 255, 255, 0.82) !important;
+  }
+
+  .oni-detail-panel-body {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+    overscroll-behavior: contain;
+  }
+
+  .oni-fold-preview {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 80 !important;
+    height: auto !important;
+    max-height: none !important;
+    width: 100% !important;
+    border: 0 !important;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--color-paper) !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .oni-fold-preview-title,
+  .oni-fold-preview-actions {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+
+  .oni-fold-preview-title {
+    max-width: calc(100% - 72px);
+  }
+
+  .oni-fold-preview-expand {
+    display: none;
+  }
+
+  .oni-scroll {
+    scrollbar-gutter: auto;
+  }
+
+  .oni-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .oni-scroll::-webkit-scrollbar-thumb {
+    border: 0;
+    background: rgba(0, 0, 0, 0.16);
+  }
+
+  .oni-canvas-menu {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* ── 暗色兼容层 ──
+   长期新组件应直接使用上方语义 token。下方只在应用外壳内收口旧的
+   white / black-alpha 工具类和共享画布 chrome；不改写 Tailwind 的 white / black 全局色值。 */
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='bg-white'],
+  [class~='bg-white/80'],
+  [class~='bg-white/85'],
+  [class~='bg-white/90'],
+  [class~='bg-[#fffefb]']
+) {
+  background-color: var(--color-surface-raised);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='bg-white/35'],
+  [class~='bg-white/40'],
+  [class~='bg-white/45'],
+  [class~='bg-white/50'],
+  [class~='bg-white/55'],
+  [class~='bg-white/60'],
+  [class~='bg-white/70'],
+  [class~='bg-white/75']
+) {
+  background-color: var(--color-surface-glass);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='hover:bg-white/45']:hover,
+  [class~='hover:bg-white/55']:hover,
+  [class~='hover:bg-white/90']:hover,
+  [class~='focus:bg-white']:focus
+) {
+  background-color: var(--color-surface-hover);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='bg-black/10'],
+  [class~='bg-black/15'],
+  [class~='bg-black/[0.018]'],
+  [class~='bg-black/[0.025]'],
+  [class~='bg-black/[0.03]'],
+  [class~='bg-black/[0.035]'],
+  [class~='bg-black/[0.04]'],
+  [class~='bg-black/[0.05]'],
+  [class~='bg-black/[0.055]']
+) {
+  background-color: color-mix(in srgb, var(--color-fg) 9%, transparent);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='hover:bg-black/5']:hover,
+  [class~='hover:bg-black/[0.035]']:hover,
+  [class~='hover:bg-black/[0.06]']:hover,
+  [class~='enabled:hover:bg-black/[0.045]']:enabled:hover
+) {
+  background-color: color-mix(in srgb, var(--color-fg) 12%, transparent);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='border-black'],
+  [class~='border-black/10'],
+  [class~='border-black/15'],
+  [class~='border-black/[0.06]'],
+  [class~='border-black/[0.07]'],
+  [class~='border-black/[0.08]'],
+  [class~='border-black/[0.1]'],
+  [class~='border-black/[0.12]']
+) {
+  border-color: var(--color-border);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='border-black/20'],
+  [class~='border-black/30'],
+  [class~='border-black/40'],
+  [class~='hover:border-black/20']:hover
+) {
+  border-color: var(--color-border-strong);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='text-codex-ink'],
+  [class~='text-codex-maroon'],
+  [class~='text-codex-maroon-dark']
+) {
+  color: var(--color-fg);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='text-codex-maroon'],
+  [class~='text-codex-maroon-dark']
+) {
+  color: var(--color-accent);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='text-codex-maroon/48'],
+  [class~='text-codex-maroon/50'],
+  [class~='text-codex-maroon/58'],
+  [class~='text-codex-maroon/75'],
+  [class~='text-codex-maroon/80'],
+  [class~='text-codex-maroon/90']
+) {
+  color: color-mix(in srgb, var(--color-accent) 78%, transparent);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='bg-amber-50'],
+  [class~='bg-amber-50/35'],
+  [class~='bg-amber-50/45'],
+  [class~='bg-amber-50/80']
+) {
+  background-color: var(--color-warning-surface);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='text-amber-600'],
+  [class~='text-amber-700'],
+  [class~='text-amber-800'],
+  [class~='text-amber-900'],
+  [class~='text-amber-950']
+) {
+  color: var(--color-warning);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='border-amber-300'],
+  [class~='border-amber-400/60'],
+  [class~='border-amber-400/70']
+) {
+  border-color: var(--color-warning-border);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='bg-red-50'],
+  [class~='bg-rose-50'],
+  [class~='bg-rose-50/35'],
+  [class~='bg-rose-50/70'],
+  [class~='bg-rose-100']
+) {
+  background-color: var(--color-danger-surface);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='text-red-700'],
+  [class~='text-rose-500'],
+  [class~='text-rose-600'],
+  [class~='text-rose-700'],
+  [class~='text-rose-800'],
+  [class~='text-rose-900']
+) {
+  color: var(--color-danger);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='border-red-300'],
+  [class~='border-rose-200'],
+  [class~='border-rose-400'],
+  [class~='border-rose-400/60'],
+  [class~='border-rose-500/75']
+) {
+  border-color: var(--color-danger-border);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='bg-emerald-50'],
+  [class~='bg-emerald-50/70'],
+  [class~='bg-emerald-100']
+) {
+  background-color: var(--color-success-surface);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='text-emerald-600'],
+  [class~='text-emerald-700'],
+  [class~='text-emerald-800'],
+  [class~='text-emerald-900']
+) {
+  color: var(--color-success);
+}
+
+html[data-theme='dark'] .oni-app-shell :where(
+  [class~='border-emerald-200'],
+  [class~='border-emerald-500/50'],
+  [class~='border-emerald-500/60']
+) {
+  border-color: var(--color-success-border);
+}
+
+html[data-theme='dark'] .oni-app-shell :where([class~='bg-sky-50']) {
+  background-color: var(--color-info-surface);
+}
+
+html[data-theme='dark'] .oni-app-shell :where([class~='text-sky-800'], [class~='text-blue-600']) {
+  color: var(--color-info);
+}
+
+html[data-theme='dark'] .oni-app-shell :where([class~='border-sky-400/55']) {
+  border-color: var(--color-info-border);
+}
+
+html[data-theme='dark'] :where(.oni-fold-preview-title, .oni-fold-preview-actions) {
+  background: var(--color-surface-glass);
+  box-shadow: var(--shadow-control);
+}
+
+html[data-theme='dark'] .oni-fold-preview-control:hover,
+html[data-theme='dark'] .oni-fold-preview-control:focus-visible {
+  background: var(--color-surface-hover);
+  color: var(--color-accent);
+}
+
+html[data-theme='dark'] :where(
+  .oni-setting-row input[type='number'],
+  .oni-setting-row input[type='text'],
+  .oni-setting-row input[type='search'],
+  .oni-setting-row select,
+  .oni-field,
+  .oni-unit-field
+) {
+  border-color: var(--color-border);
+  background-color: var(--color-control);
+  color: var(--color-fg);
+}
+
+html[data-theme='dark'] :where(.oni-setting-row select, .oni-select-field) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' stroke='%23b7b8bd' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme='dark'] :where(
+  .oni-setting-row input[type='number'],
+  .oni-setting-row input[type='text'],
+  .oni-setting-row input[type='search'],
+  .oni-setting-row select,
+  .oni-field
+):focus,
+html[data-theme='dark'] .oni-unit-field:focus-within {
+  border-color: var(--color-focus-ring);
+  background-color: var(--color-surface-raised);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-focus-ring) 24%, transparent);
+}
+
+html[data-theme='dark'] :where(.oni-setting-row input[type='checkbox'], .oni-checkbox) {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-control);
+}
+
+html[data-theme='dark'] :where(.oni-setting-row input[type='checkbox'], .oni-checkbox):checked {
+  border-color: var(--color-accent-fill);
+  background-color: var(--color-accent-fill);
+}
+
+html[data-theme='dark'] :where(.oni-setting-row input, .oni-setting-row select, .oni-field):disabled,
+html[data-theme='dark'] :where(.oni-unit-field.is-disabled, .oni-disabled-settings.is-disabled) {
+  border-color: var(--color-divider);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-fg-subtle);
+}
+
+html[data-theme='dark'] .oni-range-field__input::-webkit-slider-thumb,
+html[data-theme='dark'] .oni-range-field__fixed-point {
+  border-color: var(--color-surface-raised);
+  background: var(--color-accent-fill);
+}
+
+html[data-theme='dark'] .oni-range-field__input::-moz-range-thumb {
+  border-color: var(--color-surface-raised);
+  background: var(--color-accent-fill);
+}
+
+html[data-theme='dark'] .oni-range-field__track {
+  background: color-mix(in srgb, var(--color-fg) 20%, transparent);
+}
+
+html[data-theme='dark'] :where(.oni-range-field__allowed, .oni-range-field__progress) {
+  background: color-mix(in srgb, var(--color-accent) 42%, transparent);
+}
+
+html[data-theme='dark'] :where(.oni-plan-tile, .oni-square-card, .oni-addon-module-tile) {
+  border-color: var(--color-border);
+  background: var(--color-surface-glass);
+  box-shadow: var(--shadow-control);
+}
+
+html[data-theme='dark'] :where(.oni-plan-tile, .oni-addon-module-tile.is-unconfigured):hover {
+  border-color: color-mix(in srgb, var(--color-accent) 58%, var(--color-border));
+  background: var(--color-surface-hover);
+}
+
+html[data-theme='dark'] .oni-plan-tile:active {
+  background: var(--color-surface-raised);
+}
+
+html[data-theme='dark'] :where(
+  .oni-plan-tile.on,
+  .oni-square-card.is-expanded,
+  .oni-addon-module-tile.is-expanded
+) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-surface);
+}
+
+html[data-theme='dark'] :where(
+  .oni-square-card.is-muted,
+  .oni-square-card.is-disabled,
+  .oni-addon-module-tile.is-unconfigured
+) {
+  border-color: var(--color-divider);
+  background: var(--color-surface-subtle);
+}
+
+html[data-theme='dark'] :where(
+  .oni-square-card.is-muted,
+  .oni-square-card.is-disabled,
+  .oni-addon-module-tile.is-unconfigured,
+  .oni-addon-disabled-editor,
+  .oni-disabled-settings.is-disabled
+)::after {
+  background: color-mix(in srgb, var(--color-canvas) 38%, transparent);
+}
+
+html[data-theme='dark'] :where(.oni-square-card__reorder button, .oni-fold-driver-editor) {
+  background: var(--color-surface-raised);
+}
+
+html[data-theme='dark'] :where(.oni-brand-wordmark, .oni-empty-entry-wordmark, .recipe-count-badge) {
+  text-shadow: 0 1px 2px var(--color-canvas), 0 0 4px var(--color-canvas);
+}
+
+html[data-theme='dark'] .oni-brand-wordmark-oni {
+  color: var(--color-accent);
+}
+
+html[data-theme='dark'] .oni-brand-wordmark-canvas {
+  color: color-mix(in srgb, var(--color-fg) 82%, transparent);
+}
+
+html[data-theme='dark'] .oni-brand-wordmark-domain {
+  color: color-mix(in srgb, var(--color-fg-muted) 68%, transparent);
+}
+
+html[data-theme='dark'] :where(.oni-cat-float, .oni-tool-diamond) {
+  border-color: var(--color-border);
+  background: var(--color-surface-glass);
+  box-shadow: var(--shadow-control);
+}
+
+html[data-theme='dark'] .oni-cat-float:hover,
+html[data-theme='dark'] .oni-tool.group:hover .oni-tool-diamond {
+  background: var(--color-surface-hover);
+  box-shadow: var(--shadow-panel);
+}
+
+html[data-theme='dark'] .oni-cat-float.on {
+  border-color: var(--color-accent);
+  background: var(--color-surface-raised);
+  box-shadow: 0 0 0 1px var(--color-accent), var(--shadow-control);
+}
+
+html[data-theme='dark'] :where(.oni-scroll-back, .oni-zoom button:hover:not(:disabled), .oni-zoom button:focus-visible) {
+  color: var(--color-accent);
+}
+
+html[data-theme='dark'] .oni-scroll-back:hover {
+  color: var(--color-accent-hover);
+}
+
+html[data-theme='dark'] .oni-solve-now-text {
+  color: var(--color-info);
+}
+
+html[data-theme='dark'] .oni-solve-incomplete-text {
+  color: var(--color-warning);
+}
+
+html[data-theme='dark'] :where(.oni-zoom button, .oni-zoom .oni-auto-solve-text:hover:not(:disabled)) {
+  color: var(--color-fg-muted);
+}
+
+html[data-theme='dark'] :where(.oni-auto-solve-track, .oni-settings-switch-track) {
+  stroke: var(--color-border-strong);
+  border-color: var(--color-border-strong);
+}
+
+html[data-theme='dark'] :where(.oni-auto-solve-thumb, .oni-settings-switch-thumb) {
+  fill: var(--color-surface-raised);
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-icon);
+}
+
+html[data-theme='dark'] .oni-auto-solve-divider {
+  background: var(--color-divider);
+}
+
+html[data-theme='dark'] .oni-mobile-selection-action.danger {
+  color: var(--color-danger);
+}
+
+html[data-theme='dark'] .oni-tool-diamond {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), var(--shadow-control);
+}
+
+html[data-theme='dark'] :where(.oni-mat-icon, .oni-icon) {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.18));
+}
+
+html[data-theme='dark'] :where(
+  .react-flow__node-material:hover .oni-mat-icon,
+  .react-flow__node-material.selected .oni-mat-icon,
+  .react-flow__node-process:hover .oni-mat-icon,
+  .react-flow__node-process.selected .oni-mat-icon,
+  .oni-icon.lit
+) {
+  filter: brightness(1.18) drop-shadow(0 0 2px rgba(255, 255, 255, 0.72)) drop-shadow(0 0 6px rgba(223, 160, 192, 0.5));
+}
+
+html[data-theme='dark'] :where(.oni-empty-entry-copy, .oni-empty-guide) {
+  color: color-mix(in srgb, var(--color-fg-muted) 48%, transparent);
+}
+
+html[data-theme='dark'] .oni-empty-entry-action {
+  color: var(--color-fg-muted);
+}
+
+html[data-theme='dark'] .oni-empty-entry-action:hover,
+html[data-theme='dark'] .oni-empty-entry-action:focus-visible {
+  color: var(--color-accent);
+}
+
+html[data-theme='dark'] .oni-empty-balance-preview {
+  mix-blend-mode: normal;
+}
+
+html[data-theme='dark'] .oni-scroll::-webkit-scrollbar-thumb,
+html[data-theme='dark'] .oni-desktop-category-bar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-fg) 28%, transparent);
+}
+
+html[data-theme='dark'] :where(.oni-mobile-page-header, .oni-mobile-category-card) {
+  border-color: var(--color-border);
+  background: var(--color-surface-glass);
+  box-shadow: var(--shadow-control);
+}
+
+html[data-theme='dark'] .oni-mobile-add-disc {
+  border-color: var(--color-border);
+  background: linear-gradient(145deg, var(--color-surface-raised), var(--color-surface-subtle));
+  color: var(--color-accent);
+  box-shadow: var(--shadow-control);
+}
+
+html[data-theme='dark'] .oni-mobile-selection-auto-solve {
+  color: var(--color-fg-muted);
+}
+
+@media (max-width: 767px) {
+  html[data-theme='dark'] .oni-detail-panel-header {
+    background: var(--color-surface-glass) !important;
+  }
+
+  html[data-theme='dark'] .oni-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-fg) 24%, transparent);
+  }
+}

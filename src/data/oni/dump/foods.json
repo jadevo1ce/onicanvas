@@ -1,0 +1,569 @@
+[
+  {
+    "id": "FieldRation",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 19200.0,
+    "effects": []
+  },
+  {
+    "id": "MushBar",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "BasicPlantFood",
+    "calories": 600000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "VineFruit",
+    "calories": 325000.0,
+    "quality": 0,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "BasicForagePlant",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "ForestForagePlant",
+    "calories": 6400000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "SwampForagePlant",
+    "calories": 2400000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "IceCavesForagePlant",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "Mushroom",
+    "calories": 2400000.0,
+    "quality": 0,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "Lettuce",
+    "calories": 400000.0,
+    "quality": 0,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "RawEgg",
+    "calories": 1600000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "Meat",
+    "calories": 1600000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "PlantMeat",
+    "calories": 1200000.0,
+    "quality": 1,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "PrickleFruit",
+    "calories": 1600000.0,
+    "quality": 0,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "SwampFruit",
+    "calories": 1840000.0,
+    "quality": 0,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "FishMeat",
+    "calories": 1000000.0,
+    "quality": 2,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "ShellfishMeat",
+    "calories": 1000000.0,
+    "quality": 2,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "PrehistoricPacuFillet",
+    "calories": 1000000.0,
+    "quality": 3,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "WormBasicFruit",
+    "calories": 800000.0,
+    "quality": 0,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "WormSuperFruit",
+    "calories": 250000.0,
+    "quality": 1,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "HardSkinBerry",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 9600.0,
+    "effects": []
+  },
+  {
+    "id": "Carrot",
+    "calories": 4000000.0,
+    "quality": 0,
+    "spoilTime_s": 9600.0,
+    "effects": []
+  },
+  {
+    "id": "Pemmican",
+    "calories": 2600000.0,
+    "quality": 2,
+    "spoilTime_s": 19200.0,
+    "effects": []
+  },
+  {
+    "id": "FriesCarrot",
+    "calories": 5400000.0,
+    "quality": 3,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "ButterflyFood",
+    "calories": 1500000.0,
+    "quality": 1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "DeepFriedMeat",
+    "calories": 4000000.0,
+    "quality": 3,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "DeepFriedNosh",
+    "calories": 5000000.0,
+    "quality": 3,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "DeepFriedFish",
+    "calories": 4200000.0,
+    "quality": 4,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "DeepFriedShellfish",
+    "calories": 4200000.0,
+    "quality": 4,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "GardenFoodPlantFood",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 9600.0,
+    "effects": []
+  },
+  {
+    "id": "GardenForagePlant",
+    "calories": 800000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "PickledMeal",
+    "calories": 1800000.0,
+    "quality": -1,
+    "spoilTime_s": 19200.0,
+    "effects": []
+  },
+  {
+    "id": "BasicPlantBar",
+    "calories": 1700000.0,
+    "quality": 0,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "FriedMushBar",
+    "calories": 1050000.0,
+    "quality": 0,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "GammaMush",
+    "calories": 1050000.0,
+    "quality": 1,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "GrilledPrickleFruit",
+    "calories": 2000000.0,
+    "quality": 1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "SwampDelights",
+    "calories": 2240000.0,
+    "quality": 1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "FriedMushroom",
+    "calories": 2800000.0,
+    "quality": 1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "CookedPikeapple",
+    "calories": 1200000.0,
+    "quality": 1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "ColdWheatBread",
+    "calories": 1200000.0,
+    "quality": 2,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "CookedEgg",
+    "calories": 2800000.0,
+    "quality": 2,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "CookedFish",
+    "calories": 1600000.0,
+    "quality": 3,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "SmokedVegetables",
+    "calories": 2862500.0,
+    "quality": 2,
+    "spoilTime_s": 9600.0,
+    "effects": []
+  },
+  {
+    "id": "SaltySticksFood",
+    "calories": 600000.0,
+    "quality": -1,
+    "spoilTime_s": 9600.0,
+    "effects": [
+      "Thirsty"
+    ]
+  },
+  {
+    "id": "Edamame",
+    "calories": 1450000.0,
+    "quality": 3,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "Maki",
+    "calories": 3600000.0,
+    "quality": 4,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "Nigiri",
+    "calories": 3600000.0,
+    "quality": 5,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "SquidMeat",
+    "calories": 800000.0,
+    "quality": 2,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "UrchinMeat",
+    "calories": 7200000.0,
+    "quality": 3,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "MusselTongue",
+    "calories": 2800000.0,
+    "quality": -1,
+    "spoilTime_s": 4800.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "Pancakes",
+    "calories": 3600000.0,
+    "quality": 3,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "SmokedFish",
+    "calories": 2800000.0,
+    "quality": 3,
+    "spoilTime_s": 19200.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "CookedMeat",
+    "calories": 4000000.0,
+    "quality": 3,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "SmokedDinosaurMeat",
+    "calories": 5000000.0,
+    "quality": 3,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "WormBasicFood",
+    "calories": 1200000.0,
+    "quality": 1,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "WormSuperFood",
+    "calories": 2400000.0,
+    "quality": 3,
+    "spoilTime_s": 19200.0,
+    "effects": []
+  },
+  {
+    "id": "FruitCake",
+    "calories": 4000000.0,
+    "quality": 3,
+    "spoilTime_s": 19200.0,
+    "effects": []
+  },
+  {
+    "id": "Salsa",
+    "calories": 4400000.0,
+    "quality": 4,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "SurfAndTurf",
+    "calories": 6000000.0,
+    "quality": 4,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "MushroomWrap",
+    "calories": 4800000.0,
+    "quality": 4,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "Tofu",
+    "calories": 3600000.0,
+    "quality": 2,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "Curry",
+    "calories": 5000000.0,
+    "quality": 4,
+    "spoilTime_s": 9600.0,
+    "effects": [
+      "HotStuff",
+      "WarmTouchFood"
+    ]
+  },
+  {
+    "id": "SpiceBread",
+    "calories": 4000000.0,
+    "quality": 5,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "SpicyTofu",
+    "calories": 4000000.0,
+    "quality": 5,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "WarmTouchFood"
+    ]
+  },
+  {
+    "id": "Quiche",
+    "calories": 6400000.0,
+    "quality": 5,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "BerryPie",
+    "calories": 4200000.0,
+    "quality": 5,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "Burger",
+    "calories": 6000000.0,
+    "quality": 6,
+    "spoilTime_s": 2400.0,
+    "effects": [
+      "GoodEats",
+      "SeafoodRadiationResistance"
+    ]
+  },
+  {
+    "id": "BeanPlantSeed",
+    "calories": 0.0,
+    "quality": 3,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "SpiceNut",
+    "calories": 0.0,
+    "quality": 0,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "ColdWheatSeed",
+    "calories": 0.0,
+    "quality": 0,
+    "spoilTime_s": 9600.0,
+    "effects": []
+  },
+  {
+    "id": "FernFood",
+    "calories": 0.0,
+    "quality": 2,
+    "spoilTime_s": 9600.0,
+    "effects": []
+  },
+  {
+    "id": "ButterflyPlantSeed",
+    "calories": 0.0,
+    "quality": 2,
+    "spoilTime_s": 4800.0,
+    "effects": []
+  },
+  {
+    "id": "DinosaurMeat",
+    "calories": 0.0,
+    "quality": -1,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  },
+  {
+    "id": "Nori",
+    "calories": 0.0,
+    "quality": 2,
+    "spoilTime_s": 19200.0,
+    "effects": []
+  },
+  {
+    "id": "Caviar",
+    "calories": 0.0,
+    "quality": 2,
+    "spoilTime_s": 2400.0,
+    "effects": []
+  }
+]

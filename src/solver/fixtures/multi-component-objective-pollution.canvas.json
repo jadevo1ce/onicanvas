@@ -1,0 +1,151 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "a-feed",
+      "type": "material",
+      "position": { "x": 80, "y": 180 },
+      "data": {
+        "kind": "material",
+        "materialId": "test-material:a-feed",
+        "testMaterial": { "schemaVersion": 1, "name": "A 固定供给", "createdForPortId": "a-in" },
+        "externalPort": { "mode": "pin", "value": -1.6666666666666667 }
+      }
+    },
+    {
+      "id": "a-driver",
+      "type": "process",
+      "position": { "x": 380, "y": 180 },
+      "data": {
+        "kind": "process",
+        "processId": "test:custom-driver",
+        "recipeIds": [],
+        "testDriver": {
+          "schemaVersion": 1,
+          "name": "A：50% 瓶颈",
+          "discrete": false,
+          "ports": [
+            { "id": "a-in", "direction": "input", "amount": 0.5 },
+            { "id": "a-out", "direction": "output", "amount": 1 }
+          ]
+        },
+        "count": 1,
+        "pinned": true
+      }
+    },
+    {
+      "id": "a-product",
+      "type": "material",
+      "position": { "x": 700, "y": 180 },
+      "data": {
+        "kind": "material",
+        "materialId": "test-material:a-product",
+        "testMaterial": { "schemaVersion": 1, "name": "A 产物", "createdForPortId": "a-out" }
+      }
+    },
+    {
+      "id": "b-choice",
+      "type": "material",
+      "position": { "x": 80, "y": 720 },
+      "data": {
+        "kind": "material",
+        "materialId": "test-material:b-choice",
+        "testMaterial": { "schemaVersion": 1, "name": "B 总规模", "createdForPortId": "fair-choice" },
+        "externalPort": { "mode": "pin", "value": -1.6666666666666667 }
+      }
+    },
+    {
+      "id": "b1-feed",
+      "type": "material",
+      "position": { "x": 80, "y": 900 },
+      "data": {
+        "kind": "material",
+        "materialId": "test-material:b1-feed",
+        "testMaterial": { "schemaVersion": 1, "name": "B1 供给", "createdForPortId": "fair-b1" },
+        "externalPort": { "mode": "pin", "value": -1.6666666666666667 }
+      }
+    },
+    {
+      "id": "b2-feed",
+      "type": "material",
+      "position": { "x": 80, "y": 1080 },
+      "data": {
+        "kind": "material",
+        "materialId": "test-material:b2-feed",
+        "testMaterial": { "schemaVersion": 1, "name": "B2 供给", "createdForPortId": "fair-b2" },
+        "externalPort": { "mode": "pin", "value": -1.6666666666666667 }
+      }
+    },
+    {
+      "id": "b-fair",
+      "type": "process",
+      "position": { "x": 460, "y": 760 },
+      "data": {
+        "kind": "process",
+        "processId": "test:custom-driver",
+        "recipeIds": [],
+        "testDriver": {
+          "schemaVersion": 1,
+          "name": "B：均衡路线",
+          "discrete": false,
+          "ports": [
+            { "id": "fair-choice", "direction": "input", "amount": 1 },
+            { "id": "fair-b1", "direction": "input", "amount": 0.6 },
+            { "id": "fair-b2", "direction": "input", "amount": 0.6 },
+            { "id": "fair-out", "direction": "output", "amount": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b-skew",
+      "type": "process",
+      "position": { "x": 840, "y": 940 },
+      "data": {
+        "kind": "process",
+        "processId": "test:custom-driver",
+        "recipeIds": [],
+        "testDriver": {
+          "schemaVersion": 1,
+          "name": "B：偏斜路线",
+          "discrete": false,
+          "ports": [
+            { "id": "skew-choice", "direction": "input", "amount": 1 },
+            { "id": "skew-b1", "direction": "input", "amount": 0.5 },
+            { "id": "skew-b2", "direction": "input", "amount": 1 },
+            { "id": "skew-out", "direction": "output", "amount": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b-product",
+      "type": "material",
+      "position": { "x": 1220, "y": 850 },
+      "data": {
+        "kind": "material",
+        "materialId": "test-material:b-product",
+        "testMaterial": { "schemaVersion": 1, "name": "B 产物", "createdForPortId": "fair-out" }
+      }
+    }
+  ],
+  "edges": [
+    { "id": "a-feed-edge", "source": "a-feed", "target": "a-driver", "type": "rate", "data": { "testPort": { "id": "a-in" } } },
+    { "id": "a-product-edge", "source": "a-driver", "target": "a-product", "type": "rate", "data": { "testPort": { "id": "a-out" } } },
+    { "id": "fair-choice-edge", "source": "b-choice", "target": "b-fair", "type": "rate", "data": { "testPort": { "id": "fair-choice" } } },
+    { "id": "fair-b1-edge", "source": "b1-feed", "target": "b-fair", "type": "rate", "data": { "testPort": { "id": "fair-b1" } } },
+    { "id": "fair-b2-edge", "source": "b2-feed", "target": "b-fair", "type": "rate", "data": { "testPort": { "id": "fair-b2" } } },
+    { "id": "fair-output-edge", "source": "b-fair", "target": "b-product", "type": "rate", "data": { "testPort": { "id": "fair-out" } } },
+    { "id": "skew-choice-edge", "source": "b-choice", "target": "b-skew", "type": "rate", "data": { "testPort": { "id": "skew-choice" } } },
+    { "id": "skew-b1-edge", "source": "b1-feed", "target": "b-skew", "type": "rate", "data": { "testPort": { "id": "skew-b1" } } },
+    { "id": "skew-b2-edge", "source": "b2-feed", "target": "b-skew", "type": "rate", "data": { "testPort": { "id": "skew-b2" } } },
+    { "id": "skew-output-edge", "source": "b-skew", "target": "b-product", "type": "rate", "data": { "testPort": { "id": "skew-out" } } }
+  ],
+  "moduleLabels": {},
+  "fixtureMeta": {
+    "aDriverId": "a-driver",
+    "fairDriverId": "b-fair",
+    "skewDriverId": "b-skew"
+  }
+}

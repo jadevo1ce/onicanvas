@@ -1,0 +1,581 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "proc_1198",
+      "type": "process",
+      "position": {
+        "x": 1185.559380705597,
+        "y": -1.2449503901578174
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Raptor:DinosaurMeat",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 10,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true,
+            "condo": true
+          },
+          "foodIds": [
+            "DinosaurMeat"
+          ],
+          "feeder": "milk"
+        },
+        "count": 1,
+        "pinned": true
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1199",
+      "type": "material",
+      "position": {
+        "x": 1652.3333416053526,
+        "y": 117.38895480636702
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DinosaurMeat"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1203",
+      "type": "material",
+      "position": {
+        "x": 1642.287085069417,
+        "y": -13.656216268290358
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RaptorEgg"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1206",
+      "type": "material",
+      "position": {
+        "x": 1642.5492652208081,
+        "y": -96.82001530370977
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1208",
+      "type": "material",
+      "position": {
+        "x": 1655.0064402154867,
+        "y": 239.15342453039432
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FeatherFabric"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1210",
+      "type": "process",
+      "position": {
+        "x": 1906.3869670716522,
+        "y": -36.684312113895686
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Raptor:DinosaurMeat",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": -1,
+          "rancherHusbandry": 20,
+          "replenish": "egg",
+          "incubator": false,
+          "happyMods": {
+            "groomed": false
+          },
+          "foodIds": [
+            "DinosaurMeat"
+          ],
+          "cullAtCycles": 2,
+          "eggSelfLoop": true
+        },
+        "count": 8.917948717948716
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1227",
+      "type": "process",
+      "position": {
+        "x": 1263.4759154619842,
+        "y": -237.85091730732725
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:DewDripperPlant",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null,
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        },
+        "count": 7,
+        "pinned": false
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1229",
+      "type": "material",
+      "position": {
+        "x": 1007.9847412976757,
+        "y": -227.1207139135667
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DewDrip"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1231",
+      "type": "material",
+      "position": {
+        "x": 1013.6529251526727,
+        "y": 63.4947166869595
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Milk",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1233",
+      "type": "process",
+      "position": {
+        "x": 931.8199493301,
+        "y": -91.20736833471966
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:MilkPress_I_DewDrip_O_Milk",
+        "recipeIds": [
+          "cr:MilkPress_I_DewDrip_O_Milk"
+        ],
+        "count": 0.038888888888888876
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1238",
+      "type": "material",
+      "position": {
+        "x": 1686.2699604324728,
+        "y": -225.84923200274673
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BrineIce",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1200",
+      "source": "mat_1199",
+      "target": "proc_1198",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.5 kg/周期·只",
+        "rate": 0.8333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/DinosaurMeat/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1202",
+      "source": "proc_1198",
+      "target": "mat_1238",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "64 kg/周期·只",
+        "rate": 106.66666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/BrineIce/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1204",
+      "source": "proc_1198",
+      "target": "mat_1203",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.19 个/周期·只",
+        "rate": 2.52991452991453,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/output/RaptorEgg/self-net"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1205",
+      "source": "proc_1198",
+      "target": "mat_1199",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.03 kg/周期·只",
+        "rate": 0.042735042735042736,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/DinosaurMeat/2"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1207",
+      "source": "proc_1198",
+      "target": "mat_1206",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.02 kg/周期·只",
+        "rate": 0.03418803418803419,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/EggShell/3"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1209",
+      "source": "proc_1198",
+      "target": "mat_1208",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.01 kg/周期·只",
+        "rate": 1.6752136752136753,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/FeatherFabric/4"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1214",
+      "source": "proc_1210",
+      "target": "mat_1199",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.11 kg/周期·只",
+        "rate": 0.1773049645390071,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1210",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/DinosaurMeat/1"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1215",
+      "source": "proc_1210",
+      "target": "mat_1206",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.09 kg/周期·只",
+        "rate": 0.14184397163120568,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1210",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/EggShell/2"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1220",
+      "source": "mat_1199",
+      "target": "proc_1210",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.01 kg/周期·只",
+        "rate": 0.008865248226950357,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1210",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/DinosaurMeat/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1221",
+      "source": "proc_1210",
+      "target": "mat_1238",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.68 kg/周期·只",
+        "rate": 1.1347517730496457,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1210",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/BrineIce/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1224",
+      "source": "mat_1203",
+      "target": "proc_1210",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.02 个/周期·只",
+        "rate": 0.28368794326241137,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1210",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/input/RaptorEgg/self-net"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1228",
+      "source": "mat_1238",
+      "target": "proc_1227",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 16.6666679,
+        "label": "10 kg/周期·株",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1227",
+          "providerId": "plant",
+          "providerVersion": 10,
+          "portKey": "plant/input/BrineIce/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1230",
+      "source": "proc_1227",
+      "target": "mat_1229",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.5 kg/周期·株",
+        "rate": 0.8333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1227",
+          "providerId": "plant",
+          "providerVersion": 10,
+          "portKey": "plant/output/DewDrip/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1232",
+      "source": "mat_1231",
+      "target": "proc_1198",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·只",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1198",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Milk/1"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1234",
+      "source": "mat_1229",
+      "target": "proc_1233",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "90 kg/周期·台",
+        "rate": 150,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1233",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:MilkPress_I_DewDrip_O_Milk/input/DewDrip/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1235",
+      "source": "proc_1233",
+      "target": "mat_1231",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "900 kg/周期·台",
+        "rate": 1500,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1233",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:MilkPress_I_DewDrip_O_Milk/output/Milk/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1237",
+      "source": "proc_1210",
+      "target": "mat_1208",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.09 kg/周期·只",
+        "rate": 0.14184397163120568,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1210",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/FeatherFabric/3"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    }
+  ],
+  "moduleLabels": {}
+}

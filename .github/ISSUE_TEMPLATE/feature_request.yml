@@ -1,0 +1,30 @@
+name: Feature request / 功能建议
+description: Suggest a use case or improvement / 提议新功能
+title: "[建议] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Problem to solve / 想解决什么问题
+      description: 请先描述游戏中的计算需求，而不只是界面形式。
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Use case / 使用场景
+      description: 哪些玩家会在什么情况下使用？现在如何计算？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change / 希望的实现方式
+      description: 可以描述节点、输入输出、公式、交互或示意图。
+  - type: textarea
+    id: sources
+    attributes:
+      label: Mechanics and sources / 游戏机制与来源
+      description: 如果涉及新数据，请附游戏版本和可核验来源。

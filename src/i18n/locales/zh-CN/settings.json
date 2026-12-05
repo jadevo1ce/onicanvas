@@ -1,0 +1,38 @@
+{
+  "title": "设置",
+  "close": "关闭设置",
+  "units": {
+    "title": "单位",
+    "description": "选择流量的时间单位、热量单位和温度单位。时长、单次用量与容量保持原有单位。",
+    "time": "时间单位",
+    "heat": "热量单位",
+    "temperature": "温度单位",
+    "cycle": "周期",
+    "preview": "热量速率显示为 {{unit}}，温度使用 {{temperature}}。"
+  },
+  "theme": {
+    "title": "主题",
+    "description": "选择浅色、深色，或跟随系统外观。",
+    "system": "跟随系统",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "language": {
+    "title": "语言",
+    "description": "选择界面语言。游戏实体名称优先使用当前游戏版本的官方译名。",
+    "system": "跟随系统"
+  },
+  "showAutoSolveControl": {
+    "title": "显示自动计算按钮",
+    "description": "在画布底部显示自动计算快捷开关。隐藏后仍会按照下方设置运行。"
+  },
+  "autoSolve": {
+    "title": "自动计算",
+    "visibleDescription": "修改画布后立即重新计算；也可以随时使用画布上的快捷开关。",
+    "hiddenDescription": "快捷按钮已隐藏。开启后修改画布会立即计算，关闭后需要手动开始计算。"
+  },
+  "showUsageHints": {
+    "title": "显示使用提示",
+    "description": "显示画布顶部的灰色操作提示。错误、计算状态和节点放置提示始终保留。"
+  }
+}

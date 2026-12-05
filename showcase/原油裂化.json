@@ -1,0 +1,613 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "mat_1161",
+      "type": "material",
+      "position": {
+        "x": 1198.517102950574,
+        "y": 13.349857560039354
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CrudeOil",
+        "temperature": {
+          "mode": "fixed",
+          "valueC": 90,
+          "heatSide": "output",
+          "editedAt": 81
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1165",
+      "type": "process",
+      "position": {
+        "x": 1322.3746587375445,
+        "y": 29.97948368592045
+      },
+      "data": {
+        "kind": "process",
+        "processId": "custom:TemperatureHeating#heat",
+        "recipeIds": [],
+        "temperatureChange": {
+          "materialId": "CrudeOil",
+          "heatMode": "normal"
+        },
+        "count": 10000
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1169",
+      "type": "material",
+      "position": {
+        "x": 1414.0897703114856,
+        "y": 5.6746455019403825
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CrudeOil",
+        "temperature": {
+          "mode": "variable",
+          "variableId": "tempvar_e3a42ea5-e9ba-47ae-9d0f-e498ca0033b0",
+          "variableName": "T1",
+          "heatSide": "output",
+          "editedAt": 82,
+          "valueC": 249.59884057971013
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1171",
+      "type": "process",
+      "position": {
+        "x": 1530.272114040357,
+        "y": 19.745867608455164
+      },
+      "data": {
+        "kind": "process",
+        "processId": "t:CrudeOil>Petroleum",
+        "recipeIds": [
+          "t:CrudeOil>Petroleum"
+        ],
+        "transition": {
+          "heatMode": "normal",
+          "fromCMode": "manual",
+          "phaseCMode": "manual",
+          "fromTempEditedAt": 78,
+          "phaseTempEditedAt": 79
+        },
+        "count": 10000
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1173",
+      "type": "material",
+      "position": {
+        "x": 1676.2920637982777,
+        "y": 8.233049521306711
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Petroleum",
+        "temperature": {
+          "mode": "default",
+          "valueC": 402.85,
+          "defaultSource": "transition",
+          "heatSide": "output",
+          "editedAt": 79
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1175",
+      "type": "material",
+      "position": {
+        "x": 1539.5768576231267,
+        "y": -129.7098971125131
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Heat"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1177",
+      "type": "process",
+      "position": {
+        "x": 1818.0584477208126,
+        "y": 24.8626756471878
+      },
+      "data": {
+        "kind": "process",
+        "processId": "custom:TemperatureCooling#heat",
+        "recipeIds": [],
+        "temperatureChange": {
+          "materialId": "Petroleum",
+          "heatMode": "normal"
+        },
+        "count": 10000
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1179",
+      "type": "material",
+      "position": {
+        "x": 1940.4313559406442,
+        "y": 0.5635238795836699
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Petroleum",
+        "temperature": {
+          "mode": "variable",
+          "variableId": "tempvar_e3a42ea5-e9ba-47ae-9d0f-e498ca0033b0",
+          "variableName": "T1",
+          "heatSide": "output",
+          "editedAt": 84,
+          "valueC": 249.59884057971013
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1181",
+      "type": "material",
+      "position": {
+        "x": 1543.92178452537,
+        "y": 173.29000828627642
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Heat"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1183",
+      "type": "process",
+      "position": {
+        "x": 1440.2691289303534,
+        "y": -311.356582487522
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:LiquidHeater#heat",
+        "recipeIds": [
+          "b:LiquidHeater#heat"
+        ],
+        "liquidTepidizer": {
+          "mode": "turbo"
+        },
+        "count": 0.6372895162900833
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1185",
+      "type": "material",
+      "position": {
+        "x": 714.5549137987787,
+        "y": 27.753401610663282
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CrudeOil",
+        "temperature": {
+          "mode": "fixed",
+          "valueC": 90,
+          "heatSide": "output",
+          "editedAt": 81
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1186",
+      "type": "process",
+      "position": {
+        "x": 876.7484470611428,
+        "y": 5.684540458357688
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:LiquidPump:flow:CrudeOil",
+        "recipeIds": [
+          "b:LiquidPump:flow:CrudeOil"
+        ],
+        "mode": "run",
+        "count": 1,
+        "pinned": true
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_1192",
+      "type": "process",
+      "position": {
+        "x": 2112.6820568564162,
+        "y": -6.573810408552703
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:PetroleumGenerator#0:Petroleum",
+        "recipeIds": [
+          "b:PetroleumGenerator#0:Petroleum"
+        ],
+        "count": 5
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1194",
+      "type": "material",
+      "position": {
+        "x": 2453.623199304358,
+        "y": -39.43647612041633
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CarbonDioxide"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_1196",
+      "type": "material",
+      "position": {
+        "x": 2455.6624376723967,
+        "y": 64.56352387958367
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater"
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_1166",
+      "source": "mat_1161",
+      "target": "proc_1165",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 1,
+        "label": "100%",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1165",
+          "providerId": "temperature-change",
+          "providerVersion": 3,
+          "portKey": "temperature-change/input/CrudeOil/material"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1168",
+      "source": "mat_1181",
+      "target": "proc_1165",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1618.33 MDTU/周期",
+        "rate": 0,
+        "continuous": true,
+        "thermalSide": "吸热",
+        "thermalPending": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1165",
+          "providerId": "temperature-change",
+          "providerVersion": 3,
+          "portKey": "temperature-change/input/Heat/sensible"
+        }
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1170",
+      "source": "proc_1165",
+      "target": "mat_1169",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "100%",
+        "rate": 1,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1165",
+          "providerId": "temperature-change",
+          "providerVersion": 3,
+          "portKey": "temperature-change/output/CrudeOil/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1172",
+      "source": "mat_1169",
+      "target": "proc_1171",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 1,
+        "label": "100%",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1171",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/input/CrudeOil/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1174",
+      "source": "proc_1171",
+      "target": "mat_1173",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "100%",
+        "rate": 1,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1171",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/output/Petroleum/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1176",
+      "source": "mat_1175",
+      "target": "proc_1171",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1553.97 MDTU/周期",
+        "rate": 0,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1171",
+          "providerId": "thermal-transition",
+          "providerVersion": 2,
+          "portKey": "thermal-transition/input/Heat/heat/1"
+        },
+        "thermalSide": "吸热",
+        "thermalPending": true
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1178",
+      "source": "mat_1173",
+      "target": "proc_1177",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 1,
+        "label": "100%",
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1177",
+          "providerId": "temperature-change",
+          "providerVersion": 3,
+          "portKey": "temperature-change/input/Petroleum/material"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1180",
+      "source": "proc_1177",
+      "target": "mat_1179",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "100%",
+        "rate": 1,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1177",
+          "providerId": "temperature-change",
+          "providerVersion": 3,
+          "portKey": "temperature-change/output/Petroleum/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1182",
+      "source": "proc_1177",
+      "target": "mat_1181",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1618.33 MDTU/周期",
+        "rate": 0,
+        "continuous": true,
+        "thermalSide": "放热",
+        "thermalPending": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1177",
+          "providerId": "temperature-change",
+          "providerVersion": 3,
+          "portKey": "temperature-change/output/Heat/sensible"
+        }
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1184",
+      "source": "proc_1183",
+      "target": "mat_1175",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "2438.4 MDTU/周期·台",
+        "rate": 4064,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1183",
+          "providerId": "liquid-tepidizer",
+          "providerVersion": 1,
+          "portKey": "liquid-tepidizer/output/Heat/total"
+        },
+        "undetermined": false,
+        "thermalSide": "液体加热器产热"
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1187",
+      "source": "proc_1186",
+      "target": "mat_1161",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "6000 kg/周期·台",
+        "rate": 10000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1186",
+          "providerId": "fluid-pump",
+          "providerVersion": 1,
+          "portKey": "b:LiquidPump:flow:CrudeOil/output/CrudeOil/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1189",
+      "source": "mat_1185",
+      "target": "proc_1186",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "6000 kg/周期·台",
+        "rate": 10000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1186",
+          "providerId": "fluid-pump",
+          "providerVersion": 1,
+          "portKey": "b:LiquidPump:flow:CrudeOil/input/CrudeOil/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1193",
+      "source": "mat_1179",
+      "target": "proc_1192",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1200 kg/周期·台",
+        "rate": 2000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1192",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:PetroleumGenerator#0:Petroleum/input/Petroleum/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1195",
+      "source": "proc_1192",
+      "target": "mat_1194",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "300 kg/周期·台",
+        "rate": 500,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1192",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:PetroleumGenerator#0:Petroleum/output/CarbonDioxide/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_1197",
+      "source": "proc_1192",
+      "target": "mat_1196",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "450 kg/周期·台",
+        "rate": 750,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_1192",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:PetroleumGenerator#0:Petroleum/output/DirtyWater/material/1"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    }
+  ],
+  "moduleLabels": {}
+}

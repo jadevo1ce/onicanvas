@@ -1,0 +1,175 @@
+{
+  "banner": {
+    "detailSeparator": ": ",
+    "additionalIssues_one": "{{count}} additional issue.",
+    "additionalIssues_other": "{{count}} additional issues.",
+    "suggestedFix": "Suggested Fix",
+    "applyFixTitle": "Apply this suggested fix",
+    "applyFixAria": "Apply suggested fix {{index}}: {{label}}",
+    "fallbackTitle": "Conflict",
+    "fallbackDetail": "Involves {{messages}}. Adjust one of these settings, or set a Balance Boundary for the unbalanced material.",
+    "messageSeparator": ", ",
+    "confirmedBlocker": "Confirmed blocker",
+    "reviewSetting": "Check this setting",
+    "locate": "Locate node",
+    "settings": "Open settings",
+    "locateAria": "Locate {{label}}",
+    "settingsAria": "Open settings for {{label}}",
+    "collapse": "Show fewer checks",
+    "expandChecks": "Show {{count}} more checks"
+  },
+  "presentation": {
+    "fallback": {
+      "material": "this material",
+      "process": "this process",
+      "unit": "unit",
+      "chain": "This production chain",
+      "fixedTargets": "the current supply and demand amounts",
+      "temperatureChange": "Temperature Change"
+    },
+    "thermalDirection": {
+      "title": "Temperature direction does not match the node",
+      "detail": "Use a Heating or Cooling node with the correct direction."
+    },
+    "separator": {
+      "list": ", ",
+      "and": " and "
+    },
+    "term": {
+      "input": "input",
+      "output": "output",
+      "supply": "supply",
+      "demand": "demand",
+      "externalInput": "an external input",
+      "externalOutput": "an external output",
+      "externalInputPoint": "external input",
+      "balanceBoundary": "Balance Boundary"
+    },
+    "unit": {
+      "machine": "machines",
+      "critter": "critters",
+      "plant": "plants",
+      "duplicant": "Duplicants",
+      "batch": "batches",
+      "tree": "trees",
+      "facility": "facilities",
+      "item": "items",
+      "device": "devices",
+      "rocket": "rockets",
+      "visitPerCycle": "visits/cycle"
+    },
+    "constraint": {
+      "fixedProcess": "{{process}}: {{value}} {{unit}}",
+      "capacity": "{{process}} cap: {{value}} {{unit}}",
+      "fixedBoundary": "{{material}} {{direction}}: {{amount}}",
+      "direction": "{{material}} only allows {{direction}}"
+    },
+    "remedy": {
+      "applied": "Suggested fix applied",
+      "appliedWithRemainder": "Suggested fix applied. Continue with the remaining issues.",
+      "allowExternalInput": "Allow “{{material}}” to be supplied from outside the graph",
+      "setBalance": "Set “{{material}}” as a Balance Boundary",
+      "switchToCap": "Run “{{process}}” in Cap mode",
+      "releaseCount": "Release the fixed count for “{{process}}” and derive it from demand",
+      "raiseCap": "Raise “{{process}}” to the required cap",
+      "releaseInputPin": "Remove the supply limit for “{{material}}” and allow imports on demand",
+      "releaseOutputPin": "Remove the minimum demand for “{{material}}” and only account for surplus",
+      "allowImport": "Allow external supply for “{{material}}”",
+      "surplusOnly": "Set “{{material}}” to output surplus only"
+    },
+    "ambiguous": {
+      "destinationInput": "the source inventory cannot be determined",
+      "destinationOutput": "the destination inventory cannot be determined",
+      "sharedMultipleTitle": "Conflicting primary elements in {{material}} storage",
+      "sharedMultipleDetail": "Multiple processes connected to the same {{material}} storage require different primary elements, so that storage cannot represent all of them at once. Remove and add the affected processes again so each primary element gets its own connected storage.",
+      "sharedSingleTitle": "Conflicting primary element mapping for {{process}} {{material}} {{direction}}",
+      "sharedSingleDetail": "The same {{material}} storage is used by recipe ports for {{count}} different primary elements, so their material identities cannot be preserved. Remove and add the process again so each primary element gets its own connected storage.",
+      "mismatchTitle": "Primary element mismatch for {{process}} {{material}} {{direction}}",
+      "mismatchDetail": "The recipe requires a different primary element for {{material}} than the connected storage provides. Remove and add the process again so this port connects to storage with the matching primary element.",
+      "extraTitle": "Extra {{material}} {{direction}} connection on {{process}}",
+      "extraDetail": "{{count}} connected {{material}} inventories do not match any currently enabled recipe port and cannot be ignored by the calculation. Remove and add the process again so every storage connection maps to an actual port.",
+      "variantTitle": "{{process}} {{material}} {{direction}} does not map to a unique inventory",
+      "variantDetail": "The recipe specifies “{{material}}” without a primary element, but the canvas connects {{count}} inventories with different primary elements, so {{destination}}. Remove and add the process again with only one inventory connected. To use multiple inventories, split the setup into separate process nodes.",
+      "duplicateTitle": "Duplicate {{material}} {{direction}} connection on {{process}}",
+      "duplicateDetail": "The same {{material}} {{direction}} port has {{count}} connections, so {{destination}}. Drag the material nodes together to merge them. If the two nodes use different supply or demand conditions, breakpoints, or logistics settings, keep or clear one setting first. If these are parallel duplicate edges on one node, remove and add the process again."
+    },
+    "zeroCycle": {
+      "title": "Cycle cannot balance",
+      "detail": "With the current connections and settings, this cycle can only remain idle with zero quantities. Check the return connections or add a balance breakpoint."
+    },
+    "cycle": {
+      "title": "Cycle Cannot Balance",
+      "detail": "{{chain}} forms a closed material loop, but its current production and consumption ratios cannot balance internally. Choose an {{boundary}} for the loop."
+    },
+    "balance": {
+      "shortageTitle": "{{material}} Shortage: {{amount}}",
+      "surplusTitle": "{{material}} Surplus: {{amount}}",
+      "shortageDetail": "The graph supplies {{supply}} per cycle and demands {{demand}}, leaving a shortage of {{delta}}.",
+      "surplusDetail": "The graph supplies {{supply}} per cycle and demands {{demand}}, leaving a surplus of {{delta}}."
+    },
+    "rocket": {
+      "title": "Rocket Configuration Is Not Ready",
+      "detail": "Check the rocket engine, modules, and pilot settings so the configuration can be calculated.",
+      "missingPorts": "Connect the inputs and travel-distance output required by this configuration, then calculate again."
+    },
+    "capacity": {
+      "title": "Insufficient {{process}} Capacity",
+      "detail": "The current cap is {{capacity}} {{unit}}; existing demand requires at least {{required}} {{unit}}."
+    },
+    "boundary": {
+      "title": "Invalid External Port Direction for {{material}}",
+      "detail": "This port currently allows only {{configured}}, but the calculation requires {{required}}{{amount}}."
+    },
+    "fixedTargets": {
+      "title": "Supply and Demand Conditions Are Incompatible",
+      "detail": "The current conversion ratios and other constraints cannot accommodate {{targets}} together. Adjust supply, demand, or the related constraints."
+    },
+    "integer": {
+      "title": "Whole Counts Cannot Meet Current Supply and Demand",
+      "detail": "A fractional scale works, but whole critter or plant counts would exceed the supply limit or miss the minimum demand. Adjust counts, supply, or demand, or add a Balance Boundary where appropriate."
+    },
+    "underutilized": {
+      "title": "{{material}} Cannot Be Fully Utilized",
+      "detail": "Supply is {{target}}. While respecting material balance and the other constraints, the graph can use at most {{actual}}, leaving {{unused}} unused. Full consumption is not required. To use more, check closed loops, process caps, or whole-count constraints."
+    },
+    "thermalPending": {
+      "title": "Flow Rate Pending",
+      "detail": "{{process}} needs a resolved material flow rate before temperature can be derived from heat."
+    },
+    "thermalEquation": {
+      "title": "Heat Constraints Are Incompatible",
+      "detail": "The closed heat ledger does not balance, or one temperature variable is constrained to different values.",
+      "variableDetail": "Temperature variable {{variables}} is constrained to different values by multiple heat equations.",
+      "balanceDetail": "The closed Heat node does not conserve energy internally."
+    },
+    "thermalInvalid": {
+      "title": "Material Temperature Outside Stable Range",
+      "detail": "The current temperature is incompatible with this material state."
+    },
+    "generic": {
+      "title": "Current Settings Are Incompatible",
+      "detailWithLabels": "Involves: {{labels}}. Adjust one of these settings, or add a Balance Boundary for the unbalanced material.",
+      "detail": "The solver cannot satisfy the current material, count, and boundary settings at the same time."
+    },
+    "inspection": {
+      "all": "Process All",
+      "quantity": "Fixed quantity",
+      "supply": "Supply limit",
+      "demand": "Minimum demand",
+      "direction": "External input and output direction",
+      "default": " (default)",
+      "blockedDetail": "Running {{process}} leaves a net output with no connected consumer for that remainder, forcing the affected production to zero. Check its destinations or Process All setting.",
+      "genericDetail": "No single-setting fix has been verified. These node settings are related to the conflict and provide places to start checking.",
+      "reviewAll": "Check that incoming resources have processing destinations. A replacement-only return may not consume the entire remainder.",
+      "reviewSupply": "Check whether this supply limit can meet downstream demand.",
+      "reviewDemand": "Check whether upstream supply and other fixed quantities can meet this demand together.",
+      "reviewQuantity": "This is an entered running quantity. Check its inputs and outputs together.",
+      "reviewDirection": "Check whether this node needs external input or a surplus outlet, and whether the configured direction permits it."
+    },
+    "processingBlocked": {
+      "title": "Process All Needs a Destination",
+      "goals": "Required: {{goals}}. The following processing settings block related production and should be checked first.",
+      "detail": "The following processing settings block related production and should be checked first."
+    }
+  }
+}

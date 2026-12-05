@@ -1,0 +1,7 @@
+{
+  "oxygenPerSec_g": 100.0,
+  "co2ConversionRate": 0.02,
+  "co2PerSec_g": 2.0,
+  "caloriesPerCycle": -1000000.0,
+  "bladderIncreasePerSec": 0.166666672
+}

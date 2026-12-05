@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>ONI Canvas</title>
+
+  <!-- Flat game-UI badge, sampled from the site's paper and primary-purple palette. -->
+  <rect width="64" height="64" fill="#f5f5f3"/>
+  <rect x="3" y="3" width="58" height="58" fill="#803d5f"/>
+
+  <!-- Original C glyph selected from the second-round exploration and vectorized for favicon sizes. -->
+  <path
+    fill="#f5f5f3"
+    d="M13.99 41.35L14.13 34.2 15.07 27.6 16.15 22.65 17.77 18.12 19.12 15.92 20.94 13.93 24.85 11.59 28.22 10.77 46.7 10.63 47.31 11.25 45.29 19.08 44.68 20.25 43.73 20.39 39.82 19.42 33.75 19.42 31.33 19.84 29.03 20.94 28.02 21.97 27.21 23.48 25.59 30.9 24.92 37.36 25.05 40.66 25.59 42.31 27.41 44.3 29.98 45.26 34.56 45.4 39.96 44.44 43.87 42.93 44.61 43.27 42.05 52.2 41.31 53.1 37.53 53.65 28.76 54.06 24.99 53.92 21.61 53.1 18.92 51.59 16.29 48.77 14.67 45.19Z"
+  />
+</svg>

@@ -1,0 +1,28 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "doc-driver",
+      "type": "process",
+      "position": { "x": 0, "y": 0 },
+      "data": {
+        "kind": "process",
+        "processId": "c:Hatch:Sand",
+        "recipeIds": [],
+        "critter": {
+          "tame": true,
+          "fed": true,
+          "happiness": 4,
+          "replenish": "adult",
+          "happyMods": { "groomed": true },
+          "foodIds": ["Sand"]
+        },
+        "pinned": false,
+        "count": 1
+      }
+    }
+  ],
+  "edges": [],
+  "moduleLabels": {}
+}

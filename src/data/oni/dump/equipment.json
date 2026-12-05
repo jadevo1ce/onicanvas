@@ -1,0 +1,183 @@
+[
+  {
+    "id": "Atmo_Suit",
+    "name": "<link=\"ATMOSUIT\">气压服</link>",
+    "slot": "Suit",
+    "mass": 200.0,
+    "modifiers": [
+      {
+        "attr": "Insulation",
+        "value": 50.0,
+        "text": "+50"
+      },
+      {
+        "attr": "Athletics",
+        "value": -6.0,
+        "text": "-6"
+      },
+      {
+        "attr": "ThermalConductivityBarrier",
+        "value": 0.2,
+        "text": "+20.0 cm"
+      },
+      {
+        "attr": "Digging",
+        "value": 10.0,
+        "text": "+10"
+      },
+      {
+        "attr": "ScaldingThreshold",
+        "value": 1000.0,
+        "text": "+726.9ºC"
+      },
+      {
+        "attr": "ScoldingThreshold",
+        "value": -1000.0,
+        "text": "-1273.2ºC"
+      }
+    ]
+  },
+  {
+    "id": "CustomClothing",
+    "name": "<link=\"CUSTOMCLOTHING\">精致装束</link>",
+    "slot": "Outfit",
+    "mass": 7.0,
+    "modifiers": []
+  },
+  {
+    "id": "DrySuit",
+    "name": "<link=\"DRYSUIT\">泳装</link>",
+    "slot": "Outfit",
+    "mass": 100.0,
+    "modifiers": []
+  },
+  {
+    "id": "EquippableBalloon",
+    "name": "<link=\"EQUIPPABLEBALLOON\">气球伙伴</link>",
+    "slot": "Toy",
+    "mass": 1.0,
+    "modifiers": []
+  },
+  {
+    "id": "Funky_Vest",
+    "name": "<link=\"FUNKYVEST\">新潮时装</link>",
+    "slot": "Outfit",
+    "mass": 4.0,
+    "modifiers": []
+  },
+  {
+    "id": "Jet_Suit",
+    "name": "<link=\"JETSUIT\">喷气服</link>",
+    "slot": "Suit",
+    "mass": 200.0,
+    "modifiers": [
+      {
+        "attr": "Insulation",
+        "value": 50.0,
+        "text": "+50"
+      },
+      {
+        "attr": "Athletics",
+        "value": -6.0,
+        "text": "-6"
+      },
+      {
+        "attr": "ThermalConductivityBarrier",
+        "value": 0.2,
+        "text": "+20.0 cm"
+      },
+      {
+        "attr": "Digging",
+        "value": 10.0,
+        "text": "+10"
+      },
+      {
+        "attr": "ScaldingThreshold",
+        "value": 1000.0,
+        "text": "+726.9ºC"
+      },
+      {
+        "attr": "ScoldingThreshold",
+        "value": -1000.0,
+        "text": "-1273.2ºC"
+      }
+    ]
+  },
+  {
+    "id": "Lead_Suit",
+    "name": "<link=\"LEADSUIT\">铅服</link>",
+    "slot": "Suit",
+    "mass": 200.0,
+    "modifiers": [
+      {
+        "attr": "Athletics",
+        "value": -8.0,
+        "text": "-8"
+      },
+      {
+        "attr": "ScaldingThreshold",
+        "value": 1000.0,
+        "text": "+726.9ºC"
+      },
+      {
+        "attr": "ScoldingThreshold",
+        "value": -1000.0,
+        "text": "-1273.2ºC"
+      },
+      {
+        "attr": "RadiationResistance",
+        "value": 0.66,
+        "text": "+66%"
+      },
+      {
+        "attr": "Strength",
+        "value": 10.0,
+        "text": "+10"
+      },
+      {
+        "attr": "Insulation",
+        "value": 50.0,
+        "text": "+50"
+      },
+      {
+        "attr": "ThermalConductivityBarrier",
+        "value": 0.3,
+        "text": "+30.0 cm"
+      }
+    ]
+  },
+  {
+    "id": "Oxygen_Mask",
+    "name": "<link=\"OXYGENMASK\">氧气面罩</link>",
+    "slot": "Suit",
+    "mass": 15.0,
+    "modifiers": [
+      {
+        "attr": "Athletics",
+        "value": -2.0,
+        "text": "-2"
+      }
+    ]
+  },
+  {
+    "id": "RubberBoots",
+    "name": "<link=\"RUBBERBOOTS\">橡胶靴</link>",
+    "slot": "Shoes",
+    "mass": 30.0,
+    "modifiers": []
+  },
+  {
+    "id": "SleepClinicPajamas",
+    "name": "<link=\"SLEEPCLINICPAJAMAS\">睡衣</link>",
+    "slot": "Outfit",
+    "mass": 4.0,
+    "modifiers": []
+  },
+  {
+    "id": "Warm_Vest",
+    "name": "<link=\"WARMVEST\">保暖外套</link>",
+    "slot": "Outfit",
+    "mass": 4.0,
+    "modifiers": []
+  }
+]

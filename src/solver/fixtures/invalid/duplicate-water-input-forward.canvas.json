@@ -1,0 +1,81 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "water-a",
+      "type": "material",
+      "position": { "x": 80, "y": 120 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": { "mode": "pin", "value": -1000 }
+      }
+    },
+    {
+      "id": "water-b",
+      "type": "material",
+      "position": { "x": 80, "y": 360 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": { "mode": "pin", "value": 0 }
+      }
+    },
+    {
+      "id": "electrolyzer",
+      "type": "process",
+      "position": { "x": 420, "y": 240 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"],
+        "count": 1,
+        "pinned": true
+      }
+    },
+    {
+      "id": "oxygen",
+      "type": "material",
+      "position": { "x": 760, "y": 160 },
+      "data": { "kind": "material", "materialId": "Oxygen" }
+    },
+    {
+      "id": "hydrogen",
+      "type": "material",
+      "position": { "x": 760, "y": 340 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "water-a-to-electrolyzer",
+      "source": "water-a",
+      "target": "electrolyzer",
+      "type": "rate",
+      "animated": false
+    },
+    {
+      "id": "water-b-to-electrolyzer",
+      "source": "water-b",
+      "target": "electrolyzer",
+      "type": "rate",
+      "animated": false
+    },
+    {
+      "id": "electrolyzer-to-oxygen",
+      "source": "electrolyzer",
+      "target": "oxygen",
+      "type": "rate",
+      "animated": false
+    },
+    {
+      "id": "electrolyzer-to-hydrogen",
+      "source": "electrolyzer",
+      "target": "hydrogen",
+      "type": "rate",
+      "animated": false
+    }
+  ],
+  "moduleLabels": {}
+}

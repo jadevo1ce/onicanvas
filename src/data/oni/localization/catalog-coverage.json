@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "total": 1145,
+  "matched": 1145,
+  "ambiguous": 0,
+  "missing": 0,
+  "coverage": 1,
+  "domains": {
+    "materials": {
+      "total": 196,
+      "matched": 196,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 196,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "recipes": {
+      "total": 396,
+      "matched": 396,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 396,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "critters": {
+      "total": 109,
+      "matched": 109,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 32,
+        "official-link-target": 24,
+        "exact-official-chinese": 53
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "plants": {
+      "total": 40,
+      "matched": 40,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 38,
+        "official-link-target": 2,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "foods": {
+      "total": 67,
+      "matched": 67,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 67,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "items": {
+      "total": 253,
+      "matched": 253,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 150,
+        "official-link-target": 40,
+        "exact-official-chinese": 63
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "geysers": {
+      "total": 30,
+      "matched": 30,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 30,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "equipment": {
+      "total": 11,
+      "matched": 11,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 11,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "rooms": {
+      "total": 21,
+      "matched": 21,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 21,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "diseases": {
+      "total": 5,
+      "matched": 5,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 5,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "materialClasses": {
+      "total": 15,
+      "matched": 15,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 15,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    },
+    "duplicants": {
+      "total": 2,
+      "matched": 2,
+      "ambiguous": 0,
+      "missing": 0,
+      "coverage": 1,
+      "matchedBy": {
+        "official-key": 2,
+        "official-link-target": 0,
+        "exact-official-chinese": 0
+      },
+      "ambiguousEntries": [],
+      "missingEntries": []
+    }
+  }
+}

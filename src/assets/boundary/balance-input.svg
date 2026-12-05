@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 209" role="img" aria-label="Balance breakpoint input">
+  <rect x="11" y="10" width="188" height="189" rx="8" fill="#2b2b29" stroke="#f59e0b" stroke-width="10"/>
+  <path fill="#f59e0b" d="M75 28h60l-14 50h38l-54 48-54-48h38L75 28Z"/>
+  <path fill="#f59e0b" d="M55 127h18v34h64v-34h18v54H55v-54Z"/>
+</svg>

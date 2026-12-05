@@ -1,0 +1,345 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "hatch-fixed-six",
+      "type": "process",
+      "position": {
+        "x": 790,
+        "y": 520
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Hatch:Dirt",
+        "recipeIds": [],
+        "count": 6,
+        "critter": {
+          "tame": true,
+          "fed": true,
+          "happiness": 8,
+          "foodIds": [
+            "Dirt"
+          ],
+          "replenish": "adult",
+          "considerMorphs": false
+        },
+        "pinned": true
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "hatch-feed-dirt",
+      "type": "material",
+      "position": {
+        "x": 540,
+        "y": 650
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Dirt"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "hatch-coal",
+      "type": "material",
+      "position": {
+        "x": 1060,
+        "y": 580
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Carbon"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "hatch-surplus-eggs",
+      "type": "material",
+      "position": {
+        "x": 790,
+        "y": 220
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "HatchEgg"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "hatch-meat",
+      "type": "material",
+      "position": {
+        "x": 1130,
+        "y": 300
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Meat"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "eggshell-auto-surplus",
+      "type": "material",
+      "position": {
+        "x": 360,
+        "y": 100
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "crusher-fixed-throughput",
+      "type": "process",
+      "position": {
+        "x": 80,
+        "y": 100
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:RockCrusher_I_EggShell_O_Lime",
+        "recipeIds": [
+          "cr:RockCrusher_I_EggShell_O_Lime"
+        ],
+        "count": 0.005,
+        "mode": "run",
+        "pinned": true
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "crusher-lime",
+      "type": "material",
+      "position": {
+        "x": 80,
+        "y": -100
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Lime"
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "eggshell-explicit-output",
+      "type": "material",
+      "position": {
+        "x": 360,
+        "y": 400
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "out"
+        }
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "dirt-to-hatch",
+      "source": "hatch-feed-dirt",
+      "target": "hatch-fixed-six",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "140 kg/周期·只",
+        "rate": 233.33333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch-fixed-six",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/input/Dirt/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "hatch-to-coal",
+      "source": "hatch-fixed-six",
+      "target": "hatch-coal",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "70 kg/周期·只",
+        "rate": 116.66666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch-fixed-six",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/Carbon/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "hatch-to-surplus-eggs",
+      "source": "hatch-fixed-six",
+      "target": "hatch-surplus-eggs",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.31 个/周期·只",
+        "rate": 1.0175438596491229,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch-fixed-six",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "reproduction/output/HatchEgg/self-net"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "hatch-to-meat",
+      "source": "hatch-fixed-six",
+      "target": "hatch-meat",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "34 kcal/周期·只",
+        "rate": 0.03508771929824561,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch-fixed-six",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/Meat/2"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "hatch-to-explicit-eggshell",
+      "source": "hatch-fixed-six",
+      "target": "eggshell-explicit-output",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.01 kg/周期·只",
+        "rate": 0.017543859649122806,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch-fixed-six",
+          "providerId": "critter",
+          "providerVersion": 13,
+          "portKey": "ecology/output/EggShell/3"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "cull-eggs-to-meat",
+      "source": "hatch-surplus-eggs",
+      "target": "hatch-meat",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1,
+          "short": "孵化屠宰",
+          "group": "cull:HatchEgg#hatch-surplus-eggs",
+          "nameOnly": true,
+          "sub": "3200 kcal/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "cull-eggs-to-auto-eggshell",
+      "source": "hatch-surplus-eggs",
+      "target": "eggshell-auto-surplus",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:HatchEgg#hatch-surplus-eggs",
+          "nameOnly": true,
+          "sub": "1 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "auto-eggshell-to-crusher",
+      "source": "eggshell-auto-surplus",
+      "target": "crusher-fixed-throughput",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "225 kg/周期·台",
+        "rate": 375,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "crusher-fixed-throughput",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:RockCrusher_I_EggShell_O_Lime/input/EggShell/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "crusher-to-lime",
+      "source": "crusher-fixed-throughput",
+      "target": "crusher-lime",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "225 kg/周期·台",
+        "rate": 375,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "crusher-fixed-throughput",
+          "providerId": "manual-work",
+          "providerVersion": 3,
+          "portKey": "cr:RockCrusher_I_EggShell_O_Lime/output/Lime/material/0"
+        },
+        "undetermined": false
+      },
+      "selected": false
+    }
+  ],
+  "moduleLabels": {}
+}

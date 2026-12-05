@@ -1,0 +1,29 @@
+[Unit]
+Description=ONI Canvas web application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/oni-canvas/current
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=FEEDBACK_DATA_DIR=/var/lib/oni-canvas/feedback
+EnvironmentFile=-/etc/oni-canvas.env
+ExecStart=/usr/local/bin/node /opt/oni-canvas/current/server/index.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadWritePaths=/var/lib/oni-canvas/feedback
+
+[Install]
+WantedBy=multi-user.target

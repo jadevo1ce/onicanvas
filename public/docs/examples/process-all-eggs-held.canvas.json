@@ -1,0 +1,195 @@
+{
+  "format": "oni-canvas",
+  "version": 17,
+  "nodes": [
+    {
+      "id": "hatch",
+      "type": "process",
+      "position": {
+        "x": 70,
+        "y": 180
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Hatch:Dirt",
+        "recipeIds": [],
+        "critter": {
+          "tame": true,
+          "fed": true,
+          "happiness": 8,
+          "foodIds": [
+            "Dirt"
+          ],
+          "replenish": "adult",
+          "considerMorphs": false
+        },
+        "count": 6,
+        "pinned": true
+      }
+    },
+    {
+      "id": "dirt",
+      "type": "material",
+      "position": {
+        "x": 80,
+        "y": -60
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Dirt"
+      }
+    },
+    {
+      "id": "carbon",
+      "type": "material",
+      "position": {
+        "x": 80,
+        "y": 440
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Carbon"
+      }
+    },
+    {
+      "id": "egg",
+      "type": "material",
+      "position": {
+        "x": 480,
+        "y": 180
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "HatchEgg",
+        "settlement": "all"
+      }
+    },
+    {
+      "id": "meat",
+      "type": "material",
+      "position": {
+        "x": 800,
+        "y": 60
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Meat"
+      }
+    },
+    {
+      "id": "eggshell",
+      "type": "material",
+      "position": {
+        "x": 800,
+        "y": 370
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_287",
+      "source": "dirt",
+      "target": "hatch",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "140 kg/周期",
+        "rate": 233.33333333333334,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "ecology/input/Dirt/0",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "e_289",
+      "source": "hatch",
+      "target": "carbon",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "70 kg/周期",
+        "rate": 116.66666666666667,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "ecology/output/Carbon/0",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "e_291",
+      "source": "hatch",
+      "target": "egg",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.31 个/周期",
+        "rate": 1.0175438596491229,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "reproduction/output/HatchEgg/self-net",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "e_293",
+      "source": "hatch",
+      "target": "meat",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "34 kcal/周期",
+        "rate": 0.03508771929824561,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "ecology/output/Meat/2",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "e_295",
+      "source": "hatch",
+      "target": "eggshell",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.01 kg/周期",
+        "rate": 0.017543859649122806,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "hatch",
+          "providerId": "critter",
+          "providerVersion": 16,
+          "portKey": "ecology/output/EggShell/3",
+          "groupPath": []
+        }
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

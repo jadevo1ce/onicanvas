@@ -1,0 +1,83 @@
+{
+  "create": {
+    "title": "Share This Canvas",
+    "subtitle": "Create a short link that opens this Canvas",
+    "close": "Close the share window",
+    "description": "The current Canvas will be uploaded as a <strong>read-only copy</strong>. Anyone who opens it can continue editing in their own browser without changing the shared copy.",
+    "retention_one": "Anyone with the link can view this Canvas. The link remains available for {{count}} day. Do not put anything in Canvas labels that you do not want to share publicly.",
+    "retention_other": "Anyone with the link can view this Canvas. The link remains available for {{count}} days. Do not put anything in Canvas labels that you do not want to share publicly.",
+    "errors": {
+      "emptyCanvas": "This Canvas is empty. Add something before sharing it.",
+      "canvasTooLarge": "This Canvas exceeds {{maximum}} MB. Use “Save to File” to share the JSON save instead.",
+      "createFailed": "A share link could not be created right now. Please try again later.",
+      "rateLimited": "Too many share links were created recently. Please try again later.",
+      "invalidCanvas": "This Canvas is invalid and cannot be shared."
+    }
+  },
+  "result": {
+    "generated": "Share link created",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_other": "{{count}} nodes",
+    "connectionCount_one": "{{count}} connection",
+    "connectionCount_other": "{{count}} connections",
+    "linkLabel": "Share Link",
+    "expiresAt": "Expires {{date}}"
+  },
+  "notices": {
+    "linkCopied": "Link copied to the clipboard",
+    "linkReady": "Link created. Select “Copy Link” to copy it.",
+    "copyDenied": "The browser did not allow copying. Select the link and copy it manually.",
+    "systemShareIncomplete": "System sharing did not finish. You can copy the link instead."
+  },
+  "systemShare": {
+    "title": "ONI Canvas",
+    "text": "I shared an ONI Canvas\n{{link}}"
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "generating": "Creating…",
+    "generateLink": "Create Share Link",
+    "systemShare": "System Share",
+    "copyLink": "Copy Link"
+  },
+  "dates": {
+    "unknown": "Unknown"
+  },
+  "showcase": {
+    "eyebrow": "SHOWCASE CANVAS",
+    "title": "Open Showcase Canvas",
+    "description": "This Canvas is published by the maintainers and may be updated for newer versions. Opening it creates a local copy; your edits will not affect the showcase link.",
+    "updatedAt": "Updated",
+    "permanent": "Showcase link — no automatic expiration"
+  },
+  "open": {
+    "eyebrow": "SHARED CANVAS",
+    "title": "Open Shared Canvas",
+    "loading": "Loading the shared Canvas…",
+    "description": "This is a read-only shared snapshot. Opening it creates a local copy, and your changes will not affect the original share link.",
+    "content": "Contents",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_other": "{{count}} nodes",
+    "connectionCount_one": "{{count}} connection",
+    "connectionCount_other": "{{count}} connections",
+    "createdAt": "Created",
+    "expiresAt": "Link expires {{date}}",
+    "replaceWarning": "A Canvas is already open in this browser. Continuing will replace it with the shared copy. If it is important, go back and save it as a JSON file from the menu first.",
+    "openedNotice": "Shared copy opened. Further changes will be saved only in your browser.",
+    "errors": {
+      "invalidLink": "This share link is invalid.",
+      "expired": "This share link has expired.",
+      "unavailable": "This share link does not exist or is no longer available.",
+      "loadFailed": "The shared Canvas could not be loaded right now.",
+      "openFailed": "The shared Canvas could not be opened.",
+      "invalidCanvas": "The shared Canvas could not be opened: {{reason}}."
+    },
+    "actions": {
+      "returnToCanvas": "Return to My Canvas",
+      "downloadJson": "Download JSON",
+      "cancelReplace": "Cancel Replacement",
+      "confirmReplace": "Replace and Open",
+      "openCopy": "Open Shared Copy"
+    }
+  }
+}

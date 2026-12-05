@@ -1,0 +1,38 @@
+{
+  "title": "Settings",
+  "close": "Close settings",
+  "units": {
+    "title": "Units",
+    "description": "Choose the time basis for flow rates, heat unit, and temperature unit. Durations, single amounts, and capacities keep their existing units.",
+    "time": "Time unit",
+    "heat": "Heat unit",
+    "temperature": "Temperature unit",
+    "cycle": "Cycle",
+    "preview": "Heat rates use {{unit}}. Temperatures use {{temperature}}."
+  },
+  "theme": {
+    "title": "Theme",
+    "description": "Choose a light or dark interface, or follow your system appearance.",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose the interface language. Game entities use the official terms from the current game version whenever available.",
+    "system": "Use System Language"
+  },
+  "showAutoSolveControl": {
+    "title": "Show Auto-Calculate Button",
+    "description": "Show the Auto-Calculate shortcut at the bottom of the canvas. Hiding it does not change the setting below."
+  },
+  "autoSolve": {
+    "title": "Auto-Calculate",
+    "visibleDescription": "Recalculate immediately after the canvas changes. You can also use the shortcut on the canvas.",
+    "hiddenDescription": "The shortcut is hidden. When enabled, canvas changes recalculate automatically; otherwise start calculations manually."
+  },
+  "showUsageHints": {
+    "title": "Show Usage Hints",
+    "description": "Show the gray controls hint above the canvas. Errors, calculation status, and placement hints are always shown."
+  }
+}

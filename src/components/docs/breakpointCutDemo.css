@@ -1,0 +1,82 @@
+.breakpoint-cut-demo {
+  background: var(--color-canvas);
+}
+
+.breakpoint-cut-demo svg text {
+  text-anchor: middle;
+  fill: var(--color-ink);
+  font-family: inherit;
+}
+
+.breakpoint-cut-demo__node {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease;
+}
+
+.breakpoint-cut-demo__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.breakpoint-cut-demo svg .breakpoint-cut-demo__detail {
+  font-size: 13px;
+  fill: var(--color-fg-muted);
+}
+
+.breakpoint-cut-demo svg .breakpoint-cut-demo__fixed .breakpoint-cut-demo__detail {
+  fill: var(--color-info);
+  font-weight: 600;
+}
+
+.breakpoint-cut-demo__edge {
+  fill: none;
+  stroke: var(--color-canvas-line);
+  stroke-width: 1.6;
+  transition: d 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.breakpoint-cut-demo__split {
+  transition: opacity 500ms ease;
+}
+
+.breakpoint-cut-demo__region {
+  fill: var(--color-surface);
+  fill-opacity: 0.7;
+  stroke: var(--color-divider);
+}
+
+.breakpoint-cut-demo svg .breakpoint-cut-demo__region-title {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--color-fg-muted);
+}
+
+.breakpoint-cut-demo__cut-line {
+  stroke: var(--color-accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 6;
+  opacity: 0.55;
+}
+
+.breakpoint-cut-demo svg .breakpoint-cut-demo__cut-label {
+  font-size: 12px;
+  fill: var(--color-accent);
+}
+
+.breakpoint-cut-demo svg .breakpoint-cut-demo__surplus {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--color-warning);
+}
+
+.breakpoint-cut-demo svg .breakpoint-cut-demo__region-note {
+  font-size: 13px;
+  fill: var(--color-fg-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breakpoint-cut-demo__node,
+  .breakpoint-cut-demo__edge,
+  .breakpoint-cut-demo__split {
+    transition: none;
+  }
+}

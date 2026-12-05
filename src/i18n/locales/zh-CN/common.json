@@ -1,0 +1,85 @@
+{
+  "app": {
+    "title": "缺氧计算画布",
+    "brandAccent": "缺氧",
+    "brandBody": "计算画布",
+    "brandDomain": "ONICANVAS.COM",
+    "notices": {
+      "openWhileCalculating": "正在计算，完成后即可打开其他画布",
+      "duplicateWhileCalculating": "正在计算，完成后即可复制节点",
+      "addWhileCalculating": "正在计算，完成后即可添加节点"
+    },
+    "errors": {
+      "fileTooLarge": "打开失败：画布文件不能超过 {{size}} MB",
+      "openFailed": "打开失败：{{reason}}",
+      "readFailed": "打开失败：无法读取所选文件",
+      "canvasDocument": {
+        "invalid-json": "文件不是有效的 JSON",
+        "invalid-document": "不是有效的 ONI-Canvas 画布文件",
+        "wrong-format": "不是 ONI-Canvas 画布文件",
+        "unsupported-version": "画布版本不受支持；当前仅支持 v6–v7。为避免错误计算，未导入",
+        "invalid-graph": "画布中的节点、连线或折叠图结构无效",
+        "document-too-large": "画布内容超过安全上限",
+        "unknown": "导入画布时发生未知错误",
+        "unsupported-quantity-reference": "此存档包含已暂停的“关联数量”实验功能。请在实验分支解除关联后再打开，原始存档未修改。"
+      }
+    }
+  },
+  "actions": {
+    "add": "添加",
+    "cancel": "取消",
+    "close": "关闭",
+    "configure": "配置",
+    "connect": "连接",
+    "delete": "删除",
+    "documentation": "使用文档",
+    "feedback": "反馈与交流",
+    "help": "帮助说明",
+    "settings": "设置",
+    "view": "查看"
+  },
+  "status": {
+    "calculating": "正在计算",
+    "unresolved": "待求"
+  },
+  "logistics": {
+    "channels": {
+      "red": {
+        "name": "红色",
+        "short": "红"
+      },
+      "orange": {
+        "name": "橙色",
+        "short": "橙"
+      },
+      "yellow": {
+        "name": "黄色",
+        "short": "黄"
+      },
+      "green": {
+        "name": "绿色",
+        "short": "绿"
+      },
+      "cyan": {
+        "name": "青色",
+        "short": "青"
+      },
+      "blue": {
+        "name": "蓝色",
+        "short": "蓝"
+      },
+      "purple": {
+        "name": "紫色",
+        "short": "紫"
+      },
+      "gray": {
+        "name": "灰色",
+        "short": "灰"
+      },
+      "custom": {
+        "name": "自定义色",
+        "short": "自"
+      }
+    }
+  }
+}

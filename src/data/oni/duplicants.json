@@ -1,0 +1,393 @@
+[
+  {
+    "id": "MinionConfig",
+    "name": "复制人",
+    "biology": {
+      "oxygenPerSec_g": 100,
+      "co2ConversionRate": 0.02,
+      "co2PerSec_g": 2,
+      "caloriesPerCycle": -1000000,
+      "bladderIncreasePerSec": 0.166666672
+    },
+    "attributes": [
+      {
+        "id": null,
+        "name": "建造",
+        "baseValue": 0,
+        "desc": "决定了复制人的建造速度。"
+      },
+      {
+        "id": null,
+        "name": "挖掘",
+        "baseValue": 0,
+        "desc": "决定了复制人的挖掘速度。"
+      },
+      {
+        "id": null,
+        "name": "机械",
+        "baseValue": 0,
+        "desc": "决定了复制人操作机械装置的速度。"
+      },
+      {
+        "id": null,
+        "name": "运动",
+        "baseValue": 0,
+        "desc": "决定了复制人的默认行走速度。"
+      },
+      {
+        "id": null,
+        "name": "科学",
+        "baseValue": 0,
+        "desc": "决定了复制人进行研究和属性升级的速度。"
+      },
+      {
+        "id": null,
+        "name": "烹饪",
+        "baseValue": 0,
+        "desc": "决定了复制人制备食物的速度。"
+      },
+      {
+        "id": null,
+        "name": "医疗",
+        "baseValue": 0,
+        "desc": "决定了复制人照顾病人的能力。"
+      },
+      {
+        "id": null,
+        "name": "力量",
+        "baseValue": 0,
+        "desc": "决定了复制人的承载能力和清洁速度。"
+      },
+      {
+        "id": null,
+        "name": "创作",
+        "baseValue": 0,
+        "desc": "决定了复制人制作艺术品的速度。"
+      },
+      {
+        "id": null,
+        "name": "农业",
+        "baseValue": 0,
+        "desc": "决定了复制人培育植物的速度和效率。"
+      },
+      {
+        "id": null,
+        "name": "畜牧",
+        "baseValue": 0,
+        "desc": "决定了复制人照料小动物的效率。"
+      },
+      {
+        "id": null,
+        "name": "驾驶",
+        "baseValue": 0,
+        "desc": "决定了复制人完成太空任务需要花费多长时间。"
+      },
+      {
+        "id": null,
+        "name": "免疫",
+        "baseValue": 0,
+        "desc": "决定了复制人对疾病的敏感性和康复时间。"
+      },
+      {
+        "id": null,
+        "name": "增幅块槽位",
+        "baseValue": 2,
+        "desc": "这名仿生复制人能同时安装的增幅块数量"
+      },
+      {
+        "id": null,
+        "name": "移动电源",
+        "baseValue": 4,
+        "desc": "这名仿生复制人能存储的移动电源数量"
+      },
+      {
+        "id": null,
+        "name": "隔热厚度",
+        "baseValue": 0,
+        "desc": "决定了复制人在特定区域维持或失去身体热量的速度。 这是复制人的装备和自身隔热值之和。"
+      },
+      {
+        "id": null,
+        "name": "隔热",
+        "baseValue": 0,
+        "desc": "隔热值高的复制人更容易保持温暖，而隔热值低的复制人更容易保持凉爽。"
+      },
+      {
+        "id": null,
+        "name": "发光",
+        "baseValue": 0,
+        "desc": "决定了复制人能发出多少光。"
+      },
+      {
+        "id": null,
+        "name": "装饰",
+        "baseValue": 0,
+        "desc": "影响复制人的士气以及他们对周围环境的看法。"
+      },
+      {
+        "id": null,
+        "name": "烫伤阈值",
+        "baseValue": 0,
+        "desc": "决定了复制人会被烫伤的温度。"
+      },
+      {
+        "id": null,
+        "name": "冻伤阈值",
+        "baseValue": 0,
+        "desc": "决定了复制人会被冻伤的温度。"
+      },
+      {
+        "id": null,
+        "name": "电力输出",
+        "baseValue": 0,
+        "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.GENERATOROUTPUT.DESC"
+      },
+      {
+        "id": null,
+        "name": "机械速度",
+        "baseValue": 1,
+        "desc": "速度加成"
+      },
+      {
+        "id": null,
+        "name": "辐射抗性",
+        "baseValue": 0,
+        "desc": "决定了复制人抵抗辐射病的难易程度。"
+      },
+      {
+        "id": null,
+        "name": "辐射吸收",
+        "baseValue": 0,
+        "desc": "复制人的身体中和辐射的速率。"
+      },
+      {
+        "id": null,
+        "name": "装饰感观加成",
+        "baseValue": 0,
+        "desc": "较高的装饰感观加成可让复制人从更低的装饰度中获得士气提升。 保持旺盛的士气就可以让复制人学习更多技能。"
+      },
+      {
+        "id": null,
+        "name": "食物感观加成",
+        "baseValue": 0,
+        "desc": "较高的食物感观加成可让复制人从更低品质的食物中获得士气提升。 保持旺盛的士气就可以让复制人学习更多技能。"
+      },
+      {
+        "id": null,
+        "name": "温度偏好",
+        "baseValue": 0,
+        "desc": "决定了复制人希望保持的最低体温。"
+      },
+      {
+        "id": null,
+        "name": "士气需求",
+        "baseValue": 0,
+        "desc": "规定了防止复制人增长压力而需要维持的士气有多高"
+      },
+      {
+        "id": null,
+        "name": "空气消耗速率",
+        "baseValue": 0,
+        "desc": "空气消耗速率决定了复制人每分钟需要多少氧气来存活。"
+      },
+      {
+        "id": null,
+        "name": "水下移动",
+        "baseValue": 0,
+        "desc": "决定了复制人浸没在液体中的行走速度"
+      },
+      {
+        "id": null,
+        "name": "如厕速度",
+        "baseValue": 0,
+        "desc": "决定复制人“方便”所需的时间。"
+      },
+      {
+        "id": null,
+        "name": "喷嚏",
+        "baseValue": 0,
+        "desc": "决定了复制人打喷嚏的频率。"
+      },
+      {
+        "id": null,
+        "name": "运载速度",
+        "baseValue": 0,
+        "desc": "决定了复制人的默认运载管道前行速度。"
+      },
+      {
+        "id": null,
+        "name": "承载能力",
+        "baseValue": 0,
+        "desc": "决定了复制人可以承载的最大重量。"
+      },
+      {
+        "id": null,
+        "name": "士气",
+        "baseValue": 0,
+        "desc": "复制人的士气必须超过他们的士气需求，否则他们会积累压力。 为复制人提供更高质量的食物，在殖民地日程表中分配更多的休息时间，或者为复制人建造更好的卫生间和卧室，可以提升他们的士气。"
+      },
+      {
+        "id": null,
+        "name": "病菌抗性",
+        "baseValue": 0,
+        "desc": "有着高病菌抗性的复制人更不容易染上基于病菌的疾病。"
+      },
+      {
+        "id": null,
+        "name": "维生",
+        "baseValue": 0,
+        "desc": "决定了复制人维持藻类箱、空气净化器和净水器的效率"
+      },
+      {
+        "id": null,
+        "name": "切换",
+        "baseValue": 0,
+        "desc": "决定复制人调试机械、拨动开关和设置传感器的效率。"
+      },
+      {
+        "id": null,
+        "name": "体力",
+        "baseValue": 0,
+        "desc": ""
+      },
+      {
+        "id": null,
+        "name": "卡路里",
+        "baseValue": 0,
+        "desc": "决定了复制人燃烧或储存卡路里的速度。"
+      },
+      {
+        "id": null,
+        "name": "最大呼吸",
+        "baseValue": 100,
+        "desc": "Maximum呼吸"
+      },
+      {
+        "id": null,
+        "name": "呼吸",
+        "baseValue": 0,
+        "desc": "决定了复制人获得或损失呼吸度的速度。"
+      },
+      {
+        "id": null,
+        "name": "压力",
+        "baseValue": 0,
+        "desc": "决定了复制人压力上升或下降的速度"
+      },
+      {
+        "id": null,
+        "name": "毒性",
+        "baseValue": 0,
+        "desc": ""
+      },
+      {
+        "id": null,
+        "name": "膀胱",
+        "baseValue": 0,
+        "desc": "决定了复制人膀胱充盈或排空的速度。"
+      },
+      {
+        "id": null,
+        "name": "吸收的辐射剂量",
+        "baseValue": 0,
+        "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.RADIATIONBALANCEDELTA.DESC"
+      },
+      {
+        "id": null,
+        "name": "生长周期",
+        "baseValue": 0,
+        "desc": "这株植物生长所需时间。"
+      },
+      {
+        "id": null,
+        "name": "生长速度",
+        "baseValue": 0,
+        "desc": "决定了达到成熟所需的时间。"
+      },
+      {
+        "id": null,
+        "name": "结果速度",
+        "baseValue": 0,
+        "desc": "这株植物果实生长所需时间。"
+      },
+      {
+        "id": null,
+        "name": "结果速度",
+        "baseValue": 0,
+        "desc": "这株植物果实生长所需时间。"
+      },
+      {
+        "id": null,
+        "name": "繁殖速率",
+        "baseValue": 0,
+        "desc": "决定了小动物产新蛋所需的时间。"
+      },
+      {
+        "id": null,
+        "name": "野性",
+        "baseValue": 0,
+        "desc": "野生动物维持生存所需的卡路里比驯养的动物少。"
+      },
+      {
+        "id": null,
+        "name": "孵化速率",
+        "baseValue": 0,
+        "desc": ""
+      },
+      {
+        "id": null,
+        "name": "活性丧失速率",
+        "baseValue": 0,
+        "desc": ""
+      },
+      {
+        "id": null,
+        "name": "电力损耗速率",
+        "baseValue": 0,
+        "desc": ""
+      },
+      {
+        "id": null,
+        "name": "免疫",
+        "baseValue": 0,
+        "desc": ""
+      },
+      {
+        "id": null,
+        "name": "新鲜度",
+        "baseValue": 0,
+        "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.ROTDELTA.DESC"
+      },
+      {
+        "id": null,
+        "name": "鳞片生长",
+        "baseValue": 0,
+        "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.SCALEGROWTHDELTA.DESC"
+      },
+      {
+        "id": null,
+        "name": "咸乳供给",
+        "baseValue": 0,
+        "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.MILKPRODUCTIONDELTA.DESC"
+      },
+      {
+        "id": null,
+        "name": "聚集度",
+        "baseValue": 0,
+        "desc": "当这种小动物吃东西时，聚集度就会提高。"
+      },
+      {
+        "id": null,
+        "name": "齿轮油",
+        "baseValue": 0,
+        "desc": "决定了复制人的仿生部件损失齿轮油的速度"
+      },
+      {
+        "id": null,
+        "name": "可充电电池损耗",
+        "baseValue": 0,
+        "desc": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALBATTERYDELTA.DESC"
+      }
+    ]
+  }
+]

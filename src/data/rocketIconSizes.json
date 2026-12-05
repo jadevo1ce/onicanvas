@@ -1,0 +1,130 @@
+{
+  "CO2Engine": {
+    "width": 128,
+    "height": 95
+  },
+  "SugarEngine": {
+    "width": 128,
+    "height": 97
+  },
+  "SteamEngineCluster": {
+    "width": 128,
+    "height": 102
+  },
+  "KeroseneEngineClusterSmall": {
+    "width": 118,
+    "height": 112
+  },
+  "KeroseneEngineCluster": {
+    "width": 128,
+    "height": 103
+  },
+  "BiodieselEngineCluster": {
+    "width": 128,
+    "height": 100
+  },
+  "HEPEngine": {
+    "width": 128,
+    "height": 104
+  },
+  "HydrogenEngineCluster": {
+    "width": 128,
+    "height": 108
+  },
+  "LiquidFuelTankCluster": {
+    "width": 119,
+    "height": 112
+  },
+  "SmallOxidizerTank": {
+    "width": 128,
+    "height": 104
+  },
+  "OxidizerTankCluster": {
+    "width": 109,
+    "height": 111
+  },
+  "OxidizerTankLiquidCluster": {
+    "width": 128,
+    "height": 63
+  },
+  "HabitatModuleSmall": {
+    "width": 128,
+    "height": 106
+  },
+  "HabitatModuleMedium": {
+    "width": 128,
+    "height": 102
+  },
+  "NoseconeBasic": {
+    "width": 128,
+    "height": 77
+  },
+  "RoboPilotModule": {
+    "width": 125,
+    "height": 124
+  },
+  "NoseconeHarvest": {
+    "width": 128,
+    "height": 112
+  },
+  "ResearchClusterModule": {
+    "width": 128,
+    "height": 70
+  },
+  "ScannerModule": {
+    "width": 121,
+    "height": 112
+  },
+  "ScoutModule": {
+    "width": 128,
+    "height": 104
+  },
+  "PioneerModule": {
+    "width": 124,
+    "height": 107
+  },
+  "OrbitalCargoModule": {
+    "width": 128,
+    "height": 92
+  },
+  "BatteryModule": {
+    "width": 128,
+    "height": 89
+  },
+  "SolarPanelModule": {
+    "width": 128,
+    "height": 55
+  },
+  "SolidCargoBaySmall": {
+    "width": 128,
+    "height": 110
+  },
+  "CargoBayCluster": {
+    "width": 128,
+    "height": 112
+  },
+  "LiquidCargoBaySmall": {
+    "width": 128,
+    "height": 98
+  },
+  "LiquidCargoBayCluster": {
+    "width": 126,
+    "height": 120
+  },
+  "GasCargoBaySmall": {
+    "width": 123,
+    "height": 113
+  },
+  "GasCargoBayCluster": {
+    "width": 123,
+    "height": 108
+  },
+  "ArtifactCargoBay": {
+    "width": 128,
+    "height": 56
+  },
+  "SpecialCargoBayCluster": {
+    "width": 128,
+    "height": 45
+  }
+}

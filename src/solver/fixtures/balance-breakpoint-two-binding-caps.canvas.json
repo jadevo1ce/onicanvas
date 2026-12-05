@@ -1,0 +1,125 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "a-water-in",
+      "type": "material",
+      "position": { "x": 80, "y": 120 },
+      "data": { "kind": "material", "materialId": "Water" }
+    },
+    {
+      "id": "a-electrolyzer",
+      "type": "process",
+      "position": { "x": 360, "y": 120 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"],
+        "pinned": true,
+        "count": 1,
+        "mode": "cap"
+      }
+    },
+    {
+      "id": "a-oxygen-break",
+      "type": "material",
+      "position": { "x": 640, "y": 40 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "balance", "dir": "out" }
+      }
+    },
+    {
+      "id": "a-hydrogen-out",
+      "type": "material",
+      "position": { "x": 640, "y": 200 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    },
+    {
+      "id": "a-pump",
+      "type": "process",
+      "position": { "x": 920, "y": 40 },
+      "data": {
+        "kind": "process",
+        "processId": "b:GasPump:flow:Oxygen",
+        "recipeIds": ["b:GasPump:flow:Oxygen"],
+        "pinned": true,
+        "count": 2
+      }
+    },
+    {
+      "id": "a-oxygen-out",
+      "type": "material",
+      "position": { "x": 1200, "y": 40 },
+      "data": { "kind": "material", "materialId": "Oxygen" }
+    },
+    {
+      "id": "b-water-in",
+      "type": "material",
+      "position": { "x": 80, "y": 520 },
+      "data": { "kind": "material", "materialId": "Water" }
+    },
+    {
+      "id": "b-electrolyzer",
+      "type": "process",
+      "position": { "x": 360, "y": 520 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"],
+        "pinned": true,
+        "count": 1,
+        "mode": "cap"
+      }
+    },
+    {
+      "id": "b-oxygen-break",
+      "type": "material",
+      "position": { "x": 640, "y": 440 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "balance", "dir": "out" }
+      }
+    },
+    {
+      "id": "b-hydrogen-out",
+      "type": "material",
+      "position": { "x": 640, "y": 600 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    },
+    {
+      "id": "b-pump",
+      "type": "process",
+      "position": { "x": 920, "y": 440 },
+      "data": {
+        "kind": "process",
+        "processId": "b:GasPump:flow:Oxygen",
+        "recipeIds": ["b:GasPump:flow:Oxygen"],
+        "pinned": true,
+        "count": 2
+      }
+    },
+    {
+      "id": "b-oxygen-out",
+      "type": "material",
+      "position": { "x": 1200, "y": 440 },
+      "data": { "kind": "material", "materialId": "Oxygen" }
+    }
+  ],
+  "edges": [
+    { "id": "a-water-to-electrolyzer", "source": "a-water-in", "target": "a-electrolyzer", "type": "rate" },
+    { "id": "a-electrolyzer-to-oxygen", "source": "a-electrolyzer", "target": "a-oxygen-break", "type": "rate" },
+    { "id": "a-electrolyzer-to-hydrogen", "source": "a-electrolyzer", "target": "a-hydrogen-out", "type": "rate" },
+    { "id": "a-oxygen-to-pump", "source": "a-oxygen-break", "target": "a-pump", "type": "rate" },
+    { "id": "a-pump-to-oxygen", "source": "a-pump", "target": "a-oxygen-out", "type": "rate" },
+    { "id": "b-water-to-electrolyzer", "source": "b-water-in", "target": "b-electrolyzer", "type": "rate" },
+    { "id": "b-electrolyzer-to-oxygen", "source": "b-electrolyzer", "target": "b-oxygen-break", "type": "rate" },
+    { "id": "b-electrolyzer-to-hydrogen", "source": "b-electrolyzer", "target": "b-hydrogen-out", "type": "rate" },
+    { "id": "b-oxygen-to-pump", "source": "b-oxygen-break", "target": "b-pump", "type": "rate" },
+    { "id": "b-pump-to-oxygen", "source": "b-pump", "target": "b-oxygen-out", "type": "rate" }
+  ],
+  "moduleLabels": {}
+}

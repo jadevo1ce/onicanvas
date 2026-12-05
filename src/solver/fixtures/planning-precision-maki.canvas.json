@@ -1,0 +1,744 @@
+{
+  "format": "oni-canvas",
+  "version": 10,
+  "nodes": [
+    {
+      "id": "proc_655",
+      "type": "process",
+      "position": {
+        "x": -234,
+        "y": 2992
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:ParrotFish:Phosphorite",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 4,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true
+          },
+          "foodIds": [
+            "Phosphorite"
+          ]
+        },
+        "pinned": false
+      }
+    },
+    {
+      "id": "mat_656",
+      "type": "material",
+      "position": {
+        "x": -384,
+        "y": 3027
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Phosphorite"
+      }
+    },
+    {
+      "id": "mat_658",
+      "type": "material",
+      "position": {
+        "x": 65,
+        "y": 2882
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Lime"
+      }
+    },
+    {
+      "id": "mat_660",
+      "type": "material",
+      "position": {
+        "x": 65,
+        "y": 2992
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "ParrotFishEgg"
+      }
+    },
+    {
+      "id": "mat_662",
+      "type": "material",
+      "position": {
+        "x": 65,
+        "y": 3102
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FishMeat"
+      }
+    },
+    {
+      "id": "proc_664",
+      "type": "process",
+      "position": {
+        "x": -693,
+        "y": 3012
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:PlanktonCoral",
+        "recipeIds": [],
+        "plant": {
+          "wild": true,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        },
+        "pinned": false
+      }
+    },
+    {
+      "id": "proc_688",
+      "type": "process",
+      "position": {
+        "x": 264,
+        "y": 2869
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:OxyCoral",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null,
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null,
+          "output": "crop",
+          "considerSeeds": false,
+          "considerShell": false
+        }
+      }
+    },
+    {
+      "id": "mat_690",
+      "type": "material",
+      "position": {
+        "x": 65,
+        "y": 2778
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SaltWater"
+      }
+    },
+    {
+      "id": "mat_692",
+      "type": "material",
+      "position": {
+        "x": 540,
+        "y": 2882
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      }
+    },
+    {
+      "id": "proc_695",
+      "type": "process",
+      "position": {
+        "x": 688,
+        "y": 2882
+      },
+      "data": {
+        "kind": "process",
+        "processId": "d:standard",
+        "recipeIds": [
+          "d:standard"
+        ],
+        "count": 8,
+        "pinned": true,
+        "foodIds": [
+          "Maki"
+        ]
+      }
+    },
+    {
+      "id": "mat_699",
+      "type": "material",
+      "position": {
+        "x": 1010,
+        "y": 2882
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CarbonDioxide"
+      }
+    },
+    {
+      "id": "mat_701",
+      "type": "material",
+      "position": {
+        "x": 560,
+        "y": 3232
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Maki"
+      }
+    },
+    {
+      "id": "proc_703",
+      "type": "process",
+      "position": {
+        "x": 262,
+        "y": 3232
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:SushiBar_I_BasicPlantBar_Nori_FishMeat_O_Maki",
+        "recipeIds": [
+          "cr:SushiBar_I_BasicPlantBar_Nori_FishMeat_O_Maki"
+        ]
+      }
+    },
+    {
+      "id": "mat_705",
+      "type": "material",
+      "position": {
+        "x": 59,
+        "y": 3260
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BasicPlantBar"
+      }
+    },
+    {
+      "id": "mat_707",
+      "type": "material",
+      "position": {
+        "x": 65,
+        "y": 3398
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Nori"
+      }
+    },
+    {
+      "id": "proc_710",
+      "type": "process",
+      "position": {
+        "x": -280,
+        "y": 3254
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:MicrobeMusher_I_BasicPlantFood_Water_O_BasicPlantBar",
+        "recipeIds": [
+          "cr:MicrobeMusher_I_BasicPlantFood_Water_O_BasicPlantBar"
+        ]
+      }
+    },
+    {
+      "id": "mat_712",
+      "type": "material",
+      "position": {
+        "x": -428,
+        "y": 3220
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BasicPlantFood"
+      }
+    },
+    {
+      "id": "mat_714",
+      "type": "material",
+      "position": {
+        "x": -428,
+        "y": 3324
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water"
+      }
+    },
+    {
+      "id": "proc_716",
+      "type": "process",
+      "position": {
+        "x": -737,
+        "y": 3220
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:BasicSingleHarvestPlant",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        }
+      }
+    },
+    {
+      "id": "mat_718",
+      "type": "material",
+      "position": {
+        "x": -887,
+        "y": 3229
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Dirt"
+      }
+    },
+    {
+      "id": "mat_726",
+      "type": "material",
+      "position": {
+        "x": -1408,
+        "y": 3249
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "ForestTree"
+      }
+    },
+    {
+      "id": "proc_734",
+      "type": "process",
+      "position": {
+        "x": -1713,
+        "y": 3218
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:ForestTree",
+        "recipeIds": [],
+        "plant": {
+          "wild": true,
+          "mutation": null,
+          "output": "growth",
+          "harvestMode": "manual",
+          "pollination": null
+        }
+      }
+    },
+    {
+      "id": "mat_741",
+      "type": "material",
+      "position": {
+        "x": -834,
+        "y": 3066
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RotPile"
+      }
+    },
+    {
+      "id": "proc_742",
+      "type": "process",
+      "position": {
+        "x": -1185,
+        "y": 3229
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Squirrel:ForestTree",
+        "recipeIds": [],
+        "critter": {
+          "happinessMode": "fixed",
+          "tame": true,
+          "fed": true,
+          "happiness": 4,
+          "rancherHusbandry": 20,
+          "replenish": "adult",
+          "incubator": false,
+          "happyMods": {
+            "groomed": true
+          },
+          "foodIds": [
+            "ForestTree"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mat_746",
+      "type": "material",
+      "position": {
+        "x": -1191,
+        "y": 3491
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SquirrelEgg"
+      }
+    },
+    {
+      "id": "mat_748",
+      "type": "material",
+      "position": {
+        "x": -1029,
+        "y": 3526
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Meat"
+      }
+    },
+    {
+      "id": "mat_750",
+      "type": "material",
+      "position": {
+        "x": -792,
+        "y": 3490
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_657",
+      "source": "mat_656",
+      "target": "proc_655",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 16.666666666666668,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_659",
+      "source": "proc_655",
+      "target": "mat_658",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 8.333333333333334,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_661",
+      "source": "proc_655",
+      "target": "mat_660",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.75,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_663",
+      "source": "proc_655",
+      "target": "mat_662",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.08333333333333334,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_665",
+      "source": "proc_664",
+      "target": "mat_656",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.333333333333336,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_669",
+      "source": "proc_664",
+      "target": "mat_741",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 1.6666666666666667,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_689",
+      "source": "mat_658",
+      "target": "proc_688",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 8.333333333333334,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_691",
+      "source": "mat_690",
+      "target": "proc_688",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.333333333333336,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_693",
+      "source": "proc_688",
+      "target": "mat_692",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 150,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_694",
+      "source": "mat_660",
+      "target": "mat_662",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1.3333333333333333,
+          "short": "孵化屠宰",
+          "group": "cull:ParrotFishEgg#mat_660",
+          "nameOnly": true,
+          "sub": "1000 kcal/个"
+        },
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow"
+    },
+    {
+      "id": "e_696",
+      "source": "mat_692",
+      "target": "proc_695",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 100,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_700",
+      "source": "proc_695",
+      "target": "mat_699",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 2,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_702",
+      "source": "mat_701",
+      "target": "proc_695",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.462962962962963,
+        "continuous": true,
+        "food": true,
+        "maxAlternative": false
+      }
+    },
+    {
+      "id": "e_704",
+      "source": "proc_703",
+      "target": "mat_701",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 40,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_706",
+      "source": "mat_705",
+      "target": "proc_703",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 40,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_708",
+      "source": "mat_707",
+      "target": "proc_703",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 40,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_709",
+      "source": "mat_662",
+      "target": "proc_703",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 40,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_711",
+      "source": "proc_710",
+      "target": "mat_705",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 40,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_713",
+      "source": "mat_712",
+      "target": "proc_710",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 80,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_715",
+      "source": "mat_714",
+      "target": "proc_710",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 2000,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_717",
+      "source": "proc_716",
+      "target": "mat_712",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 2.2222222222222223,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_719",
+      "source": "mat_718",
+      "target": "proc_716",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 25.00000185,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_720",
+      "source": "proc_716",
+      "target": "mat_741",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 8.88888888888889,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_735",
+      "source": "proc_734",
+      "target": "mat_726",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 2.0833333333333335,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_743",
+      "source": "proc_742",
+      "target": "mat_718",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.333333333333336,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_745",
+      "source": "mat_726",
+      "target": "proc_742",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.6666666666666667,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_747",
+      "source": "proc_742",
+      "target": "mat_746",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.49122807017543857,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_749",
+      "source": "proc_742",
+      "target": "mat_748",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.017543859649122806,
+        "continuous": true
+      }
+    },
+    {
+      "id": "e_751",
+      "source": "proc_742",
+      "target": "mat_750",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 0.017543859649122806,
+        "continuous": true
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

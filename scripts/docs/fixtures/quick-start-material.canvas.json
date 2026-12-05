@@ -1,0 +1,17 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "doc-material",
+      "type": "material",
+      "position": { "x": 0, "y": 0 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      }
+    }
+  ],
+  "edges": [],
+  "moduleLabels": {}
+}

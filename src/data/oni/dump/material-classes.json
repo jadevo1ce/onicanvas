@@ -1,0 +1,231 @@
+[
+  {
+    "id": "RefinedMetal",
+    "validMaterials": [
+      "Niobium",
+      "Nickel",
+      "Copper",
+      "Tungsten",
+      "Steel",
+      "Lead",
+      "SolidMercury",
+      "Gold",
+      "Iridium",
+      "Cobalt",
+      "DepletedUranium",
+      "Iron",
+      "TempConductorSolid",
+      "Zinc",
+      "Aluminum"
+    ]
+  },
+  {
+    "id": "Metal",
+    "validMaterials": [
+      "ZincOre",
+      "Niobium",
+      "Cuprite",
+      "Cobaltite",
+      "Wolframite",
+      "Steel",
+      "Iridium",
+      "UraniumOre",
+      "AluminumOre",
+      "GoldAmalgam",
+      "NickelOre",
+      "TempConductorSolid",
+      "IronOre",
+      "Cinnabar",
+      "FoolsGold",
+      "Galena"
+    ]
+  },
+  {
+    "id": "Plastic",
+    "validMaterials": [
+      "SolidViscoGel",
+      "Polypropylene",
+      "HardPolypropylene"
+    ]
+  },
+  {
+    "id": "BuildableRaw",
+    "validMaterials": [
+      "Isoresin",
+      "SuperInsulator",
+      "Shale",
+      "Corallium",
+      "Ceramic",
+      "Coquina",
+      "Obsidian",
+      "IgneousRock",
+      "SiltStone",
+      "Granite",
+      "SedimentaryRock",
+      "SandStone",
+      "Graphite",
+      "MaficRock",
+      "Basalt",
+      "Fossil"
+    ]
+  },
+  {
+    "id": "Farmable",
+    "validMaterials": [
+      "Clay",
+      "Dirt"
+    ]
+  },
+  {
+    "id": "BuildingFiber",
+    "validMaterials": [
+      "FeatherFabric",
+      "BasicFabric"
+    ]
+  },
+  {
+    "id": "BuildingWood",
+    "validMaterials": [
+      "PalmWood",
+      "WoodLog",
+      "FabricatedWood"
+    ]
+  },
+  {
+    "id": "Fossils",
+    "validMaterials": [
+      "Amber",
+      "Fossil"
+    ]
+  },
+  {
+    "id": "Glasses",
+    "validMaterials": [
+      "Diamond",
+      "Amber",
+      "Glass",
+      "Pearl"
+    ]
+  },
+  {
+    "id": "FlyingCritterEdible",
+    "validMaterials": [
+      "Diamond",
+      "SlimeMold",
+      "Phosphorite",
+      "BleachStone",
+      "Phosphorus",
+      "OxyRock"
+    ]
+  },
+  {
+    "id": "BuildingGasket",
+    "validMaterials": [
+      "RubberGasket",
+      "PlasticGasket"
+    ]
+  },
+  {
+    "id": "Plumbable",
+    "validMaterials": [
+      "SuperInsulator",
+      "Shale",
+      "Ceramic",
+      "Wolframite",
+      "Tungsten",
+      "Coquina",
+      "Obsidian",
+      "IgneousRock",
+      "SiltStone",
+      "Granite",
+      "SedimentaryRock",
+      "SandStone",
+      "Basalt",
+      "TempConductorSolid"
+    ]
+  },
+  {
+    "id": "PreciousRock",
+    "validMaterials": [
+      "Corallium",
+      "Obsidian",
+      "Granite"
+    ]
+  },
+  {
+    "id": "Insulator",
+    "validMaterials": [
+      "SuperInsulator",
+      "Ceramic",
+      "RefinedCarbon",
+      "Rubber",
+      "Pearl"
+    ]
+  },
+  {
+    "id": "BuildableAny",
+    "validMaterials": [
+      "Diamond",
+      "Peat",
+      "ZincOre",
+      "Niobium",
+      "Nickel",
+      "MilkIce",
+      "Cuprite",
+      "Copper",
+      "SuperInsulator",
+      "Shale",
+      "BrineIce",
+      "Ceramic",
+      "Cobaltite",
+      "Wolframite",
+      "Polypropylene",
+      "Amber",
+      "Tungsten",
+      "Steel",
+      "Lead",
+      "SolidMucus",
+      "SolidMercury",
+      "Coquina",
+      "Obsidian",
+      "IgneousRock",
+      "SiltStone",
+      "Gold",
+      "Iridium",
+      "Granite",
+      "Cobalt",
+      "UraniumOre",
+      "SolidPropane",
+      "AluminumOre",
+      "SedimentaryRock",
+      "GoldAmalgam",
+      "SandStone",
+      "Glass",
+      "FrozenInk",
+      "Clay",
+      "Ice",
+      "Carbon",
+      "DepletedUranium",
+      "Pearl",
+      "FishMilkIce",
+      "HardPolypropylene",
+      "NaturalSolidResin",
+      "MaficRock",
+      "MurkyBrineIce",
+      "Iron",
+      "Basalt",
+      "SolidResin",
+      "NickelOre",
+      "TempConductorSolid",
+      "IronOre",
+      "Zinc",
+      "Dirt",
+      "DirtyIce",
+      "Cinnabar",
+      "SolidEthanol",
+      "FoolsGold",
+      "Galena",
+      "Aluminum"
+    ]
+  }
+]

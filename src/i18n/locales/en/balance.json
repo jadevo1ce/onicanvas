@@ -1,0 +1,54 @@
+{
+  "flow": {
+    "input": "Input",
+    "output": "Output",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items",
+    "emptyInput": "No Input",
+    "emptyOutput": "No Output"
+  },
+  "scope": {
+    "label": "Selection",
+    "title": "Show Net Input, Net Output, and Power only for processes inside the selection",
+    "ariaLabel": "Showing Input and Output for the selection"
+  },
+  "pool": {
+    "inputTitle": "{{channel}} {{material}} {{line}}: Input from outside the Canvas · {{flow}}",
+    "outputTitle": "{{channel}} {{material}} {{line}}: Output from the Canvas · {{flow}}",
+    "lines": {
+      "gas": "Gas Pipe",
+      "liquid": "Liquid Pipe",
+      "solid": "Conveyor Rail",
+      "power": "Power Grid",
+      "heat": "Heat Pipe",
+      "other": "Transport Line"
+    }
+  },
+  "power": {
+    "label": "Power",
+    "net": "Net",
+    "knownNet": "Known Net",
+    "netValue": "Net",
+    "knownNetValue": "Known Net",
+    "generated": "Generated",
+    "consumed": "Consumed",
+    "averagePower": "Average Power",
+    "tooltip": "Generated {{generated}}; Consumed {{consumed}}; Average Net Power {{net}}",
+    "unknownTooltipSuffix_one": "; {{count}} Power node has no usable operating rate, so these totals include known values only",
+    "unknownTooltipSuffix_other": "; {{count}} Power nodes have no usable operating rate, so these totals include known values only",
+    "generatedConsumed": "Generated {{generated}} · Consumed {{consumed}}",
+    "unresolved_one": "{{count}} unresolved",
+    "unresolved_other": "{{count}} unresolved",
+    "unresolvedItems_one": "{{count}} item unresolved",
+    "unresolvedItems_other": "{{count}} items unresolved",
+    "average": "Average {{value}}"
+  },
+  "mobile": {
+    "openSelectionDetails": "View Input and Output details for the selection",
+    "openDetails": "View Input and Output details",
+    "ariaLabel": "Input and Output",
+    "selectionTitle": "Selection Input and Output",
+    "title": "Input and Output",
+    "done": "Done"
+  }
+}

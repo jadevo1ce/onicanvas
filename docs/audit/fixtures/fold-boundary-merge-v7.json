@@ -1,0 +1,703 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "mat_27",
+      "type": "material",
+      "position": {
+        "x": 280,
+        "y": 308
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Heat",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "in"
+        }
+      },
+      "hidden": false,
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "grp_29",
+      "type": "foldnode",
+      "position": {
+        "x": 500,
+        "y": 300
+      },
+      "data": {
+        "kind": "group",
+        "name": "审计 2A：应保留输入方向",
+        "subgraph": {
+          "nodes": [
+            {
+              "id": "proc_16",
+              "type": "process",
+              "position": {
+                "x": 420,
+                "y": 260
+              },
+              "data": {
+                "kind": "process",
+                "processId": "b:SteamTurbine2#thermal",
+                "recipeIds": [],
+                "count": 1,
+                "steamTurbine": {
+                  "steamTempC": 125,
+                  "openInlets": 5,
+                  "steamTempEditedAt": 4
+                },
+                "pinned": true
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "mat_17",
+              "type": "material",
+              "position": {
+                "x": 797,
+                "y": 60
+              },
+              "data": {
+                "kind": "material",
+                "materialId": "Steam",
+                "temperature": {
+                  "mode": "default",
+                  "valueC": 125,
+                  "defaultSource": "transition",
+                  "heatSide": "output",
+                  "editedAt": 6
+                }
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "mat_19",
+              "type": "material",
+              "position": {
+                "x": 786,
+                "y": 286
+              },
+              "data": {
+                "kind": "material",
+                "materialId": "Water",
+                "temperature": {
+                  "mode": "default",
+                  "valueC": 95,
+                  "defaultSource": "transition",
+                  "heatSide": "output",
+                  "editedAt": 5
+                },
+                "foldPortDirection": "input"
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "proc_23",
+              "type": "process",
+              "position": {
+                "x": 980,
+                "y": 285
+              },
+              "data": {
+                "kind": "process",
+                "processId": "t:Water>Steam",
+                "recipeIds": [
+                  "t:Water>Steam"
+                ],
+                "transition": {
+                  "heatMode": "normal",
+                  "fromCMode": "manual",
+                  "phaseCMode": "manual",
+                  "fromC": 95,
+                  "phaseC": 125,
+                  "fromTempEditedAt": 5,
+                  "phaseTempEditedAt": 6
+                },
+                "count": 2000
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "mat_27",
+              "type": "material",
+              "position": {
+                "x": 797,
+                "y": 523
+              },
+              "data": {
+                "kind": "material",
+                "materialId": "Heat",
+                "externalPort": {
+                  "mode": "balance",
+                  "dir": "in"
+                },
+                "foldPortDirection": "input"
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_18",
+              "source": "mat_17",
+              "target": "proc_16",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "1200 kg/周期·台",
+                "rate": 2000,
+                "continuous": true,
+                "temperatureC": 125,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_16",
+                  "providerId": "steam-turbine",
+                  "providerVersion": 2,
+                  "portKey": "steam-turbine/input/Steam/material"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_20",
+              "source": "proc_16",
+              "target": "mat_19",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "1200 kg/周期·台",
+                "rate": 2000,
+                "continuous": true,
+                "temperatureC": 95,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_16",
+                  "providerId": "steam-turbine",
+                  "providerVersion": 2,
+                  "portKey": "steam-turbine/output/Water/material"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_22",
+              "source": "proc_16",
+              "target": "mat_27",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "17.44 MDTU/周期·台",
+                "rate": 29.074,
+                "continuous": true,
+                "thermalSide": "涡轮废热",
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_16",
+                  "providerId": "steam-turbine",
+                  "providerVersion": 2,
+                  "portKey": "steam-turbine/output/Heat/returned"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_24",
+              "source": "mat_19",
+              "target": "proc_23",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "rate": 1,
+                "label": "100%",
+                "continuous": true,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_23",
+                  "providerId": "thermal-transition",
+                  "providerVersion": 2,
+                  "portKey": "thermal-transition/input/Water/material/0"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_26",
+              "source": "proc_23",
+              "target": "mat_17",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "100%",
+                "rate": 1,
+                "continuous": true,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_23",
+                  "providerId": "thermal-transition",
+                  "providerVersion": 2,
+                  "portKey": "thermal-transition/output/Steam/material/0"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_28",
+              "source": "mat_27",
+              "target": "proc_23",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "150.44 MDTU/周期",
+                "rate": 0.12537,
+                "continuous": true,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_23",
+                  "providerId": "thermal-transition",
+                  "providerVersion": 2,
+                  "portKey": "thermal-transition/input/Heat/heat/1"
+                },
+                "undetermined": false,
+                "thermalSide": "吸热"
+              },
+              "hidden": false,
+              "selected": false
+            }
+          ],
+          "boundaryNodeIds": [
+            "mat_27",
+            "mat_19"
+          ]
+        },
+        "systemOrigin": {
+          "source": "builtin",
+          "templateId": "steam-turbine-self-cooling",
+          "baselineRevision": "1ezmsk6",
+          "nameMode": "custom"
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_42",
+      "type": "material",
+      "position": {
+        "x": 1140,
+        "y": 308
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Heat",
+        "externalPort": {
+          "mode": "balance",
+          "dir": "in"
+        }
+      },
+      "hidden": false,
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "grp_44",
+      "type": "foldnode",
+      "position": {
+        "x": 1360,
+        "y": 300
+      },
+      "data": {
+        "kind": "group",
+        "name": "审计 2B：应保留输出与固定供给",
+        "subgraph": {
+          "nodes": [
+            {
+              "id": "proc_31",
+              "type": "process",
+              "position": {
+                "x": 1280,
+                "y": 260
+              },
+              "data": {
+                "kind": "process",
+                "processId": "b:SteamTurbine2#thermal",
+                "recipeIds": [],
+                "count": 1,
+                "steamTurbine": {
+                  "steamTempC": 125,
+                  "openInlets": 5,
+                  "steamTempEditedAt": 7
+                },
+                "pinned": true
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "mat_32",
+              "type": "material",
+              "position": {
+                "x": 1657,
+                "y": 60
+              },
+              "data": {
+                "kind": "material",
+                "materialId": "Steam",
+                "temperature": {
+                  "mode": "default",
+                  "valueC": 125,
+                  "defaultSource": "transition",
+                  "heatSide": "output",
+                  "editedAt": 9
+                }
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "mat_34",
+              "type": "material",
+              "position": {
+                "x": 1646,
+                "y": 286
+              },
+              "data": {
+                "kind": "material",
+                "materialId": "Water",
+                "temperature": {
+                  "mode": "default",
+                  "valueC": 95,
+                  "defaultSource": "transition",
+                  "heatSide": "output",
+                  "editedAt": 8
+                },
+                "externalPort": {
+                  "mode": "pin",
+                  "value": -1000
+                },
+                "foldPortDirection": "output"
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "proc_38",
+              "type": "process",
+              "position": {
+                "x": 1840,
+                "y": 285
+              },
+              "data": {
+                "kind": "process",
+                "processId": "t:Water>Steam",
+                "recipeIds": [
+                  "t:Water>Steam"
+                ],
+                "transition": {
+                  "heatMode": "normal",
+                  "fromCMode": "manual",
+                  "phaseCMode": "manual",
+                  "fromC": 95,
+                  "phaseC": 125,
+                  "fromTempEditedAt": 8,
+                  "phaseTempEditedAt": 9
+                },
+                "count": 3000
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "mat_42",
+              "type": "material",
+              "position": {
+                "x": 1657,
+                "y": 523
+              },
+              "data": {
+                "kind": "material",
+                "materialId": "Heat",
+                "externalPort": {
+                  "mode": "balance",
+                  "dir": "in"
+                },
+                "foldPortDirection": "input"
+              },
+              "hidden": false,
+              "selected": false,
+              "dragging": false
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_33",
+              "source": "mat_32",
+              "target": "proc_31",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "1200 kg/周期·台",
+                "rate": 2000,
+                "continuous": true,
+                "temperatureC": 125,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_31",
+                  "providerId": "steam-turbine",
+                  "providerVersion": 2,
+                  "portKey": "steam-turbine/input/Steam/material"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_35",
+              "source": "proc_31",
+              "target": "mat_34",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "1200 kg/周期·台",
+                "rate": 2000,
+                "continuous": true,
+                "temperatureC": 95,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_31",
+                  "providerId": "steam-turbine",
+                  "providerVersion": 2,
+                  "portKey": "steam-turbine/output/Water/material"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_37",
+              "source": "proc_31",
+              "target": "mat_42",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "17.44 MDTU/周期·台",
+                "rate": 29.074,
+                "continuous": true,
+                "thermalSide": "涡轮废热",
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_31",
+                  "providerId": "steam-turbine",
+                  "providerVersion": 2,
+                  "portKey": "steam-turbine/output/Heat/returned"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_39",
+              "source": "mat_34",
+              "target": "proc_38",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "rate": 1,
+                "label": "100%",
+                "continuous": true,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_38",
+                  "providerId": "thermal-transition",
+                  "providerVersion": 2,
+                  "portKey": "thermal-transition/input/Water/material/0"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_41",
+              "source": "proc_38",
+              "target": "mat_32",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "100%",
+                "rate": 1,
+                "continuous": true,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_38",
+                  "providerId": "thermal-transition",
+                  "providerVersion": 2,
+                  "portKey": "thermal-transition/output/Steam/material/0"
+                },
+                "undetermined": false
+              },
+              "hidden": false,
+              "selected": false
+            },
+            {
+              "id": "e_43",
+              "source": "mat_42",
+              "target": "proc_38",
+              "type": "rate",
+              "animated": false,
+              "data": {
+                "label": "225.67 MDTU/周期",
+                "rate": 0.12537,
+                "continuous": true,
+                "calculationEvidence": {
+                  "schemaVersion": 1,
+                  "nodeId": "proc_38",
+                  "providerId": "thermal-transition",
+                  "providerVersion": 2,
+                  "portKey": "thermal-transition/input/Heat/heat/1"
+                },
+                "undetermined": false,
+                "thermalSide": "吸热"
+              },
+              "hidden": false,
+              "selected": false
+            }
+          ],
+          "boundaryNodeIds": [
+            "mat_42",
+            "mat_34"
+          ]
+        },
+        "systemOrigin": {
+          "source": "builtin",
+          "templateId": "steam-turbine-self-cooling",
+          "baselineRevision": "1xqldvk",
+          "nameMode": "custom"
+        }
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_19",
+      "type": "material",
+      "position": {
+        "x": 786,
+        "y": 286
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "temperature": {
+          "mode": "default",
+          "valueC": 95,
+          "defaultSource": "transition",
+          "heatSide": "output",
+          "editedAt": 5
+        }
+      },
+      "hidden": false,
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_34",
+      "type": "material",
+      "position": {
+        "x": 1646,
+        "y": 286
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "temperature": {
+          "mode": "default",
+          "valueC": 95,
+          "defaultSource": "transition",
+          "heatSide": "output",
+          "editedAt": 8
+        },
+        "externalPort": {
+          "mode": "pin",
+          "value": -1000
+        }
+      },
+      "hidden": false,
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "fold:grp_29:mat_27:in",
+      "source": "mat_27",
+      "target": "grp_29",
+      "type": "rate",
+      "data": {
+        "fold": true
+      },
+      "selected": false
+    },
+    {
+      "id": "fold:grp_29:mat_19:in",
+      "source": "mat_19",
+      "target": "grp_29",
+      "type": "rate",
+      "data": {
+        "fold": true
+      },
+      "selected": false
+    },
+    {
+      "id": "fold:grp_44:mat_42:in",
+      "source": "mat_42",
+      "target": "grp_44",
+      "type": "rate",
+      "data": {
+        "fold": true
+      },
+      "selected": false
+    },
+    {
+      "id": "fold:grp_44:mat_34:out",
+      "source": "grp_44",
+      "target": "mat_34",
+      "type": "rate",
+      "data": {
+        "fold": true
+      },
+      "selected": false
+    }
+  ],
+  "moduleLabels": {}
+}

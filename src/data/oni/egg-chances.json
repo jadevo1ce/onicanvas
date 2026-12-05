@@ -1,0 +1,594 @@
+{
+  "AlgaeStegoEgg": [
+    {
+      "egg": "StegoEgg",
+      "weight": 0.35
+    },
+    {
+      "egg": "AlgaeStegoEgg",
+      "weight": 0.65
+    }
+  ],
+  "ChameleonEgg": [
+    {
+      "egg": "ChameleonEgg",
+      "weight": 1
+    }
+  ],
+  "CrabEgg": [
+    {
+      "egg": "CrabEgg",
+      "weight": 0.97
+    },
+    {
+      "egg": "CrabWoodEgg",
+      "weight": 0.02
+    },
+    {
+      "egg": "CrabFreshWaterEgg",
+      "weight": 0.01
+    }
+  ],
+  "CrabFreshWaterEgg": [
+    {
+      "egg": "CrabEgg",
+      "weight": 0.323232
+    },
+    {
+      "egg": "CrabWoodEgg",
+      "weight": 0.020202
+    },
+    {
+      "egg": "CrabFreshWaterEgg",
+      "weight": 0.656566
+    }
+  ],
+  "CrabWoodEgg": [
+    {
+      "egg": "CrabEgg",
+      "weight": 0.323232
+    },
+    {
+      "egg": "CrabWoodEgg",
+      "weight": 0.656566
+    },
+    {
+      "egg": "CrabFreshWaterEgg",
+      "weight": 0.020202
+    }
+  ],
+  "DivergentBeetleEgg": [
+    {
+      "egg": "DivergentBeetleEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "DivergentWormEgg",
+      "weight": 0.02
+    }
+  ],
+  "DivergentWormEgg": [
+    {
+      "egg": "DivergentBeetleEgg",
+      "weight": 0.33
+    },
+    {
+      "egg": "DivergentWormEgg",
+      "weight": 0.67
+    }
+  ],
+  "DreckoEgg": [
+    {
+      "egg": "DreckoEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "DreckoPlasticEgg",
+      "weight": 0.02
+    }
+  ],
+  "DreckoPlasticEgg": [
+    {
+      "egg": "DreckoEgg",
+      "weight": 0.35
+    },
+    {
+      "egg": "DreckoPlasticEgg",
+      "weight": 0.65
+    }
+  ],
+  "GlassDeerEgg": [
+    {
+      "egg": "WoodDeerEgg",
+      "weight": 0.35
+    },
+    {
+      "egg": "GlassDeerEgg",
+      "weight": 0.65
+    }
+  ],
+  "GoldBellyEgg": [
+    {
+      "egg": "IceBellyEgg",
+      "weight": 0.02
+    },
+    {
+      "egg": "GoldBellyEgg",
+      "weight": 0.98
+    }
+  ],
+  "HatchEgg": [
+    {
+      "egg": "HatchEgg",
+      "weight": 0.960784
+    },
+    {
+      "egg": "HatchHardEgg",
+      "weight": 0.019608
+    },
+    {
+      "egg": "HatchVeggieEgg",
+      "weight": 0.019608
+    }
+  ],
+  "HatchHardEgg": [
+    {
+      "egg": "HatchEgg",
+      "weight": 0.323232
+    },
+    {
+      "egg": "HatchHardEgg",
+      "weight": 0.656566
+    },
+    {
+      "egg": "HatchMetalEgg",
+      "weight": 0.020202
+    }
+  ],
+  "HatchMetalEgg": [
+    {
+      "egg": "HatchEgg",
+      "weight": 0.11
+    },
+    {
+      "egg": "HatchHardEgg",
+      "weight": 0.22
+    },
+    {
+      "egg": "HatchMetalEgg",
+      "weight": 0.67
+    }
+  ],
+  "HatchVeggieEgg": [
+    {
+      "egg": "HatchEgg",
+      "weight": 0.33
+    },
+    {
+      "egg": "HatchVeggieEgg",
+      "weight": 0.67
+    }
+  ],
+  "IceBellyEgg": [
+    {
+      "egg": "IceBellyEgg",
+      "weight": 1
+    },
+    {
+      "egg": "GoldBellyEgg",
+      "weight": 0
+    }
+  ],
+  "LightBugBlackEgg": [
+    {
+      "egg": "LightBugBlueEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "LightBugBlackEgg",
+      "weight": 0.653465
+    },
+    {
+      "egg": "LightBugCrystalEgg",
+      "weight": 0.019802
+    }
+  ],
+  "LightBugBlueEgg": [
+    {
+      "egg": "LightBugPinkEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "LightBugBlueEgg",
+      "weight": 0.653465
+    },
+    {
+      "egg": "LightBugBlackEgg",
+      "weight": 0.019802
+    }
+  ],
+  "LightBugEgg": [
+    {
+      "egg": "LightBugEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "LightBugOrangeEgg",
+      "weight": 0.02
+    }
+  ],
+  "LightBugCrystalEgg": [
+    {
+      "egg": "LightBugCrystalEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "LightBugEgg",
+      "weight": 0.02
+    }
+  ],
+  "LightBugOrangeEgg": [
+    {
+      "egg": "LightBugEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "LightBugOrangeEgg",
+      "weight": 0.653465
+    },
+    {
+      "egg": "LightBugPurpleEgg",
+      "weight": 0.019802
+    }
+  ],
+  "LightBugPinkEgg": [
+    {
+      "egg": "LightBugPurpleEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "LightBugPinkEgg",
+      "weight": 0.653465
+    },
+    {
+      "egg": "LightBugBlueEgg",
+      "weight": 0.019802
+    }
+  ],
+  "LightBugPurpleEgg": [
+    {
+      "egg": "LightBugOrangeEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "LightBugPurpleEgg",
+      "weight": 0.653465
+    },
+    {
+      "egg": "LightBugPinkEgg",
+      "weight": 0.019802
+    }
+  ],
+  "MoleEgg": [
+    {
+      "egg": "MoleEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "MoleDelicacyEgg",
+      "weight": 0.02
+    }
+  ],
+  "MoleDelicacyEgg": [
+    {
+      "egg": "MoleEgg",
+      "weight": 0.329897
+    },
+    {
+      "egg": "MoleDelicacyEgg",
+      "weight": 0.670103
+    }
+  ],
+  "MosquitoEgg": [
+    {
+      "egg": "MosquitoEgg",
+      "weight": 1
+    }
+  ],
+  "OilfloaterEgg": [
+    {
+      "egg": "OilfloaterEgg",
+      "weight": 0.960784
+    },
+    {
+      "egg": "OilfloaterHighTempEgg",
+      "weight": 0.019608
+    },
+    {
+      "egg": "OilfloaterDecorEgg",
+      "weight": 0.019608
+    }
+  ],
+  "OilfloaterDecorEgg": [
+    {
+      "egg": "OilfloaterEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "OilfloaterHighTempEgg",
+      "weight": 0.019802
+    },
+    {
+      "egg": "OilfloaterDecorEgg",
+      "weight": 0.653465
+    }
+  ],
+  "OilfloaterHighTempEgg": [
+    {
+      "egg": "OilfloaterEgg",
+      "weight": 0.326733
+    },
+    {
+      "egg": "OilfloaterHighTempEgg",
+      "weight": 0.653465
+    },
+    {
+      "egg": "OilfloaterDecorEgg",
+      "weight": 0.019802
+    }
+  ],
+  "PacuCleanerEgg": [
+    {
+      "egg": "PacuEgg",
+      "weight": 0.323232
+    },
+    {
+      "egg": "PacuCleanerEgg",
+      "weight": 0.656566
+    },
+    {
+      "egg": "PacuTropicalEgg",
+      "weight": 0.020202
+    }
+  ],
+  "PacuEgg": [
+    {
+      "egg": "PacuEgg",
+      "weight": 0.960784
+    },
+    {
+      "egg": "PacuTropicalEgg",
+      "weight": 0.019608
+    },
+    {
+      "egg": "PacuCleanerEgg",
+      "weight": 0.019608
+    }
+  ],
+  "PacuTropicalEgg": [
+    {
+      "egg": "PacuEgg",
+      "weight": 0.323232
+    },
+    {
+      "egg": "PacuTropicalEgg",
+      "weight": 0.656566
+    },
+    {
+      "egg": "PacuCleanerEgg",
+      "weight": 0.020202
+    }
+  ],
+  "ParrotFishEgg": [
+    {
+      "egg": "ParrotFishEgg",
+      "weight": 1
+    }
+  ],
+  "PrehistoricPacuEgg": [
+    {
+      "egg": "PrehistoricPacuEgg",
+      "weight": 1
+    }
+  ],
+  "PufferFishEgg": [
+    {
+      "egg": "PufferFishEgg",
+      "weight": 1
+    }
+  ],
+  "PuftAlphaEgg": [
+    {
+      "egg": "PuftEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "PuftAlphaEgg",
+      "weight": 0.02
+    }
+  ],
+  "PuftBleachstoneEgg": [
+    {
+      "egg": "PuftEgg",
+      "weight": 0.31
+    },
+    {
+      "egg": "PuftAlphaEgg",
+      "weight": 0.02
+    },
+    {
+      "egg": "PuftBleachstoneEgg",
+      "weight": 0.67
+    }
+  ],
+  "PuftEgg": [
+    {
+      "egg": "PuftEgg",
+      "weight": 0.942308
+    },
+    {
+      "egg": "PuftAlphaEgg",
+      "weight": 0.019231
+    },
+    {
+      "egg": "PuftOxyliteEgg",
+      "weight": 0.019231
+    },
+    {
+      "egg": "PuftBleachstoneEgg",
+      "weight": 0.019231
+    }
+  ],
+  "PuftOxyliteEgg": [
+    {
+      "egg": "PuftEgg",
+      "weight": 0.31
+    },
+    {
+      "egg": "PuftAlphaEgg",
+      "weight": 0.02
+    },
+    {
+      "egg": "PuftOxyliteEgg",
+      "weight": 0.67
+    }
+  ],
+  "RaptorEgg": [
+    {
+      "egg": "RaptorEgg",
+      "weight": 1
+    }
+  ],
+  "SeaHorseEgg": [
+    {
+      "egg": "SeaHorseEgg",
+      "weight": 1
+    }
+  ],
+  "SeaTurtleEgg": [
+    {
+      "egg": "SeaTurtleEgg",
+      "weight": 1
+    }
+  ],
+  "SealEgg": [
+    {
+      "egg": "SealEgg",
+      "weight": 1
+    }
+  ],
+  "SnailEgg": [
+    {
+      "egg": "SnailEgg",
+      "weight": 0.99
+    },
+    {
+      "egg": "SnailIronEgg",
+      "weight": 0.01
+    }
+  ],
+  "SnailIronEgg": [
+    {
+      "egg": "SnailEgg",
+      "weight": 0.35
+    },
+    {
+      "egg": "SnailIronEgg",
+      "weight": 0.65
+    }
+  ],
+  "SquidEgg": [
+    {
+      "egg": "SquidEgg",
+      "weight": 1
+    }
+  ],
+  "SquirrelAquaticEgg": [
+    {
+      "egg": "SquirrelAquaticEgg",
+      "weight": 1
+    }
+  ],
+  "SquirrelEgg": [
+    {
+      "egg": "SquirrelEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "SquirrelHugEgg",
+      "weight": 0.02
+    }
+  ],
+  "SquirrelHugEgg": [
+    {
+      "egg": "SquirrelEgg",
+      "weight": 0.35
+    },
+    {
+      "egg": "SquirrelHugEgg",
+      "weight": 0.65
+    }
+  ],
+  "StaterpillarEgg": [
+    {
+      "egg": "StaterpillarEgg",
+      "weight": 0.960784
+    },
+    {
+      "egg": "StaterpillarGasEgg",
+      "weight": 0.019608
+    },
+    {
+      "egg": "StaterpillarLiquidEgg",
+      "weight": 0.019608
+    }
+  ],
+  "StaterpillarGasEgg": [
+    {
+      "egg": "StaterpillarEgg",
+      "weight": 0.32
+    },
+    {
+      "egg": "StaterpillarGasEgg",
+      "weight": 0.66
+    },
+    {
+      "egg": "StaterpillarLiquidEgg",
+      "weight": 0.02
+    }
+  ],
+  "StaterpillarLiquidEgg": [
+    {
+      "egg": "StaterpillarEgg",
+      "weight": 0.32
+    },
+    {
+      "egg": "StaterpillarGasEgg",
+      "weight": 0.02
+    },
+    {
+      "egg": "StaterpillarLiquidEgg",
+      "weight": 0.66
+    }
+  ],
+  "StegoEgg": [
+    {
+      "egg": "StegoEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "AlgaeStegoEgg",
+      "weight": 0.02
+    }
+  ],
+  "WoodDeerEgg": [
+    {
+      "egg": "WoodDeerEgg",
+      "weight": 0.98
+    },
+    {
+      "egg": "GlassDeerEgg",
+      "weight": 0.02
+    }
+  ]
+}

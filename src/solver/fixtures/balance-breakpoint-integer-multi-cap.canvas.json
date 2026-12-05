@@ -1,0 +1,116 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "water-in",
+      "type": "material",
+      "position": { "x": 40, "y": 40 },
+      "data": { "kind": "material", "materialId": "Water" }
+    },
+    {
+      "id": "electrolyzer",
+      "type": "process",
+      "position": { "x": 280, "y": 40 },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": ["b:Electrolyzer#0"],
+        "pinned": true,
+        "count": 0.014076576576576577,
+        "mode": "cap"
+      }
+    },
+    {
+      "id": "oxygen-break",
+      "type": "material",
+      "position": { "x": 520, "y": 0 },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "externalPort": { "mode": "balance", "dir": "out" }
+      }
+    },
+    {
+      "id": "hydrogen-out",
+      "type": "material",
+      "position": { "x": 520, "y": 100 },
+      "data": { "kind": "material", "materialId": "Hydrogen" }
+    },
+    {
+      "id": "peat-in",
+      "type": "material",
+      "position": { "x": 40, "y": 300 },
+      "data": { "kind": "material", "materialId": "Peat" }
+    },
+    {
+      "id": "peat-generator",
+      "type": "process",
+      "position": { "x": 280, "y": 300 },
+      "data": {
+        "kind": "process",
+        "processId": "b:PeatGenerator#0",
+        "recipeIds": ["b:PeatGenerator#0"],
+        "pinned": true,
+        "count": 0.81250002,
+        "mode": "cap"
+      }
+    },
+    {
+      "id": "dirty-water-break",
+      "type": "material",
+      "position": { "x": 520, "y": 260 },
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater",
+        "externalPort": { "mode": "balance", "dir": "out" }
+      }
+    },
+    {
+      "id": "co2-out",
+      "type": "material",
+      "position": { "x": 520, "y": 360 },
+      "data": { "kind": "material", "materialId": "CarbonDioxide" }
+    },
+    {
+      "id": "sand-in",
+      "type": "material",
+      "position": { "x": 520, "y": 500 },
+      "data": { "kind": "material", "materialId": "Sand" }
+    },
+    {
+      "id": "filter-plant",
+      "type": "process",
+      "position": { "x": 800, "y": 240 },
+      "data": {
+        "kind": "process",
+        "processId": "p:FilterPlant",
+        "recipeIds": ["p:FilterPlant"],
+        "plant": { "wild": false, "mutation": null }
+      }
+    },
+    {
+      "id": "water-demand",
+      "type": "material",
+      "position": { "x": 1080, "y": 240 },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": { "mode": "pin", "value": 87.5 }
+      }
+    }
+  ],
+  "edges": [
+    { "id": "water-to-electrolyzer", "source": "water-in", "target": "electrolyzer", "type": "rate", "data": { "rate": 1000, "continuous": true } },
+    { "id": "electrolyzer-to-oxygen", "source": "electrolyzer", "target": "oxygen-break", "type": "rate", "data": { "rate": 888, "continuous": true } },
+    { "id": "electrolyzer-to-hydrogen", "source": "electrolyzer", "target": "hydrogen-out", "type": "rate", "data": { "rate": 112, "continuous": true } },
+    { "id": "peat-to-generator", "source": "peat-in", "target": "peat-generator", "type": "rate", "data": { "rate": 1000, "continuous": true } },
+    { "id": "generator-to-dirty-water", "source": "peat-generator", "target": "dirty-water-break", "type": "rate", "data": { "rate": 200, "continuous": true } },
+    { "id": "generator-to-co2", "source": "peat-generator", "target": "co2-out", "type": "rate", "data": { "rate": 40, "continuous": true } },
+    { "id": "dirty-water-to-plant", "source": "dirty-water-break", "target": "filter-plant", "type": "rate", "data": { "rate": 108.333336, "continuous": true } },
+    { "id": "oxygen-to-plant", "source": "oxygen-break", "target": "filter-plant", "type": "rate", "data": { "rate": 8.333333333333334, "continuous": true } },
+    { "id": "sand-to-plant", "source": "sand-in", "target": "filter-plant", "type": "rate", "data": { "rate": 8.333334, "continuous": true } },
+    { "id": "plant-to-water", "source": "filter-plant", "target": "water-demand", "type": "rate", "data": { "rate": 58.333333333333336, "continuous": true } }
+  ],
+  "moduleLabels": {}
+}

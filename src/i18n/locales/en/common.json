@@ -1,0 +1,85 @@
+{
+  "app": {
+    "title": "ONI Canvas",
+    "brandAccent": "ONI",
+    "brandBody": "CANVAS",
+    "brandDomain": "ONICANVAS.COM",
+    "notices": {
+      "openWhileCalculating": "Wait for the current calculation before opening another canvas.",
+      "duplicateWhileCalculating": "Wait for the current calculation before duplicating nodes.",
+      "addWhileCalculating": "Wait for the current calculation before adding nodes."
+    },
+    "errors": {
+      "fileTooLarge": "Could not open canvas: the file must be no larger than {{size}} MB.",
+      "openFailed": "Could not open canvas: {{reason}}",
+      "readFailed": "Could not open canvas: the selected file could not be read.",
+      "canvasDocument": {
+        "invalid-json": "the file is not valid JSON",
+        "invalid-document": "the file is not a valid ONI Canvas document",
+        "wrong-format": "the file is not an ONI Canvas document",
+        "unsupported-version": "this Canvas version is not supported; this build supports v6–v7",
+        "invalid-graph": "the Canvas contains invalid nodes, connections, or folded-Canvas data",
+        "document-too-large": "the Canvas content exceeds the safety limit",
+        "unknown": "an unexpected error occurred while importing the Canvas",
+        "unsupported-quantity-reference": "This archive contains the paused quantity-link experiment. Unlink quantities in the experimental branch before opening it here. The original archive is unchanged."
+      }
+    }
+  },
+  "actions": {
+    "add": "Add",
+    "cancel": "Cancel",
+    "close": "Close",
+    "configure": "Configure",
+    "connect": "Connect",
+    "delete": "Delete",
+    "documentation": "Documentation",
+    "feedback": "Feedback & Discussion",
+    "help": "Help",
+    "settings": "Settings",
+    "view": "View"
+  },
+  "status": {
+    "calculating": "Calculating",
+    "unresolved": "Unresolved"
+  },
+  "logistics": {
+    "channels": {
+      "red": {
+        "name": "Red",
+        "short": "R"
+      },
+      "orange": {
+        "name": "Orange",
+        "short": "O"
+      },
+      "yellow": {
+        "name": "Yellow",
+        "short": "Y"
+      },
+      "green": {
+        "name": "Green",
+        "short": "G"
+      },
+      "cyan": {
+        "name": "Cyan",
+        "short": "C"
+      },
+      "blue": {
+        "name": "Blue",
+        "short": "B"
+      },
+      "purple": {
+        "name": "Purple",
+        "short": "P"
+      },
+      "gray": {
+        "name": "Gray",
+        "short": "Gr"
+      },
+      "custom": {
+        "name": "Custom Color",
+        "short": "C"
+      }
+    }
+  }
+}

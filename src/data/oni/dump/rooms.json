@@ -1,0 +1,158 @@
+[
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 无效果",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomBathroom"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomLatrine"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomPrivateBedroom",
+      "BedroomStamina"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomBedroom",
+      "LuxuryBarracksStamina"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomBarracks",
+      "BarracksStamina"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomBanquetHall"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomGreatHall"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomMessHall"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 允许香料研磨器的使用",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 按摩压力缓解加成",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 隔离生病的复制人",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 能够用<link=\"POWERSTATIONTOOLS\">微芯片</link>对重型发电机进行调校",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 允许农业站使用",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 小动物驯化与心情加成",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 效率加成",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": []
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomNatureReserve"
+    ]
+  },
+  {
+    "id": null,
+    "name": null,
+    "category": null,
+    "effect": "- 士气加成",
+    "effects": [
+      "RoomPark"
+    ]
+  }
+]

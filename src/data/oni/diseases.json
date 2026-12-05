@@ -1,0 +1,37 @@
+[
+  {
+    "id": "RadiationSickness",
+    "name": "放射性污染物",
+    "desc": "",
+    "minTempC": null,
+    "maxTempC": null
+  },
+  {
+    "id": "PollenGerms",
+    "name": "花香",
+    "desc": "",
+    "minTempC": -10,
+    "maxTempC": 100
+  },
+  {
+    "id": "ZombieSpores",
+    "name": "僵尸孢子",
+    "desc": "",
+    "minTempC": -105,
+    "maxTempC": 290
+  },
+  {
+    "id": "FoodPoisoning",
+    "name": "食物中毒",
+    "desc": "",
+    "minTempC": -25,
+    "maxTempC": 75
+  },
+  {
+    "id": "SlimeLung",
+    "name": "粘液肺",
+    "desc": "",
+    "minTempC": 10,
+    "maxTempC": 100
+  }
+]

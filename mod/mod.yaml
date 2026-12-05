@@ -1,0 +1,3 @@
+title: ONI-Canvas Recipe Dumper
+description: Dumps building recipes (ElementConverter I/O + power) to JSON for the ONI-Canvas calculator.
+staticID: OniCanvas.RecipeDumper

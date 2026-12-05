@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" style="color-scheme: light;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcfcfa" />
+    <style>
+      html, body, #root { min-height: 100%; margin: 0; background: #fcfcfa; }
+      html[data-theme='dark'], html[data-theme='dark'] body, html[data-theme='dark'] #root { background: #202124; }
+    </style>
+    <script>
+      (() => {
+        const storageKey = 'oni-canvas-theme';
+        let preference = 'system';
+        try {
+          const storedPreference = window.localStorage.getItem(storageKey);
+          if (storedPreference === 'light' || storedPreference === 'dark' || storedPreference === 'system') {
+            preference = storedPreference;
+          }
+        } catch {}
+
+        let systemPrefersDark = false;
+        try {
+          systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch {}
+
+        const theme = preference === 'dark' || (preference === 'system' && systemPrefersDark)
+          ? 'dark'
+          : 'light';
+        const root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          'content',
+          theme === 'dark' ? '#202124' : '#fcfcfa',
+        );
+      })();
+    </script>
+    <title>缺氧计算画布</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <!-- Assistant：Excalidraw 同款 UI 字体（干净、轻盈的人文无衬线）承载拉丁/数字；中文回退到干净系统字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

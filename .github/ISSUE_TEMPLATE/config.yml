@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Website feedback / 网站内反馈
+    url: https://onicanvas.com/
+    about: Use Feedback & Discussion on the canvas. 也可通过网站的「反馈与交流」提交。
+  - name: Security / 安全问题
+    url: https://github.com/jadevo1ce/onicanvas/security/policy
+    about: Use the private reporting instructions. 请按安全政策私下报告。

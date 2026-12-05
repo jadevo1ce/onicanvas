@@ -1,0 +1,50 @@
+{
+  "flow": {
+    "input": "输入",
+    "output": "输出",
+    "itemCount": "{{count}} 项",
+    "emptyInput": "暂无输入",
+    "emptyOutput": "暂无输出"
+  },
+  "scope": {
+    "label": "框选区域",
+    "title": "当前只统计框选区域内过程的净输入、净输出与电力",
+    "ariaLabel": "当前显示框选区域输入输出"
+  },
+  "pool": {
+    "inputTitle": "{{channel}}{{material}}{{line}} 从图外补入 {{flow}}",
+    "outputTitle": "{{channel}}{{material}}{{line}} 向图外输出 {{flow}}",
+    "lines": {
+      "gas": "管道",
+      "liquid": "管道",
+      "solid": "轨道",
+      "power": "电网",
+      "heat": "导热管",
+      "other": "传输线"
+    }
+  },
+  "power": {
+    "label": "电力",
+    "net": "净",
+    "knownNet": "已知净",
+    "netValue": "净值",
+    "knownNetValue": "已知净值",
+    "generated": "发电",
+    "consumed": "耗电",
+    "averagePower": "平均功率",
+    "tooltip": "周期发电 {{generated}}；周期耗电 {{consumed}}；等效平均净功率 {{net}}",
+    "unknownTooltipSuffix": "；{{count}} 个电力节点尚无可发布的运行规模，以上仅为已知小计",
+    "generatedConsumed": "产 {{generated}} · 耗 {{consumed}}",
+    "unresolved": "{{count}} 待求",
+    "unresolvedItems": "{{count}} 项待求",
+    "average": "平均 {{value}}"
+  },
+  "mobile": {
+    "openSelectionDetails": "查看框选区域输入输出详情",
+    "openDetails": "查看输入输出详情",
+    "ariaLabel": "输入输出",
+    "selectionTitle": "框选区域输入输出",
+    "title": "输入输出",
+    "done": "完成"
+  }
+}

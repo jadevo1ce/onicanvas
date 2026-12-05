@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "file": "strings_preinstalled_zh_klei.po",
+    "sha256": "f774f3ea973b9dcd3e25cbb6f66aa53795a369af8890b8d5282941dd7c743253"
+  },
+  "keyField": "msgctxt",
+  "locales": {
+    "en": {
+      "file": "en.json",
+      "valueField": "msgid"
+    },
+    "zh-CN": {
+      "file": "zh-CN.json",
+      "valueField": "msgstr"
+    }
+  },
+  "catalog": {
+    "file": "catalog.json",
+    "coverageFile": "catalog-coverage.json",
+    "entryCount": 1145,
+    "matchedCount": 1145
+  },
+  "entryCount": 21311,
+  "skipped": {
+    "headerEntries": 1,
+    "entriesWithoutContext": 0,
+    "fuzzyEntries": 0,
+    "obsoleteEntries": 325
+  }
+}

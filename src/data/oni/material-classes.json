@@ -1,0 +1,723 @@
+[
+  {
+    "id": "Glasses",
+    "name": "玻璃状",
+    "desc": "玻璃状材料光滑透明，允许光通过。 它们在需要内部照明的建筑，以及展示当前储存的资源的建筑中很有用。",
+    "materials": [
+      {
+        "id": "Diamond",
+        "name": "钻石"
+      },
+      {
+        "id": "Amber",
+        "name": "琥珀"
+      },
+      {
+        "id": "Glass",
+        "name": "玻璃"
+      },
+      {
+        "id": "Pearl",
+        "name": "珍珠"
+      }
+    ]
+  },
+  {
+    "id": "Insulator",
+    "name": "隔热体",
+    "desc": "隔热体有着低热导率，能有效地降低热量传导速度。",
+    "materials": [
+      {
+        "id": "SuperInsulator",
+        "name": "隔热质"
+      },
+      {
+        "id": "Ceramic",
+        "name": "陶瓷"
+      },
+      {
+        "id": "RefinedCarbon",
+        "name": "精炼碳"
+      },
+      {
+        "id": "Rubber",
+        "name": "橡胶"
+      },
+      {
+        "id": "Pearl",
+        "name": "珍珠"
+      }
+    ]
+  },
+  {
+    "id": "Fossils",
+    "name": "化石",
+    "desc": "化石是一类岩石和矿物的复合体，含有微量的石化生命形式。 化石有多种用途，比如基础建造材料、雕塑块或作为高级材料的生产原料。",
+    "materials": [
+      {
+        "id": "Amber",
+        "name": "琥珀"
+      },
+      {
+        "id": "Fossil",
+        "name": "化石"
+      }
+    ]
+  },
+  {
+    "id": "Metal",
+    "name": "金属矿石",
+    "desc": "金属矿石是未加工的金属，在电力和一般建造中有着广泛的实际应用。 金属矿石通常会用碎石机或金属精炼器加工成精炼金属。 一些稀有金属矿石还可以在分子熔炉中精炼。",
+    "materials": [
+      {
+        "id": "ZincOre",
+        "name": "锌矿"
+      },
+      {
+        "id": "Niobium",
+        "name": "铌"
+      },
+      {
+        "id": "Cuprite",
+        "name": "铜矿"
+      },
+      {
+        "id": "Cobaltite",
+        "name": "钴矿"
+      },
+      {
+        "id": "Wolframite",
+        "name": "黑钨矿"
+      },
+      {
+        "id": "Steel",
+        "name": "钢"
+      },
+      {
+        "id": "Iridium",
+        "name": "铱"
+      },
+      {
+        "id": "UraniumOre",
+        "name": "铀矿"
+      },
+      {
+        "id": "AluminumOre",
+        "name": "铝矿"
+      },
+      {
+        "id": "GoldAmalgam",
+        "name": "金汞齐"
+      },
+      {
+        "id": "NickelOre",
+        "name": "镍矿"
+      },
+      {
+        "id": "TempConductorSolid",
+        "name": "导热质"
+      },
+      {
+        "id": "IronOre",
+        "name": "铁矿"
+      },
+      {
+        "id": "Cinnabar",
+        "name": "朱砂矿"
+      },
+      {
+        "id": "FoolsGold",
+        "name": "黄铁矿"
+      },
+      {
+        "id": "Galena",
+        "name": "方铅矿"
+      }
+    ]
+  },
+  {
+    "id": "RefinedMetal",
+    "name": "精炼金属",
+    "desc": "精炼金属是提纯的金属，由于能承受更高的温度，常用于更高级的电子产品中。某些金属能提高装饰度，可以极大地提高殖民地的幸福感。 金属矿石可以通过碎石机或金属精炼器精炼。",
+    "materials": [
+      {
+        "id": "Niobium",
+        "name": "铌"
+      },
+      {
+        "id": "Nickel",
+        "name": "镍"
+      },
+      {
+        "id": "Copper",
+        "name": "铜"
+      },
+      {
+        "id": "Tungsten",
+        "name": "钨"
+      },
+      {
+        "id": "Steel",
+        "name": "钢"
+      },
+      {
+        "id": "Lead",
+        "name": "铅"
+      },
+      {
+        "id": "SolidMercury",
+        "name": "固态汞"
+      },
+      {
+        "id": "Gold",
+        "name": "金"
+      },
+      {
+        "id": "Iridium",
+        "name": "铱"
+      },
+      {
+        "id": "Cobalt",
+        "name": "钴"
+      },
+      {
+        "id": "DepletedUranium",
+        "name": "贫铀"
+      },
+      {
+        "id": "Iron",
+        "name": "铁"
+      },
+      {
+        "id": "TempConductorSolid",
+        "name": "导热质"
+      },
+      {
+        "id": "Zinc",
+        "name": "锌"
+      },
+      {
+        "id": "Aluminum",
+        "name": "铝"
+      }
+    ]
+  },
+  {
+    "id": "Farmable",
+    "name": "可耕种的泥土",
+    "desc": "可耕种的泥土是基本农业系统的基础构成，还可以用于洁净氧气的生产。",
+    "materials": [
+      {
+        "id": "Clay",
+        "name": "粘土"
+      },
+      {
+        "id": "Dirt",
+        "name": "泥土"
+      }
+    ]
+  },
+  {
+    "id": "Plumbable",
+    "name": "可做水管的物质",
+    "desc": "",
+    "materials": [
+      {
+        "id": "SuperInsulator",
+        "name": "隔热质"
+      },
+      {
+        "id": "Shale",
+        "name": "页岩"
+      },
+      {
+        "id": "Ceramic",
+        "name": "陶瓷"
+      },
+      {
+        "id": "Wolframite",
+        "name": "黑钨矿"
+      },
+      {
+        "id": "Tungsten",
+        "name": "钨"
+      },
+      {
+        "id": "Coquina",
+        "name": "壳灰岩"
+      },
+      {
+        "id": "Obsidian",
+        "name": "黑曜石"
+      },
+      {
+        "id": "IgneousRock",
+        "name": "火成岩"
+      },
+      {
+        "id": "SiltStone",
+        "name": "粉砂岩"
+      },
+      {
+        "id": "Granite",
+        "name": "花岗岩"
+      },
+      {
+        "id": "SedimentaryRock",
+        "name": "沉积岩"
+      },
+      {
+        "id": "SandStone",
+        "name": "砂岩"
+      },
+      {
+        "id": "Basalt",
+        "name": "玄武岩"
+      },
+      {
+        "id": "TempConductorSolid",
+        "name": "导热质"
+      }
+    ]
+  },
+  {
+    "id": "BuildableRaw",
+    "name": "矿物原料",
+    "desc": "矿物原料是未精炼的有机固体。几乎所有的矿物原料都能通过碎石机处理，而少数矿物需要用到分子熔炉。",
+    "materials": [
+      {
+        "id": "Isoresin",
+        "name": "异构树液"
+      },
+      {
+        "id": "SuperInsulator",
+        "name": "隔热质"
+      },
+      {
+        "id": "Shale",
+        "name": "页岩"
+      },
+      {
+        "id": "Corallium",
+        "name": "珊瑚质"
+      },
+      {
+        "id": "Ceramic",
+        "name": "陶瓷"
+      },
+      {
+        "id": "Coquina",
+        "name": "壳灰岩"
+      },
+      {
+        "id": "Obsidian",
+        "name": "黑曜石"
+      },
+      {
+        "id": "IgneousRock",
+        "name": "火成岩"
+      },
+      {
+        "id": "SiltStone",
+        "name": "粉砂岩"
+      },
+      {
+        "id": "Granite",
+        "name": "花岗岩"
+      },
+      {
+        "id": "SedimentaryRock",
+        "name": "沉积岩"
+      },
+      {
+        "id": "SandStone",
+        "name": "砂岩"
+      },
+      {
+        "id": "Graphite",
+        "name": "石墨"
+      },
+      {
+        "id": "MaficRock",
+        "name": "镁铁质岩"
+      },
+      {
+        "id": "Basalt",
+        "name": "玄武岩"
+      },
+      {
+        "id": "Fossil",
+        "name": "化石"
+      }
+    ]
+  },
+  {
+    "id": "BuildingGasket",
+    "name": "密封圈",
+    "desc": "密封圈是一种机械密封垫片，在工作台由橡胶或塑料制成。 它是某些需要强液体密封性建筑和物品的关键组件。",
+    "materials": [
+      {
+        "id": "RubberGasket",
+        "name": "橡胶密封圈"
+      },
+      {
+        "id": "PlasticGasket",
+        "name": "塑料密封圈"
+      }
+    ]
+  },
+  {
+    "id": "BuildingWood",
+    "name": "木材",
+    "desc": "木材是可再生的建造材料，也可作为珍贵燃料，在木材燃烧器中产生电力，或在乙醇蒸馏器中精炼。",
+    "materials": [
+      {
+        "id": "PalmWood",
+        "name": "粘胶木材"
+      },
+      {
+        "id": "WoodLog",
+        "name": "木材"
+      },
+      {
+        "id": "FabricatedWood",
+        "name": "胶合板"
+      }
+    ]
+  },
+  {
+    "id": "Plastic",
+    "name": "塑料",
+    "desc": "塑料是具有韧性、最大程度降低热量传递的合成固体。其通常具有低熔点，但已经开发出了更高级的塑料，能够规避这一问题。",
+    "materials": [
+      {
+        "id": "SolidViscoGel",
+        "name": "固态粘性凝胶"
+      },
+      {
+        "id": "Polypropylene",
+        "name": "塑料"
+      },
+      {
+        "id": "HardPolypropylene",
+        "name": "塑料质"
+      }
+    ]
+  },
+  {
+    "id": "BuildingFiber",
+    "name": "纤维",
+    "desc": "纤维是有机聚合物，既结实又舒适，使其适合建造提高士气的建筑。",
+    "materials": [
+      {
+        "id": "FeatherFabric",
+        "name": "羽毛纤维"
+      },
+      {
+        "id": "BasicFabric",
+        "name": "芦苇纤维"
+      }
+    ]
+  },
+  {
+    "id": "BuildableAny",
+    "name": "一般建造材料",
+    "desc": "",
+    "materials": [
+      {
+        "id": "Diamond",
+        "name": "钻石"
+      },
+      {
+        "id": "Peat",
+        "name": "泥炭"
+      },
+      {
+        "id": "ZincOre",
+        "name": "锌矿"
+      },
+      {
+        "id": "Niobium",
+        "name": "铌"
+      },
+      {
+        "id": "Nickel",
+        "name": "镍"
+      },
+      {
+        "id": "MilkIce",
+        "name": "凝冻咸乳"
+      },
+      {
+        "id": "Cuprite",
+        "name": "铜矿"
+      },
+      {
+        "id": "Copper",
+        "name": "铜"
+      },
+      {
+        "id": "SuperInsulator",
+        "name": "隔热质"
+      },
+      {
+        "id": "Shale",
+        "name": "页岩"
+      },
+      {
+        "id": "BrineIce",
+        "name": "浓盐冰"
+      },
+      {
+        "id": "Ceramic",
+        "name": "陶瓷"
+      },
+      {
+        "id": "Cobaltite",
+        "name": "钴矿"
+      },
+      {
+        "id": "Wolframite",
+        "name": "黑钨矿"
+      },
+      {
+        "id": "Polypropylene",
+        "name": "塑料"
+      },
+      {
+        "id": "Amber",
+        "name": "琥珀"
+      },
+      {
+        "id": "Tungsten",
+        "name": "钨"
+      },
+      {
+        "id": "Steel",
+        "name": "钢"
+      },
+      {
+        "id": "Lead",
+        "name": "铅"
+      },
+      {
+        "id": "SolidMucus",
+        "name": "凝冻粘蛋白"
+      },
+      {
+        "id": "SolidMercury",
+        "name": "固态汞"
+      },
+      {
+        "id": "Coquina",
+        "name": "壳灰岩"
+      },
+      {
+        "id": "Obsidian",
+        "name": "黑曜石"
+      },
+      {
+        "id": "IgneousRock",
+        "name": "火成岩"
+      },
+      {
+        "id": "SiltStone",
+        "name": "粉砂岩"
+      },
+      {
+        "id": "Gold",
+        "name": "金"
+      },
+      {
+        "id": "Iridium",
+        "name": "铱"
+      },
+      {
+        "id": "Granite",
+        "name": "花岗岩"
+      },
+      {
+        "id": "Cobalt",
+        "name": "钴"
+      },
+      {
+        "id": "UraniumOre",
+        "name": "铀矿"
+      },
+      {
+        "id": "SolidPropane",
+        "name": "固态丙烷"
+      },
+      {
+        "id": "AluminumOre",
+        "name": "铝矿"
+      },
+      {
+        "id": "SedimentaryRock",
+        "name": "沉积岩"
+      },
+      {
+        "id": "GoldAmalgam",
+        "name": "金汞齐"
+      },
+      {
+        "id": "SandStone",
+        "name": "砂岩"
+      },
+      {
+        "id": "Glass",
+        "name": "玻璃"
+      },
+      {
+        "id": "FrozenInk",
+        "name": "凝冻鱿鱼墨汁"
+      },
+      {
+        "id": "Clay",
+        "name": "粘土"
+      },
+      {
+        "id": "Ice",
+        "name": "冰"
+      },
+      {
+        "id": "Carbon",
+        "name": "煤炭"
+      },
+      {
+        "id": "DepletedUranium",
+        "name": "贫铀"
+      },
+      {
+        "id": "Pearl",
+        "name": "珍珠"
+      },
+      {
+        "id": "FishMilkIce",
+        "name": "凝冻卵浆"
+      },
+      {
+        "id": "HardPolypropylene",
+        "name": "塑料质"
+      },
+      {
+        "id": "NaturalSolidResin",
+        "name": "固态树脂"
+      },
+      {
+        "id": "MaficRock",
+        "name": "镁铁质岩"
+      },
+      {
+        "id": "MurkyBrineIce",
+        "name": "污染浓盐冰"
+      },
+      {
+        "id": "Iron",
+        "name": "铁"
+      },
+      {
+        "id": "Basalt",
+        "name": "玄武岩"
+      },
+      {
+        "id": "SolidResin",
+        "name": "固态树液"
+      },
+      {
+        "id": "NickelOre",
+        "name": "镍矿"
+      },
+      {
+        "id": "TempConductorSolid",
+        "name": "导热质"
+      },
+      {
+        "id": "IronOre",
+        "name": "铁矿"
+      },
+      {
+        "id": "Zinc",
+        "name": "锌"
+      },
+      {
+        "id": "Dirt",
+        "name": "泥土"
+      },
+      {
+        "id": "DirtyIce",
+        "name": "污染冰"
+      },
+      {
+        "id": "Cinnabar",
+        "name": "朱砂矿"
+      },
+      {
+        "id": "SolidEthanol",
+        "name": "固态乙醇"
+      },
+      {
+        "id": "FoolsGold",
+        "name": "黄铁矿"
+      },
+      {
+        "id": "Galena",
+        "name": "方铅矿"
+      },
+      {
+        "id": "Aluminum",
+        "name": "铝"
+      }
+    ]
+  },
+  {
+    "id": "FlyingCritterEdible",
+    "name": "诱饵",
+    "desc": "",
+    "materials": [
+      {
+        "id": "Diamond",
+        "name": "钻石"
+      },
+      {
+        "id": "SlimeMold",
+        "name": "菌泥"
+      },
+      {
+        "id": "Phosphorite",
+        "name": "磷矿"
+      },
+      {
+        "id": "BleachStone",
+        "name": "漂白石"
+      },
+      {
+        "id": "Phosphorus",
+        "name": "精炼磷"
+      },
+      {
+        "id": "OxyRock",
+        "name": "氧石"
+      }
+    ]
+  },
+  {
+    "id": "PreciousRock",
+    "name": "珍贵岩石",
+    "desc": "珍贵岩石是矿物原料。其极高的硬度能制成耐用的装饰物。 一些珍贵岩石即使以其天然未加工的形式，也具有内在吸引力。",
+    "materials": [
+      {
+        "id": "Corallium",
+        "name": "珊瑚质"
+      },
+      {
+        "id": "Obsidian",
+        "name": "黑曜石"
+      },
+      {
+        "id": "Granite",
+        "name": "花岗岩"
+      }
+    ]
+  }
+]

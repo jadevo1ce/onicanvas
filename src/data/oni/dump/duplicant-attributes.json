@@ -1,0 +1,1142 @@
+[
+  {
+    "id": null,
+    "name": "建造",
+    "baseValue": 0.0,
+    "desc": "决定了复制人的建造速度。"
+  },
+  {
+    "id": null,
+    "name": "挖掘",
+    "baseValue": 0.0,
+    "desc": "决定了复制人的挖掘速度。"
+  },
+  {
+    "id": null,
+    "name": "机械",
+    "baseValue": 0.0,
+    "desc": "决定了复制人操作机械装置的速度。"
+  },
+  {
+    "id": null,
+    "name": "运动",
+    "baseValue": 0.0,
+    "desc": "决定了复制人的默认行走速度。"
+  },
+  {
+    "id": null,
+    "name": "科学",
+    "baseValue": 0.0,
+    "desc": "决定了复制人进行<style=\"KKeyword\">研究</style>和<style=\"KKeyword\">属性</style>升级的速度。"
+  },
+  {
+    "id": null,
+    "name": "烹饪",
+    "baseValue": 0.0,
+    "desc": "决定了复制人制备<style=\"KKeyword\">食物</style>的速度。"
+  },
+  {
+    "id": null,
+    "name": "医疗",
+    "baseValue": 0.0,
+    "desc": "决定了复制人照顾病人的能力。"
+  },
+  {
+    "id": null,
+    "name": "力量",
+    "baseValue": 0.0,
+    "desc": "决定了复制人的<style=\"KKeyword\">承载能力</style>和清洁速度。"
+  },
+  {
+    "id": null,
+    "name": "创作",
+    "baseValue": 0.0,
+    "desc": "决定了复制人制作<style=\"KKeyword\">艺术品</style>的速度。"
+  },
+  {
+    "id": null,
+    "name": "农业",
+    "baseValue": 0.0,
+    "desc": "决定了复制人培育<style=\"KKeyword\">植物</style>的速度和效率。"
+  },
+  {
+    "id": null,
+    "name": "畜牧",
+    "baseValue": 0.0,
+    "desc": "决定了复制人照料<link=\"CREATURES\">小动物</link>的效率。"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.POWERTINKER.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.POWERTINKER.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FARMTINKER.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FARMTINKER.DESC"
+  },
+  {
+    "id": null,
+    "name": "驾驶",
+    "baseValue": 0.0,
+    "desc": "决定了复制人完成太空任务需要花费多长时间。"
+  },
+  {
+    "id": null,
+    "name": "免疫",
+    "baseValue": 0.0,
+    "desc": "决定了复制人对<style=\"KKeyword\">疾病</style>的敏感性和康复时间。"
+  },
+  {
+    "id": null,
+    "name": "增幅块槽位",
+    "baseValue": 2.0,
+    "desc": "这名仿生复制人能同时安装的增幅块数量"
+  },
+  {
+    "id": null,
+    "name": "移动电源",
+    "baseValue": 4.0,
+    "desc": "这名仿生复制人能存储的移动电源数量"
+  },
+  {
+    "id": null,
+    "name": "隔热厚度",
+    "baseValue": 0.0,
+    "desc": "决定了复制人在特定区域维持或失去身体<style=\"KKeyword\">热量</style>的速度。\n\n这是复制人的<style=\"KKeyword\">装备</style>和自身<style=\"KKeyword\">隔热值</style>之和。"
+  },
+  {
+    "id": null,
+    "name": "隔热",
+    "baseValue": 0.0,
+    "desc": "<style=\"KKeyword\">隔热值</style>高的复制人更容易保持温暖，而<style=\"KKeyword\">隔热值</style>低的复制人更容易保持凉爽。"
+  },
+  {
+    "id": null,
+    "name": "发光",
+    "baseValue": 0.0,
+    "desc": "决定了复制人能发出多少光。"
+  },
+  {
+    "id": null,
+    "name": "装饰",
+    "baseValue": 0.0,
+    "desc": "影响复制人的<style=\"KKeyword\">士气</style>以及他们对周围环境的看法。"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FOODQUALITY.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FOODQUALITY.DESC"
+  },
+  {
+    "id": null,
+    "name": "烫伤阈值",
+    "baseValue": 0.0,
+    "desc": "决定了复制人会被烫伤的<style=\"KKeyword\">温度</style>。"
+  },
+  {
+    "id": null,
+    "name": "冻伤阈值",
+    "baseValue": 0.0,
+    "desc": "决定了复制人会被冻伤的<style=\"KKeyword\">温度</style>。"
+  },
+  {
+    "id": null,
+    "name": "电力输出",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.GENERATOROUTPUT.DESC"
+  },
+  {
+    "id": null,
+    "name": "机械速度",
+    "baseValue": 1.0,
+    "desc": "速度加成"
+  },
+  {
+    "id": null,
+    "name": "辐射抗性",
+    "baseValue": 0.0,
+    "desc": "决定了复制人抵抗<style=\"KKeyword\">辐射病</style>的难易程度。"
+  },
+  {
+    "id": null,
+    "name": "辐射吸收",
+    "baseValue": 0.0,
+    "desc": "复制人的身体中和<style=\"KKeyword\">辐射</style>的速率。"
+  },
+  {
+    "id": null,
+    "name": "装饰感观加成",
+    "baseValue": 0.0,
+    "desc": "较高的装饰感观加成可让复制人从更低的<style=\"KKeyword\">装饰度</style>中获得<style=\"KKeyword\">士气</style>提升。\n\n保持旺盛的<style=\"KKeyword\">士气</style>就可以让复制人学习更多<style=\"KKeyword\">技能</style>。"
+  },
+  {
+    "id": null,
+    "name": "食物感观加成",
+    "baseValue": 0.0,
+    "desc": "较高的食物感观加成可让复制人从更低品质的<style=\"KKeyword\">食物</style>中获得<style=\"KKeyword\">士气</style>提升。\n\n保持旺盛的<style=\"KKeyword\">士气</style>就可以让复制人学习更多<style=\"KKeyword\">技能</style>。"
+  },
+  {
+    "id": null,
+    "name": "温度偏好",
+    "baseValue": 0.0,
+    "desc": "决定了复制人希望保持的最低<style=\"KKeyword\">体温</style>。"
+  },
+  {
+    "id": null,
+    "name": "士气需求",
+    "baseValue": 0.0,
+    "desc": "规定了防止复制人增长<style=\"KKeyword\">压力</style>而需要维持的<style=\"KKeyword\">士气</style>有多高"
+  },
+  {
+    "id": null,
+    "name": "空气消耗速率",
+    "baseValue": 0.0,
+    "desc": "空气消耗速率决定了复制人每分钟需要多少<link=\"OXYGEN\">氧气</link>来存活。"
+  },
+  {
+    "id": null,
+    "name": "水下移动",
+    "baseValue": 0.0,
+    "desc": "决定了复制人浸没在<style=\"KKeyword\">液体</style>中的行走速度"
+  },
+  {
+    "id": null,
+    "name": "如厕速度",
+    "baseValue": 0.0,
+    "desc": "决定复制人“方便”所需的时间。"
+  },
+  {
+    "id": null,
+    "name": "喷嚏",
+    "baseValue": 0.0,
+    "desc": "决定了复制人打喷嚏的频率。"
+  },
+  {
+    "id": null,
+    "name": "运载速度",
+    "baseValue": 0.0,
+    "desc": "决定了复制人的默认<link=\"TRAVELTUBE\">运载管道</link>前行速度。"
+  },
+  {
+    "id": null,
+    "name": "<link=\"DISEASE\">疾病</link>康复速度加成",
+    "baseValue": 1.0,
+    "desc": "当另一名复制人为病人提供医疗护理时，康复速度加成会提高"
+  },
+  {
+    "id": null,
+    "name": "<link=\"MEDICINE\">受到治疗</link>的效果",
+    "baseValue": 0.0,
+    "desc": "在<link=\"DOCTORSTATION\">医务站</link>上或<link=\"ADVANCEDDOCTORSTATION\">病诊站</link>里获得医疗护理的复制人，会获得<style=\"KKeyword\">受到治疗</style>的效果\n\n这种效果会减轻<style=\"KKeyword\">疾病</style>的症状"
+  },
+  {
+    "id": null,
+    "name": "承载能力",
+    "baseValue": 0.0,
+    "desc": "决定了复制人可以承载的最大重量。"
+  },
+  {
+    "id": null,
+    "name": "士气",
+    "baseValue": 0.0,
+    "desc": "复制人的<style=\"KKeyword\">士气</style>必须超过他们的<style=\"KKeyword\">士气需求</style>，否则他们会积累<style=\"KKeyword\">压力</style>。\n\n为复制人提供更高质量的<style=\"KKeyword\">食物</style>，在殖民地日程表中分配更多的<style=\"KKeyword\">休息时间</style>，或者为复制人建造更好的<style=\"KKeyword\">卫生间</style>和<style=\"KKeyword\">卧室</style>，可以提升他们的<style=\"KKeyword\">士气</style>。"
+  },
+  {
+    "id": null,
+    "name": "病菌抗性",
+    "baseValue": 0.0,
+    "desc": "有着高<style=\"KKeyword\">病菌抗性</style>的复制人更不容易染上基于病菌的<style=\"KKeyword\">疾病</style>。"
+  },
+  {
+    "id": null,
+    "name": "维生",
+    "baseValue": 0.0,
+    "desc": "决定了复制人维持<link=\"ALGAEHABITAT\">藻类箱</link>、<link=\"AIRFILTER\">空气净化器</link>和<link=\"WATERPURIFIER\">净水器</link>的效率"
+  },
+  {
+    "id": null,
+    "name": "切换",
+    "baseValue": 0.0,
+    "desc": "决定复制人调试机械、拨动开关和设置传感器的效率。"
+  },
+  {
+    "id": null,
+    "name": "Minimum体力",
+    "baseValue": 0.0,
+    "desc": "Minimum体力"
+  },
+  {
+    "id": null,
+    "name": "Maximum体力",
+    "baseValue": 100.0,
+    "desc": "Maximum体力"
+  },
+  {
+    "id": null,
+    "name": "体力",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "Minimum卡路里",
+    "baseValue": 0.0,
+    "desc": "Minimum卡路里"
+  },
+  {
+    "id": null,
+    "name": "Maximum卡路里",
+    "baseValue": 0.0,
+    "desc": "Maximum卡路里"
+  },
+  {
+    "id": null,
+    "name": "卡路里",
+    "baseValue": 0.0,
+    "desc": "决定了复制人燃烧或储存<style=\"KKeyword\">卡路里</style>的速度。"
+  },
+  {
+    "id": null,
+    "name": "Minimum呼吸",
+    "baseValue": 0.0,
+    "desc": "Minimum呼吸"
+  },
+  {
+    "id": null,
+    "name": "最大呼吸",
+    "baseValue": 100.0,
+    "desc": "Maximum呼吸"
+  },
+  {
+    "id": null,
+    "name": "呼吸",
+    "baseValue": 0.0,
+    "desc": "决定了复制人获得或损失<style=\"KKeyword\">呼吸度</style>的速度。"
+  },
+  {
+    "id": null,
+    "name": "Minimum压力",
+    "baseValue": 0.0,
+    "desc": "Minimum压力"
+  },
+  {
+    "id": null,
+    "name": "Maximum压力",
+    "baseValue": 100.0,
+    "desc": "Maximum压力"
+  },
+  {
+    "id": null,
+    "name": "压力",
+    "baseValue": 0.0,
+    "desc": "决定了复制人<style=\"KKeyword\">压力</style>上升或下降的速度"
+  },
+  {
+    "id": null,
+    "name": "MinimumMISSING.STRINGS.DUPLICANTS.STATS.TOXICITY.NAME",
+    "baseValue": 0.0,
+    "desc": "MinimumMISSING.STRINGS.DUPLICANTS.STATS.TOXICITY.NAME"
+  },
+  {
+    "id": null,
+    "name": "MaximumMISSING.STRINGS.DUPLICANTS.STATS.TOXICITY.NAME",
+    "baseValue": 100.0,
+    "desc": "MaximumMISSING.STRINGS.DUPLICANTS.STATS.TOXICITY.NAME"
+  },
+  {
+    "id": null,
+    "name": "毒性",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "Minimum膀胱",
+    "baseValue": 0.0,
+    "desc": "Minimum膀胱"
+  },
+  {
+    "id": null,
+    "name": "Maximum膀胱",
+    "baseValue": 100.0,
+    "desc": "Maximum膀胱"
+  },
+  {
+    "id": null,
+    "name": "膀胱",
+    "baseValue": 0.0,
+    "desc": "决定了复制人<style=\"KKeyword\">膀胱</style>充盈或排空的速度。"
+  },
+  {
+    "id": null,
+    "name": "Minimum装饰",
+    "baseValue": -1000.0,
+    "desc": "Minimum装饰"
+  },
+  {
+    "id": null,
+    "name": "Maximum装饰",
+    "baseValue": 1000.0,
+    "desc": "Maximum装饰"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.DECORDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.DECORDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum吸收的辐射剂量",
+    "baseValue": 0.0,
+    "desc": "Minimum吸收的辐射剂量"
+  },
+  {
+    "id": null,
+    "name": "Maximum吸收的辐射剂量",
+    "baseValue": 10000.0,
+    "desc": "Maximum吸收的辐射剂量"
+  },
+  {
+    "id": null,
+    "name": "吸收的辐射剂量",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.RADIATIONBALANCEDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum体温",
+    "baseValue": 0.0,
+    "desc": "Minimum体温"
+  },
+  {
+    "id": null,
+    "name": "Maximum体温",
+    "baseValue": 10000.0,
+    "desc": "Maximum体温"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.TEMPERATUREDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.TEMPERATUREDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum体温",
+    "baseValue": 0.0,
+    "desc": "Minimum体温"
+  },
+  {
+    "id": null,
+    "name": "Maximum体温",
+    "baseValue": 10000.0,
+    "desc": "Maximum体温"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.CRITTERTEMPERATUREDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.CRITTERTEMPERATUREDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum生命值",
+    "baseValue": 0.0,
+    "desc": "Minimum生命值"
+  },
+  {
+    "id": null,
+    "name": "Maximum生命值",
+    "baseValue": 0.0,
+    "desc": "Maximum生命值"
+  },
+  {
+    "id": null,
+    "name": "<link=\"HEALTH\">生命值</link>",
+    "baseValue": 0.0,
+    "desc": "当另一名复制人为病人提供医疗护理时，生命再生力会提高"
+  },
+  {
+    "id": null,
+    "name": "Minimum气压",
+    "baseValue": 0.0,
+    "desc": "Minimum气压"
+  },
+  {
+    "id": null,
+    "name": "Maximum气压",
+    "baseValue": 1E+09,
+    "desc": "Maximum气压"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.AIRPRESSUREDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.AIRPRESSUREDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum生长进度",
+    "baseValue": 0.0,
+    "desc": "Minimum生长进度"
+  },
+  {
+    "id": null,
+    "name": "生长周期",
+    "baseValue": 0.0,
+    "desc": "这株植物生长所需时间。"
+  },
+  {
+    "id": null,
+    "name": "生长速度",
+    "baseValue": 0.0,
+    "desc": "决定了达到成熟所需的时间。"
+  },
+  {
+    "id": null,
+    "name": "MinimumMISSING.STRINGS.CREATURES.STATS.MATURITY2.NAME",
+    "baseValue": 0.0,
+    "desc": "MinimumMISSING.STRINGS.CREATURES.STATS.MATURITY2.NAME"
+  },
+  {
+    "id": null,
+    "name": "结果速度",
+    "baseValue": 0.0,
+    "desc": "这株植物果实生长所需时间。"
+  },
+  {
+    "id": null,
+    "name": "结果速度",
+    "baseValue": 0.0,
+    "desc": "这株植物果实生长所需时间。"
+  },
+  {
+    "id": null,
+    "name": "MinimumMISSING.STRINGS.CREATURES.STATS.OLDAGE.NAME",
+    "baseValue": 0.0,
+    "desc": "MinimumMISSING.STRINGS.CREATURES.STATS.OLDAGE.NAME"
+  },
+  {
+    "id": null,
+    "name": "MaximumMISSING.STRINGS.CREATURES.STATS.OLDAGE.NAME",
+    "baseValue": 0.0,
+    "desc": "MaximumMISSING.STRINGS.CREATURES.STATS.OLDAGE.NAME"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.OLDAGEDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.OLDAGEDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum施肥",
+    "baseValue": 0.0,
+    "desc": "Minimum施肥"
+  },
+  {
+    "id": null,
+    "name": "Maximum施肥",
+    "baseValue": 100.0,
+    "desc": "Maximum施肥"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.FERTILIZATIONDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.FERTILIZATIONDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum繁殖度",
+    "baseValue": 0.0,
+    "desc": "Minimum繁殖度"
+  },
+  {
+    "id": null,
+    "name": "Maximum繁殖度",
+    "baseValue": 100.0,
+    "desc": "Maximum繁殖度"
+  },
+  {
+    "id": null,
+    "name": "繁殖速率",
+    "baseValue": 0.0,
+    "desc": "决定了<style=\"KKeyword\">小动物</style>产新<style=\"KKeyword\">蛋</style>所需的时间。"
+  },
+  {
+    "id": null,
+    "name": "Minimum野性",
+    "baseValue": 0.0,
+    "desc": "Minimum野性"
+  },
+  {
+    "id": null,
+    "name": "Maximum野性",
+    "baseValue": 100.0,
+    "desc": "Maximum野性"
+  },
+  {
+    "id": null,
+    "name": "野性",
+    "baseValue": 0.0,
+    "desc": "野生动物维持生存所需的<style=\"KKeyword\">卡路里</style>比驯养的动物少。"
+  },
+  {
+    "id": null,
+    "name": "Minimum孵化度",
+    "baseValue": 0.0,
+    "desc": "Minimum孵化度"
+  },
+  {
+    "id": null,
+    "name": "Maximum孵化度",
+    "baseValue": 100.0,
+    "desc": "Maximum孵化度"
+  },
+  {
+    "id": null,
+    "name": "孵化速率",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "Minimum活性",
+    "baseValue": 0.0,
+    "desc": "Minimum活性"
+  },
+  {
+    "id": null,
+    "name": "Maximum活性",
+    "baseValue": 100.0,
+    "desc": "Maximum活性"
+  },
+  {
+    "id": null,
+    "name": "活性丧失速率",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MinimumMISSING.STRINGS.CREATURES.STATS.POWERCHARGE.NAME",
+    "baseValue": 0.0,
+    "desc": "MinimumMISSING.STRINGS.CREATURES.STATS.POWERCHARGE.NAME"
+  },
+  {
+    "id": null,
+    "name": "MaximumMISSING.STRINGS.CREATURES.STATS.POWERCHARGE.NAME",
+    "baseValue": 100.0,
+    "desc": "MaximumMISSING.STRINGS.CREATURES.STATS.POWERCHARGE.NAME"
+  },
+  {
+    "id": null,
+    "name": "电力损耗速率",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "Minimum年龄",
+    "baseValue": 0.0,
+    "desc": "Minimum年龄"
+  },
+  {
+    "id": null,
+    "name": "Maximum年龄",
+    "baseValue": 0.0,
+    "desc": "Maximum年龄"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.AGEDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.AGEDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum灌溉",
+    "baseValue": 0.0,
+    "desc": "Minimum灌溉"
+  },
+  {
+    "id": null,
+    "name": "Maximum灌溉",
+    "baseValue": 1.0,
+    "desc": "Maximum灌溉"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.IRRIGATIONDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.IRRIGATIONDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumMISSING.STRINGS.DUPLICANTS.STATS.IMMUNELEVEL.NAME",
+    "baseValue": 0.0,
+    "desc": "MinimumMISSING.STRINGS.DUPLICANTS.STATS.IMMUNELEVEL.NAME"
+  },
+  {
+    "id": null,
+    "name": "MaximumMISSING.STRINGS.DUPLICANTS.STATS.IMMUNELEVEL.NAME",
+    "baseValue": 100.0,
+    "desc": "MaximumMISSING.STRINGS.DUPLICANTS.STATS.IMMUNELEVEL.NAME"
+  },
+  {
+    "id": null,
+    "name": "免疫",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "Minimum新鲜度",
+    "baseValue": 0.0,
+    "desc": "Minimum新鲜度"
+  },
+  {
+    "id": null,
+    "name": "Maximum新鲜度",
+    "baseValue": 0.0,
+    "desc": "Maximum新鲜度"
+  },
+  {
+    "id": null,
+    "name": "新鲜度",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.ROTDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum光照",
+    "baseValue": 0.0,
+    "desc": "Minimum光照"
+  },
+  {
+    "id": null,
+    "name": "Maximum光照",
+    "baseValue": 1.0,
+    "desc": "Maximum光照"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.ILLUMINATIONDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.ILLUMINATIONDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum鳞片生长",
+    "baseValue": 0.0,
+    "desc": "Minimum鳞片生长"
+  },
+  {
+    "id": null,
+    "name": "Maximum鳞片生长",
+    "baseValue": 100.0,
+    "desc": "Maximum鳞片生长"
+  },
+  {
+    "id": null,
+    "name": "鳞片生长",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.SCALEGROWTHDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum咸乳供给",
+    "baseValue": 0.0,
+    "desc": "Minimum咸乳供给"
+  },
+  {
+    "id": null,
+    "name": "Maximum咸乳供给",
+    "baseValue": 100.0,
+    "desc": "Maximum咸乳供给"
+  },
+  {
+    "id": null,
+    "name": "咸乳供给",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.MILKPRODUCTIONDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum羽刺生长",
+    "baseValue": 0.0,
+    "desc": "Minimum羽刺生长"
+  },
+  {
+    "id": null,
+    "name": "Maximum羽刺生长",
+    "baseValue": 100.0,
+    "desc": "Maximum羽刺生长"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.ELEMENTGROWTHDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.ELEMENTGROWTHDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum聚集度",
+    "baseValue": 0.0,
+    "desc": "Minimum聚集度"
+  },
+  {
+    "id": null,
+    "name": "Maximum聚集度",
+    "baseValue": 100.0,
+    "desc": "Maximum聚集度"
+  },
+  {
+    "id": null,
+    "name": "聚集度",
+    "baseValue": 0.0,
+    "desc": "当这种小动物吃东西时，聚集度就会提高。"
+  },
+  {
+    "id": null,
+    "name": "Minimum氧气瓶",
+    "baseValue": 0.0,
+    "desc": "Minimum氧气瓶"
+  },
+  {
+    "id": null,
+    "name": "Maximum氧气瓶",
+    "baseValue": 240.0,
+    "desc": "Maximum氧气瓶"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.BIONICOXYGENTANKDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.BIONICOXYGENTANKDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum移动电源",
+    "baseValue": 0.0,
+    "desc": "Minimum移动电源"
+  },
+  {
+    "id": null,
+    "name": "Maximum移动电源",
+    "baseValue": 480000.0,
+    "desc": "Maximum移动电源"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.BIONICINTERNALBATTERYDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.BIONICINTERNALBATTERYDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum齿轮油",
+    "baseValue": 0.0,
+    "desc": "Minimum齿轮油"
+  },
+  {
+    "id": null,
+    "name": "Maximum齿轮油",
+    "baseValue": 200.0,
+    "desc": "Maximum齿轮油"
+  },
+  {
+    "id": null,
+    "name": "齿轮油",
+    "baseValue": 0.0,
+    "desc": "决定了复制人的仿生部件损失<style=\"KKeyword\">齿轮油</style>的速度"
+  },
+  {
+    "id": null,
+    "name": "Minimum粘渣油",
+    "baseValue": 0.0,
+    "desc": "Minimum粘渣油"
+  },
+  {
+    "id": null,
+    "name": "Maximum粘渣油",
+    "baseValue": 80.0,
+    "desc": "Maximum粘渣油"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.BIONICGUNKDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.BIONICGUNKDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum可充电电池",
+    "baseValue": 0.0,
+    "desc": "Minimum可充电电池"
+  },
+  {
+    "id": null,
+    "name": "Maximum可充电电池",
+    "baseValue": 0.0,
+    "desc": "Maximum可充电电池"
+  },
+  {
+    "id": null,
+    "name": "可充电电池损耗",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALBATTERYDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum化学电池",
+    "baseValue": 0.0,
+    "desc": "Minimum化学电池"
+  },
+  {
+    "id": null,
+    "name": "Maximum化学电池",
+    "baseValue": 0.0,
+    "desc": "Maximum化学电池"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALCHEMICALBATTERYDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALCHEMICALBATTERYDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum生物燃料",
+    "baseValue": 0.0,
+    "desc": "Minimum生物燃料"
+  },
+  {
+    "id": null,
+    "name": "Maximum生物燃料",
+    "baseValue": 0.0,
+    "desc": "Maximum生物燃料"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALBIOBATTERYDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALBIOBATTERYDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum移动电源",
+    "baseValue": 0.0,
+    "desc": "Minimum移动电源"
+  },
+  {
+    "id": null,
+    "name": "Maximum移动电源",
+    "baseValue": 0.0,
+    "desc": "Maximum移动电源"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALELECTROBANKDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.ROBOTS.ATTRIBUTES.INTERNALELECTROBANKDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "Minimum湿度",
+    "baseValue": 0.0,
+    "desc": "Minimum湿度"
+  },
+  {
+    "id": null,
+    "name": "Maximum湿度",
+    "baseValue": 100.0,
+    "desc": "Maximum湿度"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.MOISTUREDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.MOISTUREDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumMISSING.STRINGS.CREATURES.STATS.MUCUS.NAME",
+    "baseValue": 0.0,
+    "desc": "MinimumMISSING.STRINGS.CREATURES.STATS.MUCUS.NAME"
+  },
+  {
+    "id": null,
+    "name": "MaximumMISSING.STRINGS.CREATURES.STATS.MUCUS.NAME",
+    "baseValue": 10.0,
+    "desc": "MaximumMISSING.STRINGS.CREATURES.STATS.MUCUS.NAME"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.CREATURES.ATTRIBUTES.MUCUSDELTA.NAME",
+    "baseValue": 0.0,
+    "desc": "MISSING.STRINGS.CREATURES.ATTRIBUTES.MUCUSDELTA.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumFoodPoisoning",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MaximumFoodPoisoning",
+    "baseValue": 1E+07,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "FoodPoisoning",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FOODPOISONINGCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FOODPOISONINGCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumSlimeLung",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MaximumSlimeLung",
+    "baseValue": 1E+07,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "SlimeLung",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.SLIMELUNGCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.SLIMELUNGCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumPollenGerms",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MaximumPollenGerms",
+    "baseValue": 1E+07,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "PollenGerms",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.POLLENGERMSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.POLLENGERMSCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumZombieSpores",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MaximumZombieSpores",
+    "baseValue": 1E+07,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "ZombieSpores",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.ZOMBIESPORESCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.ZOMBIESPORESCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MinimumRadiationSickness",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MaximumRadiationSickness",
+    "baseValue": 1E+07,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "RadiationSickness",
+    "baseValue": 0.0,
+    "desc": ""
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.RADIATIONSICKNESSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.RADIATIONSICKNESSCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FOODSICKNESSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.FOODSICKNESSCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.SLIMESICKNESSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.SLIMESICKNESSCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.ZOMBIESICKNESSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.ZOMBIESICKNESSCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.RADIATIONSICKNESSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.RADIATIONSICKNESSCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.ALLERGIESCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.ALLERGIESCURESPEED.DESC"
+  },
+  {
+    "id": null,
+    "name": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.SUNBURNSICKNESSCURESPEED.NAME",
+    "baseValue": 1.0,
+    "desc": "MISSING.STRINGS.DUPLICANTS.ATTRIBUTES.SUNBURNSICKNESSCURESPEED.DESC"
+  }
+]

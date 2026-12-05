@@ -1,0 +1,11 @@
+{
+  "Drecko": { "item": "BasicFabric", "dropMassKg": 2, "growthCycles": 8, "initialPct": 0.9, "system": "scale", "atmosphere": "Hydrogen" },
+  "DreckoPlastic": { "item": "Polypropylene", "dropMassKg": 150, "growthCycles": 3, "initialPct": 1, "system": "scale", "atmosphere": "Hydrogen" },
+  "MoleDelicacy": { "item": "GingerConfig", "dropMassKg": 8, "growthCycles": 8, "initialPct": 0, "system": "element", "temperatureRangeC": [70, 80], "stuntedGrowthMultiplier": 0.2 },
+  "Raptor": { "item": "FeatherFabric", "dropMassKg": 4, "growthCycles": 4, "initialPct": 0.9, "system": "wellfed" },
+  "GoldBelly": { "item": "GoldBellyCrown", "dropMassKg": 250, "growthCycles": 10, "initialPct": 0.25, "system": "wellfed", "requiredFood": "FriesCarrot" },
+  "IceBelly": { "item": "BasicFabric", "dropMassKg": 5, "growthCycles": 10, "initialPct": 0.25, "system": "wellfed" },
+  "SeaTurtle": { "item": "IronOre", "dropMassKg": 250, "growthCycles": 10, "initialPct": 0.5, "system": "wellfed" },
+  "GlassDeer": { "item": "Glass", "dropMassKg": 60, "growthCycles": 6, "initialPct": 0.5, "system": "wellfed", "requiredFood": "Katairite" },
+  "WoodDeer": { "item": "WoodLog", "dropMassKg": 360, "growthCycles": 6, "initialPct": 0.5, "system": "wellfed" }
+}

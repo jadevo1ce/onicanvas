@@ -1,0 +1,183 @@
+{
+  "format": "oni-canvas",
+  "version": 17,
+  "nodes": [
+    {
+      "id": "proc_271",
+      "type": "process",
+      "position": {
+        "x": 2951.202151636,
+        "y": -930.8725833872559
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:BasicSingleHarvestPlant",
+        "recipeIds": [],
+        "count": 1,
+        "plant": {
+          "wild": false,
+          "mutation": "rottenHeaps",
+          "harvestMode": "manual",
+          "farmStation": false,
+          "pollination": null
+        },
+        "pinned": true
+      }
+    },
+    {
+      "id": "mat_276",
+      "type": "material",
+      "position": {
+        "x": 2817.419946964537,
+        "y": -783.6168460559837
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Dirt",
+        "settlement": "normal"
+      }
+    },
+    {
+      "id": "mat_278",
+      "type": "material",
+      "position": {
+        "x": 3036.7640968069577,
+        "y": -1042.5838323971866
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BasicPlantFood"
+      }
+    },
+    {
+      "id": "mat_280",
+      "type": "material",
+      "position": {
+        "x": 3259.1710380176373,
+        "y": -788.2814246383708
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RotPile"
+      }
+    },
+    {
+      "id": "proc_282",
+      "type": "process",
+      "position": {
+        "x": 2973.4349396421835,
+        "y": -692.8190845753392
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:Compost:RotPile",
+        "recipeIds": [
+          "b:Compost:RotPile"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_277",
+      "source": "mat_276",
+      "target": "proc_271",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "15 kg/周期·株",
+        "rate": 25,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_271",
+          "providerId": "plant",
+          "providerVersion": 14,
+          "portKey": "plant/input/Dirt/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_279",
+      "source": "proc_271",
+      "target": "mat_278",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "800 kcal/周期·株",
+        "rate": 2.2222222222222223,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_271",
+          "providerId": "plant",
+          "providerVersion": 14,
+          "portKey": "plant/output/BasicPlantFood/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_281",
+      "source": "proc_271",
+      "target": "mat_280",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5.33 kg/周期·株",
+        "rate": 8.88888888888889,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_271",
+          "providerId": "plant",
+          "providerVersion": 14,
+          "portKey": "plant/output/RotPile/material/1"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_283",
+      "source": "mat_280",
+      "target": "proc_282",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "59.67 kg/周期·台",
+        "rate": 99.44751381215468,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_282",
+          "providerId": "manual-work",
+          "providerVersion": 4,
+          "portKey": "b:Compost:RotPile/input/RotPile/material/0"
+        },
+        "undetermined": false
+      }
+    },
+    {
+      "id": "e_284",
+      "source": "proc_282",
+      "target": "mat_276",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "59.67 kg/周期·台",
+        "rate": 99.44751381215468,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_282",
+          "providerId": "manual-work",
+          "providerVersion": 4,
+          "portKey": "b:Compost:RotPile/output/Dirt/material/0"
+        },
+        "undetermined": false
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

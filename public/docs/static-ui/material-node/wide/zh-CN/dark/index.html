@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" style="color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#202124" />
+    <meta name="oni-static-ui" content="material-node" />
+    <meta name="oni-static-ui-device" content="wide" />
+    <meta name="oni-static-ui-size" content="44x56" />
+    <meta name="oni-static-ui-items" content="0" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/docs/static-ui/runtime.css" />
+    <title>ONI Canvas — material-node</title>
+    <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--color-canvas);
+    }
+    #oni-static-ui-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #oni-static-ui-root button { cursor: default !important; }
+    #oni-static-ui-root input {
+      cursor: default !important;
+      pointer-events: none !important;
+    }
+  
+      html, body {
+        background: transparent !important;
+      }
+      #oni-static-ui-root {
+        display: grid;
+        place-items: center;
+        padding: 36px;
+        box-sizing: border-box;
+        overflow: visible;
+        background: transparent;
+      }
+      #oni-static-ui-root > .react-flow__node {
+        position: relative !important;
+        inset: auto !important;
+        transform: none !important;
+        width: max-content !important;
+      }
+      #oni-static-ui-root .oni-select-caret { display: block !important; }
+    </style>
+  </head>
+  <body>
+    <!-- Generated from the live interface by pnpm docs:capture-ui. -->
+    <div id="oni-static-ui-root" class="oni-app-shell"><div class="react-flow__node react-flow__node-material nopan selected selectable draggable" data-id="doc-material" data-testid="rf__node-doc-material" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1"><div class="group relative flex items-center"><div class="relative flex items-center gap-2 px-1"><div data-nodeid="doc-material" data-handlepos="left" data-id="1-doc-material-null-target" class="react-flow__handle react-flow__handle-left nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 target"></div><div class="flex flex-col items-center leading-tight"><div class="relative"><img alt="" class="oni-select-caret" src="/docs/static-ui/buildings-palette/assets/select-marker-f6b97258.webp" loading="eager" decoding="async" draggable="false"><img alt="" class="oni-mat-icon h-9 w-9 shrink-0 object-contain" src="/docs/static-ui/buildings-palette/assets/Oxygen-93ca91d0.webp" loading="eager" decoding="async" draggable="false"></div><span class="mt-0.5 text-[14px] font-bold text-ink" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">氧气</span></div><div data-nodeid="doc-material" data-handlepos="right" data-id="1-doc-material-null-source" class="react-flow__handle react-flow__handle-right nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 source"></div></div></div></div></div>
+    <script>
+    const scroller = document.querySelector('#oni-static-ui-root .oni-scroll');
+    const images = document.querySelectorAll('#oni-static-ui-root img[data-src]');
+    const load = (image) => {
+      image.src = image.dataset.src;
+      image.removeAttribute('data-src');
+    };
+    if ('IntersectionObserver' in window && scroller) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          load(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { root: scroller, rootMargin: '240px 0px' });
+      images.forEach((image) => observer.observe(image));
+    } else {
+      images.forEach(load);
+    }
+  </script>
+  </body>
+</html>

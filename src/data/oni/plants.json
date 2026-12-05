@@ -1,0 +1,1276 @@
+[
+	{
+		"id": "FlyTrapPlant",
+		"name": "露饵花",
+		"nameEn": "Lura Plant",
+		"species": "FLYTRAPPLANT",
+		"desc": "露饵花是可以捕捉飞行小动物，比如蚋虱，的食肉植物。\\n\\n露饵花的消化过程会产生可收获的琥珀。",
+		"descEn": "Lura plants are carnivorous plants that trap flying critters, such as Gnits.\\n\\nTheir digestive processes produce harvestable Amber.",
+		"animName": "ceiling_carnie_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "10 to 55",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 12,
+		"lightNeeded": null,
+		"atmosphere": "0.15 kg to 10 kg pressure",
+		"seedId": "FlyTrapPlantSeed",
+		"irrigation": [],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Amber",
+			"numProduced": 264,
+			"cropDuration_s": 7200,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"carnivore": "flytrap"
+	},
+	{
+		"id": "FilterPlant",
+		"name": "仙水掌",
+		"nameEn": "Hydrocactus",
+		"species": "FILTERPLANT",
+		"desc": "仙水掌在沙子的帮助下可作为天然的水过滤器。",
+		"descEn": "Hydrocacti act as natural Water filters when given access to Sand.",
+		"animName": "cactus_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": null,
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": null,
+		"lightNeeded": null,
+		"atmosphere": null,
+		"seedId": "FilterPlantSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 108.333336,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Sand",
+				"rate_g_s": 8.333334,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Water",
+			"numProduced": 350,
+			"cropDuration_s": 6000,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "Dinofern",
+		"name": "巨蕨",
+		"nameEn": "Megafrond",
+		"species": "DINOFERN",
+		"desc": "巨蕨可产出巨蕨谷粒，一种可以加工成食物的古老谷物。",
+		"descEn": "Megafronds produce Megafrond Grain, an ancient grain that can be processed into Food.",
+		"animName": "prehistoric_fern_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-45 to 15",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 9,
+		"lightNeeded": "no",
+		"atmosphere": "Chlorine atmosphere, pressure 0.5 to 10 kg",
+		"codexId": "DinoFern",
+		"aliases": [
+			"DinoFern"
+		],
+		"seedId": "DinofernSeed",
+		"irrigation": [],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "FernFood",
+			"numProduced": 36,
+			"cropDuration_s": 5400,
+			"renewable": true
+		},
+		"seedOnHarvest": false
+	},
+	{
+		"id": "DewDripperPlant",
+		"name": "露珠藤",
+		"nameEn": "Dew Dripper",
+		"species": "DEWDRIPPERPLANT",
+		"desc": "露珠藤可产出露珠，随后可粉碎成咸乳。",
+		"descEn": "Dew Drippers produce Dewdrips that can be crushed into Brackene.",
+		"animName": "brackwood_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-35 to 5",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 8,
+		"lightNeeded": null,
+		"atmosphere": "0.25 to 2 kg pressure",
+		"seedId": "DewDripperPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "BrineIce",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "DewDrip",
+			"numProduced": 1,
+			"cropDuration_s": 1200,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 2,
+		"allowFarmStation": false
+	},
+	{
+		"id": "CritterTrapPlant",
+		"name": "土星动物捕草",
+		"nameEn": "Saturn Critter Trap",
+		"species": "CRITTERTRAPPLANT",
+		"desc": "动物捕草是肉食性植物，会抓住毫无戒心的小型和中型小动物并将其消化，释放氢气作为废物。",
+		"descEn": "Critter Traps are carnivorous plants that consume small-to-medium-sized critters and release Hydrogen Gas as waste.",
+		"animName": "venus_critter_trap_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-90.15 to -0.15",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 30,
+		"lightNeeded": null,
+		"atmosphere": "Atmospheric pressure ignored",
+		"seedId": "CritterTrapPlantSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "PlantMeat",
+			"numProduced": 10,
+			"cropDuration_s": 18000,
+			"renewable": true
+		},
+		"seedOnHarvest": false,
+		"allowMutation": false,
+		"carnivore": "crittertrap"
+	},
+	{
+		"id": "ColdWheat",
+		"name": "冰霜小麦",
+		"nameEn": "Sleet Wheat",
+		"species": "COLDWHEAT",
+		"desc": "冰霜小麦可产出冰霜麦粒，一种可以加工成食物的冰凉谷物。",
+		"descEn": "Sleet Wheat produces Sleet Wheat Grain, a chilly grain that can be processed into Food.",
+		"animName": "coldwheat_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-55 to 5",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 18,
+		"lightNeeded": null,
+		"atmosphere": "Oxygen / Polluted Oxygen / Carbon Dioxide",
+		"seedId": "ColdWheatSeed",
+		"irrigation": [
+			{
+				"element": "Water",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Dirt",
+				"rate_g_s": 8.333334,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "ColdWheatSeed",
+			"numProduced": 18,
+			"cropDuration_s": 10800,
+			"renewable": true
+		},
+		"seedOnHarvest": false
+	},
+	{
+		"id": "DewPalm",
+		"name": "粘胶棕榈",
+		"nameEn": "Gum Palm",
+		"species": "DEWPALM",
+		"desc": "粘胶棕榈能收获出粘胶木材，可在植物粉碎机加工成胶乳。\\n\\n由于体积较大，只能种在宽液培砖中。",
+		"descEn": "Gum Palms can be harvested for Gum Wood, which can be processed into Latex at the Plant Pulverizer.\\n\\nDue to their size, they can only be planted in a Wide Hydroponic Farm.",
+		"animName": "rubber_tree_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "24 to 54",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 10,
+		"lightNeeded": null,
+		"atmosphere": "0.15 kg to 10 kg pressure (no specific gas)",
+		"seedId": "DewPalmSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Sulfur",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "PalmWood",
+			"numProduced": 700,
+			"cropDuration_s": 6000,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "Clam",
+		"name": "巨钳蚌",
+		"nameEn": "Clampum",
+		"species": "CLAM",
+		"desc": "巨钳蚌是一种水生双壳贝类，能将沙子转化为珍珠。\\n\\n由于体积较大，只能种在宽液培砖中。",
+		"descEn": "Clampums are aquatic bivalves that transform Sand into Pearl.\\n\\nDue to their size, they can only be planted in a Wide Hydroponic Farm.",
+		"animName": "clam_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "25 to 45",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 8,
+		"lightNeeded": "no",
+		"atmosphere": "Pressure ignored; survives submerged in Polluted Brine / Brine / Polluted Water / Water",
+		"seedId": "ClamSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Sand",
+				"rate_g_s": 58.3333321,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Pearl",
+			"numProduced": 50,
+			"cropDuration_s": 4800,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "ForestTreeBranch",
+		"name": "乔木树枝",
+		"nameEn": "Arbor Tree Branch",
+		"species": "FORESTTREE",
+		"desc": "乔木树的可收获分枝。",
+		"descEn": "A harvestable branch grown by an Arbor Tree.",
+		"animName": "tree_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-15 to 175",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 4.5,
+		"lightNeeded": null,
+		"atmosphere": "0.15 kg ↔ 10 kg",
+		"seedId": null,
+		"irrigation": [],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "WoodLog",
+			"numProduced": 300,
+			"cropDuration_s": 2700,
+			"renewable": true
+		},
+		"seedOnHarvest": false,
+		"hidden": true,
+		"variantOf": "ForestTree"
+	},
+	{
+		"id": "KelpPlant",
+		"name": "海梳蕨",
+		"nameEn": "Seakomb",
+		"species": "KELPPLANT",
+		"desc": "海梳蕨会消耗污染土。\\n\\n其叶子可以加工提取出植物润滑油。",
+		"descEn": "Seakombs consume Polluted Dirt.\\n\\nTheir leaves can be processed to extract Phyto Oil.",
+		"animName": "kelp_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-10 to 85",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 20,
+		"lightNeeded": "no",
+		"atmosphere": "Pressure ignored; must be submerged in liquid (Water, Polluted Water, Salt Water, Brine, Phyto Oil, Resin, Fertilizer)",
+		"seedId": "KelpPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "ToxicSand",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Kelp",
+			"numProduced": 50,
+			"cropDuration_s": 3000,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "HardSkinBerryPlant",
+		"name": "刺壳果灌木",
+		"nameEn": "Pikeapple Bush",
+		"species": "HARDSKINBERRYPLANT",
+		"desc": "刺壳果灌木可产出刺壳果，一种有用但味道香到几乎难以忍受的食物。",
+		"descEn": "Pikeapple bushes produce Pikeapple, a useful yet almost unbearably fragrant Food.",
+		"animName": "ice_berry_bush_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": null,
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 3,
+		"lightNeeded": null,
+		"atmosphere": null,
+		"seedId": "HardSkinBerryPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Phosphorite",
+				"rate_g_s": 8.333334,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "HardSkinBerry",
+			"numProduced": 1,
+			"cropDuration_s": 1800,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 12
+	},
+	{
+		"id": "ForestTree",
+		"name": "乔木树",
+		"nameEn": "Arbor Tree",
+		"species": "FORESTTREE",
+		"desc": "",
+		"descEn": "",
+		"animName": "tree_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "15 to 40",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 18,
+		"lightNeeded": null,
+		"atmosphere": "0.15 kg ↔ 10 kg",
+		"codexId": "Forest_Tree",
+		"aliases": [
+			"Forest_Tree"
+		],
+		"seedId": "ForestTreeSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 116.666664,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Dirt",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "WoodLog",
+			"numProduced": 300,
+			"cropDuration_s": 2700,
+			"renewable": true
+		},
+		"seedOnHarvest": false
+	},
+	{
+		"id": "GasGrass",
+		"name": "释气草",
+		"nameEn": "Gas Grass",
+		"species": "GASGRASS",
+		"desc": "释气草是一种暂时归类为“植物”的外星生命。\\n\\n它可以收获为植物外壳，或直接由海牛食用。",
+		"descEn": "Gas Grass is an alien lifeform tentatively categorized as a \"plant.\"\\n\\nIt can be harvested for Plant Husk or eaten as-is by Moos.",
+		"animName": "gassygrass_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-273.15 to 75",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 4,
+		"lightNeeded": "yes (>=10000 lux)",
+		"atmosphere": null,
+		"seedId": "GasGrassSeed",
+		"irrigation": [
+			{
+				"element": "Chlorine",
+				"rate_g_s": 0.8333334,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Dirt",
+				"rate_g_s": 41.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "PlantFiber",
+			"numProduced": 400,
+			"cropDuration_s": 2400,
+			"renewable": true
+		},
+		"seedOnHarvest": false
+	},
+	{
+		"id": "GardenFoodPlant",
+		"name": "汗甜玉米秆",
+		"nameEn": "Sweatcorn Stalk",
+		"species": "GARDENFOODPLANT",
+		"desc": "汗甜玉米秆可产出汗甜玉米，一种脆嫩蔬菜，可收获作为食物。",
+		"descEn": "Sweatcorn Stalks produce Sweatcorn, a crisp vegetable that can be harvested for Food.",
+		"animName": "spike_fruit_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-10 to 50",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 3,
+		"lightNeeded": null,
+		"atmosphere": "Oxygen Polluted Oxygen Carbon Dioxide",
+		"seedId": "GardenFoodPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Peat",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "GardenFoodPlantFood",
+			"numProduced": 1,
+			"cropDuration_s": 1800,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "CarrotPlant",
+		"name": "羽叶果薯植株",
+		"nameEn": "Plume Squash Plant",
+		"species": "CARROTPLANT",
+		"desc": "羽叶果薯是一种营养丰富的甜块茎，可以收获作为食物。",
+		"descEn": "Plume Squashes are sweet, nutrient-rich tubers that can be harvested for Food.",
+		"animName": "purpleroot_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-55 to -14",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 9,
+		"lightNeeded": "no",
+		"atmosphere": "survives in Oxygen / Polluted Oxygen / Carbon Dioxide; pressure 0.15 to 10 kg",
+		"codexId": "Carrotplant",
+		"aliases": [
+			"Carrotplant"
+		],
+		"seedId": "CarrotPlantSeed",
+		"irrigation": [
+			{
+				"element": "Ethanol",
+				"rate_g_s": 25,
+				"store": false
+			}
+		],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Carrot",
+			"numProduced": 1,
+			"cropDuration_s": 5400,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "ButterflyPlant",
+		"name": "拟芽",
+		"nameEn": "Mimika Bud",
+		"species": "BUTTERFLYPLANT",
+		"desc": "拟芽是一种自收植物，能够产生飞行的拟蛾。\\n\\n拟蛾在硬化成拟种之前可以加速附近植物的生长。",
+		"descEn": "Mimika Buds are self-harvesting plants that produce airborne Mimikas.\\n\\nMimikas boost growth for nearby Plants before hardening into Mimillet.",
+		"animName": "pollinator_plant_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "10 to 45",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 20,
+		"lightNeeded": null,
+		"atmosphere": "Oxygen/Polluted Oxygen/CO2/Chlorine, 0.15 to 10 kg pressure",
+		"seedId": "ButterflyPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Dirt",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Butterfly",
+			"numProduced": 1,
+			"cropDuration_s": 3000,
+			"renewable": true
+		},
+		"seedOnHarvest": false,
+		"allowMutation": false
+	},
+	{
+		"id": "SeaTree",
+		"name": "塔藻",
+		"nameEn": "Tower Kelp",
+		"species": "SEATREE",
+		"desc": "塔藻是一种水生植物，会在枝杈上长出藻蝌蚪。\\n\\n成熟的藻蝌蚪可以被收获，或在一段时间后自行释放。",
+		"descEn": "Tower Kelps are aquatic plants that grow Kelpoles on their branches.\\n\\nMature Kelpoles can be harvested or will release themselves after a delay.",
+		"animName": "sea_fairy_plant_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-25 to 125",
+		"reproduction": null,
+		"decor": "+15 at range 2",
+		"spaceTiles": null,
+		"growthTimeCycles": 3,
+		"lightNeeded": null,
+		"atmosphere": "Water, Polluted Water, Salt Water or Brine; 0.15 kg pressure",
+		"seedId": "SeaTreeSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 50,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "ToxicSand",
+				"rate_g_s": 66.666667,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "SeaFairy",
+			"numProduced": 8,
+			"cropDuration_s": 1800,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"maxBranches": 8,
+		"allowMutation": false,
+		"special": "seaTree"
+	},
+	{
+		"id": "BlueGrass",
+		"name": "气囊芦荟",
+		"nameEn": "Alveo Vera",
+		"species": "BLUEGRASS",
+		"desc": "",
+		"descEn": "",
+		"animName": "bluegrass_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-80 to 0",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 2,
+		"lightNeeded": null,
+		"atmosphere": "Carbon Dioxide (0 kg to 10 kg pressure)",
+		"seedId": "BlueGrassSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Ice",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "OxyRock",
+			"numProduced": 36,
+			"cropDuration_s": 1200,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "BeanPlant",
+		"name": "小吃芽",
+		"nameEn": "Nosh Bean Plant",
+		"species": "BEANPLANT",
+		"desc": "",
+		"descEn": "",
+		"animName": "beanplant_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-25 to 0",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 21,
+		"lightNeeded": null,
+		"atmosphere": "Carbon Dioxide",
+		"codexId": "Bean_Plant",
+		"aliases": [
+			"Bean_Plant"
+		],
+		"seedId": "BeanPlantSeed",
+		"irrigation": [
+			{
+				"element": "Ethanol",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Dirt",
+				"rate_g_s": 8.333334,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "BeanPlantSeed",
+			"numProduced": 12,
+			"cropDuration_s": 12600,
+			"renewable": true
+		},
+		"seedOnHarvest": false,
+		"plantFiberKg": 42
+	},
+	{
+		"id": "BasicSingleHarvestPlant",
+		"name": "米虱木",
+		"nameEn": "Mealwood",
+		"species": "BASICSINGLEHARVESTPLANT",
+		"desc": "米虱木可产出米虱，一种奇怪的蠕动谷物，可收获作为食物。",
+		"descEn": "Mealwoods produce Meal Lice, an oddly wriggly grain that can be harvested for Food.",
+		"animName": "meallice_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "10 to 30",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 3,
+		"lightNeeded": null,
+		"atmosphere": "Oxygen, Polluted Oxygen or Carbon Dioxide; 0.15 kg to 10 kg pressure",
+		"seedId": "BasicSingleHarvestPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Dirt",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "BasicPlantFood",
+			"numProduced": 1,
+			"cropDuration_s": 1800,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 12,
+		"allowFarmStation": false
+	},
+	{
+		"id": "BasicFabricPlant",
+		"name": "顶针芦苇",
+		"nameEn": "Thimble Reed",
+		"species": "BASICFABRICPLANT",
+		"desc": "",
+		"descEn": "",
+		"animName": "swampreed_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "22 to 37",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 2,
+		"lightNeeded": "no",
+		"atmosphere": "Pressure ignored; survives in Oxygen / Polluted Oxygen / Carbon Dioxide",
+		"seedId": "BasicFabricMaterialPlantSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 266.6667,
+				"store": false
+			}
+		],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "BasicFabric",
+			"numProduced": 1,
+			"cropDuration_s": 1200,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "MushroomPlant",
+		"name": "夜幕菇",
+		"nameEn": "Dusk Cap",
+		"species": "MUSHROOMPLANT",
+		"desc": "夜幕菇可产出作为食物的真菌蘑菇。",
+		"descEn": "Dusk Caps produce Mushrooms, fungal growths that can be harvested for Food.",
+		"animName": "fungusplant_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-45 to 125",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 7.5,
+		"lightNeeded": "Requires Darkness",
+		"atmosphere": "Carbon Dioxide, 0.15 kg ↔ 10 kg",
+		"seedId": "MushroomSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "SlimeMold",
+				"rate_g_s": 6.666667,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Mushroom",
+			"numProduced": 1,
+			"cropDuration_s": 4500,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "SaltySticksPlant",
+		"name": "咸蔗",
+		"nameEn": "Sodicane",
+		"species": "SALTYSTICKSPLANT",
+		"desc": "咸蔗可产出盐棒，一种能让复制人相当口干的富含钠的食物。",
+		"descEn": "Sodicane produces Salty Sticks, a sodium-rich Food that leaves Duplicants feeling quite parched.",
+		"animName": "salty_sticks_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "10 to 40",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 16,
+		"lightNeeded": "no",
+		"atmosphere": "Oxygen / Polluted Oxygen / Carbon Dioxide, 0.15 to 10 kg pressure",
+		"seedId": "SaltySticksPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Salt",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "SaltySticksFood",
+			"numProduced": 1,
+			"cropDuration_s": 2400,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 2,
+		"allowFarmStation": false
+	},
+	{
+		"id": "SpiceVine",
+		"name": "火椒藤",
+		"nameEn": "Pincha Pepperplant",
+		"species": "SPICEVINE",
+		"desc": "",
+		"descEn": "",
+		"animName": "vinespicenut_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "35 to 85",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 8,
+		"lightNeeded": "no (grows in any atmosphere)",
+		"atmosphere": "Any atmosphere; air pressure 150 g - 10 kg",
+		"codexId": "Spice_Vine",
+		"aliases": [
+			"Spice_Vine"
+		],
+		"seedId": "SpiceVineSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 58.3333321,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Phosphorite",
+				"rate_g_s": 1.66666675,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "SpiceNut",
+			"numProduced": 4,
+			"cropDuration_s": 4800,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 16
+	},
+	{
+		"id": "SeaLettuce",
+		"name": "水草",
+		"nameEn": "Waterweed",
+		"species": "SEALETTUCE",
+		"desc": "水草生长在液体环境中，并且可以收获出可食用的新鲜海生菜。",
+		"descEn": "Waterweeds thrive in liquid environments and can be harvested for fresh, edible Lettuce.",
+		"animName": "sea_lettuce_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "22 to 65",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 48,
+		"lightNeeded": null,
+		"atmosphere": "Water Salt Water Brine",
+		"seedId": "SeaLettuceSeed",
+		"irrigation": [
+			{
+				"element": "SaltWater",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Lettuce",
+			"numProduced": 12,
+			"cropDuration_s": 7200,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "PrickleFlower",
+		"name": "毛刺花",
+		"nameEn": "Bristle Blossom",
+		"species": "PRICKLEFLOWER",
+		"desc": "毛刺花能产出毛刺浆果，一种可食用的多刺花苞。",
+		"descEn": "Bristle Blossoms produce Bristle Berry, a prickly edible bud.",
+		"animName": "bristleblossom_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "5 to 30",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 6,
+		"lightNeeded": "yes (>=200 lux)",
+		"atmosphere": "Oxygen, Polluted Oxygen or Carbon Dioxide; 0.15 kg to 10 kg pressure",
+		"seedId": "PrickleFlowerSeed",
+		"irrigation": [
+			{
+				"element": "Water",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "PrickleFruit",
+			"numProduced": 1,
+			"cropDuration_s": 3600,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 48
+	},
+	{
+		"id": "PlanktonCoral",
+		"name": "藤壶星",
+		"nameEn": "Starnacle",
+		"species": "PLANKTONCORAL",
+		"desc": "藤壶星是消耗壳灰岩的水生生物。\\n\\n其磷矿堆积可被灯喙鱼食用，也可由复制人收获。",
+		"descEn": "Starnacles are aquatic organisms that consume Coquina.\\n\\n Its Phosphorite build-up can be consumed by Beakons or harvested by Duplicants.",
+		"animName": "parrotfish_coral_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "0 to 100",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 4,
+		"lightNeeded": null,
+		"atmosphere": "Polluted Brine Brine Polluted Water Water Salt Water",
+		"seedId": "PlanktonCoralSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Coquina",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Phosphorite",
+			"numProduced": 80,
+			"cropDuration_s": 2400,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "SuperWormPlant",
+		"name": "虫果芽",
+		"nameEn": "Grubfruit Plant",
+		"species": "WORMPLANT",
+		"desc": "贫瘠虫果芽能产出贫瘠虫果作为食物。\\n\\n如果它被异化虫类小动物照料，会产生高品质的虫果。",
+		"descEn": "Spindly Grubfruit Plants produce Spindly Grubfruit for Food.\\n\\nIf it is tended by a Divergent critter, it will produce high quality fruits instead.",
+		"animName": "wormwood_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "15 to 50",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 8,
+		"lightNeeded": "no",
+		"atmosphere": "survives in Oxygen / Polluted Oxygen / Carbon Dioxide; pressure 0.15 to 10 kg",
+		"codexId": "SuperWormplant",
+		"aliases": [
+			"SuperWormplant"
+		],
+		"seedId": "WormPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Sulfur",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "WormSuperFruit",
+			"numProduced": 8,
+			"cropDuration_s": 4800,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 16
+	},
+	{
+		"id": "SpaceTree",
+		"name": "糖心树",
+		"nameEn": "Bonbon Tree",
+		"species": "SPACETREE",
+		"desc": "糖心树枝杈能吸收光并产生花蜜。\\n\\n枝杈可收获以获得木材。\\n\\n糖心树可以摆脱大多数环境碎片，很少被掩埋。",
+		"descEn": "Bonbon Tree branches synthesize Light to produce Nectar.\\n\\nBranches can be harvested for Wood.\\n\\nBonbon Trees can shed most environmental debris, and rarely become entombed.",
+		"animName": "syrup_tree_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-75 to -15",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 18,
+		"lightNeeded": "yes, at least 300 lux (16 kg Nectar/cycle when over 10000 lux)",
+		"atmosphere": "Oxygen/Polluted Oxygen/CO2/Snow/Vacuum",
+		"seedId": "SpaceTreeSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Snow",
+				"rate_g_s": 166.666672,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "SugarWater",
+			"numProduced": 20,
+			"cropDuration_s": 150,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "WormPlant",
+		"name": "贫瘠虫果芽",
+		"nameEn": "Spindly Grubfruit Plant",
+		"species": "WORMPLANT",
+		"desc": "贫瘠虫果芽能产出贫瘠虫果作为食物。\\n\\n如果它被异化虫类小动物照料，会产生高品质的虫果。",
+		"descEn": "Spindly Grubfruit Plants produce Spindly Grubfruit for Food.\\n\\nIf it is tended by a Divergent critter, it will produce high quality fruits instead.",
+		"animName": "wormwood_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "15 to 50",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 4,
+		"lightNeeded": null,
+		"atmosphere": "Oxygen, Polluted Oxygen, or Carbon Dioxide (0.15 kg to 10 kg pressure)",
+		"codexId": "Wormplant",
+		"aliases": [
+			"Wormplant"
+		],
+		"seedId": "WormPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Sulfur",
+				"rate_g_s": 16.6666679,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "WormBasicFruit",
+			"numProduced": 1,
+			"cropDuration_s": 2400,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 8
+	},
+	{
+		"id": "SaltPlant",
+		"name": "沙盐藤",
+		"nameEn": "Dasha Saltvine",
+		"species": "SALTPLANT",
+		"desc": "沙盐藤在生长过程中消耗少量氯气和钠沉淀物，产出可收获的盐。",
+		"descEn": "Dasha Saltvines consume small amounts of Chlorine Gas and form sodium deposits as they grow, producing harvestable Salt.",
+		"animName": "saltplant_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-25 to 50",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 6,
+		"lightNeeded": null,
+		"atmosphere": "Chlorine Gas",
+		"seedId": "SaltPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "Sand",
+				"rate_g_s": 11.666667,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Salt",
+			"numProduced": 65,
+			"cropDuration_s": 3600,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "UrchinPlant",
+		"name": "针胆团",
+		"nameEn": "Pinpoket",
+		"species": "URCHINPLANT",
+		"desc": "针胆团可产生针胆，后者可加工成针胆黄或钻石。",
+		"descEn": "Pinpokets produce Pinpoki, which can be processed into Uni or Diamond.",
+		"animName": "urchin_plant_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "40 to 80",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": null,
+		"lightNeeded": null,
+		"atmosphere": "Submerged in Polluted Brine/Brine/Salt Water/Polluted Water/Squid Ink; pressure ignored",
+		"seedId": "UrchinPlantSeed",
+		"irrigation": [],
+		"fertilization": [
+			{
+				"element": "RefinedCarbon",
+				"rate_g_s": 8.333334,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Urchin",
+			"numProduced": 1,
+			"cropDuration_s": 9600,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	},
+	{
+		"id": "TubeWorm",
+		"name": "管虫",
+		"nameEn": "Tublia",
+		"species": "TUBEWORM",
+		"desc": "管虫是生长在高温液体环境的水生生物。\\n\\n它们可以收获为塑料。",
+		"descEn": "Tublias are aquatic organisms that sprout in Hot liquid environments.\\n\\nThey can be harvested for Plastic.",
+		"animName": "tube_worm_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "50 to 110",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 8,
+		"lightNeeded": "no",
+		"atmosphere": "Pressure ignored; survives in Polluted Brine / Brine / Polluted Water",
+		"codexId": "Tubeworm",
+		"aliases": [
+			"Tubeworm"
+		],
+		"seedId": "TubeWormSeed",
+		"irrigation": [
+			{
+				"element": "MurkyBrine",
+				"rate_g_s": 50,
+				"store": false
+			},
+			{
+				"element": "Brine",
+				"rate_g_s": 50,
+				"store": false
+			}
+		],
+		"fertilization": [
+			{
+				"element": "Sulfur",
+				"rate_g_s": 33.3333359,
+				"store": false
+			}
+		],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "Polypropylene",
+			"numProduced": 200,
+			"cropDuration_s": 4800,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"allowFarmStation": false
+	},
+	{
+		"id": "SwampLily",
+		"name": "芳香百合",
+		"nameEn": "Balm Lily",
+		"species": "SWAMPLILY",
+		"desc": "芳香百合能产出芳香百合花，一种具有药用性质的美丽花朵。",
+		"descEn": "Balm Lilies produce Balm Lily Flower, a lovely bloom with medicinal properties.",
+		"animName": "swamplily_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "-15 to 175",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 12,
+		"lightNeeded": null,
+		"atmosphere": "Chlorine Gas, 0.15 kg ↔ 10 kg",
+		"seedId": "SwampLilySeed",
+		"irrigation": [],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "SwampLilyFlower",
+			"numProduced": 2,
+			"cropDuration_s": 7200,
+			"renewable": true
+		},
+		"seedOnHarvest": true,
+		"plantFiberKg": 24
+	},
+	{
+		"id": "SwampHarvestPlant",
+		"name": "沼浆笼",
+		"nameEn": "Bog Bucket",
+		"species": "SWAMPHARVESTPLANT",
+		"desc": "沼浆笼能产出多汁甜美的沼浆果冻作为食物。",
+		"descEn": "Bog Buckets produce juicy, sweet Bog Jellies for Food.",
+		"animName": "swampcrop_kanim",
+		"lifespanCycles": null,
+		"tempLivableC": "10 to 30",
+		"reproduction": null,
+		"decor": null,
+		"spaceTiles": null,
+		"growthTimeCycles": 26.4,
+		"lightNeeded": "no (requires darkness)",
+		"atmosphere": "Oxygen / Polluted Oxygen / Carbon Dioxide, 0.15 to 10 kg pressure",
+		"seedId": "SwampHarvestPlantSeed",
+		"irrigation": [
+			{
+				"element": "DirtyWater",
+				"rate_g_s": 66.66667,
+				"store": false
+			}
+		],
+		"fertilization": [],
+		"gasConsumption": null,
+		"produces": {
+			"cropId": "SwampFruit",
+			"numProduced": 1,
+			"cropDuration_s": 3960,
+			"renewable": true
+		},
+		"seedOnHarvest": true
+	}
+]

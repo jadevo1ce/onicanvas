@@ -1,0 +1,183 @@
+[
+  {
+    "id": "Warm_Vest",
+    "name": "保暖外套",
+    "slot": "Outfit",
+    "mass": 4,
+    "modifiers": []
+  },
+  {
+    "id": "CustomClothing",
+    "name": "精致装束",
+    "slot": "Outfit",
+    "mass": 7,
+    "modifiers": []
+  },
+  {
+    "id": "Jet_Suit",
+    "name": "喷气服",
+    "slot": "Suit",
+    "mass": 200,
+    "modifiers": [
+      {
+        "attr": "隔热",
+        "value": 50,
+        "text": "+50"
+      },
+      {
+        "attr": "运动",
+        "value": -6,
+        "text": "-6"
+      },
+      {
+        "attr": "隔热厚度",
+        "value": 0.2,
+        "text": "+20.0 cm"
+      },
+      {
+        "attr": "挖掘",
+        "value": 10,
+        "text": "+10"
+      },
+      {
+        "attr": "烫伤阈值",
+        "value": 1000,
+        "text": "+726.9ºC"
+      },
+      {
+        "attr": "冻伤阈值",
+        "value": -1000,
+        "text": "-1273.2ºC"
+      }
+    ]
+  },
+  {
+    "id": "EquippableBalloon",
+    "name": "气球伙伴",
+    "slot": "Toy",
+    "mass": 1,
+    "modifiers": []
+  },
+  {
+    "id": "Atmo_Suit",
+    "name": "气压服",
+    "slot": "Suit",
+    "mass": 200,
+    "modifiers": [
+      {
+        "attr": "隔热",
+        "value": 50,
+        "text": "+50"
+      },
+      {
+        "attr": "运动",
+        "value": -6,
+        "text": "-6"
+      },
+      {
+        "attr": "隔热厚度",
+        "value": 0.2,
+        "text": "+20.0 cm"
+      },
+      {
+        "attr": "挖掘",
+        "value": 10,
+        "text": "+10"
+      },
+      {
+        "attr": "烫伤阈值",
+        "value": 1000,
+        "text": "+726.9ºC"
+      },
+      {
+        "attr": "冻伤阈值",
+        "value": -1000,
+        "text": "-1273.2ºC"
+      }
+    ]
+  },
+  {
+    "id": "Lead_Suit",
+    "name": "铅服",
+    "slot": "Suit",
+    "mass": 200,
+    "modifiers": [
+      {
+        "attr": "运动",
+        "value": -8,
+        "text": "-8"
+      },
+      {
+        "attr": "烫伤阈值",
+        "value": 1000,
+        "text": "+726.9ºC"
+      },
+      {
+        "attr": "冻伤阈值",
+        "value": -1000,
+        "text": "-1273.2ºC"
+      },
+      {
+        "attr": "辐射抗性",
+        "value": 0.66,
+        "text": "+66%"
+      },
+      {
+        "attr": "力量",
+        "value": 10,
+        "text": "+10"
+      },
+      {
+        "attr": "隔热",
+        "value": 50,
+        "text": "+50"
+      },
+      {
+        "attr": "隔热厚度",
+        "value": 0.3,
+        "text": "+30.0 cm"
+      }
+    ]
+  },
+  {
+    "id": "SleepClinicPajamas",
+    "name": "睡衣",
+    "slot": "Outfit",
+    "mass": 4,
+    "modifiers": []
+  },
+  {
+    "id": "RubberBoots",
+    "name": "橡胶靴",
+    "slot": "Shoes",
+    "mass": 30,
+    "modifiers": []
+  },
+  {
+    "id": "Funky_Vest",
+    "name": "新潮时装",
+    "slot": "Outfit",
+    "mass": 4,
+    "modifiers": []
+  },
+  {
+    "id": "Oxygen_Mask",
+    "name": "氧气面罩",
+    "slot": "Suit",
+    "mass": 15,
+    "modifiers": [
+      {
+        "attr": "运动",
+        "value": -2,
+        "text": "-2"
+      }
+    ]
+  },
+  {
+    "id": "DrySuit",
+    "name": "泳装",
+    "slot": "Outfit",
+    "mass": 100,
+    "modifiers": []
+  }
+]

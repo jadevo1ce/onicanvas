@@ -1,0 +1,44 @@
+name: Data correction / 数据或公式修正
+description: Report incorrect values or formulas / 报告数值或公式问题
+title: "[数据] "
+labels:
+  - data
+body:
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version and DLC / 游戏版本与 DLC
+      description: 请注明公开构建号、DLC 和会影响结果的设置。
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Affected node or mechanic / 受影响的节点或机制
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Observed result / 当前结果
+      description: 请包含显示值和连线中的完整计算过程。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and reproduction / 依据与复现
+      description: 提供游戏内步骤、运行时数据、官方 Wiki 固定修订或其他可核验来源。
+    validations:
+      required: true
+  - type: textarea
+    id: canvas
+    attributes:
+      label: Canvas or screenshot / 最小画布或截图
+      description: 可提供分享链接或去除私人内容的 JSON。

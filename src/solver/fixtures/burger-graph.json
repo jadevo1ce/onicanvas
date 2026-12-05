@@ -1,0 +1,1610 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "proc_62",
+      "type": "process",
+      "position": {
+        "x": 896,
+        "y": 329
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:HatchVeggie:Dirt",
+        "recipeIds": [],
+        "critter": {
+          "tame": true,
+          "fed": true,
+          "happiness": 10,
+          "replenish": "adult",
+          "happyMods": {
+            "groomed": true,
+            "condo": true
+          },
+          "foodIds": ["SmokedDinosaurMeat"],
+          "feeder": "milk"
+        },
+        "pinned": false,
+        "count": 4
+      },
+      "measured": {
+        "width": 184,
+        "height": 141
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_65",
+      "type": "material",
+      "position": {
+        "x": 1261.8468207995506,
+        "y": 126.6185238664711
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Carbon"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_67",
+      "type": "material",
+      "position": {
+        "x": 1435.4644374541542,
+        "y": 322.861134616667
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "HatchVeggieEgg"
+      },
+      "measured": {
+        "width": 78,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_89",
+      "type": "process",
+      "position": {
+        "x": 1074.5668314460297,
+        "y": 834.1448243580495
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Raptor:DinosaurMeat",
+        "recipeIds": [],
+        "critter": {
+          "tame": true,
+          "fed": true,
+          "happiness": 10,
+          "replenish": "adult",
+          "happyMods": {
+            "groomed": true,
+            "condo": true
+          },
+          "foodIds": ["DinosaurMeat"],
+          "feeder": "milk"
+        },
+        "pinned": false,
+        "count": 4
+      },
+      "measured": {
+        "width": 184,
+        "height": 141
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_92",
+      "type": "material",
+      "position": {
+        "x": 1384.431991794247,
+        "y": 767.4133876367893
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "BrineIce"
+      },
+      "measured": {
+        "width": 50,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_94",
+      "type": "material",
+      "position": {
+        "x": 1188.335836563991,
+        "y": 1114.2790697382975
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "RaptorEgg"
+      },
+      "measured": {
+        "width": 64,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_97",
+      "type": "material",
+      "position": {
+        "x": 1412.6972867747734,
+        "y": 966.3650528064951
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "FeatherFabric"
+      },
+      "measured": {
+        "width": 64,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_100",
+      "type": "material",
+      "position": {
+        "x": 1314.2484175575748,
+        "y": 1256.8457067431286
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_128",
+      "type": "process",
+      "position": {
+        "x": 1811.8910494564118,
+        "y": 963.6067462867003
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:DewDripperPlant",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null
+        },
+        "count": 8.000000000000007
+      },
+      "measured": {
+        "width": 173,
+        "height": 87
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_130",
+      "type": "material",
+      "position": {
+        "x": 1894.779406111349,
+        "y": 780.9999238460579
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DewDrip"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_132",
+      "type": "process",
+      "position": {
+        "x": 2404.053895675087,
+        "y": 362.9115613920198
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:MilkPress_I_DewDrip_O_Milk",
+        "recipeIds": [
+          "cr:MilkPress_I_DewDrip_O_Milk"
+        ],
+        "count": 0.13333333333333336
+      },
+      "measured": {
+        "width": 209,
+        "height": 90
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_141",
+      "type": "material",
+      "position": {
+        "x": 1645.7217237602529,
+        "y": 614.138871285984
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Brine"
+      },
+      "measured": {
+        "width": 50,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_143",
+      "type": "process",
+      "position": {
+        "x": 1778.4004104449464,
+        "y": 592.1786142941307
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:Desalinator#1",
+        "recipeIds": [
+          "b:Desalinator#1"
+        ],
+        "count": 0.05866666469333332
+      },
+      "measured": {
+        "width": 208,
+        "height": 73
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_145",
+      "type": "material",
+      "position": {
+        "x": 2185.010061125622,
+        "y": 809.0082522481197
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": {
+          "mode": "balance",
+          "prefer": "internal"
+        }
+      },
+      "measured": {
+        "width": 109,
+        "height": 68
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_147",
+      "type": "material",
+      "position": {
+        "x": 2202.965457632457,
+        "y": 543.0819608479976
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Salt"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_149",
+      "type": "process",
+      "position": {
+        "x": 2485.2189492473076,
+        "y": 732.2663008633687
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater",
+        "recipeIds": [
+          "cr:ChemicalRefinery_I_Water_Salt_O_SaltWater"
+        ],
+        "count": 0.026666668719999995
+      },
+      "measured": {
+        "width": 204,
+        "height": 73
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_152",
+      "type": "material",
+      "position": {
+        "x": 2774.7485337724647,
+        "y": 638.8849572994652
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SaltWater"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_154",
+      "type": "process",
+      "position": {
+        "x": 1874.501849041238,
+        "y": 219.881826283488
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:ColdWheat",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null
+        },
+        "count": 3.9999999999999996
+      },
+      "measured": {
+        "width": 173,
+        "height": 87
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_156",
+      "type": "material",
+      "position": {
+        "x": 1725.2776034762628,
+        "y": -24.5906850642401
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Dirt"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_158",
+      "type": "material",
+      "position": {
+        "x": 2161.4813449258486,
+        "y": 151.87249052727867
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "ColdWheatSeed"
+      },
+      "measured": {
+        "width": 64,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_162",
+      "type": "process",
+      "position": {
+        "x": 2983.5423347332157,
+        "y": 525.8415496637522
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:SeaLettuce",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null
+        },
+        "count": 2
+      },
+      "measured": {
+        "width": 173,
+        "height": 87
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_164",
+      "type": "material",
+      "position": {
+        "x": 2861.153624562331,
+        "y": 381.239386518604
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Lettuce"
+      },
+      "measured": {
+        "width": 50,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_166",
+      "type": "process",
+      "position": {
+        "x": 2285.01027311295,
+        "y": 117.63075794244543
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:CookingStation_I_RawEgg_ColdWheatSeed_O_Pancakes",
+        "recipeIds": [
+          "cr:CookingStation_I_ColdWheatSeed_O_ColdWheatBread"
+        ],
+        "count": 0.11111111111111113
+      },
+      "measured": {
+        "width": 207,
+        "height": 90
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_168",
+      "type": "material",
+      "position": {
+        "x": 2580.245809019399,
+        "y": 128.47166844535127
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "ColdWheatBread"
+      },
+      "measured": {
+        "width": 64,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_170",
+      "type": "process",
+      "position": {
+        "x": 2737.6735040836097,
+        "y": 213.33736566179311
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:GourmetCookingStation_I_ColdWheatBread_Lettuce_CookedMeat_O_Burger",
+        "recipeIds": [
+          "cr:GourmetCookingStation_I_ColdWheatBread_Lettuce_CookedMeat_O_Burger"
+        ],
+        "count": 0.11111111111111113
+      },
+      "measured": {
+        "width": 207,
+        "height": 90
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_173",
+      "type": "material",
+      "position": {
+        "x": 2232.5908609958706,
+        "y": 276.7257943869525
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "CookedMeat"
+      },
+      "measured": {
+        "width": 50,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_175",
+      "type": "material",
+      "position": {
+        "x": 3066.5639880135877,
+        "y": 150.72579438695251
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Burger",
+        "externalPort": {
+          "mode": "pin",
+          "value": 2.2222222222222223
+        }
+      },
+      "measured": {
+        "width": 176,
+        "height": 70
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_177",
+      "type": "process",
+      "position": {
+        "x": 1501,
+        "y": 446
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:CookingStation_I_Meat_O_CookedMeat",
+        "recipeIds": [
+          "cr:CookingStation_I_Meat_O_CookedMeat"
+        ],
+        "count": 0.1364035087719298
+      },
+      "measured": {
+        "width": 209,
+        "height": 90
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_248",
+      "type": "process",
+      "position": {
+        "x": 983.3977341886871,
+        "y": -31.035614179719225
+      },
+      "data": {
+        "kind": "process",
+        "processId": "c:Squirrel:ForestTree",
+        "recipeIds": [],
+        "critter": {
+          "tame": true,
+          "fed": true,
+          "happiness": 4,
+          "replenish": "adult",
+          "happyMods": {
+            "groomed": true
+          },
+          "foodIds": ["ForestTree"]
+        },
+        "pinned": false,
+        "count": 1
+      },
+      "measured": {
+        "width": 184,
+        "height": 121
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_250",
+      "type": "material",
+      "position": {
+        "x": 741.4110577756509,
+        "y": 95.35393326352163
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "ForestTree"
+      },
+      "measured": {
+        "width": 50,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_255",
+      "type": "process",
+      "position": {
+        "x": 382.99367165967806,
+        "y": 33.22291795106939
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:ForestTree",
+        "recipeIds": [],
+        "plant": {
+          "wild": true,
+          "mutation": null,
+          "output": "growth",
+          "pollination": null
+        },
+        "count": 3
+      },
+      "measured": {
+        "width": 200,
+        "height": 87
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_266",
+      "type": "material",
+      "position": {
+        "x": 1641.6237206189899,
+        "y": -209.3925203418033
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SquirrelEgg"
+      },
+      "measured": {
+        "width": 50,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_275",
+      "type": "material",
+      "position": {
+        "x": 1912.9123219509534,
+        "y": 17.26569946895463
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_281",
+      "type": "material",
+      "position": {
+        "x": 2013.8901329600455,
+        "y": -231.30179294344785
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "EggShell"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_287",
+      "type": "material",
+      "position": {
+        "x": 1089.3052274291722,
+        "y": 603.8763865565961
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Milk"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_289",
+      "type": "material",
+      "position": {
+        "x": 848.8691653488223,
+        "y": 1045.822684201566
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "DinosaurMeat"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "proc_290",
+      "type": "process",
+      "position": {
+        "x": 772.8691653488222,
+        "y": 819.8226842015661
+      },
+      "data": {
+        "kind": "process",
+        "processId": "cr:Smoker_I_DinosaurMeat_WoodLog_O_SmokedDinosaurMeat",
+        "recipeIds": [
+          "cr:Smoker_I_DinosaurMeat_WoodLog_O_SmokedDinosaurMeat"
+        ],
+        "count": 0.19090909090909103
+      },
+      "measured": {
+        "width": 209,
+        "height": 73
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_292",
+      "type": "material",
+      "position": {
+        "x": 452.8691653488222,
+        "y": 859.8226842015661
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "WoodLog"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_294",
+      "type": "material",
+      "position": {
+        "x": 742.8691653488222,
+        "y": 563.8226842015661
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SmokedDinosaurMeat",
+        "externalPort": {
+          "mode": "balance",
+          "prefer": "internal"
+        }
+      },
+      "measured": {
+        "width": 115,
+        "height": 68
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "mat_300",
+      "type": "material",
+      "position": {
+        "x": 1211.847223340141,
+        "y": 421.4242269191094
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Meat"
+      },
+      "measured": {
+        "width": 44,
+        "height": 56
+      },
+      "selected": false,
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_66",
+      "source": "proc_62",
+      "target": "mat_65",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.14 kg/周期·只",
+        "rate": 0.23333333333333336,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_68",
+      "source": "proc_62",
+      "target": "mat_67",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.38 个/周期·只",
+        "rate": 1.2631578947368423,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_70",
+      "source": "proc_62",
+      "target": "mat_300",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "34 kcal/周期·只",
+        "rate": 0.03508771929824561,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_71",
+      "source": "mat_67",
+      "target": "mat_300",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1,
+          "short": "孵化屠宰",
+          "group": "cull:HatchVeggieEgg#mat_67",
+          "nameOnly": true,
+          "sub": "3200 kcal/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_73",
+      "source": "mat_67",
+      "target": "mat_275",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:HatchVeggieEgg#mat_67",
+          "nameOnly": true,
+          "sub": "1 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_93",
+      "source": "proc_89",
+      "target": "mat_92",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "64 kg/周期·只",
+        "rate": 106.66666666666667,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_95",
+      "source": "proc_89",
+      "target": "mat_94",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.19 个/周期·只",
+        "rate": 2.52991452991453,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_96",
+      "source": "proc_89",
+      "target": "mat_289",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.03 kg/周期·只",
+        "rate": 0.042735042735042736,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_98",
+      "source": "proc_89",
+      "target": "mat_97",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1.01 kg/周期·只",
+        "rate": 1.6752136752136753,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_99",
+      "source": "mat_94",
+      "target": "mat_289",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.625,
+          "short": "孵化屠宰",
+          "group": "cull:RaptorEgg#mat_94",
+          "nameOnly": true,
+          "sub": "5 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_101",
+      "source": "mat_94",
+      "target": "mat_100",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:RaptorEgg#mat_94",
+          "nameOnly": true,
+          "sub": "4 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_105",
+      "source": "mat_287",
+      "target": "proc_89",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·只",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_123",
+      "source": "mat_289",
+      "target": "proc_89",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.5 kg/周期·只",
+        "rate": 0.8333333333333334,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_129",
+      "source": "mat_92",
+      "target": "proc_128",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 16.6666679,
+        "label": "10 kg/周期·株",
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_131",
+      "source": "proc_128",
+      "target": "mat_130",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.5 kg/周期·株",
+        "rate": 0.8333333333333334,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_133",
+      "source": "mat_130",
+      "target": "proc_132",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 50,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_134",
+      "source": "proc_132",
+      "target": "mat_287",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 500,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_136",
+      "source": "mat_287",
+      "target": "proc_62",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·只",
+        "rate": 8.333333333333334,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_144",
+      "source": "mat_141",
+      "target": "proc_143",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 5000,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_146",
+      "source": "proc_143",
+      "target": "mat_145",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.7",
+        "rate": 3500,
+        "continuous": true,
+        "undetermined": false,
+        "priority": 9
+      },
+      "selected": false
+    },
+    {
+      "id": "e_148",
+      "source": "proc_143",
+      "target": "mat_147",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.3",
+        "rate": 1500,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_150",
+      "source": "mat_145",
+      "target": "proc_149",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.93",
+        "rate": 2325,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_151",
+      "source": "mat_147",
+      "target": "proc_149",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.07",
+        "rate": 175,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_153",
+      "source": "proc_149",
+      "target": "mat_152",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 2500,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_155",
+      "source": "mat_145",
+      "target": "proc_154",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.3333359,
+        "label": "20 kg/周期·株",
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_157",
+      "source": "mat_156",
+      "target": "proc_154",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5 kg/周期·株",
+        "rate": 8.333334,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_159",
+      "source": "proc_154",
+      "target": "mat_158",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "1 个/周期·株",
+        "rate": 1.6666666666666665,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_163",
+      "source": "mat_152",
+      "target": "proc_162",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.3333359,
+        "label": "20 kg/周期·株",
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_165",
+      "source": "proc_162",
+      "target": "mat_164",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "400 kcal/周期·株",
+        "rate": 1.6666666666666665,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_167",
+      "source": "mat_158",
+      "target": "proc_166",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 60,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_169",
+      "source": "proc_166",
+      "target": "mat_168",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 20,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_171",
+      "source": "mat_168",
+      "target": "proc_170",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.33",
+        "rate": 20,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_172",
+      "source": "mat_164",
+      "target": "proc_170",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.33",
+        "rate": 20,
+        "continuous": true,
+        "undetermined": false,
+        "priority": 9
+      },
+      "selected": false
+    },
+    {
+      "id": "e_174",
+      "source": "mat_173",
+      "target": "proc_170",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.33",
+        "rate": 20,
+        "continuous": true,
+        "undetermined": false,
+        "priority": 9
+      },
+      "selected": false
+    },
+    {
+      "id": "e_176",
+      "source": "proc_170",
+      "target": "mat_175",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 20,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_178",
+      "source": "mat_300",
+      "target": "proc_177",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 40,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_179",
+      "source": "proc_177",
+      "target": "mat_173",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 20,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_249",
+      "source": "proc_248",
+      "target": "mat_156",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "rate": 33.333333333333336,
+        "label": "20 kg/周期·只",
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_251",
+      "source": "mat_250",
+      "target": "proc_248",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "8.9% 生长度/周期·只",
+        "rate": 0.6666666666666667,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_254",
+      "source": "proc_248",
+      "target": "mat_300",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "17 kcal/周期·只",
+        "rate": 0.017543859649122806,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_263",
+      "source": "proc_255",
+      "target": "mat_250",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "5.6% 生长度/周期·株",
+        "rate": 0.41666666666666663,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_267",
+      "source": "proc_248",
+      "target": "mat_266",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.15 个/周期·只",
+        "rate": 0.49122807017543857,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_268",
+      "source": "mat_266",
+      "target": "mat_300",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:SquirrelEgg#mat_266",
+          "nameOnly": true,
+          "sub": "1600 kcal/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_269",
+      "source": "mat_266",
+      "target": "mat_281",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 0.5,
+          "short": "孵化屠宰",
+          "group": "cull:SquirrelEgg#mat_266",
+          "nameOnly": true,
+          "sub": "1 kg/个"
+        },
+        "label": "孵化屠宰",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_291",
+      "source": "mat_289",
+      "target": "proc_290",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.06",
+        "rate": 10,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_293",
+      "source": "mat_292",
+      "target": "proc_290",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "0.94",
+        "rate": 166.66666666666666,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_295",
+      "source": "proc_290",
+      "target": "mat_294",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "",
+        "rate": 5.333333333333333,
+        "continuous": true,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_296",
+      "source": "mat_250",
+      "target": "mat_292",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 54.54545454545455,
+          "short": "自然掉落",
+          "naturalDrop": {
+            "plantId": "ForestTree"
+          }
+        },
+        "label": "自然掉落 · 19.09 kg/周期",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    },
+    {
+      "id": "e_302",
+      "source": "mat_294",
+      "target": "proc_62",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "700 kcal/周期·只",
+        "rate": 0.23333333333333336,
+        "continuous": true,
+        "link": false,
+        "undetermined": false
+      },
+      "selected": false
+    },
+    {
+      "id": "e_303",
+      "source": "mat_92",
+      "target": "mat_141",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "driver": {
+          "ratio": 1,
+          "short": "相变",
+          "icon": "/oni-icons/transition/crew_state_temp_up.png",
+          "note": "-16.5°C"
+        },
+        "label": "",
+        "continuous": true
+      },
+      "markerEnd": "oni-arrow",
+      "selected": false
+    }
+  ]
+}

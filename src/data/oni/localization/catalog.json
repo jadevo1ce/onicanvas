@@ -1,0 +1,5754 @@
+{
+  "schemaVersion": 1,
+  "domains": {
+    "materials": {
+      "Algae": {
+        "key": "STRINGS.ELEMENTS.ALGAE.NAME",
+        "en": "Algae",
+        "zh-CN": "藻类"
+      },
+      "Aluminum": {
+        "key": "STRINGS.ELEMENTS.ALUMINUM.NAME",
+        "en": "Aluminum",
+        "zh-CN": "铝"
+      },
+      "AluminumGas": {
+        "key": "STRINGS.ELEMENTS.ALUMINUMGAS.NAME",
+        "en": "Aluminum Gas",
+        "zh-CN": "气态铝"
+      },
+      "AluminumOre": {
+        "key": "STRINGS.ELEMENTS.ALUMINUMORE.NAME",
+        "en": "Aluminum Ore",
+        "zh-CN": "铝矿"
+      },
+      "Amber": {
+        "key": "STRINGS.ELEMENTS.AMBER.NAME",
+        "en": "Amber",
+        "zh-CN": "琥珀"
+      },
+      "Basalt": {
+        "key": "STRINGS.ELEMENTS.BASALT.NAME",
+        "en": "Basalt",
+        "zh-CN": "玄武岩"
+      },
+      "Bitumen": {
+        "key": "STRINGS.ELEMENTS.BITUMEN.NAME",
+        "en": "Bitumen",
+        "zh-CN": "沥青"
+      },
+      "BleachStone": {
+        "key": "STRINGS.ELEMENTS.BLEACHSTONE.NAME",
+        "en": "Bleach Stone",
+        "zh-CN": "漂白石"
+      },
+      "Brine": {
+        "key": "STRINGS.ELEMENTS.BRINE.NAME",
+        "en": "Brine",
+        "zh-CN": "浓盐水"
+      },
+      "BrineIce": {
+        "key": "STRINGS.ELEMENTS.BRINEICE.NAME",
+        "en": "Brine Ice",
+        "zh-CN": "浓盐冰"
+      },
+      "COMPOSITION": {
+        "key": "STRINGS.ELEMENTS.COMPOSITION.NAME",
+        "en": "Composition",
+        "zh-CN": "复合物"
+      },
+      "Carbon": {
+        "key": "STRINGS.ELEMENTS.CARBON.NAME",
+        "en": "Coal",
+        "zh-CN": "煤炭"
+      },
+      "CarbonDioxide": {
+        "key": "STRINGS.ELEMENTS.CARBONDIOXIDE.NAME",
+        "en": "Carbon Dioxide",
+        "zh-CN": "二氧化碳"
+      },
+      "CarbonGas": {
+        "key": "STRINGS.ELEMENTS.CARBONGAS.NAME",
+        "en": "Carbon Gas",
+        "zh-CN": "气态碳"
+      },
+      "Ceramic": {
+        "key": "STRINGS.ELEMENTS.CERAMIC.NAME",
+        "en": "Ceramic",
+        "zh-CN": "陶瓷"
+      },
+      "Chlorine": {
+        "key": "STRINGS.ELEMENTS.CHLORINE.NAME",
+        "en": "Liquid Chlorine",
+        "zh-CN": "液态氯"
+      },
+      "ChlorineGas": {
+        "key": "STRINGS.ELEMENTS.CHLORINEGAS.NAME",
+        "en": "Chlorine Gas",
+        "zh-CN": "氯气"
+      },
+      "Cinnabar": {
+        "key": "STRINGS.ELEMENTS.CINNABAR.NAME",
+        "en": "Cinnabar Ore",
+        "zh-CN": "朱砂矿"
+      },
+      "Clay": {
+        "key": "STRINGS.ELEMENTS.CLAY.NAME",
+        "en": "Clay",
+        "zh-CN": "粘土"
+      },
+      "Cobalt": {
+        "key": "STRINGS.ELEMENTS.COBALT.NAME",
+        "en": "Cobalt",
+        "zh-CN": "钴"
+      },
+      "CobaltGas": {
+        "key": "STRINGS.ELEMENTS.COBALTGAS.NAME",
+        "en": "Cobalt Gas",
+        "zh-CN": "气态钴"
+      },
+      "Cobaltite": {
+        "key": "STRINGS.ELEMENTS.COBALTITE.NAME",
+        "en": "Cobalt Ore",
+        "zh-CN": "钴矿"
+      },
+      "ContaminatedOxygen": {
+        "key": "STRINGS.ELEMENTS.CONTAMINATEDOXYGEN.NAME",
+        "en": "Polluted Oxygen",
+        "zh-CN": "污染氧"
+      },
+      "Copper": {
+        "key": "STRINGS.ELEMENTS.COPPER.NAME",
+        "en": "Copper",
+        "zh-CN": "铜"
+      },
+      "CopperGas": {
+        "key": "STRINGS.ELEMENTS.COPPERGAS.NAME",
+        "en": "Copper Gas",
+        "zh-CN": "气态铜"
+      },
+      "Coquina": {
+        "key": "STRINGS.ELEMENTS.COQUINA.NAME",
+        "en": "Coquina",
+        "zh-CN": "壳灰岩"
+      },
+      "Corallium": {
+        "key": "STRINGS.ELEMENTS.CORALLIUM.NAME",
+        "en": "Corallium",
+        "zh-CN": "珊瑚质"
+      },
+      "Corium": {
+        "key": "STRINGS.ELEMENTS.CORIUM.NAME",
+        "en": "Corium",
+        "zh-CN": "堆芯熔融物"
+      },
+      "Creature": {
+        "key": "STRINGS.ELEMENTS.CREATURE.NAME",
+        "en": "Genetic Ooze",
+        "zh-CN": "遗传生物软泥"
+      },
+      "CrudeOil": {
+        "key": "STRINGS.ELEMENTS.CRUDEOIL.NAME",
+        "en": "Crude Oil",
+        "zh-CN": "原油"
+      },
+      "CrushedIce": {
+        "key": "STRINGS.ELEMENTS.CRUSHEDICE.NAME",
+        "en": "Crushed Ice",
+        "zh-CN": "碎冰"
+      },
+      "CrushedRock": {
+        "key": "STRINGS.ELEMENTS.CRUSHEDROCK.NAME",
+        "en": "Crushed Rock",
+        "zh-CN": "碎岩"
+      },
+      "Cuprite": {
+        "key": "STRINGS.ELEMENTS.CUPRITE.NAME",
+        "en": "Copper Ore",
+        "zh-CN": "铜矿"
+      },
+      "DepletedUranium": {
+        "key": "STRINGS.ELEMENTS.DEPLETEDURANIUM.NAME",
+        "en": "Depleted Uranium",
+        "zh-CN": "贫铀"
+      },
+      "Diamond": {
+        "key": "STRINGS.ELEMENTS.DIAMOND.NAME",
+        "en": "Diamond",
+        "zh-CN": "钻石"
+      },
+      "Dirt": {
+        "key": "STRINGS.ELEMENTS.DIRT.NAME",
+        "en": "Dirt",
+        "zh-CN": "泥土"
+      },
+      "DirtyIce": {
+        "key": "STRINGS.ELEMENTS.DIRTYICE.NAME",
+        "en": "Polluted Ice",
+        "zh-CN": "污染冰"
+      },
+      "DirtyWater": {
+        "key": "STRINGS.ELEMENTS.DIRTYWATER.NAME",
+        "en": "Polluted Water",
+        "zh-CN": "污染水"
+      },
+      "EnrichedUranium": {
+        "key": "STRINGS.ELEMENTS.ENRICHEDURANIUM.NAME",
+        "en": "Enriched Uranium",
+        "zh-CN": "浓缩铀"
+      },
+      "Ethanol": {
+        "key": "STRINGS.ELEMENTS.ETHANOL.NAME",
+        "en": "Ethanol",
+        "zh-CN": "乙醇"
+      },
+      "EthanolGas": {
+        "key": "STRINGS.ELEMENTS.ETHANOLGAS.NAME",
+        "en": "Ethanol Gas",
+        "zh-CN": "气态乙醇"
+      },
+      "FabricatedWood": {
+        "key": "STRINGS.ELEMENTS.FABRICATEDWOOD.NAME",
+        "en": "Plywood",
+        "zh-CN": "胶合板"
+      },
+      "Fallout": {
+        "key": "STRINGS.ELEMENTS.FALLOUT.NAME",
+        "en": "Nuclear Fallout",
+        "zh-CN": "核尘埃"
+      },
+      "Fertilizer": {
+        "key": "STRINGS.ELEMENTS.FERTILIZER.NAME",
+        "en": "Fertilizer",
+        "zh-CN": "肥料"
+      },
+      "FishMilk": {
+        "key": "STRINGS.ELEMENTS.FISHMILK.NAME",
+        "en": "Ovolene",
+        "zh-CN": "卵浆"
+      },
+      "FishMilkIce": {
+        "key": "STRINGS.ELEMENTS.FISHMILKICE.NAME",
+        "en": "Frozen Ovolene",
+        "zh-CN": "凝冻卵浆"
+      },
+      "FoolsGold": {
+        "key": "STRINGS.ELEMENTS.FOOLSGOLD.NAME",
+        "en": "Pyrite",
+        "zh-CN": "黄铁矿"
+      },
+      "Fossil": {
+        "key": "STRINGS.ELEMENTS.FOSSIL.NAME",
+        "en": "Fossil",
+        "zh-CN": "化石"
+      },
+      "FrozenInk": {
+        "key": "STRINGS.ELEMENTS.FROZENINK.NAME",
+        "en": "Frozen Squid Ink",
+        "zh-CN": "凝冻鱿鱼墨汁"
+      },
+      "FrozenPhytoOil": {
+        "key": "STRINGS.ELEMENTS.FROZENPHYTOOIL.NAME",
+        "en": "Frozen Phyto Oil",
+        "zh-CN": "凝冻植物润滑油"
+      },
+      "Fullerene": {
+        "key": "STRINGS.ELEMENTS.FULLERENE.NAME",
+        "en": "Fullerene",
+        "zh-CN": "富勒烯"
+      },
+      "Galena": {
+        "key": "STRINGS.ELEMENTS.GALENA.NAME",
+        "en": "Galena",
+        "zh-CN": "方铅矿"
+      },
+      "Glass": {
+        "key": "STRINGS.ELEMENTS.GLASS.NAME",
+        "en": "Glass",
+        "zh-CN": "玻璃"
+      },
+      "Gold": {
+        "key": "STRINGS.ELEMENTS.GOLD.NAME",
+        "en": "Gold",
+        "zh-CN": "金"
+      },
+      "GoldAmalgam": {
+        "key": "STRINGS.ELEMENTS.GOLDAMALGAM.NAME",
+        "en": "Gold Amalgam",
+        "zh-CN": "金汞齐"
+      },
+      "GoldGas": {
+        "key": "STRINGS.ELEMENTS.GOLDGAS.NAME",
+        "en": "Gold Gas",
+        "zh-CN": "气态金"
+      },
+      "Granite": {
+        "key": "STRINGS.ELEMENTS.GRANITE.NAME",
+        "en": "Granite",
+        "zh-CN": "花岗岩"
+      },
+      "Graphite": {
+        "key": "STRINGS.ELEMENTS.GRAPHITE.NAME",
+        "en": "Graphite",
+        "zh-CN": "石墨"
+      },
+      "Gunk": {
+        "key": "STRINGS.ELEMENTS.GUNK.NAME",
+        "en": "Solid Gunk",
+        "zh-CN": "固态粘渣油"
+      },
+      "HardPolypropylene": {
+        "key": "STRINGS.ELEMENTS.HARDPOLYPROPYLENE.NAME",
+        "en": "Plastium",
+        "zh-CN": "塑料质"
+      },
+      "Hydrogen": {
+        "key": "STRINGS.ELEMENTS.HYDROGEN.NAME",
+        "en": "Hydrogen Gas",
+        "zh-CN": "氢气"
+      },
+      "Ice": {
+        "key": "STRINGS.ELEMENTS.ICE.NAME",
+        "en": "Ice",
+        "zh-CN": "冰"
+      },
+      "IgneousRock": {
+        "key": "STRINGS.ELEMENTS.IGNEOUSROCK.NAME",
+        "en": "Igneous Rock",
+        "zh-CN": "火成岩"
+      },
+      "Ink": {
+        "key": "STRINGS.ELEMENTS.INK.NAME",
+        "en": "Squid Ink",
+        "zh-CN": "鱿鱼墨汁"
+      },
+      "Iridium": {
+        "key": "STRINGS.ELEMENTS.IRIDIUM.NAME",
+        "en": "Iridium",
+        "zh-CN": "铱"
+      },
+      "IridiumGas": {
+        "key": "STRINGS.ELEMENTS.IRIDIUMGAS.NAME",
+        "en": "Iridium Gas",
+        "zh-CN": "气态铱"
+      },
+      "Iron": {
+        "key": "STRINGS.ELEMENTS.IRON.NAME",
+        "en": "Iron",
+        "zh-CN": "铁"
+      },
+      "IronGas": {
+        "key": "STRINGS.ELEMENTS.IRONGAS.NAME",
+        "en": "Iron Gas",
+        "zh-CN": "气态铁"
+      },
+      "IronOre": {
+        "key": "STRINGS.ELEMENTS.IRONORE.NAME",
+        "en": "Iron Ore",
+        "zh-CN": "铁矿"
+      },
+      "Isoresin": {
+        "key": "STRINGS.ELEMENTS.ISORESIN.NAME",
+        "en": "Isosap",
+        "zh-CN": "异构树液"
+      },
+      "Katairite": {
+        "key": "STRINGS.ELEMENTS.KATAIRITE.NAME",
+        "en": "Abyssalite",
+        "zh-CN": "深渊晶石"
+      },
+      "Latex": {
+        "key": "STRINGS.ELEMENTS.LATEX.NAME",
+        "en": "Latex",
+        "zh-CN": "胶乳"
+      },
+      "Lead": {
+        "key": "STRINGS.ELEMENTS.LEAD.NAME",
+        "en": "Lead",
+        "zh-CN": "铅"
+      },
+      "LeadGas": {
+        "key": "STRINGS.ELEMENTS.LEADGAS.NAME",
+        "en": "Lead Gas",
+        "zh-CN": "气态铅"
+      },
+      "Lime": {
+        "key": "STRINGS.ELEMENTS.LIME.NAME",
+        "en": "Lime",
+        "zh-CN": "石灰"
+      },
+      "LiquidCarbonDioxide": {
+        "key": "STRINGS.ELEMENTS.LIQUIDCARBONDIOXIDE.NAME",
+        "en": "Liquid Carbon Dioxide",
+        "zh-CN": "液态二氧化碳"
+      },
+      "LiquidGunk": {
+        "key": "STRINGS.ELEMENTS.LIQUIDGUNK.NAME",
+        "en": "Gunk",
+        "zh-CN": "粘渣油"
+      },
+      "LiquidHydrogen": {
+        "key": "STRINGS.ELEMENTS.LIQUIDHYDROGEN.NAME",
+        "en": "Liquid Hydrogen",
+        "zh-CN": "液态氢"
+      },
+      "LiquidMethane": {
+        "key": "STRINGS.ELEMENTS.LIQUIDMETHANE.NAME",
+        "en": "Liquid Methane",
+        "zh-CN": "液态甲烷"
+      },
+      "LiquidOxygen": {
+        "key": "STRINGS.ELEMENTS.LIQUIDOXYGEN.NAME",
+        "en": "Liquid Oxygen",
+        "zh-CN": "液态氧"
+      },
+      "LiquidPhosphorus": {
+        "key": "STRINGS.ELEMENTS.LIQUIDPHOSPHORUS.NAME",
+        "en": "Liquid Phosphorus",
+        "zh-CN": "液态磷"
+      },
+      "LiquidPropane": {
+        "key": "STRINGS.ELEMENTS.LIQUIDPROPANE.NAME",
+        "en": "Liquid Propane",
+        "zh-CN": "液态丙烷"
+      },
+      "LiquidSulfur": {
+        "key": "STRINGS.ELEMENTS.LIQUIDSULFUR.NAME",
+        "en": "Liquid Sulfur",
+        "zh-CN": "液态硫"
+      },
+      "MaficRock": {
+        "key": "STRINGS.ELEMENTS.MAFICROCK.NAME",
+        "en": "Mafic Rock",
+        "zh-CN": "镁铁质岩"
+      },
+      "Magma": {
+        "key": "STRINGS.ELEMENTS.MAGMA.NAME",
+        "en": "Magma",
+        "zh-CN": "岩浆"
+      },
+      "Mercury": {
+        "key": "STRINGS.ELEMENTS.MERCURY.NAME",
+        "en": "Mercury",
+        "zh-CN": "汞"
+      },
+      "MercuryGas": {
+        "key": "STRINGS.ELEMENTS.MERCURYGAS.NAME",
+        "en": "Mercury Gas",
+        "zh-CN": "汞蒸气"
+      },
+      "Methane": {
+        "key": "STRINGS.ELEMENTS.METHANE.NAME",
+        "en": "Natural Gas",
+        "zh-CN": "天然气"
+      },
+      "Milk": {
+        "key": "STRINGS.ELEMENTS.MILK.NAME",
+        "en": "Brackene",
+        "zh-CN": "咸乳"
+      },
+      "MilkFat": {
+        "key": "STRINGS.ELEMENTS.MILKFAT.NAME",
+        "en": "Brackwax",
+        "zh-CN": "咸乳蜡"
+      },
+      "MilkIce": {
+        "key": "STRINGS.ELEMENTS.MILKICE.NAME",
+        "en": "Frozen Brackene",
+        "zh-CN": "凝冻咸乳"
+      },
+      "MoltenAluminum": {
+        "key": "STRINGS.ELEMENTS.MOLTENALUMINUM.NAME",
+        "en": "Molten Aluminum",
+        "zh-CN": "熔融铝"
+      },
+      "MoltenCarbon": {
+        "key": "STRINGS.ELEMENTS.MOLTENCARBON.NAME",
+        "en": "Liquid Carbon",
+        "zh-CN": "熔融碳"
+      },
+      "MoltenCobalt": {
+        "key": "STRINGS.ELEMENTS.MOLTENCOBALT.NAME",
+        "en": "Molten Cobalt",
+        "zh-CN": "熔融钴"
+      },
+      "MoltenCopper": {
+        "key": "STRINGS.ELEMENTS.MOLTENCOPPER.NAME",
+        "en": "Molten Copper",
+        "zh-CN": "熔融铜"
+      },
+      "MoltenGlass": {
+        "key": "STRINGS.ELEMENTS.MOLTENGLASS.NAME",
+        "en": "Molten Glass",
+        "zh-CN": "熔融玻璃"
+      },
+      "MoltenGold": {
+        "key": "STRINGS.ELEMENTS.MOLTENGOLD.NAME",
+        "en": "Molten Gold",
+        "zh-CN": "熔融金"
+      },
+      "MoltenIridium": {
+        "key": "STRINGS.ELEMENTS.MOLTENIRIDIUM.NAME",
+        "en": "Molten Iridium",
+        "zh-CN": "熔融铱"
+      },
+      "MoltenIron": {
+        "key": "STRINGS.ELEMENTS.MOLTENIRON.NAME",
+        "en": "Molten Iron",
+        "zh-CN": "熔融铁"
+      },
+      "MoltenLead": {
+        "key": "STRINGS.ELEMENTS.MOLTENLEAD.NAME",
+        "en": "Molten Lead",
+        "zh-CN": "熔融铅"
+      },
+      "MoltenNickel": {
+        "key": "STRINGS.ELEMENTS.MOLTENNICKEL.NAME",
+        "en": "Molten Nickel",
+        "zh-CN": "熔融镍"
+      },
+      "MoltenNiobium": {
+        "key": "STRINGS.ELEMENTS.MOLTENNIOBIUM.NAME",
+        "en": "Molten Niobium",
+        "zh-CN": "熔融铌"
+      },
+      "MoltenSalt": {
+        "key": "STRINGS.ELEMENTS.MOLTENSALT.NAME",
+        "en": "Molten Salt",
+        "zh-CN": "熔融盐"
+      },
+      "MoltenSteel": {
+        "key": "STRINGS.ELEMENTS.MOLTENSTEEL.NAME",
+        "en": "Molten Steel",
+        "zh-CN": "熔融钢"
+      },
+      "MoltenSucrose": {
+        "key": "STRINGS.ELEMENTS.MOLTENSUCROSE.NAME",
+        "en": "Liquid Sucrose",
+        "zh-CN": "熔融蔗糖"
+      },
+      "MoltenTungsten": {
+        "key": "STRINGS.ELEMENTS.MOLTENTUNGSTEN.NAME",
+        "en": "Molten Tungsten",
+        "zh-CN": "熔融钨"
+      },
+      "MoltenUranium": {
+        "key": "STRINGS.ELEMENTS.MOLTENURANIUM.NAME",
+        "en": "Liquid Uranium",
+        "zh-CN": "熔融铀"
+      },
+      "MoltenZinc": {
+        "key": "STRINGS.ELEMENTS.MOLTENZINC.NAME",
+        "en": "Molten Zinc",
+        "zh-CN": "熔融锌"
+      },
+      "Mucus": {
+        "key": "STRINGS.ELEMENTS.MUCUS.NAME",
+        "en": "Mucin",
+        "zh-CN": "粘蛋白"
+      },
+      "Mud": {
+        "key": "STRINGS.ELEMENTS.MUD.NAME",
+        "en": "Mud",
+        "zh-CN": "泥巴"
+      },
+      "MurkyBrine": {
+        "key": "STRINGS.ELEMENTS.MURKYBRINE.NAME",
+        "en": "Polluted Brine",
+        "zh-CN": "污染浓盐水"
+      },
+      "MurkyBrineIce": {
+        "key": "STRINGS.ELEMENTS.MURKYBRINEICE.NAME",
+        "en": "Polluted Brine Ice",
+        "zh-CN": "污染浓盐冰"
+      },
+      "Naphtha": {
+        "key": "STRINGS.ELEMENTS.NAPHTHA.NAME",
+        "en": "Liquid Naphtha",
+        "zh-CN": "液态石脑油"
+      },
+      "NaturalResin": {
+        "key": "STRINGS.ELEMENTS.NATURALRESIN.NAME",
+        "en": "Resin",
+        "zh-CN": "树脂"
+      },
+      "NaturalSolidResin": {
+        "key": "STRINGS.ELEMENTS.NATURALSOLIDRESIN.NAME",
+        "en": "Solid Resin",
+        "zh-CN": "固态树脂"
+      },
+      "Nickel": {
+        "key": "STRINGS.ELEMENTS.NICKEL.NAME",
+        "en": "Nickel",
+        "zh-CN": "镍"
+      },
+      "NickelGas": {
+        "key": "STRINGS.ELEMENTS.NICKELGAS.NAME",
+        "en": "Nickel Gas",
+        "zh-CN": "气态镍"
+      },
+      "NickelOre": {
+        "key": "STRINGS.ELEMENTS.NICKELORE.NAME",
+        "en": "Nickel Ore",
+        "zh-CN": "镍矿"
+      },
+      "Niobium": {
+        "key": "STRINGS.ELEMENTS.NIOBIUM.NAME",
+        "en": "Niobium",
+        "zh-CN": "铌"
+      },
+      "NiobiumGas": {
+        "key": "STRINGS.ELEMENTS.NIOBIUMGAS.NAME",
+        "en": "Niobium Gas",
+        "zh-CN": "气态铌"
+      },
+      "NuclearWaste": {
+        "key": "STRINGS.ELEMENTS.NUCLEARWASTE.NAME",
+        "en": "Liquid Nuclear Waste",
+        "zh-CN": "液态核废料"
+      },
+      "Obsidian": {
+        "key": "STRINGS.ELEMENTS.OBSIDIAN.NAME",
+        "en": "Obsidian",
+        "zh-CN": "黑曜石"
+      },
+      "OxyRock": {
+        "key": "STRINGS.ELEMENTS.OXYROCK.NAME",
+        "en": "Oxylite",
+        "zh-CN": "氧石"
+      },
+      "Oxygen": {
+        "key": "STRINGS.ELEMENTS.OXYGEN.NAME",
+        "en": "Oxygen",
+        "zh-CN": "氧气"
+      },
+      "PalmWood": {
+        "key": "STRINGS.ELEMENTS.PALMWOOD.NAME",
+        "en": "Gum Wood",
+        "zh-CN": "粘胶木材"
+      },
+      "Pearl": {
+        "key": "STRINGS.ELEMENTS.PEARL.NAME",
+        "en": "Pearl",
+        "zh-CN": "珍珠"
+      },
+      "Peat": {
+        "key": "STRINGS.ELEMENTS.PEAT.NAME",
+        "en": "Peat",
+        "zh-CN": "泥炭"
+      },
+      "Petroleum": {
+        "key": "STRINGS.ELEMENTS.PETROLEUM.NAME",
+        "en": "Petroleum",
+        "zh-CN": "石油"
+      },
+      "Phosphorite": {
+        "key": "STRINGS.ELEMENTS.PHOSPHORITE.NAME",
+        "en": "Phosphorite",
+        "zh-CN": "磷矿"
+      },
+      "Phosphorus": {
+        "key": "STRINGS.ELEMENTS.PHOSPHORUS.NAME",
+        "en": "Refined Phosphorus",
+        "zh-CN": "精炼磷"
+      },
+      "PhosphorusGas": {
+        "key": "STRINGS.ELEMENTS.PHOSPHORUSGAS.NAME",
+        "en": "Phosphorus Gas",
+        "zh-CN": "气态磷"
+      },
+      "PhytoOil": {
+        "key": "STRINGS.ELEMENTS.PHYTOOIL.NAME",
+        "en": "Phyto Oil",
+        "zh-CN": "植物润滑油"
+      },
+      "Polypropylene": {
+        "key": "STRINGS.ELEMENTS.POLYPROPYLENE.NAME",
+        "en": "Plastic",
+        "zh-CN": "塑料"
+      },
+      "Radium": {
+        "key": "STRINGS.ELEMENTS.RADIUM.NAME",
+        "en": "Radium",
+        "zh-CN": "镭"
+      },
+      "RefinedCarbon": {
+        "key": "STRINGS.ELEMENTS.REFINEDCARBON.NAME",
+        "en": "Refined Carbon",
+        "zh-CN": "精炼碳"
+      },
+      "RefinedLipid": {
+        "key": "STRINGS.ELEMENTS.REFINEDLIPID.NAME",
+        "en": "Biodiesel",
+        "zh-CN": "生物柴油"
+      },
+      "Regolith": {
+        "key": "STRINGS.ELEMENTS.REGOLITH.NAME",
+        "en": "Regolith",
+        "zh-CN": "浮土"
+      },
+      "Resin": {
+        "key": "STRINGS.ELEMENTS.RESIN.NAME",
+        "en": "Sap",
+        "zh-CN": "树液"
+      },
+      "RockGas": {
+        "key": "STRINGS.ELEMENTS.ROCKGAS.NAME",
+        "en": "Rock Gas",
+        "zh-CN": "气态岩"
+      },
+      "Rubber": {
+        "key": "STRINGS.ELEMENTS.RUBBER.NAME",
+        "en": "Rubber",
+        "zh-CN": "橡胶"
+      },
+      "Rust": {
+        "key": "STRINGS.ELEMENTS.RUST.NAME",
+        "en": "Rust",
+        "zh-CN": "铁锈"
+      },
+      "Salt": {
+        "key": "STRINGS.ELEMENTS.SALT.NAME",
+        "en": "Salt",
+        "zh-CN": "盐"
+      },
+      "SaltGas": {
+        "key": "STRINGS.ELEMENTS.SALTGAS.NAME",
+        "en": "Salt Gas",
+        "zh-CN": "气态盐"
+      },
+      "SaltWater": {
+        "key": "STRINGS.ELEMENTS.SALTWATER.NAME",
+        "en": "Salt Water",
+        "zh-CN": "盐水"
+      },
+      "Sand": {
+        "key": "STRINGS.ELEMENTS.SAND.NAME",
+        "en": "Sand",
+        "zh-CN": "沙子"
+      },
+      "SandStone": {
+        "key": "STRINGS.ELEMENTS.SANDSTONE.NAME",
+        "en": "Sandstone",
+        "zh-CN": "砂岩"
+      },
+      "SedimentaryRock": {
+        "key": "STRINGS.ELEMENTS.SEDIMENTARYROCK.NAME",
+        "en": "Sedimentary Rock",
+        "zh-CN": "沉积岩"
+      },
+      "Shale": {
+        "key": "STRINGS.ELEMENTS.SHALE.NAME",
+        "en": "Shale",
+        "zh-CN": "页岩"
+      },
+      "SiltStone": {
+        "key": "STRINGS.ELEMENTS.SILTSTONE.NAME",
+        "en": "Siltstone",
+        "zh-CN": "粉砂岩"
+      },
+      "SlimeMold": {
+        "key": "STRINGS.ELEMENTS.SLIMEMOLD.NAME",
+        "en": "Slime",
+        "zh-CN": "菌泥"
+      },
+      "Snow": {
+        "key": "STRINGS.ELEMENTS.SNOW.NAME",
+        "en": "Snow",
+        "zh-CN": "雪"
+      },
+      "SolidCarbonDioxide": {
+        "key": "STRINGS.ELEMENTS.SOLIDCARBONDIOXIDE.NAME",
+        "en": "Solid Carbon Dioxide",
+        "zh-CN": "固态二氧化碳"
+      },
+      "SolidChlorine": {
+        "key": "STRINGS.ELEMENTS.SOLIDCHLORINE.NAME",
+        "en": "Solid Chlorine",
+        "zh-CN": "固态氯"
+      },
+      "SolidCrudeOil": {
+        "key": "STRINGS.ELEMENTS.SOLIDCRUDEOIL.NAME",
+        "en": "Solid Crude Oil",
+        "zh-CN": "固态原油"
+      },
+      "SolidEthanol": {
+        "key": "STRINGS.ELEMENTS.SOLIDETHANOL.NAME",
+        "en": "Solid Ethanol",
+        "zh-CN": "固态乙醇"
+      },
+      "SolidHydrogen": {
+        "key": "STRINGS.ELEMENTS.SOLIDHYDROGEN.NAME",
+        "en": "Solid Hydrogen",
+        "zh-CN": "固态氢"
+      },
+      "SolidMercury": {
+        "key": "STRINGS.ELEMENTS.SOLIDMERCURY.NAME",
+        "en": "Mercury",
+        "zh-CN": "固态汞"
+      },
+      "SolidMethane": {
+        "key": "STRINGS.ELEMENTS.SOLIDMETHANE.NAME",
+        "en": "Solid Methane",
+        "zh-CN": "固态甲烷"
+      },
+      "SolidMucus": {
+        "key": "STRINGS.ELEMENTS.SOLIDMUCUS.NAME",
+        "en": "Frozen Mucin",
+        "zh-CN": "凝冻粘蛋白"
+      },
+      "SolidNaphtha": {
+        "key": "STRINGS.ELEMENTS.SOLIDNAPHTHA.NAME",
+        "en": "Solid Naphtha",
+        "zh-CN": "固态石脑油"
+      },
+      "SolidNuclearWaste": {
+        "key": "STRINGS.ELEMENTS.SOLIDNUCLEARWASTE.NAME",
+        "en": "Solid Nuclear Waste",
+        "zh-CN": "固态核废料"
+      },
+      "SolidOxygen": {
+        "key": "STRINGS.ELEMENTS.SOLIDOXYGEN.NAME",
+        "en": "Solid Oxygen",
+        "zh-CN": "固态氧"
+      },
+      "SolidPetroleum": {
+        "key": "STRINGS.ELEMENTS.SOLIDPETROLEUM.NAME",
+        "en": "Solid Petroleum",
+        "zh-CN": "固态石油"
+      },
+      "SolidPropane": {
+        "key": "STRINGS.ELEMENTS.SOLIDPROPANE.NAME",
+        "en": "Solid Propane",
+        "zh-CN": "固态丙烷"
+      },
+      "SolidResin": {
+        "key": "STRINGS.ELEMENTS.SOLIDRESIN.NAME",
+        "en": "Solid Sap",
+        "zh-CN": "固态树液"
+      },
+      "SolidSuperCoolant": {
+        "key": "STRINGS.ELEMENTS.SOLIDSUPERCOOLANT.NAME",
+        "en": "Solid Super Coolant",
+        "zh-CN": "固态超级冷却剂"
+      },
+      "SolidViscoGel": {
+        "key": "STRINGS.ELEMENTS.SOLIDVISCOGEL.NAME",
+        "en": "Solid Visco-Gel",
+        "zh-CN": "固态粘性凝胶"
+      },
+      "SourGas": {
+        "key": "STRINGS.ELEMENTS.SOURGAS.NAME",
+        "en": "Sour Gas",
+        "zh-CN": "高硫天然气"
+      },
+      "StableSnow": {
+        "key": "STRINGS.ELEMENTS.STABLESNOW.NAME",
+        "en": "Packed Snow",
+        "zh-CN": "紧压雪"
+      },
+      "Steam": {
+        "key": "STRINGS.ELEMENTS.STEAM.NAME",
+        "en": "Steam",
+        "zh-CN": "蒸汽"
+      },
+      "Steel": {
+        "key": "STRINGS.ELEMENTS.STEEL.NAME",
+        "en": "Steel",
+        "zh-CN": "钢"
+      },
+      "SteelGas": {
+        "key": "STRINGS.ELEMENTS.STEELGAS.NAME",
+        "en": "Steel Gas",
+        "zh-CN": "气态钢"
+      },
+      "Sucrose": {
+        "key": "STRINGS.ELEMENTS.SUCROSE.NAME",
+        "en": "Sucrose",
+        "zh-CN": "蔗糖"
+      },
+      "SugarWater": {
+        "key": "STRINGS.ELEMENTS.SUGARWATER.NAME",
+        "en": "Nectar",
+        "zh-CN": "花蜜"
+      },
+      "Sulfur": {
+        "key": "STRINGS.ELEMENTS.SULFUR.NAME",
+        "en": "Sulfur",
+        "zh-CN": "硫"
+      },
+      "SulfurGas": {
+        "key": "STRINGS.ELEMENTS.SULFURGAS.NAME",
+        "en": "Sulfur Gas",
+        "zh-CN": "硫蒸气"
+      },
+      "SuperCoolant": {
+        "key": "STRINGS.ELEMENTS.SUPERCOOLANT.NAME",
+        "en": "Super Coolant",
+        "zh-CN": "超级冷却剂"
+      },
+      "SuperCoolantGas": {
+        "key": "STRINGS.ELEMENTS.SUPERCOOLANTGAS.NAME",
+        "en": "Super Coolant Gas",
+        "zh-CN": "气态超级冷却剂"
+      },
+      "SuperInsulator": {
+        "key": "STRINGS.ELEMENTS.SUPERINSULATOR.NAME",
+        "en": "Insulite",
+        "zh-CN": "隔热质"
+      },
+      "Tallow": {
+        "key": "STRINGS.ELEMENTS.TALLOW.NAME",
+        "en": "Tallow",
+        "zh-CN": "动物油脂"
+      },
+      "TempConductorSolid": {
+        "key": "STRINGS.ELEMENTS.TEMPCONDUCTORSOLID.NAME",
+        "en": "Thermium",
+        "zh-CN": "导热质"
+      },
+      "ToxicMud": {
+        "key": "STRINGS.ELEMENTS.TOXICMUD.NAME",
+        "en": "Polluted Mud",
+        "zh-CN": "污染泥"
+      },
+      "ToxicSand": {
+        "key": "STRINGS.ELEMENTS.TOXICSAND.NAME",
+        "en": "Polluted Dirt",
+        "zh-CN": "污染土"
+      },
+      "Tungsten": {
+        "key": "STRINGS.ELEMENTS.TUNGSTEN.NAME",
+        "en": "Tungsten",
+        "zh-CN": "钨"
+      },
+      "TungstenGas": {
+        "key": "STRINGS.ELEMENTS.TUNGSTENGAS.NAME",
+        "en": "Tungsten Gas",
+        "zh-CN": "气态钨"
+      },
+      "Unobtanium": {
+        "key": "STRINGS.ELEMENTS.UNOBTANIUM.NAME",
+        "en": "Neutronium",
+        "zh-CN": "中子质"
+      },
+      "UraniumOre": {
+        "key": "STRINGS.ELEMENTS.URANIUMORE.NAME",
+        "en": "Uranium Ore",
+        "zh-CN": "铀矿"
+      },
+      "Vacuum": {
+        "key": "STRINGS.ELEMENTS.VACUUM.NAME",
+        "en": "Vacuum",
+        "zh-CN": "真空"
+      },
+      "ViscoGel": {
+        "key": "STRINGS.ELEMENTS.VISCOGEL.NAME",
+        "en": "Visco-Gel Fluid",
+        "zh-CN": "粘性凝胶流体"
+      },
+      "Void": {
+        "key": "STRINGS.ELEMENTS.VOID.NAME",
+        "en": "Void",
+        "zh-CN": "虚空"
+      },
+      "Water": {
+        "key": "STRINGS.ELEMENTS.WATER.NAME",
+        "en": "Water",
+        "zh-CN": "水"
+      },
+      "Wolframite": {
+        "key": "STRINGS.ELEMENTS.WOLFRAMITE.NAME",
+        "en": "Wolframite",
+        "zh-CN": "黑钨矿"
+      },
+      "WoodLog": {
+        "key": "STRINGS.ELEMENTS.WOODLOG.NAME",
+        "en": "Wood",
+        "zh-CN": "木材"
+      },
+      "Zinc": {
+        "key": "STRINGS.ELEMENTS.ZINC.NAME",
+        "en": "Zinc",
+        "zh-CN": "锌"
+      },
+      "ZincGas": {
+        "key": "STRINGS.ELEMENTS.ZINCGAS.NAME",
+        "en": "Zinc Gas",
+        "zh-CN": "气态锌"
+      },
+      "ZincOre": {
+        "key": "STRINGS.ELEMENTS.ZINCORE.NAME",
+        "en": "Zinc Ore",
+        "zh-CN": "锌矿"
+      }
+    },
+    "recipes": {
+      "AdvancedCraftingTable": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ADVANCEDCRAFTINGTABLE.NAME",
+        "en": "Soldering Station",
+        "zh-CN": "焊接台"
+      },
+      "AdvancedDoctorStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ADVANCEDDOCTORSTATION.NAME",
+        "en": "Disease Clinic",
+        "zh-CN": "病诊站"
+      },
+      "AdvancedResearchCenter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ADVANCEDRESEARCHCENTER.NAME",
+        "en": "Super Computer",
+        "zh-CN": "超级计算机"
+      },
+      "AirBorneCritterCondo": {
+        "key": "STRINGS.BUILDINGS.PREFABS.AIRBORNECRITTERCONDO.NAME",
+        "en": "Airborne Critter Condo",
+        "zh-CN": "飞行小动物公寓"
+      },
+      "AirConditioner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.AIRCONDITIONER.NAME",
+        "en": "Thermo Regulator",
+        "zh-CN": "温度调节器"
+      },
+      "AirFilter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.AIRFILTER.NAME",
+        "en": "Deodorizer",
+        "zh-CN": "空气净化器"
+      },
+      "AlgaeDistillery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ALGAEDISTILLERY.NAME",
+        "en": "Algae Distiller",
+        "zh-CN": "藻类蒸馏器"
+      },
+      "AlgaeHabitat": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ALGAEHABITAT.NAME",
+        "en": "Algae Terrarium",
+        "zh-CN": "藻类箱"
+      },
+      "Apothecary": {
+        "key": "STRINGS.BUILDINGS.PREFABS.APOTHECARY.NAME",
+        "en": "Apothecary",
+        "zh-CN": "配药桌"
+      },
+      "ArcadeMachine": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ARCADEMACHINE.NAME",
+        "en": "Arcade Cabinet",
+        "zh-CN": "游戏机台"
+      },
+      "ArtifactAnalysisStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ARTIFACTANALYSISSTATION.NAME",
+        "en": "Artifact Analysis Station",
+        "zh-CN": "工艺品分析站"
+      },
+      "ArtifactCargoBay": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ARTIFACTCARGOBAY.NAME",
+        "en": "Artifact Transport Module",
+        "zh-CN": "工艺品运输舱"
+      },
+      "AutoMiner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.AUTOMINER.NAME",
+        "en": "Robo-Miner",
+        "zh-CN": "自动采矿机"
+      },
+      "Battery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BATTERY.NAME",
+        "en": "Battery",
+        "zh-CN": "蓄电池"
+      },
+      "BatteryMedium": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BATTERYMEDIUM.NAME",
+        "en": "Jumbo Battery",
+        "zh-CN": "巨型蓄电池"
+      },
+      "BatteryModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BATTERYMODULE.NAME",
+        "en": "Battery Module",
+        "zh-CN": "蓄电池舱"
+      },
+      "BatterySmart": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BATTERYSMART.NAME",
+        "en": "Smart Battery",
+        "zh-CN": "智能蓄电池"
+      },
+      "BeachChair": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BEACHCHAIR.NAME",
+        "en": "Beach Chair",
+        "zh-CN": "沙滩椅"
+      },
+      "Bed": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BED.NAME",
+        "en": "Cot",
+        "zh-CN": "床铺"
+      },
+      "BiodieselEngineCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BIODIESELENGINECLUSTER.NAME",
+        "en": "Biodiesel Engine",
+        "zh-CN": "生物柴油引擎"
+      },
+      "BottleEmptier": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BOTTLEEMPTIER.NAME",
+        "en": "Bottle Emptier",
+        "zh-CN": "液桶排倒器"
+      },
+      "BottleEmptierConduitGas": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BOTTLEEMPTIERCONDUITGAS.NAME",
+        "en": "Canister Drainer",
+        "zh-CN": "气罐抽出器"
+      },
+      "BottleEmptierConduitLiquid": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BOTTLEEMPTIERCONDUITLIQUID.NAME",
+        "en": "Bottle Drainer",
+        "zh-CN": "液桶抽出器"
+      },
+      "BottleEmptierGas": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BOTTLEEMPTIERGAS.NAME",
+        "en": "Canister Emptier",
+        "zh-CN": "气罐排倒器"
+      },
+      "BunkerDoor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BUNKERDOOR.NAME",
+        "en": "Bunker Door",
+        "zh-CN": "地堡门"
+      },
+      "BunkerTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BUNKERTILE.NAME",
+        "en": "Bunker Tile",
+        "zh-CN": "地堡砖"
+      },
+      "CO2Engine": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CO2ENGINE.NAME",
+        "en": "Carbon Dioxide Engine",
+        "zh-CN": "二氧化碳引擎"
+      },
+      "CO2Scrubber": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CO2SCRUBBER.NAME",
+        "en": "Carbon Skimmer",
+        "zh-CN": "碳素脱离器"
+      },
+      "Campfire": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CAMPFIRE.NAME",
+        "en": "Wood Heater",
+        "zh-CN": "柴火炉"
+      },
+      "Canvas": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CANVAS.NAME",
+        "en": "Blank Canvas",
+        "zh-CN": "空白画布"
+      },
+      "CanvasTall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CANVASTALL.NAME",
+        "en": "Portrait Canvas",
+        "zh-CN": "肖像画布"
+      },
+      "CanvasWide": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CANVASWIDE.NAME",
+        "en": "Landscape Canvas",
+        "zh-CN": "风景画布"
+      },
+      "CargoBayCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CARGOBAYCLUSTER.NAME",
+        "en": "Large Cargo Bay",
+        "zh-CN": "大型货舱"
+      },
+      "CarpetTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CARPETTILE.NAME",
+        "en": "Carpeted Tile",
+        "zh-CN": "地毯砖"
+      },
+      "CeilingFossilSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CEILINGFOSSILSCULPTURE.NAME",
+        "en": "Hanging Fossil Block",
+        "zh-CN": "垂吊化石雕塑块"
+      },
+      "CeilingLight": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CEILINGLIGHT.NAME",
+        "en": "Ceiling Light",
+        "zh-CN": "吸顶灯"
+      },
+      "Checkpoint": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CHECKPOINT.NAME",
+        "en": "Duplicant Checkpoint",
+        "zh-CN": "复制人检查站"
+      },
+      "ChemicalRefinery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CHEMICALREFINERY.NAME",
+        "en": "Emulsifier",
+        "zh-CN": "乳化器"
+      },
+      "Chlorinator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CHLORINATOR.NAME",
+        "en": "Bleach Stone Hopper",
+        "zh-CN": "漂白石料斗"
+      },
+      "ClothingAlterationStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CLOTHINGALTERATIONSTATION.NAME",
+        "en": "Clothing Refashionator",
+        "zh-CN": "时装翻新器"
+      },
+      "ClothingFabricator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CLOTHINGFABRICATOR.NAME",
+        "en": "Textile Loom",
+        "zh-CN": "纺织机"
+      },
+      "ClusterTelescope": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CLUSTERTELESCOPE.NAME",
+        "en": "Telescope",
+        "zh-CN": "望远镜"
+      },
+      "ClusterTelescopeEnclosed": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CLUSTERTELESCOPEENCLOSED.NAME",
+        "en": "Enclosed Telescope",
+        "zh-CN": "隔绝式望远镜"
+      },
+      "CometDetector": {
+        "key": "STRINGS.BUILDINGS.PREFABS.COMETDETECTOR.NAME",
+        "en": "Space Scanner",
+        "zh-CN": "太空扫描仪"
+      },
+      "Compost": {
+        "key": "STRINGS.BUILDINGS.PREFABS.COMPOST.NAME",
+        "en": "Compost",
+        "zh-CN": "堆肥堆"
+      },
+      "ContactConductivePipeBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CONTACTCONDUCTIVEPIPEBRIDGE.NAME",
+        "en": "Conduction Panel",
+        "zh-CN": "导热板"
+      },
+      "CookingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.COOKINGSTATION.NAME",
+        "en": "Electric Grill",
+        "zh-CN": "电动烤炉"
+      },
+      "CornerMoulding": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CORNERMOULDING.NAME",
+        "en": "Corner Trim",
+        "zh-CN": "边角饰件"
+      },
+      "CraftingTable": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CRAFTINGTABLE.NAME",
+        "en": "Crafting Station",
+        "zh-CN": "工作台"
+      },
+      "CreatureAirTrap": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CREATUREAIRTRAP.NAME",
+        "en": "Airborne Critter Trap",
+        "zh-CN": "飞行小动物陷阱"
+      },
+      "CreatureFeeder": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CREATUREFEEDER.NAME",
+        "en": "Critter Feeder",
+        "zh-CN": "小动物喂食器"
+      },
+      "CreatureGroundTrap": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CREATUREGROUNDTRAP.NAME",
+        "en": "Critter Trap",
+        "zh-CN": "小动物陷阱"
+      },
+      "CritterCondo": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CRITTERCONDO.NAME",
+        "en": "Critter Condo",
+        "zh-CN": "小动物公寓"
+      },
+      "CritterDropOff": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CRITTERDROPOFF.NAME",
+        "en": "Critter Drop-Off",
+        "zh-CN": "小动物放生点"
+      },
+      "CritterPickUp": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CRITTERPICKUP.NAME",
+        "en": "Critter Pick-Up",
+        "zh-CN": "小动物移取点"
+      },
+      "CrownMoulding": {
+        "key": "STRINGS.BUILDINGS.PREFABS.CROWNMOULDING.NAME",
+        "en": "Ceiling Trim",
+        "zh-CN": "天花板饰件"
+      },
+      "DLC1CosmicResearchCenter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DLC1COSMICRESEARCHCENTER.NAME",
+        "en": "Virtual Planetarium",
+        "zh-CN": "虚拟天象仪"
+      },
+      "DataMiner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DATAMINER.NAME",
+        "en": "Data Miner",
+        "zh-CN": "数据挖掘仪"
+      },
+      "DecontaminationShower": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DECONTAMINATIONSHOWER.NAME",
+        "en": "Decontamination Shower",
+        "zh-CN": "除污淋浴隔间"
+      },
+      "Deepfryer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DEEPFRYER.NAME",
+        "en": "Deep Fryer",
+        "zh-CN": "油炸锅"
+      },
+      "Desalinator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DESALINATOR.NAME",
+        "en": "Desalinator",
+        "zh-CN": "脱盐器"
+      },
+      "DiamondPress": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DIAMONDPRESS.NAME",
+        "en": "Diamond Press",
+        "zh-CN": "钻石压机"
+      },
+      "DiningTable": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DININGTABLE.NAME",
+        "en": "Mess Table",
+        "zh-CN": "小餐桌"
+      },
+      "DoctorStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DOCTORSTATION.NAME",
+        "en": "Sick Bay",
+        "zh-CN": "医务站"
+      },
+      "Door": {
+        "key": "STRINGS.BUILDINGS.PREFABS.DOOR.NAME",
+        "en": "Pneumatic Door",
+        "zh-CN": "气动门"
+      },
+      "EggCracker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.EGGCRACKER.NAME",
+        "en": "Egg Cracker",
+        "zh-CN": "敲蛋桌"
+      },
+      "EggIncubator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.EGGINCUBATOR.NAME",
+        "en": "Incubator",
+        "zh-CN": "孵化器"
+      },
+      "ElectrobankCharger": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ELECTROBANKCHARGER.NAME",
+        "en": "Power Bank Charger",
+        "zh-CN": "移动电源充电机"
+      },
+      "Electrolyzer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ELECTROLYZER.NAME",
+        "en": "Electrolyzer",
+        "zh-CN": "电解器"
+      },
+      "EspressoMachine": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ESPRESSOMACHINE.NAME",
+        "en": "Espresso Machine",
+        "zh-CN": "浓缩咖啡机"
+      },
+      "EthanolDistillery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ETHANOLDISTILLERY.NAME",
+        "en": "Ethanol Distiller",
+        "zh-CN": "乙醇蒸馏器"
+      },
+      "ExobaseHeadquarters": {
+        "key": "STRINGS.BUILDINGS.PREFABS.EXOBASEHEADQUARTERS.NAME",
+        "en": "Mini-Pod",
+        "zh-CN": "迷你舱"
+      },
+      "ExteriorWall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.EXTERIORWALL.NAME",
+        "en": "Drywall",
+        "zh-CN": "干板墙"
+      },
+      "FabricatedWoodMaker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FABRICATEDWOODMAKER.NAME",
+        "en": "Plywood Press",
+        "zh-CN": "胶合板压机"
+      },
+      "FarmStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FARMSTATION.NAME",
+        "en": "Farm Station",
+        "zh-CN": "农业站"
+      },
+      "FarmTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FARMTILE.NAME",
+        "en": "Farm Tile",
+        "zh-CN": "土培砖"
+      },
+      "FertilizerMaker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FERTILIZERMAKER.NAME",
+        "en": "Fertilizer Synthesizer",
+        "zh-CN": "肥料合成器"
+      },
+      "FirePole": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FIREPOLE.NAME",
+        "en": "Fire Pole",
+        "zh-CN": "消防滑杆"
+      },
+      "FishDeliveryPoint": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FISHDELIVERYPOINT.NAME",
+        "en": "Fish Release",
+        "zh-CN": "鱼类放生点"
+      },
+      "FishFeeder": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FISHFEEDER.NAME",
+        "en": "Fish Feeder",
+        "zh-CN": "喂鱼器"
+      },
+      "FishPickUp": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FISHPICKUP.NAME",
+        "en": "Fish Pick-Up",
+        "zh-CN": "鱼类移取点"
+      },
+      "FloorLamp": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLOORLAMP.NAME",
+        "en": "Lamp",
+        "zh-CN": "电灯"
+      },
+      "FloorSwitch": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLOORSWITCH.NAME",
+        "en": "Weight Plate",
+        "zh-CN": "压力板"
+      },
+      "FlowerVase": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLOWERVASE.NAME",
+        "en": "Flower Pot",
+        "zh-CN": "花盆"
+      },
+      "FlowerVaseHanging": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLOWERVASEHANGING.NAME",
+        "en": "Hanging Pot",
+        "zh-CN": "垂吊花盆"
+      },
+      "FlowerVaseHangingFancy": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLOWERVASEHANGINGFANCY.NAME",
+        "en": "Aero Pot",
+        "zh-CN": "透明花盆"
+      },
+      "FlowerVaseWall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLOWERVASEWALL.NAME",
+        "en": "Wall Pot",
+        "zh-CN": "墙壁花盆"
+      },
+      "FlushToilet": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FLUSHTOILET.NAME",
+        "en": "Lavatory",
+        "zh-CN": "抽水马桶"
+      },
+      "FoodDehydrator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FOODDEHYDRATOR.NAME",
+        "en": "Dehydrator",
+        "zh-CN": "脱水机"
+      },
+      "FoodRehydrator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FOODREHYDRATOR.NAME",
+        "en": "Rehydrator",
+        "zh-CN": "充水机"
+      },
+      "FossilDig": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FOSSILDIG.NAME",
+        "en": "Ancient Specimen",
+        "zh-CN": "远古标本"
+      },
+      "FossilSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.FOSSILSCULPTURE.NAME",
+        "en": "Fossil Block",
+        "zh-CN": "化石雕塑块"
+      },
+      "Gantry": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GANTRY.NAME",
+        "en": "Gantry",
+        "zh-CN": "通行支架"
+      },
+      "GasBottler": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASBOTTLER.NAME",
+        "en": "Canister Filler",
+        "zh-CN": "气体装罐器"
+      },
+      "GasCargoBayCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCARGOBAYCLUSTER.NAME",
+        "en": "Large Gas Cargo Canister",
+        "zh-CN": "大型气罐货舱"
+      },
+      "GasCargoBaySmall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCARGOBAYSMALL.NAME",
+        "en": "Gas Cargo Canister",
+        "zh-CN": "气罐货舱"
+      },
+      "GasConduit": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCONDUIT.NAME",
+        "en": "Gas Pipe",
+        "zh-CN": "气体管道"
+      },
+      "GasConduitBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCONDUITBRIDGE.NAME",
+        "en": "Gas Bridge",
+        "zh-CN": "气体管桥"
+      },
+      "GasConduitDiseaseSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCONDUITDISEASESENSOR.NAME",
+        "en": "Gas Pipe Germ Sensor",
+        "zh-CN": "气体管道病菌传感器"
+      },
+      "GasConduitElementSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCONDUITELEMENTSENSOR.NAME",
+        "en": "Gas Pipe Element Sensor",
+        "zh-CN": "气体管道元素传感器"
+      },
+      "GasConduitRadiant": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCONDUITRADIANT.NAME",
+        "en": "Radiant Gas Pipe",
+        "zh-CN": "导热气体管道"
+      },
+      "GasConduitTemperatureSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASCONDUITTEMPERATURESENSOR.NAME",
+        "en": "Gas Pipe Thermo Sensor",
+        "zh-CN": "气体管道温度传感器"
+      },
+      "GasFilter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASFILTER.NAME",
+        "en": "Gas Filter",
+        "zh-CN": "气体筛选器"
+      },
+      "GasLimitValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASLIMITVALVE.NAME",
+        "en": "Gas Meter Valve",
+        "zh-CN": "气体计量阀"
+      },
+      "GasLogicValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASLOGICVALVE.NAME",
+        "en": "Gas Shutoff",
+        "zh-CN": "气体截断阀"
+      },
+      "GasMiniPump": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASMINIPUMP.NAME",
+        "en": "Mini Gas Pump",
+        "zh-CN": "小型气泵"
+      },
+      "GasPermeableMembrane": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASPERMEABLEMEMBRANE.NAME",
+        "en": "Airflow Tile",
+        "zh-CN": "透气砖"
+      },
+      "GasPump": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASPUMP.NAME",
+        "en": "Gas Pump",
+        "zh-CN": "气泵"
+      },
+      "GasReservoir": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASRESERVOIR.NAME",
+        "en": "Gas Reservoir",
+        "zh-CN": "储气库"
+      },
+      "GasValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASVALVE.NAME",
+        "en": "Gas Valve",
+        "zh-CN": "气体调节阀"
+      },
+      "GasVent": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASVENT.NAME",
+        "en": "Gas Vent",
+        "zh-CN": "排气口"
+      },
+      "GasVentHighPressure": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GASVENTHIGHPRESSURE.NAME",
+        "en": "High Pressure Gas Vent",
+        "zh-CN": "高压排气口"
+      },
+      "Generator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GENERATOR.NAME",
+        "en": "Coal Generator",
+        "zh-CN": "煤炭发电机"
+      },
+      "GeneticAnalysisStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GENETICANALYSISSTATION.NAME",
+        "en": "Botanical Analyzer",
+        "zh-CN": "植物分析仪"
+      },
+      "GeoTuner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GEOTUNER.NAME",
+        "en": "Geotuner",
+        "zh-CN": "地质调谐仪"
+      },
+      "GeothermalControllerEntity": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GEOTHERMALCONTROLLER.NAME",
+        "en": "Geothermal Heat Pump",
+        "zh-CN": "地热热泵"
+      },
+      "GlassCeilingLight": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GLASSCEILINGLIGHT.NAME",
+        "en": "Glass Jelly Ceiling Light",
+        "zh-CN": "玻璃水母吸顶灯"
+      },
+      "GlassExteriorWall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GLASSEXTERIORWALL.NAME",
+        "en": "Glass Backwall",
+        "zh-CN": "玻璃背景墙"
+      },
+      "GlassForge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GLASSFORGE.NAME",
+        "en": "Glass Forge",
+        "zh-CN": "玻璃熔炉"
+      },
+      "GlassTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GLASSTILE.NAME",
+        "en": "Window Tile",
+        "zh-CN": "窗户砖"
+      },
+      "GourmetCookingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GOURMETCOOKINGSTATION.NAME",
+        "en": "Gas Range",
+        "zh-CN": "燃气灶"
+      },
+      "Grave": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GRAVE.NAME",
+        "en": "Tasteful Memorial",
+        "zh-CN": "雅致的纪念碑"
+      },
+      "GunkEmptier": {
+        "key": "STRINGS.BUILDINGS.PREFABS.GUNKEMPTIER.NAME",
+        "en": "Gunk Extractor",
+        "zh-CN": "粘渣油提取器"
+      },
+      "HEPBattery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HEPBATTERY.NAME",
+        "en": "Radbolt Chamber",
+        "zh-CN": "辐射粒子蓄存器"
+      },
+      "HEPBridgeTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HEPBRIDGETILE.NAME",
+        "en": "Radbolt Joint Plate",
+        "zh-CN": "辐射粒子接合板"
+      },
+      "HEPEngine": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HEPENGINE.NAME",
+        "en": "Radbolt Engine",
+        "zh-CN": "辐射粒子引擎"
+      },
+      "HabitatModuleMedium": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HABITATMODULEMEDIUM.NAME",
+        "en": "Spacefarer Module",
+        "zh-CN": "太空员舱"
+      },
+      "HabitatModuleSmall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HABITATMODULESMALL.NAME",
+        "en": "Solo Spacefarer Nosecone",
+        "zh-CN": "单太空员前锥"
+      },
+      "HandSanitizer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HANDSANITIZER.NAME",
+        "en": "Hand Sanitizer",
+        "zh-CN": "手部消毒站"
+      },
+      "HighEnergyParticleRedirector": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HIGHENERGYPARTICLEREDIRECTOR.NAME",
+        "en": "Radbolt Reflector",
+        "zh-CN": "辐射粒子变向器"
+      },
+      "HighEnergyParticleSpawner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HIGHENERGYPARTICLESPAWNER.NAME",
+        "en": "Radbolt Generator",
+        "zh-CN": "辐射粒子发生器"
+      },
+      "HighWattageWire": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HIGHWATTAGEWIRE.NAME",
+        "en": "Heavi-Watt Wire",
+        "zh-CN": "高负荷电线"
+      },
+      "HotTub": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HOTTUB.NAME",
+        "en": "Hot Tub",
+        "zh-CN": "热水浴缸"
+      },
+      "HydrogenEngineCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HYDROGENENGINECLUSTER.NAME",
+        "en": "Hydrogen Engine",
+        "zh-CN": "液氢引擎"
+      },
+      "HydrogenGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HYDROGENGENERATOR.NAME",
+        "en": "Hydrogen Generator",
+        "zh-CN": "氢气发电机"
+      },
+      "HydroponicFarm": {
+        "key": "STRINGS.BUILDINGS.PREFABS.HYDROPONICFARM.NAME",
+        "en": "Hydroponic Farm",
+        "zh-CN": "液培砖"
+      },
+      "IceCooledFan": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ICECOOLEDFAN.NAME",
+        "en": "Ice-E Fan",
+        "zh-CN": "冰冷风扇"
+      },
+      "IceKettle": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ICEKETTLE.NAME",
+        "en": "Ice Liquefier",
+        "zh-CN": "融冰壶"
+      },
+      "IceMachine": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ICEMACHINE.NAME",
+        "en": "Ice Maker",
+        "zh-CN": "制冰机"
+      },
+      "IceSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ICESCULPTURE.NAME",
+        "en": "Ice Block",
+        "zh-CN": "冰雕塑块"
+      },
+      "InsulatedDoor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.INSULATEDDOOR.NAME",
+        "en": "Insulated Door",
+        "zh-CN": "隔热门"
+      },
+      "InsulatedGasConduit": {
+        "key": "STRINGS.BUILDINGS.PREFABS.INSULATEDGASCONDUIT.NAME",
+        "en": "Insulated Gas Pipe",
+        "zh-CN": "隔热气体管道"
+      },
+      "InsulatedLiquidConduit": {
+        "key": "STRINGS.BUILDINGS.PREFABS.INSULATEDLIQUIDCONDUIT.NAME",
+        "en": "Insulated Liquid Pipe",
+        "zh-CN": "隔热液体管道"
+      },
+      "InsulationTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.INSULATIONTILE.NAME",
+        "en": "Insulated Tile",
+        "zh-CN": "隔热砖"
+      },
+      "ItemPedestal": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ITEMPEDESTAL.NAME",
+        "en": "Pedestal",
+        "zh-CN": "基座"
+      },
+      "JetSuitLocker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.JETSUITLOCKER.NAME",
+        "en": "Jet Suit Dock",
+        "zh-CN": "喷气服存放柜"
+      },
+      "JetSuitMarker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.JETSUITMARKER.NAME",
+        "en": "Jet Suit Checkpoint",
+        "zh-CN": "喷气服检查站"
+      },
+      "Juicer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.JUICER.NAME",
+        "en": "Juicer",
+        "zh-CN": "榨汁机"
+      },
+      "KeroseneEngineCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.KEROSENEENGINECLUSTER.NAME",
+        "en": "Petroleum Engine",
+        "zh-CN": "石油引擎"
+      },
+      "KeroseneEngineClusterSmall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.KEROSENEENGINECLUSTERSMALL.NAME",
+        "en": "Small Petroleum Engine",
+        "zh-CN": "小型石油引擎"
+      },
+      "Kiln": {
+        "key": "STRINGS.BUILDINGS.PREFABS.KILN.NAME",
+        "en": "Kiln",
+        "zh-CN": "窑炉"
+      },
+      "Ladder": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LADDER.NAME",
+        "en": "Ladder",
+        "zh-CN": "梯子"
+      },
+      "LadderBed": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LADDERBED.NAME",
+        "en": "Ladder Bed",
+        "zh-CN": "梯床"
+      },
+      "LadderFast": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LADDERFAST.NAME",
+        "en": "Plastic Ladder",
+        "zh-CN": "塑料梯子"
+      },
+      "LandingBeacon": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LANDINGBEACON.NAME",
+        "en": "Targeting Beacon",
+        "zh-CN": "定位信标"
+      },
+      "LargeBackwallFarm": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LARGEBACKWALLFARM.NAME",
+        "en": "Wall Planter",
+        "zh-CN": "墙壁种植箱"
+      },
+      "LargeElectrobankDischarger": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LARGEELECTROBANKDISCHARGER.NAME",
+        "en": "Large Discharger",
+        "zh-CN": "大型放电器"
+      },
+      "LaunchPad": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LAUNCHPAD.NAME",
+        "en": "Rocket Platform",
+        "zh-CN": "火箭平台"
+      },
+      "LeadSuitLocker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LEADSUITLOCKER.NAME",
+        "en": "Lead Suit Dock",
+        "zh-CN": "铅服存放柜"
+      },
+      "LeadSuitMarker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LEADSUITMARKER.NAME",
+        "en": "Lead Suit Checkpoint",
+        "zh-CN": "铅服检查站"
+      },
+      "LiquidBottler": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDBOTTLER.NAME",
+        "en": "Bottle Filler",
+        "zh-CN": "液体装桶器"
+      },
+      "LiquidCargoBayCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCARGOBAYCLUSTER.NAME",
+        "en": "Large Liquid Cargo Tank",
+        "zh-CN": "大型液缸货舱"
+      },
+      "LiquidCargoBaySmall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCARGOBAYSMALL.NAME",
+        "en": "Liquid Cargo Tank",
+        "zh-CN": "液缸货舱"
+      },
+      "LiquidConditioner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDITIONER.NAME",
+        "en": "Thermo Aquatuner",
+        "zh-CN": "液温调节器"
+      },
+      "LiquidConduit": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDUIT.NAME",
+        "en": "Liquid Pipe",
+        "zh-CN": "液体管道"
+      },
+      "LiquidConduitBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDUITBRIDGE.NAME",
+        "en": "Liquid Bridge",
+        "zh-CN": "液体管桥"
+      },
+      "LiquidConduitDiseaseSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDUITDISEASESENSOR.NAME",
+        "en": "Liquid Pipe Germ Sensor",
+        "zh-CN": "液体管道病菌传感器"
+      },
+      "LiquidConduitElementSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDUITELEMENTSENSOR.NAME",
+        "en": "Liquid Pipe Element Sensor",
+        "zh-CN": "液体管道元素传感器"
+      },
+      "LiquidConduitRadiant": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDUITRADIANT.NAME",
+        "en": "Radiant Liquid Pipe",
+        "zh-CN": "导热液体管道"
+      },
+      "LiquidConduitTemperatureSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDCONDUITTEMPERATURESENSOR.NAME",
+        "en": "Liquid Pipe Thermo Sensor",
+        "zh-CN": "液体管道温度传感器"
+      },
+      "LiquidFilter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDFILTER.NAME",
+        "en": "Liquid Filter",
+        "zh-CN": "液体筛选器"
+      },
+      "LiquidFuelTankCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDFUELTANKCLUSTER.NAME",
+        "en": "Large Liquid Fuel Tank",
+        "zh-CN": "大型液缸燃料舱"
+      },
+      "LiquidHeater": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDHEATER.NAME",
+        "en": "Liquid Tepidizer",
+        "zh-CN": "液体加热器"
+      },
+      "LiquidLimitValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDLIMITVALVE.NAME",
+        "en": "Liquid Meter Valve",
+        "zh-CN": "液体计量阀"
+      },
+      "LiquidLogicValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDLOGICVALVE.NAME",
+        "en": "Liquid Shutoff",
+        "zh-CN": "液体截断阀"
+      },
+      "LiquidMiniPump": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDMINIPUMP.NAME",
+        "en": "Mini Liquid Pump",
+        "zh-CN": "小型液泵"
+      },
+      "LiquidPump": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDPUMP.NAME",
+        "en": "Liquid Pump",
+        "zh-CN": "液泵"
+      },
+      "LiquidPumpingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDPUMPINGSTATION.NAME",
+        "en": "Pitcher Pump",
+        "zh-CN": "手压泵"
+      },
+      "LiquidReservoir": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDRESERVOIR.NAME",
+        "en": "Liquid Reservoir",
+        "zh-CN": "储液库"
+      },
+      "LiquidValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDVALVE.NAME",
+        "en": "Liquid Valve",
+        "zh-CN": "液体调节阀"
+      },
+      "LiquidVent": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LIQUIDVENT.NAME",
+        "en": "Liquid Vent",
+        "zh-CN": "排液口"
+      },
+      "LogicAlarm": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICALARM.NAME",
+        "en": "Automated Notifier",
+        "zh-CN": "自动化通知器"
+      },
+      "LogicClusterLocationSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICCLUSTERLOCATIONSENSOR.NAME",
+        "en": "Starmap Location Sensor",
+        "zh-CN": "星图位置传感器"
+      },
+      "LogicCounter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICCOUNTER.NAME",
+        "en": "Signal Counter",
+        "zh-CN": "信号计数器"
+      },
+      "LogicCritterCountSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICCRITTERCOUNTSENSOR.NAME",
+        "en": "Critter Sensor",
+        "zh-CN": "小动物传感器"
+      },
+      "LogicDiseaseSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICDISEASESENSOR.NAME",
+        "en": "Germ Sensor",
+        "zh-CN": "病菌传感器"
+      },
+      "LogicDuplicantSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICDUPLICANTSENSOR.NAME",
+        "en": "Duplicant Motion Sensor",
+        "zh-CN": "复制人运动传感器"
+      },
+      "LogicElementSensorGas": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICELEMENTSENSORGAS.NAME",
+        "en": "Gas Element Sensor",
+        "zh-CN": "气体元素传感器"
+      },
+      "LogicElementSensorLiquid": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICELEMENTSENSORLIQUID.NAME",
+        "en": "Liquid Element Sensor",
+        "zh-CN": "液体元素传感器"
+      },
+      "LogicGateAND": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEAND.NAME",
+        "en": "AND Gate",
+        "zh-CN": "与门"
+      },
+      "LogicGateBUFFER": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEBUFFER.NAME",
+        "en": "BUFFER Gate",
+        "zh-CN": "缓冲门"
+      },
+      "LogicGateDemultiplexer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEDEMULTIPLEXER.NAME",
+        "en": "Signal Distributor",
+        "zh-CN": "信号分配器"
+      },
+      "LogicGateFILTER": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEFILTER.NAME",
+        "en": "FILTER Gate",
+        "zh-CN": "过滤门"
+      },
+      "LogicGateMultiplexer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEMULTIPLEXER.NAME",
+        "en": "Signal Selector",
+        "zh-CN": "信号选择器"
+      },
+      "LogicGateNOT": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATENOT.NAME",
+        "en": "NOT Gate",
+        "zh-CN": "非门"
+      },
+      "LogicGateOR": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEOR.NAME",
+        "en": "OR Gate",
+        "zh-CN": "或门"
+      },
+      "LogicGateXOR": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICGATEXOR.NAME",
+        "en": "XOR Gate",
+        "zh-CN": "异或门"
+      },
+      "LogicHEPSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICHEPSENSOR.NAME",
+        "en": "Radbolt Sensor",
+        "zh-CN": "辐射粒子传感器"
+      },
+      "LogicHammer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICHAMMER.NAME",
+        "en": "Hammer",
+        "zh-CN": "音槌"
+      },
+      "LogicInterasteroidReceiver": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICINTERASTEROIDRECEIVER.NAME",
+        "en": "Automation Receiver",
+        "zh-CN": "信号接收器"
+      },
+      "LogicInterasteroidSender": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICINTERASTEROIDSENDER.NAME",
+        "en": "Automation Broadcaster",
+        "zh-CN": "信号播报器"
+      },
+      "LogicLightSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICLIGHTSENSOR.NAME",
+        "en": "Light Sensor",
+        "zh-CN": "光线传感器"
+      },
+      "LogicMemory": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICMEMORY.NAME",
+        "en": "Memory Toggle",
+        "zh-CN": "锁存器"
+      },
+      "LogicPowerRelay": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICPOWERRELAY.NAME",
+        "en": "Power Shutoff",
+        "zh-CN": "电力截断器"
+      },
+      "LogicPressureSensorGas": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICPRESSURESENSORGAS.NAME",
+        "en": "Atmo Sensor",
+        "zh-CN": "气压传感器"
+      },
+      "LogicPressureSensorLiquid": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICPRESSURESENSORLIQUID.NAME",
+        "en": "Hydro Sensor",
+        "zh-CN": "液压传感器"
+      },
+      "LogicRadiationSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICRADIATIONSENSOR.NAME",
+        "en": "Radiation Sensor",
+        "zh-CN": "辐射传感器"
+      },
+      "LogicRibbon": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICRIBBON.NAME",
+        "en": "Automation Ribbon",
+        "zh-CN": "信号线组"
+      },
+      "LogicRibbonBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICRIBBONBRIDGE.NAME",
+        "en": "Automation Ribbon Bridge",
+        "zh-CN": "信号线组桥"
+      },
+      "LogicRibbonReader": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICRIBBONREADER.NAME",
+        "en": "Ribbon Reader",
+        "zh-CN": "线组读取器"
+      },
+      "LogicRibbonWriter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICRIBBONWRITER.NAME",
+        "en": "Ribbon Writer",
+        "zh-CN": "线组写入器"
+      },
+      "LogicSwitch": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICSWITCH.NAME",
+        "en": "Signal Switch",
+        "zh-CN": "信号开关"
+      },
+      "LogicTemperatureSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICTEMPERATURESENSOR.NAME",
+        "en": "Thermo Sensor",
+        "zh-CN": "温度传感器"
+      },
+      "LogicTimeOfDaySensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICTIMEOFDAYSENSOR.NAME",
+        "en": "Cycle Sensor",
+        "zh-CN": "周期传感器"
+      },
+      "LogicTimerSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICTIMERSENSOR.NAME",
+        "en": "Timer Sensor",
+        "zh-CN": "时间传感器"
+      },
+      "LogicWattageSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICWATTAGESENSOR.NAME",
+        "en": "Wattage Sensor",
+        "zh-CN": "功率传感器"
+      },
+      "LogicWire": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICWIRE.NAME",
+        "en": "Automation Wire",
+        "zh-CN": "信号线"
+      },
+      "LogicWireBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LOGICWIREBRIDGE.NAME",
+        "en": "Automation Wire Bridge",
+        "zh-CN": "信号线桥"
+      },
+      "LonelyMinionHouse": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LONELYMINIONHOUSE.NAME",
+        "en": "Gravitas Shipping Container",
+        "zh-CN": "庄严科技运输集装箱"
+      },
+      "LuxuryBed": {
+        "key": "STRINGS.BUILDINGS.PREFABS.LUXURYBED.NAME",
+        "en": "Comfy Bed",
+        "zh-CN": "舒适的床"
+      },
+      "ManualGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MANUALGENERATOR.NAME",
+        "en": "Manual Generator",
+        "zh-CN": "人力发电机"
+      },
+      "ManualHighEnergyParticleSpawner": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MANUALHIGHENERGYPARTICLESPAWNER.NAME",
+        "en": "Manual Radbolt Generator",
+        "zh-CN": "人力辐射粒子发生器"
+      },
+      "ManualPressureDoor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MANUALPRESSUREDOOR.NAME",
+        "en": "Manual Airlock",
+        "zh-CN": "手动气闸"
+      },
+      "MarbleSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MARBLESCULPTURE.NAME",
+        "en": "Marble Block",
+        "zh-CN": "大理石雕塑块"
+      },
+      "MassageTable": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MASSAGETABLE.NAME",
+        "en": "Massage Table",
+        "zh-CN": "按摩床"
+      },
+      "MassiveHeatSink": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MASSIVEHEATSINK.NAME",
+        "en": "Anti Entropy Thermo-Nullifier",
+        "zh-CN": "反熵热量中和器"
+      },
+      "MechanicalSurfboard": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MECHANICALSURFBOARD.NAME",
+        "en": "Mechanical Surfboard",
+        "zh-CN": "机械冲浪板"
+      },
+      "MedicalCot": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MEDICALCOT.NAME",
+        "en": "Triage Cot",
+        "zh-CN": "分诊床"
+      },
+      "MegaBrainTank": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MEGABRAINTANK.NAME",
+        "en": "Somnium Synthesizer",
+        "zh-CN": "梦境合成仪"
+      },
+      "MercuryCeilingLight": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MERCURYCEILINGLIGHT.NAME",
+        "en": "Mercury Ceiling Light",
+        "zh-CN": "汞吸顶灯"
+      },
+      "MeshTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MESHTILE.NAME",
+        "en": "Mesh Tile",
+        "zh-CN": "网格砖"
+      },
+      "MetalRefinery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.METALREFINERY.NAME",
+        "en": "Metal Refinery",
+        "zh-CN": "金属精炼器"
+      },
+      "MetalSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.METALSCULPTURE.NAME",
+        "en": "Metal Block",
+        "zh-CN": "金属雕塑块"
+      },
+      "MetalTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.METALTILE.NAME",
+        "en": "Metal Tile",
+        "zh-CN": "金属砖"
+      },
+      "MethaneGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.METHANEGENERATOR.NAME",
+        "en": "Natural Gas Generator",
+        "zh-CN": "天然气发电机"
+      },
+      "MicrobeMusher": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MICROBEMUSHER.NAME",
+        "en": "Microbe Musher",
+        "zh-CN": "食物压制器"
+      },
+      "MilkFatSeparator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MILKFATSEPARATOR.NAME",
+        "en": "Gleaner",
+        "zh-CN": "提炼器"
+      },
+      "MilkFeeder": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MILKFEEDER.NAME",
+        "en": "Critter Fountain",
+        "zh-CN": "小动物直饮器"
+      },
+      "MilkPress": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MILKPRESS.NAME",
+        "en": "Plant Pulverizer",
+        "zh-CN": "植物粉碎机"
+      },
+      "MilkingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MILKINGSTATION.NAME",
+        "en": "Milking Station",
+        "zh-CN": "挤奶站"
+      },
+      "MineralDeoxidizer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MINERALDEOXIDIZER.NAME",
+        "en": "Oxygen Diffuser",
+        "zh-CN": "氧气扩散器"
+      },
+      "MiniFridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MINIFRIDGE.NAME",
+        "en": "Mini Fridge",
+        "zh-CN": "小型冰箱"
+      },
+      "MissileFabricator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MISSILEFABRICATOR.NAME",
+        "en": "Blastshot Maker",
+        "zh-CN": "爆破弹组装机"
+      },
+      "MissileLauncher": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MISSILELAUNCHER.NAME",
+        "en": "Meteor Blaster",
+        "zh-CN": "流星爆破炮"
+      },
+      "MissionControlCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MISSIONCONTROLCLUSTER.NAME",
+        "en": "Mission Control Station",
+        "zh-CN": "航天指挥站"
+      },
+      "ModularLaunchpadPortBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTBRIDGE.NAME",
+        "en": "Rocket Port Extension",
+        "zh-CN": "火箭端口延伸桥"
+      },
+      "ModularLaunchpadPortGas": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTGAS.NAME",
+        "en": "Gas Rocket Port Loader",
+        "zh-CN": "火箭端口气体装载器"
+      },
+      "ModularLaunchpadPortGasUnloader": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTGASUNLOADER.NAME",
+        "en": "Gas Rocket Port Unloader",
+        "zh-CN": "火箭端口气体卸载器"
+      },
+      "ModularLaunchpadPortLiquid": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTLIQUID.NAME",
+        "en": "Liquid Rocket Port Loader",
+        "zh-CN": "火箭端口液体装载器"
+      },
+      "ModularLaunchpadPortLiquidUnloader": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTLIQUIDUNLOADER.NAME",
+        "en": "Liquid Rocket Port Unloader",
+        "zh-CN": "火箭端口液体卸载器"
+      },
+      "ModularLaunchpadPortSolid": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTSOLID.NAME",
+        "en": "Solid Rocket Port Loader",
+        "zh-CN": "火箭端口固体装载器"
+      },
+      "ModularLaunchpadPortSolidUnloader": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MODULARLAUNCHPADPORTSOLIDUNLOADER.NAME",
+        "en": "Solid Rocket Port Unloader",
+        "zh-CN": "火箭端口固体卸载器"
+      },
+      "MonumentBottom": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MONUMENTBOTTOM.NAME",
+        "en": "Monument Base",
+        "zh-CN": "丰碑底基"
+      },
+      "MonumentMiddle": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MONUMENTMIDDLE.NAME",
+        "en": "Monument Midsection",
+        "zh-CN": "丰碑中段"
+      },
+      "MonumentTop": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MONUMENTTOP.NAME",
+        "en": "Monument Top",
+        "zh-CN": "丰碑顶部"
+      },
+      "MultiMinionDiningTable": {
+        "key": "STRINGS.BUILDINGS.PREFABS.MULTIMINIONDININGTABLE.NAME",
+        "en": "Communal Table",
+        "zh-CN": "公用餐桌"
+      },
+      "NoseconeBasic": {
+        "key": "STRINGS.BUILDINGS.PREFABS.NOSECONEBASIC.NAME",
+        "en": "Basic Nosecone",
+        "zh-CN": "基础前锥"
+      },
+      "NoseconeHarvest": {
+        "key": "STRINGS.BUILDINGS.PREFABS.NOSECONEHARVEST.NAME",
+        "en": "Drillcone",
+        "zh-CN": "钻头前锥"
+      },
+      "NuclearReactor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.NUCLEARREACTOR.NAME",
+        "en": "Research Reactor",
+        "zh-CN": "研究性反应堆"
+      },
+      "NuclearResearchCenter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.NUCLEARRESEARCHCENTER.NAME",
+        "en": "Materials Study Terminal",
+        "zh-CN": "材料研究终端"
+      },
+      "ObjectDispenser": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OBJECTDISPENSER.NAME",
+        "en": "Automatic Dispenser",
+        "zh-CN": "自动卸物箱"
+      },
+      "OilChanger": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OILCHANGER.NAME",
+        "en": "Lubrication Station",
+        "zh-CN": "润滑站"
+      },
+      "OilRefinery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OILREFINERY.NAME",
+        "en": "Oil Refinery",
+        "zh-CN": "原油精炼器"
+      },
+      "OilWellCap": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OILWELLCAP.NAME",
+        "en": "Oil Well",
+        "zh-CN": "油井"
+      },
+      "OrbitalCargoModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ORBITALCARGOMODULE.NAME",
+        "en": "Orbital Cargo Module",
+        "zh-CN": "环轨货舱"
+      },
+      "OrbitalResearchCenter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ORBITALRESEARCHCENTER.NAME",
+        "en": "Orbital Data Collection Lab",
+        "zh-CN": "轨道数据收集实验仪"
+      },
+      "OreScrubber": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ORESCRUBBER.NAME",
+        "en": "Ore Scrubber",
+        "zh-CN": "矿石洗涤器"
+      },
+      "Outhouse": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OUTHOUSE.NAME",
+        "en": "Outhouse",
+        "zh-CN": "户外厕所"
+      },
+      "OxidizerTankCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OXIDIZERTANKCLUSTER.NAME",
+        "en": "Large Solid Oxidizer Tank",
+        "zh-CN": "大型固体氧化剂舱"
+      },
+      "OxidizerTankLiquidCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OXIDIZERTANKLIQUIDCLUSTER.NAME",
+        "en": "Liquid Oxidizer Tank",
+        "zh-CN": "液体氧化剂舱"
+      },
+      "OxygenMaskLocker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OXYGENMASKLOCKER.NAME",
+        "en": "Oxygen Mask Dock",
+        "zh-CN": "氧气面罩存放柜"
+      },
+      "OxygenMaskMarker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OXYGENMASKMARKER.NAME",
+        "en": "Oxygen Mask Checkpoint",
+        "zh-CN": "氧气面罩检查站"
+      },
+      "OxyliteRefinery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OXYLITEREFINERY.NAME",
+        "en": "Oxylite Refinery",
+        "zh-CN": "氧石精炼炉"
+      },
+      "Oxysconce": {
+        "key": "STRINGS.BUILDINGS.PREFABS.OXYSCONCE.NAME",
+        "en": "Oxylite Sconce",
+        "zh-CN": "氧石烛台"
+      },
+      "ParkSign": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PARKSIGN.NAME",
+        "en": "Park Sign",
+        "zh-CN": "公园标识"
+      },
+      "PeatGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PEATGENERATOR.NAME",
+        "en": "Peat Burner",
+        "zh-CN": "泥炭燃烧器"
+      },
+      "PetroleumGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PETROLEUMGENERATOR.NAME",
+        "en": "Petroleum Generator",
+        "zh-CN": "石油发电机"
+      },
+      "Phonobox": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PHONOBOX.NAME",
+        "en": "Jukebot",
+        "zh-CN": "点唱机器人"
+      },
+      "PioneerModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PIONEERMODULE.NAME",
+        "en": "Trailblazer Module",
+        "zh-CN": "先锋舱"
+      },
+      "PixelPack": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PIXELPACK.NAME",
+        "en": "Pixel Pack",
+        "zh-CN": "像素屏"
+      },
+      "PlanterBox": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PLANTERBOX.NAME",
+        "en": "Planter Box",
+        "zh-CN": "种植箱"
+      },
+      "PlasticTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PLASTICTILE.NAME",
+        "en": "Plastic Tile",
+        "zh-CN": "塑料砖"
+      },
+      "Polymerizer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.POLYMERIZER.NAME",
+        "en": "Polymer Press",
+        "zh-CN": "聚合物压塑器"
+      },
+      "PowerControlStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.POWERCONTROLSTATION.NAME",
+        "en": "Power Control Station",
+        "zh-CN": "电控站"
+      },
+      "PowerTransformer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.POWERTRANSFORMER.NAME",
+        "en": "Large Power Transformer",
+        "zh-CN": "大型变压器"
+      },
+      "PowerTransformerSmall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.POWERTRANSFORMERSMALL.NAME",
+        "en": "Power Transformer",
+        "zh-CN": "变压器"
+      },
+      "PressureDoor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PRESSUREDOOR.NAME",
+        "en": "Mechanized Airlock",
+        "zh-CN": "机械气闸"
+      },
+      "RadiationLight": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RADIATIONLIGHT.NAME",
+        "en": "Radiation Lamp",
+        "zh-CN": "辐射灯"
+      },
+      "RailGun": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RAILGUN.NAME",
+        "en": "Interplanetary Launcher",
+        "zh-CN": "星际发射器"
+      },
+      "RailGunPayloadOpener": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RAILGUNPAYLOADOPENER.NAME",
+        "en": "Payload Opener",
+        "zh-CN": "载货拆包器"
+      },
+      "RanchStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RANCHSTATION.NAME",
+        "en": "Grooming Station",
+        "zh-CN": "梳理站"
+      },
+      "RationBox": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RATIONBOX.NAME",
+        "en": "Ration Box",
+        "zh-CN": "口粮箱"
+      },
+      "ReefGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.REEFGENERATOR.NAME",
+        "en": "Tidal Turbine",
+        "zh-CN": "潮汐涡轮机"
+      },
+      "Refrigerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.REFRIGERATOR.NAME",
+        "en": "Refrigerator",
+        "zh-CN": "冰箱"
+      },
+      "RemoteWorkTerminal": {
+        "key": "STRINGS.BUILDINGS.PREFABS.REMOTEWORKTERMINAL.NAME",
+        "en": "Remote Controller",
+        "zh-CN": "远程控制器"
+      },
+      "RemoteWorkerDock": {
+        "key": "STRINGS.BUILDINGS.PREFABS.REMOTEWORKERDOCK.NAME",
+        "en": "Remote Worker Dock",
+        "zh-CN": "远程作业坞"
+      },
+      "ResearchCenter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RESEARCHCENTER.NAME",
+        "en": "Research Station",
+        "zh-CN": "研究站"
+      },
+      "ResearchClusterModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RESEARCHCLUSTERMODULE.NAME",
+        "en": "Research Module",
+        "zh-CN": "研究舱"
+      },
+      "ResetSkillsStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RESETSKILLSSTATION.NAME",
+        "en": "Skill Scrubber",
+        "zh-CN": "技能涤除器"
+      },
+      "RoboPilotModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROBOPILOTMODULE.NAME",
+        "en": "Robo-Pilot Module",
+        "zh-CN": "机器驾驶舱"
+      },
+      "RockCrusher": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKCRUSHER.NAME",
+        "en": "Rock Crusher",
+        "zh-CN": "碎石机"
+      },
+      "RocketControlStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETCONTROLSTATION.NAME",
+        "en": "Rocket Control Station",
+        "zh-CN": "火箭控制台"
+      },
+      "RocketInteriorGasInput": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORGASINPUT.NAME",
+        "en": "Gas Intake Fitting",
+        "zh-CN": "气体输入配件"
+      },
+      "RocketInteriorGasOutput": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORGASOUTPUT.NAME",
+        "en": "Gas Output Fitting",
+        "zh-CN": "气体输出配件"
+      },
+      "RocketInteriorLiquidInput": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORLIQUIDINPUT.NAME",
+        "en": "Liquid Intake Fitting",
+        "zh-CN": "液体输入配件"
+      },
+      "RocketInteriorLiquidOutput": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORLIQUIDOUTPUT.NAME",
+        "en": "Liquid Output Fitting",
+        "zh-CN": "液体输出配件"
+      },
+      "RocketInteriorPowerPlug": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORPOWERPLUG.NAME",
+        "en": "Power Outlet Fitting",
+        "zh-CN": "电源插座配件"
+      },
+      "RocketInteriorSolidInput": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORSOLIDINPUT.NAME",
+        "en": "Conveyor Receptacle Fitting",
+        "zh-CN": "运输存放配件"
+      },
+      "RocketInteriorSolidOutput": {
+        "key": "STRINGS.BUILDINGS.PREFABS.ROCKETINTERIORSOLIDOUTPUT.NAME",
+        "en": "Conveyor Loader Fitting",
+        "zh-CN": "运输装载配件"
+      },
+      "RubberMaker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RUBBERMAKER.NAME",
+        "en": "Vulcanizer",
+        "zh-CN": "硫化器"
+      },
+      "RubberTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RUBBERTILE.NAME",
+        "en": "Rubber Tile",
+        "zh-CN": "橡胶砖"
+      },
+      "RustDeoxidizer": {
+        "key": "STRINGS.BUILDINGS.PREFABS.RUSTDEOXIDIZER.NAME",
+        "en": "Rust Deoxidizer",
+        "zh-CN": "铁锈脱氧机"
+      },
+      "Sauna": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SAUNA.NAME",
+        "en": "Sauna",
+        "zh-CN": "桑拿房"
+      },
+      "ScannerModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SCANNERMODULE.NAME",
+        "en": "Cartographic Module",
+        "zh-CN": "制图舱"
+      },
+      "ScoutModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SCOUTMODULE.NAME",
+        "en": "Rover's Module",
+        "zh-CN": "侦察舱"
+      },
+      "Sculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SCULPTURE.NAME",
+        "en": "Large Sculpting Block",
+        "zh-CN": "大型雕塑块"
+      },
+      "ShearingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SHEARINGSTATION.NAME",
+        "en": "Shearing Station",
+        "zh-CN": "修剪站"
+      },
+      "Shelf": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SHELF.NAME",
+        "en": "Display Shelf",
+        "zh-CN": "陈列架"
+      },
+      "Shower": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SHOWER.NAME",
+        "en": "Shower",
+        "zh-CN": "淋浴隔间"
+      },
+      "SludgePress": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SLUDGEPRESS.NAME",
+        "en": "Sludge Press",
+        "zh-CN": "泥浆分离器"
+      },
+      "SmallElectrobankDischarger": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SMALLELECTROBANKDISCHARGER.NAME",
+        "en": "Compact Discharger",
+        "zh-CN": "袖珍放电器"
+      },
+      "SmallOxidizerTank": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SMALLOXIDIZERTANK.NAME",
+        "en": "Small Solid Oxidizer Tank",
+        "zh-CN": "小型固体氧化剂舱"
+      },
+      "SmallSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SMALLSCULPTURE.NAME",
+        "en": "Sculpting Block",
+        "zh-CN": "雕塑块"
+      },
+      "Smoker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SMOKER.NAME",
+        "en": "Smoker",
+        "zh-CN": "熏炉"
+      },
+      "SnowTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SNOWTILE.NAME",
+        "en": "Snow Tile",
+        "zh-CN": "雪砖"
+      },
+      "SodaFountain": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SODAFOUNTAIN.NAME",
+        "en": "Soda Fountain",
+        "zh-CN": "汽水机"
+      },
+      "SolarPanel": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLARPANEL.NAME",
+        "en": "Solar Panel",
+        "zh-CN": "太阳能板"
+      },
+      "SolarPanelModule": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLARPANELMODULE.NAME",
+        "en": "Solar Panel Module",
+        "zh-CN": "太阳能舱"
+      },
+      "SolidCargoBaySmall": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCARGOBAYSMALL.NAME",
+        "en": "Cargo Bay",
+        "zh-CN": "货舱"
+      },
+      "SolidConduit": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUIT.NAME",
+        "en": "Conveyor Rail",
+        "zh-CN": "运输轨道"
+      },
+      "SolidConduitBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUITBRIDGE.NAME",
+        "en": "Conveyor Bridge",
+        "zh-CN": "运输轨桥"
+      },
+      "SolidConduitDiseaseSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUITDISEASESENSOR.NAME",
+        "en": "Conveyor Rail Germ Sensor",
+        "zh-CN": "运输轨道病菌传感器"
+      },
+      "SolidConduitElementSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUITELEMENTSENSOR.NAME",
+        "en": "Conveyor Rail Element Sensor",
+        "zh-CN": "运输轨道元素传感器"
+      },
+      "SolidConduitInbox": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUITINBOX.NAME",
+        "en": "Conveyor Loader",
+        "zh-CN": "运输装载器"
+      },
+      "SolidConduitOutbox": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUITOUTBOX.NAME",
+        "en": "Conveyor Receptacle",
+        "zh-CN": "运输存放器"
+      },
+      "SolidConduitTemperatureSensor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDCONDUITTEMPERATURESENSOR.NAME",
+        "en": "Conveyor Rail Thermo Sensor",
+        "zh-CN": "运输轨道温度传感器"
+      },
+      "SolidFilter": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDFILTER.NAME",
+        "en": "Solid Filter",
+        "zh-CN": "固体筛选器"
+      },
+      "SolidLimitValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDLIMITVALVE.NAME",
+        "en": "Conveyor Meter",
+        "zh-CN": "轨道计量器"
+      },
+      "SolidLogicValve": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDLOGICVALVE.NAME",
+        "en": "Conveyor Shutoff",
+        "zh-CN": "轨道截断器"
+      },
+      "SolidTransferArm": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDTRANSFERARM.NAME",
+        "en": "Auto-Sweeper",
+        "zh-CN": "自动清扫器"
+      },
+      "SolidVent": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SOLIDVENT.NAME",
+        "en": "Conveyor Chute",
+        "zh-CN": "轨道滑槽"
+      },
+      "SpaceHeater": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SPACEHEATER.NAME",
+        "en": "Space Heater",
+        "zh-CN": "空间加热器"
+      },
+      "SpecialCargoBayCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SPECIALCARGOBAYCLUSTER.NAME",
+        "en": "Critter Cargo Bay",
+        "zh-CN": "小动物货舱"
+      },
+      "SpiceGrinder": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SPICEGRINDER.NAME",
+        "en": "Spice Grinder",
+        "zh-CN": "香料研磨器"
+      },
+      "StaterpillarGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.STATERPILLARGENERATOR.NAME",
+        "en": "Plug Slug",
+        "zh-CN": "电弧蛞蝓"
+      },
+      "SteamEngineCluster": {
+        "key": "STRINGS.BUILDINGS.PREFABS.STEAMENGINECLUSTER.NAME",
+        "en": "Steam Engine",
+        "zh-CN": "蒸汽引擎"
+      },
+      "SteamTurbine2": {
+        "key": "STRINGS.BUILDINGS.PREFABS.STEAMTURBINE2.NAME",
+        "en": "Steam Turbine",
+        "zh-CN": "蒸汽涡轮机"
+      },
+      "StorageLocker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.STORAGELOCKER.NAME",
+        "en": "Storage Bin",
+        "zh-CN": "存储箱"
+      },
+      "StorageLockerSmart": {
+        "key": "STRINGS.BUILDINGS.PREFABS.STORAGELOCKERSMART.NAME",
+        "en": "Smart Storage Bin",
+        "zh-CN": "智能存储箱"
+      },
+      "StorageTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.STORAGETILE.NAME",
+        "en": "Storage Tile",
+        "zh-CN": "存储砖"
+      },
+      "SublimationStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUBLIMATIONSTATION.NAME",
+        "en": "Sublimation Station",
+        "zh-CN": "升华站"
+      },
+      "SugarEngine": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUGARENGINE.NAME",
+        "en": "Sugar Engine",
+        "zh-CN": "糖素引擎"
+      },
+      "SuitFabricator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUITFABRICATOR.NAME",
+        "en": "Exosuit Forge",
+        "zh-CN": "太空服锻造台"
+      },
+      "SuitLocker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUITLOCKER.NAME",
+        "en": "Atmo Suit Dock",
+        "zh-CN": "气压服存放柜"
+      },
+      "SuitMarker": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUITMARKER.NAME",
+        "en": "Atmo Suit Checkpoint",
+        "zh-CN": "气压服检查站"
+      },
+      "SunLamp": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUNLAMP.NAME",
+        "en": "Sun Lamp",
+        "zh-CN": "日光灯"
+      },
+      "SupermaterialRefinery": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUPERMATERIALREFINERY.NAME",
+        "en": "Molecular Forge",
+        "zh-CN": "分子熔炉"
+      },
+      "SushiBar": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SUSHIBAR.NAME",
+        "en": "Sushi Bar",
+        "zh-CN": "寿司台"
+      },
+      "SweepBotStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SWEEPBOTSTATION.NAME",
+        "en": "Sweepy's Dock",
+        "zh-CN": "扫扫基站"
+      },
+      "Switch": {
+        "key": "STRINGS.BUILDINGS.PREFABS.SWITCH.NAME",
+        "en": "Switch",
+        "zh-CN": "电闸"
+      },
+      "Telephone": {
+        "key": "STRINGS.BUILDINGS.PREFABS.TELEPHONE.NAME",
+        "en": "Party Line Phone",
+        "zh-CN": "共线电话"
+      },
+      "TeleportalPad": {
+        "key": "STRINGS.BUILDINGS.PREFABS.TELEPORTALPAD.NAME",
+        "en": "Teleporter Pad",
+        "zh-CN": "传送台"
+      },
+      "ThermalBlock": {
+        "key": "STRINGS.BUILDINGS.PREFABS.THERMALBLOCK.NAME",
+        "en": "Tempshift Plate",
+        "zh-CN": "变温板"
+      },
+      "Tile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.TILE.NAME",
+        "en": "Tile",
+        "zh-CN": "砖块"
+      },
+      "TravelTube": {
+        "key": "STRINGS.BUILDINGS.PREFABS.TRAVELTUBE.NAME",
+        "en": "Transit Tube",
+        "zh-CN": "运载管道"
+      },
+      "TravelTubeEntrance": {
+        "key": "STRINGS.BUILDINGS.PREFABS.TRAVELTUBEENTRANCE.NAME",
+        "en": "Transit Tube Access",
+        "zh-CN": "运载管道入口"
+      },
+      "TravelTubeWallBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.TRAVELTUBEWALLBRIDGE.NAME",
+        "en": "Transit Tube Crossing",
+        "zh-CN": "运载管道渡口"
+      },
+      "UnderwaterBreathingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERBREATHINGSTATION.NAME",
+        "en": "Breathing Station",
+        "zh-CN": "呼吸站"
+      },
+      "UnderwaterCritterCondo": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERCRITTERCONDO.NAME",
+        "en": "Aquatic Critter Condo",
+        "zh-CN": "水生小动物公寓"
+      },
+      "UnderwaterMilkFeeder": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERMILKFEEDER.NAME",
+        "en": "Aquatic Critter Fountain",
+        "zh-CN": "水生小动物直饮器"
+      },
+      "UnderwaterMilkingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERMILKINGSTATION.NAME",
+        "en": "Aquatic Milking Station",
+        "zh-CN": "水生挤奶站"
+      },
+      "UnderwaterRanchStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERRANCHSTATION.NAME",
+        "en": "Aquatic Grooming Station",
+        "zh-CN": "水生梳理站"
+      },
+      "UnderwaterShearingStation": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERSHEARINGSTATION.NAME",
+        "en": "Aquatic Shearing Station",
+        "zh-CN": "水生修剪站"
+      },
+      "UnderwaterVentDrill": {
+        "key": "STRINGS.BUILDINGS.PREFABS.UNDERWATERVENTDRILL.NAME",
+        "en": "Marine Drill",
+        "zh-CN": "海洋钻机"
+      },
+      "UraniumCentrifuge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.URANIUMCENTRIFUGE.NAME",
+        "en": "Uranium Centrifuge",
+        "zh-CN": "铀素离心机"
+      },
+      "VerticalWindTunnel": {
+        "key": "STRINGS.BUILDINGS.PREFABS.VERTICALWINDTUNNEL.NAME",
+        "en": "Vertical Wind Tunnel",
+        "zh-CN": "垂直风洞"
+      },
+      "WallToilet": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WALLTOILET.NAME",
+        "en": "Wall Toilet",
+        "zh-CN": "墙排马桶"
+      },
+      "WashBasin": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WASHBASIN.NAME",
+        "en": "Wash Basin",
+        "zh-CN": "洗手盆"
+      },
+      "WashSink": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WASHSINK.NAME",
+        "en": "Sink",
+        "zh-CN": "洗手池"
+      },
+      "WaterCooler": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WATERCOOLER.NAME",
+        "en": "Water Cooler",
+        "zh-CN": "饮水机"
+      },
+      "WaterPurifier": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WATERPURIFIER.NAME",
+        "en": "Water Sieve",
+        "zh-CN": "净水器"
+      },
+      "WaterTrap": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WATERTRAP.NAME",
+        "en": "Fish Trap",
+        "zh-CN": "捕鱼陷阱"
+      },
+      "WideFarmTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIDEFARMTILE.NAME",
+        "en": "Wide Hydroponic Farm",
+        "zh-CN": "宽液培砖"
+      },
+      "Wire": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIRE.NAME",
+        "en": "Wire",
+        "zh-CN": "电线"
+      },
+      "WireBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIREBRIDGE.NAME",
+        "en": "Wire Bridge",
+        "zh-CN": "电线桥"
+      },
+      "WireBridgeHighWattage": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIREBRIDGEHIGHWATTAGE.NAME",
+        "en": "Heavi-Watt Joint Plate",
+        "zh-CN": "高负荷电线接合板"
+      },
+      "WireRefined": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIREREFINED.NAME",
+        "en": "Conductive Wire",
+        "zh-CN": "导线"
+      },
+      "WireRefinedBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIREREFINEDBRIDGE.NAME",
+        "en": "Conductive Wire Bridge",
+        "zh-CN": "导线桥"
+      },
+      "WireRefinedBridgeHighWattage": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIREREFINEDBRIDGEHIGHWATTAGE.NAME",
+        "en": "Heavi-Watt Conductive Joint Plate",
+        "zh-CN": "高负荷导线接合板"
+      },
+      "WireRefinedHighWattage": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIREREFINEDHIGHWATTAGE.NAME",
+        "en": "Heavi-Watt Conductive Wire",
+        "zh-CN": "高负荷导线"
+      },
+      "WireRubber": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIRERUBBER.NAME",
+        "en": "Insulated Conductive Wire",
+        "zh-CN": "绝缘导线"
+      },
+      "WireRubberBridge": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WIRERUBBERBRIDGE.NAME",
+        "en": "Insulated Conductive Wire Bridge",
+        "zh-CN": "绝缘导线桥"
+      },
+      "WoodGasGenerator": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WOODGASGENERATOR.NAME",
+        "en": "Wood Burner",
+        "zh-CN": "木材燃烧器"
+      },
+      "WoodSculpture": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WOODSCULPTURE.NAME",
+        "en": "Wood Block",
+        "zh-CN": "木雕塑块"
+      },
+      "WoodTile": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WOODTILE.NAME",
+        "en": "Wood Tile",
+        "zh-CN": "木砖"
+      },
+      "WoodenDoor": {
+        "key": "STRINGS.BUILDINGS.PREFABS.WOODENDOOR.NAME",
+        "en": "Wicker Door",
+        "zh-CN": "柳条门"
+      }
+    },
+    "critters": {
+      "AlgaeStego": {
+        "key": "STRINGS.CREATURES.SPECIES.ALGAE_STEGO.NAME",
+        "en": "Blum Lumb",
+        "zh-CN": "叶块兽"
+      },
+      "AlgaeStegoBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.ALGAE_STEGO.BABY.NAME",
+        "en": "Blumblet",
+        "zh-CN": "叶块兽幼崽"
+      },
+      "Bee": {
+        "key": "STRINGS.CREATURES.SPECIES.BEE.NAME",
+        "en": "Beeta",
+        "zh-CN": "辐射蜂"
+      },
+      "BeeBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.BEE.BABY.NAME",
+        "en": "Beetiny",
+        "zh-CN": "辐射蜂幼虫"
+      },
+      "BeeHive": {
+        "key": "STRINGS.BUILDINGS.PREFABS.BEEHIVE.NAME",
+        "en": "Beeta Hive",
+        "zh-CN": "辐射蜂巢"
+      },
+      "Chameleon": {
+        "key": "STRINGS.CREATURES.SPECIES.CHAMELEON.NAME",
+        "en": "Dartle",
+        "zh-CN": "逸蜥"
+      },
+      "ChameleonBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.CHAMELEON.BABY.NAME",
+        "en": "Dartlet",
+        "zh-CN": "逸蜥幼崽"
+      },
+      "Crab": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.NAME",
+        "en": "Pokeshell",
+        "zh-CN": "抛壳蟹"
+      },
+      "CrabBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.BABY.NAME",
+        "en": "Pokeshell Spawn",
+        "zh-CN": "抛壳蟹幼体"
+      },
+      "CrabFreshWater": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.VARIANT_FRESH_WATER.NAME",
+        "en": "Sanishell",
+        "zh-CN": "沙泥蟹"
+      },
+      "CrabFreshWaterBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.VARIANT_FRESH_WATER.BABY.NAME",
+        "en": "Sanishell Spawn",
+        "zh-CN": "沙泥蟹幼体"
+      },
+      "CrabWood": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.VARIANT_WOOD.NAME",
+        "en": "Oakshell",
+        "zh-CN": "木壳蟹"
+      },
+      "CrabWoodBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.VARIANT_WOOD.BABY.NAME",
+        "en": "Oakshell Spawn",
+        "zh-CN": "木壳蟹幼体"
+      },
+      "DieselMoo": {
+        "key": "STRINGS.CREATURES.SPECIES.DIESELMOO.NAME",
+        "en": "Husky Moo",
+        "zh-CN": "魁梧海牛"
+      },
+      "DivergentBeetle": {
+        "key": "STRINGS.CREATURES.SPECIES.DIVERGENT.VARIANT_BEETLE.NAME",
+        "en": "Sweetle",
+        "zh-CN": "甜素甲虫"
+      },
+      "DivergentBeetleBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.DIVERGENT.VARIANT_BEETLE.BABY.NAME",
+        "en": "Sweetle Larva",
+        "zh-CN": "甜素甲虫幼虫"
+      },
+      "DivergentWorm": {
+        "key": "STRINGS.CREATURES.SPECIES.DIVERGENT.VARIANT_WORM.NAME",
+        "en": "Grubgrub",
+        "zh-CN": "虫果果虫"
+      },
+      "DivergentWormBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.DIVERGENT.VARIANT_WORM.BABY.NAME",
+        "en": "Grubgrub Wormling",
+        "zh-CN": "虫果果虫幼虫"
+      },
+      "Drecko": {
+        "key": "STRINGS.CREATURES.SPECIES.DRECKO.NAME",
+        "en": "Drecko",
+        "zh-CN": "毛鳞壁虎"
+      },
+      "DreckoBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.DRECKO.BABY.NAME",
+        "en": "Drecklet",
+        "zh-CN": "毛鳞壁虎幼崽"
+      },
+      "DreckoPlastic": {
+        "key": "STRINGS.CREATURES.SPECIES.DRECKO.VARIANT_PLASTIC.NAME",
+        "en": "Glossy Drecko",
+        "zh-CN": "滑鳞壁虎"
+      },
+      "DreckoPlasticBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.DRECKO.VARIANT_PLASTIC.BABY.NAME",
+        "en": "Glossy Drecklet",
+        "zh-CN": "滑鳞壁虎幼崽"
+      },
+      "GlassDeer": {
+        "key": "STRINGS.CREATURES.SPECIES.GLASSDEER.NAME",
+        "en": "Shatter Flox",
+        "zh-CN": "碎晶狐鹿"
+      },
+      "GlassDeerBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.GLASSDEER.BABY.NAME",
+        "en": "Shatter Flox Fawn",
+        "zh-CN": "碎晶狐鹿幼崽"
+      },
+      "Glom": {
+        "key": "STRINGS.CREATURES.SPECIES.GLOM.NAME",
+        "en": "Morb",
+        "zh-CN": "疫病章鱼"
+      },
+      "GoldBelly": {
+        "key": "STRINGS.CREATURES.SPECIES.ICEBELLY.VARIANT_GOLD.NAME",
+        "en": "Regal Bammoth",
+        "zh-CN": "皇犸兔"
+      },
+      "GoldBellyBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.ICEBELLY.VARIANT_GOLD.BABY.NAME",
+        "en": "Regal Bammini",
+        "zh-CN": "皇犸兔幼崽"
+      },
+      "Hatch": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.NAME",
+        "en": "Hatch",
+        "zh-CN": "好吃哈奇"
+      },
+      "HatchBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.BABY.NAME",
+        "en": "Hatchling",
+        "zh-CN": "好吃哈奇幼崽"
+      },
+      "HatchHard": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_HARD.NAME",
+        "en": "Stone Hatch",
+        "zh-CN": "石壳哈奇"
+      },
+      "HatchHardBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_HARD.BABY.NAME",
+        "en": "Stone Hatchling",
+        "zh-CN": "石壳哈奇幼崽"
+      },
+      "HatchMetal": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_METAL.NAME",
+        "en": "Smooth Hatch",
+        "zh-CN": "光滑哈奇"
+      },
+      "HatchMetalBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_METAL.BABY.NAME",
+        "en": "Smooth Hatchling",
+        "zh-CN": "光滑哈奇幼崽"
+      },
+      "HatchVeggie": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_VEGGIE.NAME",
+        "en": "Sage Hatch",
+        "zh-CN": "草质哈奇"
+      },
+      "HatchVeggieBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_VEGGIE.BABY.NAME",
+        "en": "Sage Hatchling",
+        "zh-CN": "草质哈奇幼崽"
+      },
+      "IceBelly": {
+        "key": "STRINGS.CREATURES.SPECIES.ICEBELLY.NAME",
+        "en": "Bammoth",
+        "zh-CN": "绒犸兔"
+      },
+      "IceBellyBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.ICEBELLY.BABY.NAME",
+        "en": "Bammini",
+        "zh-CN": "绒犸兔幼崽"
+      },
+      "LightBug": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.NAME",
+        "en": "Shine Bug",
+        "zh-CN": "发光虫"
+      },
+      "LightBugBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.BABY.NAME",
+        "en": "Shine Nymph",
+        "zh-CN": "发光虫幼虫"
+      },
+      "LightBugBlack": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_BLACK.NAME",
+        "en": "Abyss Bug",
+        "zh-CN": "深渊虫"
+      },
+      "LightBugBlackBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_BLACK.BABY.NAME",
+        "en": "Abyss Nymph",
+        "zh-CN": "深渊虫幼虫"
+      },
+      "LightBugBlue": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_BLUE.NAME",
+        "en": "Azure Bug",
+        "zh-CN": "天蓝虫"
+      },
+      "LightBugBlueBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_BLUE.BABY.NAME",
+        "en": "Azure Nymph",
+        "zh-CN": "天蓝虫幼虫"
+      },
+      "LightBugCrystal": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_CRYSTAL.NAME",
+        "en": "Radiant Bug",
+        "zh-CN": "光耀虫"
+      },
+      "LightBugCrystalBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_CRYSTAL.BABY.NAME",
+        "en": "Radiant Nymph",
+        "zh-CN": "光耀虫幼虫"
+      },
+      "LightBugOrange": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_ORANGE.NAME",
+        "en": "Sun Bug",
+        "zh-CN": "阳光虫"
+      },
+      "LightBugOrangeBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_ORANGE.BABY.NAME",
+        "en": "Sun Nymph",
+        "zh-CN": "阳光虫幼虫"
+      },
+      "LightBugPink": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_PINK.NAME",
+        "en": "Coral Bug",
+        "zh-CN": "珊瑚虫"
+      },
+      "LightBugPinkBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_PINK.BABY.NAME",
+        "en": "Coral Nymph",
+        "zh-CN": "珊瑚虫幼虫"
+      },
+      "LightBugPurple": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_PURPLE.NAME",
+        "en": "Royal Bug",
+        "zh-CN": "皇家虫"
+      },
+      "LightBugPurpleBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_PURPLE.BABY.NAME",
+        "en": "Royal Nymph",
+        "zh-CN": "皇家虫幼虫"
+      },
+      "Mole": {
+        "key": "STRINGS.CREATURES.SPECIES.MOLE.NAME",
+        "en": "Shove Vole",
+        "zh-CN": "锹环田鼠"
+      },
+      "MoleBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.MOLE.BABY.NAME",
+        "en": "Vole Pup",
+        "zh-CN": "锹环田鼠幼崽"
+      },
+      "MoleDelicacy": {
+        "key": "STRINGS.CREATURES.SPECIES.MOLE.VARIANT_DELICACY.NAME",
+        "en": "Delecta Vole",
+        "zh-CN": "珍馐田鼠"
+      },
+      "MoleDelicacyBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.MOLE.VARIANT_DELICACY.BABY.NAME",
+        "en": "Delecta Vole Pup",
+        "zh-CN": "珍馐田鼠幼崽"
+      },
+      "Moo": {
+        "key": "STRINGS.CREATURES.SPECIES.MOO.NAME",
+        "en": "Gassy Moo",
+        "zh-CN": "释气海牛"
+      },
+      "Mosquito": {
+        "key": "STRINGS.CREATURES.SPECIES.MOSQUITO.NAME",
+        "en": "Gnit",
+        "zh-CN": "蚋虱"
+      },
+      "Oilfloater": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.NAME",
+        "en": "Slickster",
+        "zh-CN": "浮油生物"
+      },
+      "OilfloaterBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.BABY.NAME",
+        "en": "Slickster Larva",
+        "zh-CN": "浮油生物幼体"
+      },
+      "OilfloaterDecor": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.VARIANT_DECOR.NAME",
+        "en": "Longhair Slickster",
+        "zh-CN": "长毛浮油生物"
+      },
+      "OilfloaterDecorBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.VARIANT_DECOR.BABY.NAME",
+        "en": "Longhair Larva",
+        "zh-CN": "长毛浮油生物幼体"
+      },
+      "OilfloaterHighTemp": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.VARIANT_HIGHTEMP.NAME",
+        "en": "Molten Slickster",
+        "zh-CN": "熔岩浮油生物"
+      },
+      "OilfloaterHighTempBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.VARIANT_HIGHTEMP.BABY.NAME",
+        "en": "Molten Larva",
+        "zh-CN": "熔岩浮油生物幼体"
+      },
+      "Pacu": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.NAME",
+        "en": "Pacu",
+        "zh-CN": "帕库鱼"
+      },
+      "PacuBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.BABY.NAME",
+        "en": "Pacu Fry",
+        "zh-CN": "帕库鱼苗"
+      },
+      "PacuCleaner": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.VARIANT_CLEANER.NAME",
+        "en": "Gulp Fish",
+        "zh-CN": "大嘴鱼"
+      },
+      "PacuCleanerBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.VARIANT_CLEANER.BABY.NAME",
+        "en": "Gulp Fry",
+        "zh-CN": "大嘴鱼苗"
+      },
+      "PacuTropical": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.VARIANT_TROPICAL.NAME",
+        "en": "Tropical Pacu",
+        "zh-CN": "热带帕库鱼"
+      },
+      "PacuTropicalBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.VARIANT_TROPICAL.BABY.NAME",
+        "en": "Tropical Fry",
+        "zh-CN": "热带帕库鱼苗"
+      },
+      "ParrotFish": {
+        "key": "STRINGS.CREATURES.SPECIES.PARROTFISH.NAME",
+        "en": "Beakon",
+        "zh-CN": "灯喙鱼"
+      },
+      "ParrotFishBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PARROTFISH.BABY.NAME",
+        "en": "Beakon Fry",
+        "zh-CN": "灯喙鱼苗"
+      },
+      "PrehistoricPacu": {
+        "key": "STRINGS.CREATURES.SPECIES.PREHISTORICPACU.NAME",
+        "en": "Jawbo",
+        "zh-CN": "颚鱼"
+      },
+      "PrehistoricPacuBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PREHISTORICPACU.BABY.NAME",
+        "en": "Jawbo Fry",
+        "zh-CN": "颚鱼苗"
+      },
+      "PufferFish": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFFERFISH.NAME",
+        "en": "Blowter",
+        "zh-CN": "鼓气鱼"
+      },
+      "PufferFishBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFFERFISH.BABY.NAME",
+        "en": "Blowter Fry",
+        "zh-CN": "鼓气鱼苗"
+      },
+      "Puft": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.NAME",
+        "en": "Puft",
+        "zh-CN": "喷浮飞鱼"
+      },
+      "PuftAlpha": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_ALPHA.NAME",
+        "en": "Puft Prince",
+        "zh-CN": "贵族飞鱼"
+      },
+      "PuftAlphaBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_ALPHA.BABY.NAME",
+        "en": "Puftlet Prince",
+        "zh-CN": "贵族飞鱼幼体"
+      },
+      "PuftBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.BABY.NAME",
+        "en": "Puftlet",
+        "zh-CN": "喷浮飞鱼幼体"
+      },
+      "PuftBleachstone": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_BLEACHSTONE.NAME",
+        "en": "Squeaky Puft",
+        "zh-CN": "洁净飞鱼"
+      },
+      "PuftBleachstoneBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_BLEACHSTONE.BABY.NAME",
+        "en": "Squeaky Puftlet",
+        "zh-CN": "洁净飞鱼幼体"
+      },
+      "PuftOxylite": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_OXYLITE.NAME",
+        "en": "Dense Puft",
+        "zh-CN": "厚壳飞鱼"
+      },
+      "PuftOxyliteBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_OXYLITE.BABY.NAME",
+        "en": "Dense Puftlet",
+        "zh-CN": "厚壳飞鱼幼体"
+      },
+      "Raptor": {
+        "key": "STRINGS.CREATURES.SPECIES.RAPTOR.NAME",
+        "en": "Rhex",
+        "zh-CN": "霸王鹦"
+      },
+      "RaptorBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.RAPTOR.BABY.NAME",
+        "en": "Rhex Baby",
+        "zh-CN": "霸王鹦幼鸟"
+      },
+      "SeaHorse": {
+        "key": "STRINGS.CREATURES.SPECIES.SEAHORSE.NAME",
+        "en": "Seaquine",
+        "zh-CN": "海马"
+      },
+      "SeaHorseBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.SEAHORSE.BABY.NAME",
+        "en": "Seaquine Fry",
+        "zh-CN": "海马鱼苗"
+      },
+      "SeaTurtle": {
+        "key": "STRINGS.CREATURES.SPECIES.SEATURTLE.NAME",
+        "en": "Orehull",
+        "zh-CN": "矿甲龟"
+      },
+      "SeaTurtleBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.SEATURTLE.BABY.NAME",
+        "en": "Orehull Spawn",
+        "zh-CN": "矿甲龟幼体"
+      },
+      "Seal": {
+        "key": "STRINGS.CREATURES.SPECIES.SEAL.NAME",
+        "en": "Spigot Seal",
+        "zh-CN": "栓角海豹"
+      },
+      "SealBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.SEAL.BABY.NAME",
+        "en": "Spigot Pup",
+        "zh-CN": "栓角海豹幼崽"
+      },
+      "Snail": {
+        "key": "STRINGS.CREATURES.SPECIES.SNAIL.NAME",
+        "en": "Slogo",
+        "zh-CN": "缓螺"
+      },
+      "SnailIron": {
+        "key": "STRINGS.CREATURES.SPECIES.SNAIL.VARIANT_IRON.NAME",
+        "en": "Gildgo",
+        "zh-CN": "金螺"
+      },
+      "Squid": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUID.NAME",
+        "en": "Glo Squid",
+        "zh-CN": "彩斑鱿"
+      },
+      "SquidBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUID.BABY.NAME",
+        "en": "Glo Squid Larva",
+        "zh-CN": "彩斑鱿幼体"
+      },
+      "Squirrel": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.NAME",
+        "en": "Pip",
+        "zh-CN": "树鼠"
+      },
+      "SquirrelBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.BABY.NAME",
+        "en": "Pipsqueak",
+        "zh-CN": "树鼠幼崽"
+      },
+      "SquirrelHug": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.VARIANT_HUG.NAME",
+        "en": "Cuddle Pip",
+        "zh-CN": "毛绒树鼠"
+      },
+      "SquirrelHugBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.VARIANT_HUG.BABY.NAME",
+        "en": "Cuddle Pipsqueak",
+        "zh-CN": "毛绒树鼠幼崽"
+      },
+      "Staterpillar": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.NAME",
+        "en": "Plug Slug",
+        "zh-CN": "电弧蛞蝓"
+      },
+      "StaterpillarBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.BABY.NAME",
+        "en": "Plug Sluglet",
+        "zh-CN": "电弧蛞蝓幼体"
+      },
+      "StaterpillarGas": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.VARIANT_GAS.NAME",
+        "en": "Smog Slug",
+        "zh-CN": "烟雾蛞蝓"
+      },
+      "StaterpillarGasBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.VARIANT_GAS.BABY.NAME",
+        "en": "Smog Sluglet",
+        "zh-CN": "烟雾蛞蝓幼体"
+      },
+      "StaterpillarLiquid": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.VARIANT_LIQUID.NAME",
+        "en": "Sponge Slug",
+        "zh-CN": "海绵蛞蝓"
+      },
+      "StaterpillarLiquidBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.VARIANT_LIQUID.BABY.NAME",
+        "en": "Sponge Sluglet",
+        "zh-CN": "海绵蛞蝓幼体"
+      },
+      "Stego": {
+        "key": "STRINGS.CREATURES.SPECIES.STEGO.NAME",
+        "en": "Lumb",
+        "zh-CN": "尖块兽"
+      },
+      "StegoBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.STEGO.BABY.NAME",
+        "en": "Lumblet",
+        "zh-CN": "尖块兽幼崽"
+      },
+      "WoodDeer": {
+        "key": "STRINGS.CREATURES.SPECIES.WOODDEER.NAME",
+        "en": "Flox",
+        "zh-CN": "狐鹿"
+      },
+      "WoodDeerBaby": {
+        "key": "STRINGS.CREATURES.SPECIES.WOODDEER.BABY.NAME",
+        "en": "Flox Fawn",
+        "zh-CN": "狐鹿幼崽"
+      }
+    },
+    "plants": {
+      "BasicFabricPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.BASICFABRICMATERIALPLANT.NAME",
+        "en": "Thimble Reed",
+        "zh-CN": "顶针芦苇"
+      },
+      "BasicSingleHarvestPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.BASICSINGLEHARVESTPLANT.NAME",
+        "en": "Mealwood",
+        "zh-CN": "米虱木"
+      },
+      "BeanPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.BEAN_PLANT.NAME",
+        "en": "Nosh Sprout",
+        "zh-CN": "小吃芽"
+      },
+      "BlueGrass": {
+        "key": "STRINGS.CREATURES.SPECIES.BLUE_GRASS.NAME",
+        "en": "Alveo Vera",
+        "zh-CN": "气囊芦荟"
+      },
+      "ButterflyPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.BUTTERFLYPLANT.NAME",
+        "en": "Mimika Bud",
+        "zh-CN": "拟芽"
+      },
+      "CarrotPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.CARROTPLANT.NAME",
+        "en": "Plume Squash Plant",
+        "zh-CN": "羽叶果薯植株"
+      },
+      "Clam": {
+        "key": "STRINGS.CREATURES.SPECIES.CLAM.NAME",
+        "en": "Clampum",
+        "zh-CN": "巨钳蚌"
+      },
+      "ColdBreather": {
+        "key": "STRINGS.CREATURES.SPECIES.COLDBREATHER.NAME",
+        "en": "Wheezewort",
+        "zh-CN": "冰息萝卜"
+      },
+      "ColdWheat": {
+        "key": "STRINGS.CREATURES.SPECIES.COLDWHEAT.NAME",
+        "en": "Sleet Wheat",
+        "zh-CN": "冰霜小麦"
+      },
+      "CritterTrapPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.CRITTERTRAPPLANT.NAME",
+        "en": "Saturn Critter Trap",
+        "zh-CN": "土星动物捕草"
+      },
+      "DewDripperPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.DEWDRIPPERPLANT.NAME",
+        "en": "Dew Dripper",
+        "zh-CN": "露珠藤"
+      },
+      "DewPalm": {
+        "key": "STRINGS.CREATURES.SPECIES.DEWPALM.NAME",
+        "en": "Gum Palm",
+        "zh-CN": "粘胶棕榈"
+      },
+      "Dinofern": {
+        "key": "STRINGS.CREATURES.SPECIES.DINOFERN.NAME",
+        "en": "Megafrond",
+        "zh-CN": "巨蕨"
+      },
+      "FilterPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.FILTERPLANT.NAME",
+        "en": "Hydrocactus",
+        "zh-CN": "仙水掌"
+      },
+      "FlyTrapPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.FLYTRAPPLANT.NAME",
+        "en": "Lura Plant",
+        "zh-CN": "露饵花"
+      },
+      "ForestTree": {
+        "key": "STRINGS.CREATURES.SPECIES.WOOD_TREE.NAME",
+        "en": "Arbor Tree",
+        "zh-CN": "乔木树"
+      },
+      "ForestTreeBranch": {
+        "key": "STRINGS.CREATURES.SPECIES.WOOD_TREE_BRANCH.NAME",
+        "en": "Arbor Tree Branch",
+        "zh-CN": "乔木树枝杈"
+      },
+      "GardenFoodPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.GARDENFOODPLANT.NAME",
+        "en": "Sweatcorn Stalk",
+        "zh-CN": "汗甜玉米秆"
+      },
+      "GasGrass": {
+        "key": "STRINGS.CREATURES.SPECIES.GASGRASS.NAME",
+        "en": "Gas Grass",
+        "zh-CN": "释气草"
+      },
+      "HardSkinBerryPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.HARDSKINBERRYPLANT.NAME",
+        "en": "Pikeapple Bush",
+        "zh-CN": "刺壳果灌木"
+      },
+      "KelpPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.KELPPLANT.NAME",
+        "en": "Seakomb",
+        "zh-CN": "海梳蕨"
+      },
+      "MushroomPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.MUSHROOMPLANT.NAME",
+        "en": "Dusk Cap",
+        "zh-CN": "夜幕菇"
+      },
+      "OxyCoral": {
+        "key": "STRINGS.CREATURES.SPECIES.OXYCORAL.NAME",
+        "en": "Flue Coral",
+        "zh-CN": "烟囱珊瑚"
+      },
+      "Oxyfern": {
+        "key": "STRINGS.CREATURES.SPECIES.OXYFERN.NAME",
+        "en": "Oxyfern",
+        "zh-CN": "氧齿蕨"
+      },
+      "PlanktonCoral": {
+        "key": "STRINGS.CREATURES.SPECIES.PLANKTONCORAL.NAME",
+        "en": "Starnacle",
+        "zh-CN": "藤壶星"
+      },
+      "PrickleFlower": {
+        "key": "STRINGS.CREATURES.SPECIES.PRICKLEFLOWER.NAME",
+        "en": "Bristle Blossom",
+        "zh-CN": "毛刺花"
+      },
+      "SaltPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.SALTPLANT.NAME",
+        "en": "Dasha Saltvine",
+        "zh-CN": "沙盐藤"
+      },
+      "SaltySticksPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.SALTYSTICKSPLANT.NAME",
+        "en": "Sodicane",
+        "zh-CN": "咸蔗"
+      },
+      "SapTree": {
+        "key": "STRINGS.CREATURES.SPECIES.SAPTREE.NAME",
+        "en": "Experiment 52B",
+        "zh-CN": "试验体52B"
+      },
+      "SeaLettuce": {
+        "key": "STRINGS.CREATURES.SPECIES.SEALETTUCE.NAME",
+        "en": "Waterweed",
+        "zh-CN": "水草"
+      },
+      "SeaTree": {
+        "key": "STRINGS.CREATURES.SPECIES.SEATREE.NAME",
+        "en": "Tower Kelp",
+        "zh-CN": "塔藻"
+      },
+      "SpaceTree": {
+        "key": "STRINGS.CREATURES.SPECIES.SPACETREE.NAME",
+        "en": "Bonbon Tree",
+        "zh-CN": "糖心树"
+      },
+      "SpiceVine": {
+        "key": "STRINGS.CREATURES.SPECIES.SPICE_VINE.NAME",
+        "en": "Pincha Pepperplant",
+        "zh-CN": "火椒藤"
+      },
+      "SuperWormPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.SUPERWORMPLANT.NAME",
+        "en": "Grubfruit Plant",
+        "zh-CN": "虫果芽"
+      },
+      "SwampHarvestPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.SWAMPHARVESTPLANT.NAME",
+        "en": "Bog Bucket",
+        "zh-CN": "沼浆笼"
+      },
+      "SwampLily": {
+        "key": "STRINGS.CREATURES.SPECIES.SWAMPLILY.NAME",
+        "en": "Balm Lily",
+        "zh-CN": "芳香百合"
+      },
+      "TubeWorm": {
+        "key": "STRINGS.CREATURES.SPECIES.TUBEWORM.NAME",
+        "en": "Tublia",
+        "zh-CN": "管虫"
+      },
+      "UrchinPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.URCHINPLANT.NAME",
+        "en": "Pinpoket",
+        "zh-CN": "针胆团"
+      },
+      "VineMother": {
+        "key": "STRINGS.CREATURES.SPECIES.VINEMOTHER.NAME",
+        "en": "Ovagro Node",
+        "zh-CN": "漫殖藤主干"
+      },
+      "WormPlant": {
+        "key": "STRINGS.CREATURES.SPECIES.WORMPLANT.NAME",
+        "en": "Spindly Grubfruit Plant",
+        "zh-CN": "贫瘠虫果芽"
+      }
+    },
+    "foods": {
+      "BasicForagePlant": {
+        "key": "STRINGS.ITEMS.FOOD.BASICFORAGEPLANT.NAME",
+        "en": "Muckroot",
+        "zh-CN": "淤泥根"
+      },
+      "BasicPlantBar": {
+        "key": "STRINGS.ITEMS.FOOD.BASICPLANTBAR.NAME",
+        "en": "Liceloaf",
+        "zh-CN": "米虱糕"
+      },
+      "BasicPlantFood": {
+        "key": "STRINGS.ITEMS.FOOD.BASICPLANTFOOD.NAME",
+        "en": "Meal Lice",
+        "zh-CN": "米虱"
+      },
+      "BerryPie": {
+        "key": "STRINGS.ITEMS.FOOD.BERRYPIE.NAME",
+        "en": "Mixed Berry Pie",
+        "zh-CN": "混合浆果派"
+      },
+      "Burger": {
+        "key": "STRINGS.ITEMS.FOOD.BURGER.NAME",
+        "en": "Frost Burger",
+        "zh-CN": "冰霜汉堡"
+      },
+      "ButterflyFood": {
+        "key": "STRINGS.ITEMS.FOOD.BUTTERFLYFOOD.NAME",
+        "en": "Toasted Mimillet",
+        "zh-CN": "烘烤拟种"
+      },
+      "Carrot": {
+        "key": "STRINGS.ITEMS.FOOD.CARROT.NAME",
+        "en": "Plume Squash",
+        "zh-CN": "羽叶果薯"
+      },
+      "ColdWheatBread": {
+        "key": "STRINGS.ITEMS.FOOD.COLDWHEATBREAD.NAME",
+        "en": "Frost Bun",
+        "zh-CN": "冰霜面包"
+      },
+      "CookedEgg": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDEGG.NAME",
+        "en": "Omelette",
+        "zh-CN": "煎蛋卷"
+      },
+      "CookedFish": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDFISH.NAME",
+        "en": "Cooked Seafood",
+        "zh-CN": "烤海鲜"
+      },
+      "CookedMeat": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDMEAT.NAME",
+        "en": "Barbeque",
+        "zh-CN": "烤肉串"
+      },
+      "CookedPikeapple": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDPIKEAPPLE.NAME",
+        "en": "Pikeapple Skewer",
+        "zh-CN": "刺壳果烤串"
+      },
+      "Curry": {
+        "key": "STRINGS.ITEMS.FOOD.CURRY.NAME",
+        "en": "Curried Beans",
+        "zh-CN": "咖喱豆"
+      },
+      "DeepFriedFish": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDFISH.NAME",
+        "en": "Fish Taco",
+        "zh-CN": "鱼肉卷"
+      },
+      "DeepFriedMeat": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDMEAT.NAME",
+        "en": "Deep Fried Steak",
+        "zh-CN": "炸肉块"
+      },
+      "DeepFriedNosh": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDNOSH.NAME",
+        "en": "Nosh Noms",
+        "zh-CN": "炸豆小吃"
+      },
+      "DeepFriedShellfish": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDSHELLFISH.NAME",
+        "en": "Shellfish Tempura",
+        "zh-CN": "壳肉天妇罗"
+      },
+      "Edamame": {
+        "key": "STRINGS.ITEMS.FOOD.EDAMAME.NAME",
+        "en": "Edamame",
+        "zh-CN": "毛豆"
+      },
+      "FieldRation": {
+        "key": "STRINGS.ITEMS.FOOD.FIELDRATION.NAME",
+        "en": "Nutrient Bar",
+        "zh-CN": "营养棒"
+      },
+      "FishMeat": {
+        "key": "STRINGS.ITEMS.FOOD.FISHMEAT.NAME",
+        "en": "Fish Fillet",
+        "zh-CN": "鱼片"
+      },
+      "ForestForagePlant": {
+        "key": "STRINGS.ITEMS.FOOD.FORESTFORAGEPLANT.NAME",
+        "en": "Hexalent Fruit",
+        "zh-CN": "六角根果实"
+      },
+      "FriedMushBar": {
+        "key": "STRINGS.ITEMS.FOOD.FRIEDMUSHBAR.NAME",
+        "en": "Mush Fry",
+        "zh-CN": "煎泥膏"
+      },
+      "FriedMushroom": {
+        "key": "STRINGS.ITEMS.FOOD.FRIEDMUSHROOM.NAME",
+        "en": "Fried Mushroom",
+        "zh-CN": "煎蘑菇"
+      },
+      "FriesCarrot": {
+        "key": "STRINGS.ITEMS.FOOD.FRIESCARROT.NAME",
+        "en": "Squash Fries",
+        "zh-CN": "果薯条"
+      },
+      "FruitCake": {
+        "key": "STRINGS.ITEMS.FOOD.FRUITCAKE.NAME",
+        "en": "Berry Sludge",
+        "zh-CN": "浆果糕"
+      },
+      "GammaMush": {
+        "key": "STRINGS.ITEMS.FOOD.GAMMAMUSH.NAME",
+        "en": "Gamma Mush",
+        "zh-CN": "伽马泥膏"
+      },
+      "GardenFoodPlantFood": {
+        "key": "STRINGS.ITEMS.FOOD.GARDENFOODPLANTFOOD.NAME",
+        "en": "Sweatcorn",
+        "zh-CN": "汗甜玉米"
+      },
+      "GardenForagePlant": {
+        "key": "STRINGS.ITEMS.FOOD.GARDENFORAGEPLANT.NAME",
+        "en": "Snac Fruit",
+        "zh-CN": "菌斑果"
+      },
+      "GrilledPrickleFruit": {
+        "key": "STRINGS.ITEMS.FOOD.GRILLEDPRICKLEFRUIT.NAME",
+        "en": "Gristle Berry",
+        "zh-CN": "炙烤刺果"
+      },
+      "HardSkinBerry": {
+        "key": "STRINGS.ITEMS.FOOD.HARDSKINBERRY.NAME",
+        "en": "Pikeapple",
+        "zh-CN": "刺壳果"
+      },
+      "IceCavesForagePlant": {
+        "key": "STRINGS.ITEMS.FOOD.ICECAVESFORAGEPLANT.NAME",
+        "en": "Sherberry",
+        "zh-CN": "雪莓"
+      },
+      "Lettuce": {
+        "key": "STRINGS.ITEMS.FOOD.LETTUCE.NAME",
+        "en": "Lettuce",
+        "zh-CN": "海生菜"
+      },
+      "Maki": {
+        "key": "STRINGS.ITEMS.FOOD.MAKI.NAME",
+        "en": "Sushi Roll",
+        "zh-CN": "寿司卷"
+      },
+      "Meat": {
+        "key": "STRINGS.ITEMS.FOOD.MEAT.NAME",
+        "en": "Meat",
+        "zh-CN": "肉"
+      },
+      "MushBar": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHBAR.NAME",
+        "en": "Mush Bar",
+        "zh-CN": "软泥膏"
+      },
+      "Mushroom": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHROOM.NAME",
+        "en": "Mushroom",
+        "zh-CN": "蘑菇"
+      },
+      "MushroomWrap": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHROOMWRAP.NAME",
+        "en": "Mushroom Wrap",
+        "zh-CN": "蘑菇卷"
+      },
+      "MusselTongue": {
+        "key": "STRINGS.ITEMS.FOOD.MUSSELTONGUE.NAME",
+        "en": "Mussel Tongue",
+        "zh-CN": "贻贝舌"
+      },
+      "Nigiri": {
+        "key": "STRINGS.ITEMS.FOOD.NIGIRI.NAME",
+        "en": "Nigiri",
+        "zh-CN": "握寿司"
+      },
+      "Pancakes": {
+        "key": "STRINGS.ITEMS.FOOD.PANCAKES.NAME",
+        "en": "Soufflé Pancakes",
+        "zh-CN": "蛋奶酥煎饼"
+      },
+      "Pemmican": {
+        "key": "STRINGS.ITEMS.FOOD.PEMMICAN.NAME",
+        "en": "Pemmican",
+        "zh-CN": "干肉饼"
+      },
+      "PickledMeal": {
+        "key": "STRINGS.ITEMS.FOOD.PICKLEDMEAL.NAME",
+        "en": "Pickled Meal",
+        "zh-CN": "腌制米虱"
+      },
+      "PlantMeat": {
+        "key": "STRINGS.ITEMS.FOOD.PLANTMEAT.NAME",
+        "en": "Plant Meat",
+        "zh-CN": "植物肉"
+      },
+      "PrehistoricPacuFillet": {
+        "key": "STRINGS.ITEMS.FOOD.PREHISTORICPACUFILLET.NAME",
+        "en": "Jawbo Fillet",
+        "zh-CN": "颚鱼片"
+      },
+      "PrickleFruit": {
+        "key": "STRINGS.ITEMS.FOOD.PRICKLEFRUIT.NAME",
+        "en": "Bristle Berry",
+        "zh-CN": "毛刺浆果"
+      },
+      "Quiche": {
+        "key": "STRINGS.ITEMS.FOOD.QUICHE.NAME",
+        "en": "Mushroom Quiche",
+        "zh-CN": "蘑菇乳蛋饼"
+      },
+      "RawEgg": {
+        "key": "STRINGS.ITEMS.FOOD.RAWEGG.NAME",
+        "en": "Raw Egg",
+        "zh-CN": "生蛋"
+      },
+      "Salsa": {
+        "key": "STRINGS.ITEMS.FOOD.SALSA.NAME",
+        "en": "Stuffed Berry",
+        "zh-CN": "浆果酿"
+      },
+      "SaltySticksFood": {
+        "key": "STRINGS.ITEMS.FOOD.SALTYSTICKSFOOD.NAME",
+        "en": "Salty Sticks",
+        "zh-CN": "盐棒"
+      },
+      "ShellfishMeat": {
+        "key": "STRINGS.ITEMS.FOOD.SHELLFISHMEAT.NAME",
+        "en": "Raw Shellfish",
+        "zh-CN": "生壳肉"
+      },
+      "SmokedDinosaurMeat": {
+        "key": "STRINGS.ITEMS.FOOD.SMOKEDDINOSAURMEAT.NAME",
+        "en": "Tender Brisket",
+        "zh-CN": "嫩肋排"
+      },
+      "SmokedFish": {
+        "key": "STRINGS.ITEMS.FOOD.SMOKEDFISH.NAME",
+        "en": "Smoked Fish",
+        "zh-CN": "熏鱼"
+      },
+      "SmokedVegetables": {
+        "key": "STRINGS.ITEMS.FOOD.SMOKEDVEGETABLES.NAME",
+        "en": "Veggie Poppers",
+        "zh-CN": "爆米花"
+      },
+      "SpiceBread": {
+        "key": "STRINGS.ITEMS.FOOD.SPICEBREAD.NAME",
+        "en": "Pepper Bread",
+        "zh-CN": "火椒面包"
+      },
+      "SpicyTofu": {
+        "key": "STRINGS.ITEMS.FOOD.SPICYTOFU.NAME",
+        "en": "Spicy Tofu",
+        "zh-CN": "麻婆豆腐"
+      },
+      "SquidMeat": {
+        "key": "STRINGS.ITEMS.FOOD.SQUIDMEAT.NAME",
+        "en": "Calamari",
+        "zh-CN": "鱿鱼肉"
+      },
+      "SurfAndTurf": {
+        "key": "STRINGS.ITEMS.FOOD.SURFANDTURF.NAME",
+        "en": "Surf'n'Turf",
+        "zh-CN": "海陆双拼"
+      },
+      "SwampDelights": {
+        "key": "STRINGS.ITEMS.FOOD.SWAMPDELIGHTS.NAME",
+        "en": "Swampy Delights",
+        "zh-CN": "沼泽欢愉"
+      },
+      "SwampForagePlant": {
+        "key": "STRINGS.ITEMS.FOOD.SWAMPFORAGEPLANT.NAME",
+        "en": "Swamp Chard Heart",
+        "zh-CN": "沼泽甜菜心"
+      },
+      "SwampFruit": {
+        "key": "STRINGS.ITEMS.FOOD.SWAMPFRUIT.NAME",
+        "en": "Bog Jelly",
+        "zh-CN": "沼浆果冻"
+      },
+      "Tofu": {
+        "key": "STRINGS.ITEMS.FOOD.TOFU.NAME",
+        "en": "Tofu",
+        "zh-CN": "豆腐"
+      },
+      "UrchinMeat": {
+        "key": "STRINGS.ITEMS.FOOD.URCHINMEAT.NAME",
+        "en": "Uni",
+        "zh-CN": "针胆黄"
+      },
+      "VineFruit": {
+        "key": "STRINGS.ITEMS.FOOD.VINEFRUIT.NAME",
+        "en": "Ovagro Fig",
+        "zh-CN": "漫花果"
+      },
+      "WormBasicFood": {
+        "key": "STRINGS.ITEMS.FOOD.WORMBASICFOOD.NAME",
+        "en": "Roast Grubfruit Nut",
+        "zh-CN": "烤虫果仁"
+      },
+      "WormBasicFruit": {
+        "key": "STRINGS.ITEMS.FOOD.WORMBASICFRUIT.NAME",
+        "en": "Spindly Grubfruit",
+        "zh-CN": "贫瘠虫果"
+      },
+      "WormSuperFood": {
+        "key": "STRINGS.ITEMS.FOOD.WORMSUPERFOOD.NAME",
+        "en": "Grubfruit Preserve",
+        "zh-CN": "虫果果酱"
+      },
+      "WormSuperFruit": {
+        "key": "STRINGS.ITEMS.FOOD.WORMSUPERFRUIT.NAME",
+        "en": "Grubfruit",
+        "zh-CN": "虫果"
+      }
+    },
+    "items": {
+      "AdvancedCure": {
+        "key": "STRINGS.ITEMS.PILLS.ADVANCEDCURE.NAME",
+        "en": "Serum Vial",
+        "zh-CN": "血清瓶"
+      },
+      "AlgaeStegoEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.ALGAE_STEGO.EGG_NAME",
+        "en": "Blum Lumb Egg",
+        "zh-CN": "叶块兽蛋"
+      },
+      "Antihistamine": {
+        "key": "STRINGS.ITEMS.PILLS.ANTIHISTAMINE.NAME",
+        "en": "Allergy Medication",
+        "zh-CN": "抗敏药"
+      },
+      "Atmo_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.ATMO_SUIT.NAME",
+        "en": "Atmo Suit",
+        "zh-CN": "气压服"
+      },
+      "BasicBooster": {
+        "key": "STRINGS.ITEMS.PILLS.BASICBOOSTER.NAME",
+        "en": "Vitamin Chews",
+        "zh-CN": "维生素咀嚼胶囊"
+      },
+      "BasicCure": {
+        "key": "STRINGS.ITEMS.PILLS.BASICCURE.NAME",
+        "en": "Curative Tablet",
+        "zh-CN": "治疗药片"
+      },
+      "BasicFabric": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.BASIC_FABRIC.NAME",
+        "en": "Reed Fiber",
+        "zh-CN": "芦苇纤维"
+      },
+      "BasicFabricMaterialPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.BASICFABRICMATERIALPLANT.NAME",
+        "en": "Thimble Reed Seed",
+        "zh-CN": "顶针芦苇种子"
+      },
+      "BasicPlantBar": {
+        "key": "STRINGS.ITEMS.FOOD.BASICPLANTBAR.NAME",
+        "en": "Liceloaf",
+        "zh-CN": "米虱糕"
+      },
+      "BasicPlantFood": {
+        "key": "STRINGS.ITEMS.FOOD.BASICPLANTFOOD.NAME",
+        "en": "Meal Lice",
+        "zh-CN": "米虱"
+      },
+      "BasicRadPill": {
+        "key": "STRINGS.ITEMS.PILLS.BASICRADPILL.NAME",
+        "en": "Basic Rad Pill",
+        "zh-CN": "基础辐射药丸"
+      },
+      "BasicSingleHarvestPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.BASICSINGLEHARVESTPLANT.NAME",
+        "en": "Mealwood Seed",
+        "zh-CN": "米虱木种子"
+      },
+      "BeanPlantSeed": {
+        "key": "STRINGS.ITEMS.FOOD.BEANPLANTSEED.NAME",
+        "en": "Nosh Bean",
+        "zh-CN": "小吃豆"
+      },
+      "BerryPie": {
+        "key": "STRINGS.ITEMS.FOOD.BERRYPIE.NAME",
+        "en": "Mixed Berry Pie",
+        "zh-CN": "混合浆果派"
+      },
+      "BlueGrassSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.BLUE_GRASS.NAME",
+        "en": "Alveo Vera Seed",
+        "zh-CN": "气囊芦荟种子"
+      },
+      "Booster_Art1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_ART1.NAME",
+        "en": "Masterworks Art Booster",
+        "zh-CN": "大师技艺增幅块"
+      },
+      "Booster_Carry1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_CARRY1.NAME",
+        "en": "Strength Booster",
+        "zh-CN": "力量增幅块"
+      },
+      "Booster_Construct1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_CONSTRUCT1.NAME",
+        "en": "Construction Booster",
+        "zh-CN": "建造增幅块"
+      },
+      "Booster_Cook1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_COOK1.NAME",
+        "en": "Grilling Booster",
+        "zh-CN": "烧烤增幅块"
+      },
+      "Booster_Dig1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_DIG1.NAME",
+        "en": "Digging Booster",
+        "zh-CN": "挖掘增幅块"
+      },
+      "Booster_Dig2": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_DIG2.NAME",
+        "en": "Extreme Digging Booster",
+        "zh-CN": "极硬挖掘增幅块"
+      },
+      "Booster_Farm1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_FARM1.NAME",
+        "en": "Crop Tending Booster",
+        "zh-CN": "作物照料增幅块"
+      },
+      "Booster_Medicine1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_MEDICINE1.NAME",
+        "en": "Advanced Medical Booster",
+        "zh-CN": "高级医疗增幅块"
+      },
+      "Booster_Mod_Swim": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_MOD_SWIM.NAME",
+        "en": "Swim Hack Booster",
+        "zh-CN": "游泳破解增幅块"
+      },
+      "Booster_Op1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_OP1.NAME",
+        "en": "Electrical Engineering Booster",
+        "zh-CN": "电气工程增幅块"
+      },
+      "Booster_Op2": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_OP2.NAME",
+        "en": "Mechatronics Engineering Booster",
+        "zh-CN": "机电工程增幅块"
+      },
+      "Booster_Pilot1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_PILOT1.NAME",
+        "en": "Piloting Booster",
+        "zh-CN": "驾驶增幅块"
+      },
+      "Booster_Ranch1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_RANCH1.NAME",
+        "en": "Ranching Booster",
+        "zh-CN": "养殖增幅块"
+      },
+      "Booster_Research1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_RESEARCH1.NAME",
+        "en": "Researching Booster",
+        "zh-CN": "研究增幅块"
+      },
+      "Booster_Research2": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_RESEARCH2.NAME",
+        "en": "Astronomy Booster",
+        "zh-CN": "天文学增幅块"
+      },
+      "Booster_Research3": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_RESEARCH3.NAME",
+        "en": "Applied Sciences Booster",
+        "zh-CN": "应用科学增幅块"
+      },
+      "Booster_Suits1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_SUITS1.NAME",
+        "en": "Suit Training Booster",
+        "zh-CN": "太空服训练增幅块"
+      },
+      "Booster_Tidy1": {
+        "key": "STRINGS.ITEMS.BIONIC_BOOSTERS.BOOSTER_TIDY1.NAME",
+        "en": "Tidying Booster",
+        "zh-CN": "整理增幅块"
+      },
+      "BuildingWood": {
+        "key": "STRINGS.MISC.TAGS.BUILDINGWOOD",
+        "en": "Wood",
+        "zh-CN": "木材"
+      },
+      "BulbPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.BULBPLANT.NAME",
+        "en": "Buddy Bud Seed",
+        "zh-CN": "同伴芽种子"
+      },
+      "BulbloomSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.BULBLOOM.NAME",
+        "en": "Bulbloom Seed",
+        "zh-CN": "灯泡花种子"
+      },
+      "Burger": {
+        "key": "STRINGS.ITEMS.FOOD.BURGER.NAME",
+        "en": "Frost Burger",
+        "zh-CN": "冰霜汉堡"
+      },
+      "ButterflyFood": {
+        "key": "STRINGS.ITEMS.FOOD.BUTTERFLYFOOD.NAME",
+        "en": "Toasted Mimillet",
+        "zh-CN": "烘烤拟种"
+      },
+      "ButterflyPlantSeed": {
+        "key": "STRINGS.ITEMS.FOOD.BUTTERFLYPLANTSEED.NAME",
+        "en": "Mimillet",
+        "zh-CN": "拟种"
+      },
+      "CactusPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.CACTUSPLANT.NAME",
+        "en": "Joya Seed",
+        "zh-CN": "雀跃掌种子"
+      },
+      "Carrot": {
+        "key": "STRINGS.ITEMS.FOOD.CARROT.NAME",
+        "en": "Plume Squash",
+        "zh-CN": "羽叶果薯"
+      },
+      "CarrotPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.CARROTPLANT.NAME",
+        "en": "Plume Squash Seed",
+        "zh-CN": "羽叶果薯种子"
+      },
+      "Caviar": {
+        "key": "STRINGS.ITEMS.FOOD.CAVIAR.NAME",
+        "en": "Caviar",
+        "zh-CN": "鱼子酱"
+      },
+      "ChameleonEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.CHAMELEON.EGG_NAME",
+        "en": "Dartle Egg",
+        "zh-CN": "逸蜥蛋"
+      },
+      "ClamSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.CLAM.NAME",
+        "en": "Clampum Seed",
+        "zh-CN": "巨钳蚌种子"
+      },
+      "ColdBreatherSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.COLDBREATHER.NAME",
+        "en": "Wort Seed",
+        "zh-CN": "冰息萝卜种子"
+      },
+      "ColdWheatBread": {
+        "key": "STRINGS.ITEMS.FOOD.COLDWHEATBREAD.NAME",
+        "en": "Frost Bun",
+        "zh-CN": "冰霜面包"
+      },
+      "ColdWheatSeed": {
+        "key": "STRINGS.ITEMS.FOOD.COLDWHEATSEED.NAME",
+        "en": "Sleet Wheat Grain",
+        "zh-CN": "冰霜麦粒"
+      },
+      "CombustibleLiquid": {
+        "key": "STRINGS.MISC.TAGS.COMBUSTIBLELIQUID",
+        "en": "Combustible Liquid",
+        "zh-CN": "可燃液体"
+      },
+      "Compostable": {
+        "key": "STRINGS.MISC.TAGS.COMPOSTABLE",
+        "en": "Compostable",
+        "zh-CN": "可堆肥物"
+      },
+      "CookedEgg": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDEGG.NAME",
+        "en": "Omelette",
+        "zh-CN": "煎蛋卷"
+      },
+      "CookedFish": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDFISH.NAME",
+        "en": "Cooked Seafood",
+        "zh-CN": "烤海鲜"
+      },
+      "CookedMeat": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDMEAT.NAME",
+        "en": "Barbeque",
+        "zh-CN": "烤肉串"
+      },
+      "CookedPikeapple": {
+        "key": "STRINGS.ITEMS.FOOD.COOKEDPIKEAPPLE.NAME",
+        "en": "Pikeapple Skewer",
+        "zh-CN": "刺壳果烤串"
+      },
+      "CrabEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.EGG_NAME",
+        "en": "Pokeshell Roe",
+        "zh-CN": "抛壳蟹卵"
+      },
+      "CrabFreshWaterEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.VARIANT_FRESH_WATER.EGG_NAME",
+        "en": "Sanishell Roe",
+        "zh-CN": "沙泥蟹卵"
+      },
+      "CrabShell": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.CRAB_SHELL.NAME",
+        "en": "Pokeshell Molt",
+        "zh-CN": "蟹壳"
+      },
+      "CrabWoodEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.CRAB.VARIANT_WOOD.EGG_NAME",
+        "en": "Oakshell Roe",
+        "zh-CN": "木壳蟹卵"
+      },
+      "CrabWoodShell": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.CRAB_SHELL.VARIANT_WOOD.NAME",
+        "en": "Oakshell Molt",
+        "zh-CN": "木蟹壳"
+      },
+      "CritterTrapPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.CRITTERTRAPPLANT.NAME",
+        "en": "Saturn Critter Trap Seed",
+        "zh-CN": "土星动物捕草种子"
+      },
+      "Curry": {
+        "key": "STRINGS.ITEMS.FOOD.CURRY.NAME",
+        "en": "Curried Beans",
+        "zh-CN": "咖喱豆"
+      },
+      "CustomClothing": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.CUSTOMCLOTHING.NAME",
+        "en": "Primo Garb",
+        "zh-CN": "精致装束"
+      },
+      "CylindricaSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.CYLINDRICA.NAME",
+        "en": "Bliss Burst Seed",
+        "zh-CN": "极乐刺种子"
+      },
+      "DeepFriedFish": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDFISH.NAME",
+        "en": "Fish Taco",
+        "zh-CN": "鱼肉卷"
+      },
+      "DeepFriedNosh": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDNOSH.NAME",
+        "en": "Nosh Noms",
+        "zh-CN": "炸豆小吃"
+      },
+      "DeepFriedShellfish": {
+        "key": "STRINGS.ITEMS.FOOD.DEEPFRIEDSHELLFISH.NAME",
+        "en": "Shellfish Tempura",
+        "zh-CN": "壳肉天妇罗"
+      },
+      "DehydratedBerryPie": {
+        "key": "STRINGS.ITEMS.FOOD.BERRYPIE.DEHYDRATED.NAME",
+        "en": "Dried Berry Pie",
+        "zh-CN": "干燥的混合浆果派"
+      },
+      "DehydratedCurry": {
+        "key": "STRINGS.ITEMS.FOOD.CURRY.DEHYDRATED.NAME",
+        "en": "Dried Curried Beans",
+        "zh-CN": "干燥的咖喱豆"
+      },
+      "DehydratedFoodPackage": {
+        "key": "STRINGS.ITEMS.FOOD.BURGER.DEHYDRATED.NAME",
+        "en": "Dried Frost Burger",
+        "zh-CN": "干燥的冰霜汉堡"
+      },
+      "DehydratedMushroomWrap": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHROOMWRAP.DEHYDRATED.NAME",
+        "en": "Dried Mushroom Wrap",
+        "zh-CN": "干燥的蘑菇卷"
+      },
+      "DehydratedQuiche": {
+        "key": "STRINGS.ITEMS.FOOD.QUICHE.DEHYDRATED.NAME",
+        "en": "Dried Mushroom Quiche",
+        "zh-CN": "干燥的蘑菇乳蛋饼"
+      },
+      "DehydratedSalsa": {
+        "key": "STRINGS.ITEMS.FOOD.SALSA.DEHYDRATED.NAME",
+        "en": "Dried Stuffed Berry",
+        "zh-CN": "干燥的浆果酿"
+      },
+      "DehydratedSpiceBread": {
+        "key": "STRINGS.ITEMS.FOOD.SPICEBREAD.DEHYDRATED.NAME",
+        "en": "Dried Pepper Bread",
+        "zh-CN": "干燥的火椒面包"
+      },
+      "DehydratedSpicyTofu": {
+        "key": "STRINGS.ITEMS.FOOD.SPICYTOFU.DEHYDRATED.NAME",
+        "en": "Dried Spicy Tofu",
+        "zh-CN": "干燥的麻婆豆腐"
+      },
+      "DehydratedSurfAndTurf": {
+        "key": "STRINGS.ITEMS.FOOD.SURFANDTURF.DEHYDRATED.NAME",
+        "en": "Dried Surf'n'Turf",
+        "zh-CN": "干燥的海陆双拼"
+      },
+      "DewDrip": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.DEWDRIP.NAME",
+        "en": "Dewdrip",
+        "zh-CN": "露珠"
+      },
+      "DewDripperPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.DEWDRIPPERPLANT.NAME",
+        "en": "Dew Seed",
+        "zh-CN": "露珠藤种子"
+      },
+      "DewPalmSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.DEWPALM.NAME",
+        "en": "Gum Palm Seed",
+        "zh-CN": "粘胶棕榈种子"
+      },
+      "DinofernSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.DINOFERN.NAME",
+        "en": "Megafrond Spore",
+        "zh-CN": "巨蕨孢子"
+      },
+      "DinosaurMeat": {
+        "key": "STRINGS.ITEMS.FOOD.DINOSAURMEAT.NAME",
+        "en": "Tough Meat",
+        "zh-CN": "硬肉"
+      },
+      "DisposableElectrobank_RawMetal": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ELECTROBANK_METAL_ORE.NAME",
+        "en": "Metal Power Bank",
+        "zh-CN": "金属移动电源"
+      },
+      "DisposableElectrobank_UraniumOre": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ELECTROBANK_URANIUM_ORE.NAME",
+        "en": "Uranium Ore Power Bank",
+        "zh-CN": "铀矿移动电源"
+      },
+      "DivergentBeetleEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.DIVERGENT.VARIANT_BEETLE.EGG_NAME",
+        "en": "Sweetle Egg",
+        "zh-CN": "甜素甲虫卵"
+      },
+      "DivergentWormEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.DIVERGENT.VARIANT_WORM.EGG_NAME",
+        "en": "Grubgrub Egg",
+        "zh-CN": "虫果果虫卵"
+      },
+      "DreamJournal": {
+        "key": "STRINGS.ITEMS.DREAMJOURNAL.NAME",
+        "en": "Dream Journal",
+        "zh-CN": "梦境日志"
+      },
+      "DreckoEgg": {
+        "key": "STRINGS.ITEMS.FOOD.DRECKOEGG.NAME",
+        "en": "Drecko Egg",
+        "zh-CN": "毛鳞壁虎蛋"
+      },
+      "DreckoPlasticEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.DRECKO.VARIANT_PLASTIC.EGG_NAME",
+        "en": "Glossy Drecko Egg",
+        "zh-CN": "滑鳞壁虎蛋"
+      },
+      "DrySuit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.DRYSUIT.NAME",
+        "en": "Swimwear",
+        "zh-CN": "泳装"
+      },
+      "Edamame": {
+        "key": "STRINGS.ITEMS.FOOD.EDAMAME.NAME",
+        "en": "Edamame",
+        "zh-CN": "毛豆"
+      },
+      "EggShell": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.EGG_SHELL.NAME",
+        "en": "Egg Shell",
+        "zh-CN": "蛋壳"
+      },
+      "Electrobank": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ELECTROBANK.NAME",
+        "en": "Eco Power Bank",
+        "zh-CN": "复用移动电源"
+      },
+      "Electrum": {
+        "key": "STRINGS.ELEMENTS.ELECTRUM.NAME",
+        "en": "Electrum",
+        "zh-CN": "银金矿"
+      },
+      "EmptyElectrobank": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ELECTROBANK_EMPTY.NAME",
+        "en": "Empty Eco Power Bank",
+        "zh-CN": "空的复用移动电源"
+      },
+      "EvilFlowerSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.EVILFLOWER.NAME",
+        "en": "Sporechid Seed",
+        "zh-CN": "孢子兰种子"
+      },
+      "FeatherFabric": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.FEATHER_FABRIC.NAME",
+        "en": "Feather Fiber",
+        "zh-CN": "羽毛纤维"
+      },
+      "FernFood": {
+        "key": "STRINGS.ITEMS.FOOD.FERNFOOD.NAME",
+        "en": "Megafrond Grain",
+        "zh-CN": "巨蕨谷粒"
+      },
+      "FetchDrone": {
+        "key": "STRINGS.CODEX.FETCHDRONE.TITLE",
+        "en": "Flydo",
+        "zh-CN": "飞寻机"
+      },
+      "FilamentPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.FILAMENTPLANT.NAME",
+        "en": "Petta Pouf Seed",
+        "zh-CN": "蓬茸柳种子"
+      },
+      "Filter": {
+        "key": "STRINGS.MISC.TAGS.FILTER",
+        "en": "Filtration Medium",
+        "zh-CN": "过滤介质"
+      },
+      "FilterPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.FILTERPLANT.NAME",
+        "en": "Hydrocactus Seed",
+        "zh-CN": "仙水掌种子"
+      },
+      "FishFood": {
+        "key": "STRINGS.ITEMS.FOOD.FISHFOOD.NAME",
+        "en": "Pacu Treat",
+        "zh-CN": "帕库鱼食"
+      },
+      "FishMeat": {
+        "key": "STRINGS.ITEMS.FOOD.FISHMEAT.NAME",
+        "en": "Fish Fillet",
+        "zh-CN": "鱼片"
+      },
+      "FlyTrapPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.FLYTRAPPLANT.NAME",
+        "en": "Lura Seed",
+        "zh-CN": "露饵花种子"
+      },
+      "ForestTreeSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.WOOD_TREE.NAME",
+        "en": "Arbor Acorn",
+        "zh-CN": "乔木橡实"
+      },
+      "FriedMushBar": {
+        "key": "STRINGS.ITEMS.FOOD.FRIEDMUSHBAR.NAME",
+        "en": "Mush Fry",
+        "zh-CN": "煎泥膏"
+      },
+      "FriedMushroom": {
+        "key": "STRINGS.ITEMS.FOOD.FRIEDMUSHROOM.NAME",
+        "en": "Fried Mushroom",
+        "zh-CN": "煎蘑菇"
+      },
+      "FriesCarrot": {
+        "key": "STRINGS.ITEMS.FOOD.FRIESCARROT.NAME",
+        "en": "Squash Fries",
+        "zh-CN": "果薯条"
+      },
+      "FruitCake": {
+        "key": "STRINGS.ITEMS.FOOD.FRUITCAKE.NAME",
+        "en": "Berry Sludge",
+        "zh-CN": "浆果糕"
+      },
+      "Funky_Vest": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.FUNKY_VEST.NAME",
+        "en": "Snazzy Suit",
+        "zh-CN": "新潮时装"
+      },
+      "GarbageElectrobank": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ELECTROBANK_GARBAGE.NAME",
+        "en": "Power Bank Scrap",
+        "zh-CN": "移动电源废料"
+      },
+      "GardenDecorPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.GARDENDECORPLANT.NAME",
+        "en": "Rosebush Seed",
+        "zh-CN": "环玫花种子"
+      },
+      "GardenFoodPlantFood": {
+        "key": "STRINGS.ITEMS.FOOD.GARDENFOODPLANTFOOD.NAME",
+        "en": "Sweatcorn",
+        "zh-CN": "汗甜玉米"
+      },
+      "GardenFoodPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.GARDENFOODPLANT.NAME",
+        "en": "Sweatcorn Seed",
+        "zh-CN": "汗甜玉米种子"
+      },
+      "GasGrassSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.GASGRASS.NAME",
+        "en": "Gas Grass Seed",
+        "zh-CN": "释气草种子"
+      },
+      "GingerConfig": {
+        "key": "STRINGS.ITEMS.INGREDIENTS.GINGER.NAME",
+        "en": "Tonic Root",
+        "zh-CN": "滋补根"
+      },
+      "GlassDeerEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.GLASSDEER.EGG_NAME",
+        "en": "Shatter Flox Egg",
+        "zh-CN": "碎晶狐鹿蛋"
+      },
+      "GoldBellyCrown": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.GOLD_BELLY_CROWN.NAME",
+        "en": "Regal Bammoth Crest",
+        "zh-CN": "皇犸兔头冠"
+      },
+      "GoldBellyEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.ICEBELLY.VARIANT_GOLD.EGG_NAME",
+        "en": "Regal Bammoth Egg",
+        "zh-CN": "皇犸兔蛋"
+      },
+      "GravitasPosterSeed": {
+        "key": "STRINGS.BUILDINGS.PREFABS.PROPGRAVITASPOSTERSEED.NAME",
+        "en": "Wall Chart",
+        "zh-CN": "挂图"
+      },
+      "GrilledPrickleFruit": {
+        "key": "STRINGS.ITEMS.FOOD.GRILLEDPRICKLEFRUIT.NAME",
+        "en": "Gristle Berry",
+        "zh-CN": "炙烤刺果"
+      },
+      "HardSkinBerry": {
+        "key": "STRINGS.ITEMS.FOOD.HARDSKINBERRY.NAME",
+        "en": "Pikeapple",
+        "zh-CN": "刺壳果"
+      },
+      "HardSkinBerryPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.HARDSKINBERRYPLANT.NAME",
+        "en": "Pikeapple Bush Seed",
+        "zh-CN": "刺壳果灌木种子"
+      },
+      "HatchEgg": {
+        "key": "STRINGS.ITEMS.FOOD.HATCHEGG.NAME",
+        "en": "Hatch Egg",
+        "zh-CN": "好吃哈奇蛋"
+      },
+      "HatchHardEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_HARD.EGG_NAME",
+        "en": "Stone Hatch Egg",
+        "zh-CN": "石壳哈奇蛋"
+      },
+      "HatchMetalEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_METAL.EGG_NAME",
+        "en": "Smooth Hatch Egg",
+        "zh-CN": "光滑哈奇蛋"
+      },
+      "HatchVeggieEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.HATCH.VARIANT_VEGGIE.EGG_NAME",
+        "en": "Sage Hatch Egg",
+        "zh-CN": "草质哈奇蛋"
+      },
+      "IceBellyEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.ICEBELLY.EGG_NAME",
+        "en": "Bammoth Egg",
+        "zh-CN": "绒犸兔蛋"
+      },
+      "IceBellyPoop": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ICE_BELLY_POOP.NAME",
+        "en": "Bammoth Patty",
+        "zh-CN": "绒犸兔碎糜"
+      },
+      "IceFlowerSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.ICEFLOWER.NAME",
+        "en": "Idylla Seed",
+        "zh-CN": "恬静花种子"
+      },
+      "IntermediateBooster": {
+        "key": "STRINGS.ITEMS.PILLS.INTERMEDIATEBOOSTER.NAME",
+        "en": "Immuno Booster",
+        "zh-CN": "免疫增补剂"
+      },
+      "IntermediateCure": {
+        "key": "STRINGS.ITEMS.PILLS.INTERMEDIATECURE.NAME",
+        "en": "Medical Pack",
+        "zh-CN": "医疗包"
+      },
+      "IntermediateRadPill": {
+        "key": "STRINGS.ITEMS.PILLS.INTERMEDIATERADPILL.NAME",
+        "en": "Intermediate Rad Pill",
+        "zh-CN": "中级辐射药丸"
+      },
+      "Jet_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.JET_SUIT.NAME",
+        "en": "Jet Suit",
+        "zh-CN": "喷气服"
+      },
+      "Kelp": {
+        "key": "STRINGS.ITEMS.INGREDIENTS.KELP.NAME",
+        "en": "Seakomb Leaf",
+        "zh-CN": "海梳蕨叶"
+      },
+      "KelpPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.KELPPLANT.NAME",
+        "en": "Seakomb Seed",
+        "zh-CN": "海梳蕨种子"
+      },
+      "Lead_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.LEAD_SUIT.NAME",
+        "en": "Lead Suit",
+        "zh-CN": "铅服"
+      },
+      "LeafyPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.LEAFYPLANT.NAME",
+        "en": "Mirth Leaf Seed",
+        "zh-CN": "欢乐叶种子"
+      },
+      "Lettuce": {
+        "key": "STRINGS.ITEMS.FOOD.LETTUCE.NAME",
+        "en": "Lettuce",
+        "zh-CN": "海生菜"
+      },
+      "LightBugBlackEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_BLACK.EGG_NAME",
+        "en": "Abyss Bug Egg",
+        "zh-CN": "深渊虫卵"
+      },
+      "LightBugBlueEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_BLUE.EGG_NAME",
+        "en": "Azure Bug Egg",
+        "zh-CN": "天蓝虫卵"
+      },
+      "LightBugCrystalEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_CRYSTAL.EGG_NAME",
+        "en": "Radiant Bug Egg",
+        "zh-CN": "光耀虫卵"
+      },
+      "LightBugEgg": {
+        "key": "STRINGS.ITEMS.FOOD.LIGHTBUGEGG.NAME",
+        "en": "Shine Bug Egg",
+        "zh-CN": "发光虫卵"
+      },
+      "LightBugOrangeEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_ORANGE.EGG_NAME",
+        "en": "Sun Bug Egg",
+        "zh-CN": "阳光虫卵"
+      },
+      "LightBugPinkEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_PINK.EGG_NAME",
+        "en": "Coral Bug Egg",
+        "zh-CN": "珊瑚虫卵"
+      },
+      "LightBugPurpleEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.LIGHTBUG.VARIANT_PURPLE.EGG_NAME",
+        "en": "Royal Bug Egg",
+        "zh-CN": "皇家虫卵"
+      },
+      "LubricationStick": {
+        "key": "STRINGS.ITEMS.LUBRICATIONSTICK.NAME",
+        "en": "Gear Balm",
+        "zh-CN": "齿轮膏"
+      },
+      "Maki": {
+        "key": "STRINGS.ITEMS.FOOD.MAKI.NAME",
+        "en": "Sushi Roll",
+        "zh-CN": "寿司卷"
+      },
+      "Meat": {
+        "key": "STRINGS.ITEMS.FOOD.MEAT.NAME",
+        "en": "Meat",
+        "zh-CN": "肉"
+      },
+      "MissileBasic": {
+        "key": "STRINGS.ITEMS.MISSILE_BASIC.NAME",
+        "en": "Blastshot",
+        "zh-CN": "爆破弹"
+      },
+      "MissileLongRange": {
+        "key": "STRINGS.ITEMS.MISSILE_LONGRANGE.NAME",
+        "en": "Intracosmic Blastshot",
+        "zh-CN": "宇宙内爆破弹"
+      },
+      "MoleDelicacyEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.MOLE.VARIANT_DELICACY.EGG_NAME",
+        "en": "Delecta Vole Egg",
+        "zh-CN": "珍馐田鼠蛋"
+      },
+      "MoleEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.MOLE.EGG_NAME",
+        "en": "Shove Vole Egg",
+        "zh-CN": "锹环田鼠蛋"
+      },
+      "MosquitoEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.MOSQUITO.EGG_NAME",
+        "en": "Gnit Egg",
+        "zh-CN": "蚋虱卵"
+      },
+      "MushBar": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHBAR.NAME",
+        "en": "Mush Bar",
+        "zh-CN": "软泥膏"
+      },
+      "Mushroom": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHROOM.NAME",
+        "en": "Mushroom",
+        "zh-CN": "蘑菇"
+      },
+      "MushroomSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.MUSHROOMPLANT.NAME",
+        "en": "Fungal Spore",
+        "zh-CN": "夜幕菇孢子"
+      },
+      "MushroomWrap": {
+        "key": "STRINGS.ITEMS.FOOD.MUSHROOMWRAP.NAME",
+        "en": "Mushroom Wrap",
+        "zh-CN": "蘑菇卷"
+      },
+      "Nigiri": {
+        "key": "STRINGS.ITEMS.FOOD.NIGIRI.NAME",
+        "en": "Nigiri",
+        "zh-CN": "握寿司"
+      },
+      "Nori": {
+        "key": "STRINGS.ITEMS.FOOD.NORI.NAME",
+        "en": "Nori",
+        "zh-CN": "海苔"
+      },
+      "OilfloaterDecorEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.VARIANT_DECOR.EGG_NAME",
+        "en": "Longhair Slickster Egg",
+        "zh-CN": "长毛浮油生物蛋"
+      },
+      "OilfloaterEgg": {
+        "key": "STRINGS.ITEMS.FOOD.OILFLOATEREGG.NAME",
+        "en": "Slickster Egg",
+        "zh-CN": "浮油生物蛋"
+      },
+      "OilfloaterHighTempEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.OILFLOATER.VARIANT_HIGHTEMP.EGG_NAME",
+        "en": "Molten Slickster Egg",
+        "zh-CN": "熔岩浮油生物蛋"
+      },
+      "OrbitalResearchDatabank": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ORBITAL_RESEARCH_DATABANK.NAME",
+        "en": "Data Bank",
+        "zh-CN": "数据磁盘"
+      },
+      "OxyCoralSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.OXYCORAL.NAME",
+        "en": "Flue Coral Seed",
+        "zh-CN": "烟囱珊瑚种子"
+      },
+      "OxyfernSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.OXYFERN.NAME",
+        "en": "Oxyfern Seed",
+        "zh-CN": "氧齿蕨种子"
+      },
+      "Oxygen_Mask": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.NAME",
+        "en": "Oxygen Mask",
+        "zh-CN": "氧气面罩"
+      },
+      "PacuCleanerEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.VARIANT_CLEANER.EGG_NAME",
+        "en": "Gulp Fish Egg",
+        "zh-CN": "大嘴鱼卵"
+      },
+      "PacuEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PACUEGG.NAME",
+        "en": "Pacu Egg",
+        "zh-CN": "帕库鱼卵"
+      },
+      "PacuTropicalEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PACU.VARIANT_TROPICAL.EGG_NAME",
+        "en": "Tropical Pacu Egg",
+        "zh-CN": "热带帕库鱼卵"
+      },
+      "Pancakes": {
+        "key": "STRINGS.ITEMS.FOOD.PANCAKES.NAME",
+        "en": "Soufflé Pancakes",
+        "zh-CN": "蛋奶酥煎饼"
+      },
+      "ParrotFishEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PARROTFISH.EGG_NAME",
+        "en": "Beakon Egg",
+        "zh-CN": "灯喙鱼卵"
+      },
+      "Pemmican": {
+        "key": "STRINGS.ITEMS.FOOD.PEMMICAN.NAME",
+        "en": "Pemmican",
+        "zh-CN": "干肉饼"
+      },
+      "PickledMeal": {
+        "key": "STRINGS.ITEMS.FOOD.PICKLEDMEAL.NAME",
+        "en": "Pickled Meal",
+        "zh-CN": "腌制米虱"
+      },
+      "PlanktonCoralSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.PLANKTONCORAL.NAME",
+        "en": "Starnacle Seed",
+        "zh-CN": "藤壶星种子"
+      },
+      "PlantFiber": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.PLANT_FIBER.NAME",
+        "en": "Plant Husk",
+        "zh-CN": "植物外壳"
+      },
+      "PlasticGasket": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.PLASTIC_GASKET.NAME",
+        "en": "Plastic Gasket",
+        "zh-CN": "塑料密封圈"
+      },
+      "PlastifiableLiquid": {
+        "key": "STRINGS.MISC.TAGS.PLASTIFIABLELIQUID",
+        "en": "Plastic Monomer",
+        "zh-CN": "塑料单体"
+      },
+      "PowerStationTools": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.POWER_STATION_TOOLS.NAME",
+        "en": "Microchip",
+        "zh-CN": "微芯片"
+      },
+      "PrehistoricPacuEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PREHISTORICPACU.EGG_NAME",
+        "en": "Jawbo Egg",
+        "zh-CN": "颚鱼卵"
+      },
+      "PrehistoricPacuFillet": {
+        "key": "STRINGS.ITEMS.FOOD.PREHISTORICPACUFILLET.NAME",
+        "en": "Jawbo Fillet",
+        "zh-CN": "颚鱼片"
+      },
+      "PrickleFlowerSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.PRICKLEFLOWER.NAME",
+        "en": "Blossom Seed",
+        "zh-CN": "毛刺花种子"
+      },
+      "PrickleFruit": {
+        "key": "STRINGS.ITEMS.FOOD.PRICKLEFRUIT.NAME",
+        "en": "Bristle Berry",
+        "zh-CN": "毛刺浆果"
+      },
+      "PrickleGrassSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.PRICKLEGRASS.NAME",
+        "en": "Briar Seed",
+        "zh-CN": "诱人荆棘种子"
+      },
+      "PufferFishEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFFERFISH.EGG_NAME",
+        "en": "Blowter Egg",
+        "zh-CN": "鼓气鱼卵"
+      },
+      "PuftAlphaEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_ALPHA.EGG_NAME",
+        "en": "Puft Prince Egg",
+        "zh-CN": "贵族飞鱼蛋"
+      },
+      "PuftBleachstoneEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_BLEACHSTONE.EGG_NAME",
+        "en": "Squeaky Puft Egg",
+        "zh-CN": "洁净飞鱼蛋"
+      },
+      "PuftEgg": {
+        "key": "STRINGS.ITEMS.FOOD.PUFTEGG.NAME",
+        "en": "Puft Egg",
+        "zh-CN": "喷浮飞鱼蛋"
+      },
+      "PuftOxyliteEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.PUFT.VARIANT_OXYLITE.EGG_NAME",
+        "en": "Dense Puft Egg",
+        "zh-CN": "厚壳飞鱼蛋"
+      },
+      "Quiche": {
+        "key": "STRINGS.ITEMS.FOOD.QUICHE.NAME",
+        "en": "Mushroom Quiche",
+        "zh-CN": "蘑菇乳蛋饼"
+      },
+      "RaptorEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.RAPTOR.EGG_NAME",
+        "en": "Rhex Egg",
+        "zh-CN": "霸王鹦蛋"
+      },
+      "RawEgg": {
+        "key": "STRINGS.ITEMS.FOOD.RAWEGG.NAME",
+        "en": "Raw Egg",
+        "zh-CN": "生蛋"
+      },
+      "RubberBoots": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.RUBBERBOOTS.NAME",
+        "en": "Rubber Boots",
+        "zh-CN": "橡胶靴"
+      },
+      "RubberGasket": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.RUBBER_GASKET.NAME",
+        "en": "Rubber Gasket",
+        "zh-CN": "橡胶密封圈"
+      },
+      "Salsa": {
+        "key": "STRINGS.ITEMS.FOOD.SALSA.NAME",
+        "en": "Stuffed Berry",
+        "zh-CN": "浆果酿"
+      },
+      "SaltPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SALTPLANT.NAME",
+        "en": "Dasha Saltvine Seed",
+        "zh-CN": "沙盐藤种子"
+      },
+      "SaltySticksFood": {
+        "key": "STRINGS.ITEMS.FOOD.SALTYSTICKSFOOD.NAME",
+        "en": "Salty Sticks",
+        "zh-CN": "盐棒"
+      },
+      "SaltySticksPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SALTYSTICKSPLANT.NAME",
+        "en": "Sodicane Seed",
+        "zh-CN": "咸蔗种子"
+      },
+      "SeaHorseEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SEAHORSE.EGG_NAME",
+        "en": "Seaquine Egg",
+        "zh-CN": "海马卵"
+      },
+      "SeaLettuceSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SEALETTUCE.NAME",
+        "en": "Waterweed Seed",
+        "zh-CN": "水草种子"
+      },
+      "SeaTreeSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SEATREE.NAME",
+        "en": "Tower Kelp Seed",
+        "zh-CN": "塔藻种子"
+      },
+      "SeaTurtleEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SEATURTLE.EGG_NAME",
+        "en": "Orehull Egg",
+        "zh-CN": "矿甲龟蛋"
+      },
+      "SealEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SEAL.EGG_NAME",
+        "en": "Spigot Seal Egg",
+        "zh-CN": "栓角海豹蛋"
+      },
+      "SelfChargingElectrobank": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.ELECTROBANK_SELFCHARGING.NAME",
+        "en": "Atomic Power Bank",
+        "zh-CN": "原子能移动电源"
+      },
+      "ShellfishMeat": {
+        "key": "STRINGS.ITEMS.FOOD.SHELLFISHMEAT.NAME",
+        "en": "Raw Shellfish",
+        "zh-CN": "生壳肉"
+      },
+      "SmokedDinosaurMeat": {
+        "key": "STRINGS.ITEMS.FOOD.SMOKEDDINOSAURMEAT.NAME",
+        "en": "Tender Brisket",
+        "zh-CN": "嫩肋排"
+      },
+      "SmokedFish": {
+        "key": "STRINGS.ITEMS.FOOD.SMOKEDFISH.NAME",
+        "en": "Smoked Fish",
+        "zh-CN": "熏鱼"
+      },
+      "SmokedVegetables": {
+        "key": "STRINGS.ITEMS.FOOD.SMOKEDVEGETABLES.NAME",
+        "en": "Veggie Poppers",
+        "zh-CN": "爆米花"
+      },
+      "SnailEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SNAIL.EGG_NAME",
+        "en": "Slogo Egg",
+        "zh-CN": "缓螺卵"
+      },
+      "SnailIronEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SNAIL.VARIANT_IRON.EGG_NAME",
+        "en": "Gildgo Egg",
+        "zh-CN": "金螺卵"
+      },
+      "SnailIronShell": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.SNAIL_IRON_SHELL.NAME",
+        "en": "Gildgo Molt",
+        "zh-CN": "金螺壳"
+      },
+      "SnailShell": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.SNAIL_SHELL.NAME",
+        "en": "Slogo Molt",
+        "zh-CN": "缓螺壳"
+      },
+      "SpaceTreeSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SPACETREE.NAME",
+        "en": "Bonbon Tree Seed",
+        "zh-CN": "糖心树种子"
+      },
+      "SpiceBread": {
+        "key": "STRINGS.ITEMS.FOOD.SPICEBREAD.NAME",
+        "en": "Pepper Bread",
+        "zh-CN": "火椒面包"
+      },
+      "SpiceNut": {
+        "key": "STRINGS.ITEMS.FOOD.SPICENUT.NAME",
+        "en": "Pincha Peppernut",
+        "zh-CN": "火椒粒"
+      },
+      "SpiceVineSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SPICE_VINE.NAME",
+        "en": "Pincha Pepper Seed",
+        "zh-CN": "火椒种子"
+      },
+      "SpicyTofu": {
+        "key": "STRINGS.ITEMS.FOOD.SPICYTOFU.NAME",
+        "en": "Spicy Tofu",
+        "zh-CN": "麻婆豆腐"
+      },
+      "SquidEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUID.EGG_NAME",
+        "en": "Glo Squid Egg",
+        "zh-CN": "彩斑鱿卵"
+      },
+      "SquidMeat": {
+        "key": "STRINGS.ITEMS.FOOD.SQUIDMEAT.NAME",
+        "en": "Calamari",
+        "zh-CN": "鱿鱼肉"
+      },
+      "SquirrelEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.EGG_NAME",
+        "en": "Pip Egg",
+        "zh-CN": "树鼠蛋"
+      },
+      "SquirrelHugEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.SQUIRREL.VARIANT_HUG.EGG_NAME",
+        "en": "Cuddle Pip Egg",
+        "zh-CN": "毛绒树鼠蛋"
+      },
+      "StaterpillarEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.EGG_NAME",
+        "en": "Plug Slug Egg",
+        "zh-CN": "电弧蛞蝓蛋"
+      },
+      "StaterpillarGasEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.VARIANT_GAS.EGG_NAME",
+        "en": "Smog Slug Egg",
+        "zh-CN": "烟雾蛞蝓蛋"
+      },
+      "StaterpillarLiquidEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.STATERPILLAR.VARIANT_LIQUID.EGG_NAME",
+        "en": "Sponge Slug Egg",
+        "zh-CN": "海绵蛞蝓蛋"
+      },
+      "StegoEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.STEGO.EGG_NAME",
+        "en": "Lumb Egg",
+        "zh-CN": "尖块兽蛋"
+      },
+      "SurfAndTurf": {
+        "key": "STRINGS.ITEMS.FOOD.SURFANDTURF.NAME",
+        "en": "Surf'n'Turf",
+        "zh-CN": "海陆双拼"
+      },
+      "SwampDelights": {
+        "key": "STRINGS.ITEMS.FOOD.SWAMPDELIGHTS.NAME",
+        "en": "Swampy Delights",
+        "zh-CN": "沼泽欢愉"
+      },
+      "SwampFruit": {
+        "key": "STRINGS.ITEMS.FOOD.SWAMPFRUIT.NAME",
+        "en": "Bog Jelly",
+        "zh-CN": "沼浆果冻"
+      },
+      "SwampHarvestPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SWAMPHARVESTPLANT.NAME",
+        "en": "Bog Bucket Seed",
+        "zh-CN": "沼浆笼种子"
+      },
+      "SwampLilyFlower": {
+        "key": "STRINGS.ITEMS.INGREDIENTS.SWAMPLILYFLOWER.NAME",
+        "en": "Balm Lily Flower",
+        "zh-CN": "芳香百合花"
+      },
+      "SwampLilySeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.SWAMPLILY.NAME",
+        "en": "Balm Lily Seed",
+        "zh-CN": "芳香百合种子"
+      },
+      "TableSalt": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.TABLE_SALT.NAME",
+        "en": "Table Salt",
+        "zh-CN": "食盐"
+      },
+      "TallowLubricationStick": {
+        "key": "STRINGS.ITEMS.TALLOWLUBRICATIONSTICK.NAME",
+        "en": "Tallow Gear Balm",
+        "zh-CN": "动物油脂齿轮膏"
+      },
+      "ToePlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.TOEPLANT.NAME",
+        "en": "Tranquil Toe Seed",
+        "zh-CN": "安宁芷种子"
+      },
+      "Tofu": {
+        "key": "STRINGS.ITEMS.FOOD.TOFU.NAME",
+        "en": "Tofu",
+        "zh-CN": "豆腐"
+      },
+      "TubeWormSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.TUBEWORM.NAME",
+        "en": "Tublia Seed",
+        "zh-CN": "管虫种子"
+      },
+      "Urchin": {
+        "key": "STRINGS.ITEMS.INDUSTRIAL_PRODUCTS.URCHIN.NAME",
+        "en": "Pinpoki",
+        "zh-CN": "针胆"
+      },
+      "UrchinMeat": {
+        "key": "STRINGS.ITEMS.FOOD.URCHINMEAT.NAME",
+        "en": "Uni",
+        "zh-CN": "针胆黄"
+      },
+      "UrchinPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.URCHINPLANT.NAME",
+        "en": "Pinpoket Seed",
+        "zh-CN": "针胆团种子"
+      },
+      "VineFruit": {
+        "key": "STRINGS.ITEMS.FOOD.VINEFRUIT.NAME",
+        "en": "Ovagro Fig",
+        "zh-CN": "漫花果"
+      },
+      "VineMotherSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.VINEMOTHER.NAME",
+        "en": "Ovagro Node Seed",
+        "zh-CN": "漫殖藤主干种子"
+      },
+      "Warm_Vest": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.WARM_VEST.NAME",
+        "en": "Warm Coat",
+        "zh-CN": "保暖外套"
+      },
+      "WaterCupsSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.WATERCUPS.NAME",
+        "en": "Husha Cups Seed",
+        "zh-CN": "静杯花种子"
+      },
+      "WineCupsSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.WINECUPS.NAME",
+        "en": "Mallow Seed",
+        "zh-CN": "锦醇菇种子"
+      },
+      "WoodDeerEgg": {
+        "key": "STRINGS.CREATURES.SPECIES.WOODDEER.EGG_NAME",
+        "en": "Flox Egg",
+        "zh-CN": "狐鹿蛋"
+      },
+      "WormBasicFood": {
+        "key": "STRINGS.ITEMS.FOOD.WORMBASICFOOD.NAME",
+        "en": "Roast Grubfruit Nut",
+        "zh-CN": "烤虫果仁"
+      },
+      "WormBasicFruit": {
+        "key": "STRINGS.ITEMS.FOOD.WORMBASICFRUIT.NAME",
+        "en": "Spindly Grubfruit",
+        "zh-CN": "贫瘠虫果"
+      },
+      "WormPlantSeed": {
+        "key": "STRINGS.CREATURES.SPECIES.SEEDS.WORMPLANT.NAME",
+        "en": "Grubfruit Seed",
+        "zh-CN": "虫果种子"
+      },
+      "WormSuperFood": {
+        "key": "STRINGS.ITEMS.FOOD.WORMSUPERFOOD.NAME",
+        "en": "Grubfruit Preserve",
+        "zh-CN": "虫果果酱"
+      },
+      "WormSuperFruit": {
+        "key": "STRINGS.ITEMS.FOOD.WORMSUPERFRUIT.NAME",
+        "en": "Grubfruit",
+        "zh-CN": "虫果"
+      },
+      "Worn_Atmo_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.ATMO_SUIT.WORN_NAME",
+        "en": "Worn Atmo Suit",
+        "zh-CN": "磨损的气压服"
+      },
+      "Worn_Jet_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.JET_SUIT.WORN_NAME",
+        "en": "Worn Jet Suit",
+        "zh-CN": "磨损的喷气服"
+      },
+      "Worn_Lead_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.LEAD_SUIT.WORN_NAME",
+        "en": "Worn Lead Suit",
+        "zh-CN": "磨损的铅服"
+      },
+      "Worn_Oxygen_Mask": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.WORN_NAME",
+        "en": "Worn Oxygen Mask",
+        "zh-CN": "磨损的氧气面罩"
+      }
+    },
+    "geysers": {
+      "OilWell": {
+        "key": "STRINGS.CREATURES.SPECIES.OIL_WELL.NAME",
+        "en": "Oil Reservoir",
+        "zh-CN": "储油石"
+      },
+      "SmallReefGeyser": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.SMALLREEFGEYSER.NAME",
+        "en": "Tidal Spring",
+        "zh-CN": "潮汐泉"
+      },
+      "UnderwaterVent": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.UNDERWATERVENT.NAME",
+        "en": "Thermal Gas Fissure",
+        "zh-CN": "热气裂缝"
+      },
+      "big_volcano": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.BIG_VOLCANO.NAME",
+        "en": "Volcano",
+        "zh-CN": "火山"
+      },
+      "chlorine_gas": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.CHLORINE_GAS.NAME",
+        "en": "Chlorine Gas Vent",
+        "zh-CN": "氯气喷孔"
+      },
+      "chlorine_gas_cool": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.CHLORINE_GAS_COOL.NAME",
+        "en": "Cool Chlorine Gas Vent",
+        "zh-CN": "低温氯气喷孔"
+      },
+      "filthy_water": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.FILTHY_WATER.NAME",
+        "en": "Polluted Water Vent",
+        "zh-CN": "污水泉"
+      },
+      "hot_co2": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.HOT_CO2.NAME",
+        "en": "Carbon Dioxide Vent",
+        "zh-CN": "二氧化碳喷孔"
+      },
+      "hot_hydrogen": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.HOT_HYDROGEN.NAME",
+        "en": "Hydrogen Vent",
+        "zh-CN": "氢气喷孔"
+      },
+      "hot_po2": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.HOT_PO2.NAME",
+        "en": "Hot Polluted Oxygen Vent",
+        "zh-CN": "高温污氧喷孔"
+      },
+      "hot_steam": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.HOT_STEAM.NAME",
+        "en": "Steam Vent",
+        "zh-CN": "蒸汽喷孔"
+      },
+      "hot_water": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.HOT_WATER.NAME",
+        "en": "Water Geyser",
+        "zh-CN": "清水泉"
+      },
+      "liquid_co2": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_CO2.NAME",
+        "en": "Carbon Dioxide Geyser",
+        "zh-CN": "二氧化碳泉"
+      },
+      "liquid_sulfur": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.LIQUID_SULFUR.NAME",
+        "en": "Liquid Sulfur Geyser",
+        "zh-CN": "液硫泉"
+      },
+      "methane": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.METHANE.NAME",
+        "en": "Natural Gas Geyser",
+        "zh-CN": "天然气喷孔"
+      },
+      "molten_aluminum": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_ALUMINUM.NAME",
+        "en": "Aluminum Volcano",
+        "zh-CN": "铝火山"
+      },
+      "molten_cobalt": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_COBALT.NAME",
+        "en": "Cobalt Volcano",
+        "zh-CN": "钴火山"
+      },
+      "molten_copper": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_COPPER.NAME",
+        "en": "Copper Volcano",
+        "zh-CN": "铜火山"
+      },
+      "molten_gold": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_GOLD.NAME",
+        "en": "Gold Volcano",
+        "zh-CN": "金火山"
+      },
+      "molten_iron": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_IRON.NAME",
+        "en": "Iron Volcano",
+        "zh-CN": "铁火山"
+      },
+      "molten_niobium": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_NIOBIUM.NAME",
+        "en": "Niobium Volcano",
+        "zh-CN": "铌火山"
+      },
+      "molten_tungsten": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MOLTEN_TUNGSTEN.NAME",
+        "en": "Tungsten Volcano",
+        "zh-CN": "钨火山"
+      },
+      "murky_brine": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.MURKY_BRINE.NAME",
+        "en": "Polluted Brine Vent",
+        "zh-CN": "污染浓盐水喷孔"
+      },
+      "oil_drip": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.OIL_DRIP.NAME",
+        "en": "Leaky Oil Fissure",
+        "zh-CN": "渗油裂缝"
+      },
+      "salt_water": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.SALT_WATER.NAME",
+        "en": "Salt Water Geyser",
+        "zh-CN": "盐水泉"
+      },
+      "slimy_po2": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.SLIMY_PO2.NAME",
+        "en": "Infectious Polluted Oxygen Vent",
+        "zh-CN": "含菌污氧喷孔"
+      },
+      "slush_salt_water": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.SLUSH_SALT_WATER.NAME",
+        "en": "Cool Salt Slush Geyser",
+        "zh-CN": "低温盐泥泉"
+      },
+      "slush_water": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.SLUSH_WATER.NAME",
+        "en": "Cool Slush Geyser",
+        "zh-CN": "低温泥浆泉"
+      },
+      "small_volcano": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.SMALL_VOLCANO.NAME",
+        "en": "Minor Volcano",
+        "zh-CN": "小型火山"
+      },
+      "steam": {
+        "key": "STRINGS.CREATURES.SPECIES.GEYSER.STEAM.NAME",
+        "en": "Cool Steam Vent",
+        "zh-CN": "低温蒸汽喷孔"
+      }
+    },
+    "equipment": {
+      "Atmo_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.ATMO_SUIT.NAME",
+        "en": "Atmo Suit",
+        "zh-CN": "气压服"
+      },
+      "CustomClothing": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.CUSTOMCLOTHING.NAME",
+        "en": "Primo Garb",
+        "zh-CN": "精致装束"
+      },
+      "DrySuit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.DRYSUIT.NAME",
+        "en": "Swimwear",
+        "zh-CN": "泳装"
+      },
+      "EquippableBalloon": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.EQUIPPABLEBALLOON.NAME",
+        "en": "Balloon Friend",
+        "zh-CN": "气球伙伴"
+      },
+      "Funky_Vest": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.FUNKY_VEST.NAME",
+        "en": "Snazzy Suit",
+        "zh-CN": "新潮时装"
+      },
+      "Jet_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.JET_SUIT.NAME",
+        "en": "Jet Suit",
+        "zh-CN": "喷气服"
+      },
+      "Lead_Suit": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.LEAD_SUIT.NAME",
+        "en": "Lead Suit",
+        "zh-CN": "铅服"
+      },
+      "Oxygen_Mask": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.OXYGEN_MASK.NAME",
+        "en": "Oxygen Mask",
+        "zh-CN": "氧气面罩"
+      },
+      "RubberBoots": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.RUBBERBOOTS.NAME",
+        "en": "Rubber Boots",
+        "zh-CN": "橡胶靴"
+      },
+      "SleepClinicPajamas": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.SLEEPCLINICPAJAMAS.NAME",
+        "en": "Pajamas",
+        "zh-CN": "睡衣"
+      },
+      "Warm_Vest": {
+        "key": "STRINGS.EQUIPMENT.PREFABS.WARM_VEST.NAME",
+        "en": "Warm Coat",
+        "zh-CN": "保暖外套"
+      }
+    },
+    "rooms": {
+      "BANQUETHALL": {
+        "key": "STRINGS.ROOMS.TYPES.BANQUETHALL.NAME",
+        "en": "Banquet Hall",
+        "zh-CN": "宴会厅"
+      },
+      "BARRACKS": {
+        "key": "STRINGS.ROOMS.TYPES.BARRACKS.NAME",
+        "en": "Barracks",
+        "zh-CN": "宿舍"
+      },
+      "BEDROOM": {
+        "key": "STRINGS.ROOMS.TYPES.BEDROOM.NAME",
+        "en": "Luxury Barracks",
+        "zh-CN": "豪华宿舍"
+      },
+      "CREATUREPEN": {
+        "key": "STRINGS.ROOMS.TYPES.CREATUREPEN.NAME",
+        "en": "Stable",
+        "zh-CN": "畜舍"
+      },
+      "FARM": {
+        "key": "STRINGS.ROOMS.TYPES.FARM.NAME",
+        "en": "Greenhouse",
+        "zh-CN": "温室"
+      },
+      "GREATHALL": {
+        "key": "STRINGS.ROOMS.TYPES.GREATHALL.NAME",
+        "en": "Great Hall",
+        "zh-CN": "餐厅"
+      },
+      "HOSPITAL": {
+        "key": "STRINGS.ROOMS.TYPES.HOSPITAL.NAME",
+        "en": "Hospital",
+        "zh-CN": "医院"
+      },
+      "KITCHEN": {
+        "key": "STRINGS.ROOMS.TYPES.KITCHEN.NAME",
+        "en": "Kitchen",
+        "zh-CN": "厨房"
+      },
+      "LABORATORY": {
+        "key": "STRINGS.ROOMS.TYPES.LABORATORY.NAME",
+        "en": "Laboratory",
+        "zh-CN": "实验室"
+      },
+      "LATRINE": {
+        "key": "STRINGS.ROOMS.TYPES.LATRINE.NAME",
+        "en": "Latrine",
+        "zh-CN": "公共厕所"
+      },
+      "MACHINE_SHOP": {
+        "key": "STRINGS.ROOMS.TYPES.MACHINE_SHOP.NAME",
+        "en": "Machine Shop",
+        "zh-CN": "机械车间"
+      },
+      "MASSAGE_CLINIC": {
+        "key": "STRINGS.ROOMS.TYPES.MASSAGE_CLINIC.NAME",
+        "en": "Massage Clinic",
+        "zh-CN": "按摩诊所"
+      },
+      "MESSHALL": {
+        "key": "STRINGS.ROOMS.TYPES.MESSHALL.NAME",
+        "en": "Mess Hall",
+        "zh-CN": "食堂"
+      },
+      "NATURERESERVE": {
+        "key": "STRINGS.ROOMS.TYPES.NATURERESERVE.NAME",
+        "en": "Nature Reserve",
+        "zh-CN": "自然保护区"
+      },
+      "NEUTRAL": {
+        "key": "STRINGS.ROOMS.TYPES.NEUTRAL.NAME",
+        "en": "Miscellaneous Room",
+        "zh-CN": "杂间"
+      },
+      "PARK": {
+        "key": "STRINGS.ROOMS.TYPES.PARK.NAME",
+        "en": "Park",
+        "zh-CN": "公园"
+      },
+      "PLUMBEDBATHROOM": {
+        "key": "STRINGS.ROOMS.TYPES.PLUMBEDBATHROOM.NAME",
+        "en": "Washroom",
+        "zh-CN": "卫生间"
+      },
+      "POWER_PLANT": {
+        "key": "STRINGS.ROOMS.TYPES.POWER_PLANT.NAME",
+        "en": "Power Plant",
+        "zh-CN": "发电厂"
+      },
+      "PRIVATE_BATHROOM": {
+        "key": "STRINGS.ROOMS.TYPES.PRIVATE_BATHROOM.NAME",
+        "en": "Private Bathroom",
+        "zh-CN": "私人卫生间"
+      },
+      "PRIVATE_BEDROOM": {
+        "key": "STRINGS.ROOMS.TYPES.PRIVATE_BEDROOM.NAME",
+        "en": "Private Bedroom",
+        "zh-CN": "私人卧室"
+      },
+      "REC_ROOM": {
+        "key": "STRINGS.ROOMS.TYPES.REC_ROOM.NAME",
+        "en": "Recreation Room",
+        "zh-CN": "娱乐室"
+      }
+    },
+    "diseases": {
+      "FoodPoisoning": {
+        "key": "STRINGS.DUPLICANTS.DISEASES.FOODPOISONING.NAME",
+        "en": "Food Poisoning",
+        "zh-CN": "食物中毒"
+      },
+      "PollenGerms": {
+        "key": "STRINGS.DUPLICANTS.DISEASES.POLLENGERMS.NAME",
+        "en": "Floral Scent",
+        "zh-CN": "花香"
+      },
+      "RadiationSickness": {
+        "key": "STRINGS.DUPLICANTS.DISEASES.RADIATIONSICKNESS.NAME",
+        "en": "Radioactive Contaminants",
+        "zh-CN": "放射性污染物"
+      },
+      "SlimeLung": {
+        "key": "STRINGS.DUPLICANTS.DISEASES.SLIMELUNG.NAME",
+        "en": "Slimelung",
+        "zh-CN": "粘液肺"
+      },
+      "ZombieSpores": {
+        "key": "STRINGS.DUPLICANTS.DISEASES.ZOMBIESPORES.NAME",
+        "en": "Zombie Spores",
+        "zh-CN": "僵尸孢子"
+      }
+    },
+    "materialClasses": {
+      "BuildableAny": {
+        "key": "STRINGS.MISC.TAGS.BUILDABLEANY",
+        "en": "General Buildable",
+        "zh-CN": "一般建造材料"
+      },
+      "BuildableRaw": {
+        "key": "STRINGS.MISC.TAGS.BUILDABLERAW",
+        "en": "Raw Mineral",
+        "zh-CN": "矿物原料"
+      },
+      "BuildingFiber": {
+        "key": "STRINGS.MISC.TAGS.BUILDINGFIBER",
+        "en": "Fibers",
+        "zh-CN": "纤维"
+      },
+      "BuildingGasket": {
+        "key": "STRINGS.MISC.TAGS.BUILDINGGASKET",
+        "en": "Gasket",
+        "zh-CN": "密封圈"
+      },
+      "BuildingWood": {
+        "key": "STRINGS.MISC.TAGS.BUILDINGWOOD",
+        "en": "Wood",
+        "zh-CN": "木材"
+      },
+      "Farmable": {
+        "key": "STRINGS.MISC.TAGS.FARMABLE",
+        "en": "Cultivable Soil",
+        "zh-CN": "可耕种的泥土"
+      },
+      "FlyingCritterEdible": {
+        "key": "STRINGS.MISC.TAGS.FLYINGCRITTEREDIBLE",
+        "en": "Bait",
+        "zh-CN": "诱饵"
+      },
+      "Fossils": {
+        "key": "STRINGS.MISC.TAGS.FOSSILS",
+        "en": "Fossil",
+        "zh-CN": "化石"
+      },
+      "Glasses": {
+        "key": "STRINGS.MISC.TAGS.GLASSES",
+        "en": "Glassy",
+        "zh-CN": "玻璃状"
+      },
+      "Insulator": {
+        "key": "STRINGS.MISC.TAGS.INSULATOR",
+        "en": "Insulator",
+        "zh-CN": "隔热体"
+      },
+      "Metal": {
+        "key": "STRINGS.MISC.TAGS.METAL",
+        "en": "Metal Ore",
+        "zh-CN": "金属矿石"
+      },
+      "Plastic": {
+        "key": "STRINGS.MISC.TAGS.PLASTIC",
+        "en": "Plastics",
+        "zh-CN": "塑料"
+      },
+      "Plumbable": {
+        "key": "STRINGS.MISC.TAGS.PLUMBABLE",
+        "en": "Plumbable",
+        "zh-CN": "可做水管的物质"
+      },
+      "PreciousRock": {
+        "key": "STRINGS.MISC.TAGS.PRECIOUSROCK",
+        "en": "Precious Rock",
+        "zh-CN": "珍贵岩石"
+      },
+      "RefinedMetal": {
+        "key": "STRINGS.MISC.TAGS.REFINEDMETAL",
+        "en": "Refined Metal",
+        "zh-CN": "精炼金属"
+      }
+    },
+    "duplicants": {
+      "MinionBionic": {
+        "key": "STRINGS.DUPLICANTS.MODEL.BIONIC.NAME",
+        "en": "Bionic Duplicant",
+        "zh-CN": "仿生复制人"
+      },
+      "MinionConfig": {
+        "key": "STRINGS.DUPLICANTS.RACE",
+        "en": "Duplicant",
+        "zh-CN": "复制人"
+      }
+    }
+  }
+}

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="light" style="color-scheme: light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfcfa" />
+    <meta name="oni-static-ui" content="breakpoint-loop-import" />
+    <meta name="oni-static-ui-device" content="wide" />
+    <meta name="oni-static-ui-size" content="1280x920" />
+    <meta name="oni-static-ui-items" content="0" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/docs/static-ui/settlement-runtime.css" />
+    <title>ONI Canvas — breakpoint-loop-import</title>
+    <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--color-canvas);
+    }
+    #oni-static-ui-root {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #oni-static-ui-root button { cursor: default !important; }
+    #oni-static-ui-root input {
+      cursor: default !important;
+      pointer-events: none !important;
+    }
+
+      #oni-static-ui-root {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      #oni-static-ui-root.is-panning { cursor: grabbing; }
+      #oni-static-ui-root > .react-flow {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #oni-static-ui-root .react-flow__attribution { display: none !important; }
+      #oni-static-ui-root .oni-auto-solve-text,
+      #oni-static-ui-root .oni-auto-solve-divider { display: none !important; }
+      #oni-static-ui-root .oni-main-zoom {
+        position: absolute !important;
+        inset: auto 12px 12px auto !important;
+        z-index: 50 !important;
+        display: flex !important;
+        padding: 2px 4px;
+        border-radius: 7px;
+        background: color-mix(in srgb, var(--color-paper) 88%, transparent);
+        box-shadow: 0 1px 8px rgba(0, 0, 0, 0.16);
+        backdrop-filter: blur(6px);
+      }
+      #oni-static-ui-root .oni-main-zoom .oni-zoom-step,
+      #oni-static-ui-root .oni-main-zoom .oni-zoom-reset {
+        display: block !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+      }
+      #oni-static-ui-root .oni-doc-count {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Generated from the live interface by pnpm docs:capture-ui. -->
+    <div id="oni-static-ui-root" class="oni-app-shell"><div data-testid="rf__wrapper" class="react-flow oni-main-flow light" role="application"><div class="react-flow__renderer" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;"><div class="react-flow__pane draggable" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;"><div class="react-flow__viewport xyflow__viewport react-flow__container" style="transform: translate(-3037.15px, 1448.44px) scale(1.2);"><div class="react-flow__edges"><svg style="z-index: 0;"><g class="react-flow__edge react-flow__edge-rate nopan" tabindex="0" role="button" aria-roledescription="edge" data-id="e_277" data-testid="rf__edge-e_277" aria-label="Inspect this edge's calculation chain: 15 kg/cycle/plant" aria-describedby="react-flow__edge-desc-1"><defs><marker id="oni-edge-arrow-_r_1d_" viewBox="0 0 13 12" refX="11" refY="6" markerWidth="14" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 3.6 Q 6.5 4.7 11 6 Q 6.5 7.3 1 8.4" fill="none" stroke="#b9b7af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs><path id="e_277" data-oni-edge-tone="default" marker-end="url(#oni-edge-arrow-_r_1d_)" d="M2861.419946964537,-768.6369448757496 C2924.137752330722,-768.6369448757496 2986.8555576969065,-805.7547641315027 2986.8555576969065,-842.8725833872559" fill="none" class="react-flow__edge-path" style="stroke: rgb(185, 183, 175); stroke-width: 1.6;"></path><path d="M2861.419946964537,-768.6369448757496 C2924.137752330722,-768.6369448757496 2986.8555576969065,-805.7547641315027 2986.8555576969065,-842.8725833872559" fill="none" stroke-opacity="0" stroke-width="24" class="react-flow__edge-interaction"></path></g></svg><svg style="z-index: 0;"><g class="react-flow__edge react-flow__edge-rate nopan" tabindex="0" role="button" aria-roledescription="edge" data-id="e_279" data-testid="rf__edge-e_279" aria-label="Inspect this edge's calculation chain: 800 kcal/cycle/plant" aria-describedby="react-flow__edge-desc-1"><defs><marker id="oni-edge-arrow-_r_1e_" viewBox="0 0 13 12" refX="11" refY="6" markerWidth="14" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 3.6 Q 6.5 4.7 11 6 Q 6.5 7.3 1 8.4" fill="none" stroke="#b9b7af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs><path id="e_279" data-oni-edge-tone="default" marker-end="url(#oni-edge-arrow-_r_1e_)" d="M3063.967116756704,-930.8725833872559 C3063.967116756704,-955.0407180647472 3067.004573548328,-955.0407180647472 3067.004573548328,-979.2088527422386" fill="none" class="react-flow__edge-path" style="stroke: rgb(185, 183, 175); stroke-width: 1.6;"></path><path d="M3063.967116756704,-930.8725833872559 C3063.967116756704,-955.0407180647472 3067.004573548328,-955.0407180647472 3067.004573548328,-979.2088527422386" fill="none" stroke-opacity="0" stroke-width="24" class="react-flow__edge-interaction"></path></g></svg><svg style="z-index: 0;"><g class="react-flow__edge react-flow__edge-rate nopan" tabindex="0" role="button" aria-roledescription="edge" data-id="e_281" data-testid="rf__edge-e_281" aria-label="Inspect this edge's calculation chain: 5.33 kg/cycle/plant" aria-describedby="react-flow__edge-desc-1"><defs><marker id="oni-edge-arrow-_r_1f_" viewBox="0 0 13 12" refX="11" refY="6" markerWidth="14" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 3.6 Q 6.5 4.7 11 6 Q 6.5 7.3 1 8.4" fill="none" stroke="#b9b7af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs><path id="e_281" data-oni-edge-tone="default" marker-end="url(#oni-edge-arrow-_r_1f_)" d="M3139.0482753162514,-842.8725833872559 C3139.0482753162514,-808.9248329471025 3199.1096566669444,-774.977082506949 3259.1710380176373,-774.977082506949" fill="none" class="react-flow__edge-path" style="stroke: rgb(185, 183, 175); stroke-width: 1.6;"></path><path d="M3139.0482753162514,-842.8725833872559 C3139.0482753162514,-808.9248329471025 3199.1096566669444,-774.977082506949 3259.1710380176373,-774.977082506949" fill="none" stroke-opacity="0" stroke-width="24" class="react-flow__edge-interaction"></path></g></svg><svg style="z-index: 0;"><g class="react-flow__edge react-flow__edge-rate nopan" tabindex="0" role="button" aria-roledescription="edge" data-id="e_283" data-testid="rf__edge-e_283" aria-label="Inspect this edge's calculation chain: 59.67 kg/cycle/building" aria-describedby="react-flow__edge-desc-1"><defs><marker id="oni-edge-arrow-_r_1g_" viewBox="0 0 13 12" refX="11" refY="6" markerWidth="14" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 3.6 Q 6.5 4.7 11 6 Q 6.5 7.3 1 8.4" fill="none" stroke="#b9b7af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs><path id="e_283" data-oni-edge-tone="default" marker-end="url(#oni-edge-arrow-_r_1g_)" d="M3259.1710380176373,-747.240779336243 C3204.918965708278,-747.240779336243 3150.666893398918,-720.0299319557911 3150.666893398918,-692.8190845753392" fill="none" class="react-flow__edge-path" style="stroke: rgb(185, 183, 175); stroke-width: 1.6;"></path><path d="M3259.1710380176373,-747.240779336243 C3204.918965708278,-747.240779336243 3150.666893398918,-720.0299319557911 3150.666893398918,-692.8190845753392" fill="none" stroke-opacity="0" stroke-width="24" class="react-flow__edge-interaction"></path></g></svg><svg style="z-index: 0;"><g class="react-flow__edge react-flow__edge-rate nopan" tabindex="0" role="button" aria-roledescription="edge" data-id="e_284" data-testid="rf__edge-e_284" aria-label="Inspect this edge's calculation chain: 59.67 kg/cycle/building" aria-describedby="react-flow__edge-desc-1"><defs><marker id="oni-edge-arrow-_r_1h_" viewBox="0 0 13 12" refX="11" refY="6" markerWidth="14" markerHeight="13" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 3.6 Q 6.5 4.7 11 6 Q 6.5 7.3 1 8.4" fill="none" stroke="#b9b7af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></marker></defs><path id="e_284" data-oni-edge-tone="default" marker-end="url(#oni-edge-arrow-_r_1h_)" d="M2973.4349396421835,-692.7452557382311 C2917.42744330336,-692.7452557382311 2917.42744330336,-745.2957994375835 2861.419946964537,-745.2957994375835" fill="none" class="react-flow__edge-path" style="stroke: rgb(185, 183, 175); stroke-width: 1.6;"></path><path d="M2973.4349396421835,-692.7452557382311 C2917.42744330336,-692.7452557382311 2917.42744330336,-745.2957994375835 2861.419946964537,-745.2957994375835" fill="none" stroke-opacity="0" stroke-width="24" class="react-flow__edge-interaction"></path></g></svg></div><div class="react-flow__edgelabel-renderer"><span aria-hidden="true" data-oni-edge-label="e_277" data-oni-edge-result="final" title="View formula chain" class="nodrag nopan" style="position: absolute; transform: translate(-50%, -50%) translate(2947.66px, -791.836px); pointer-events: auto; cursor: pointer;"><span class="flex flex-col items-center leading-tight"><span class="whitespace-nowrap rounded-[3px] bg-paper px-1 text-[11px] font-semibold text-ink-soft">15 kg/cycle/plant</span></span></span><span aria-hidden="true" data-oni-edge-label="e_279" data-oni-edge-result="final" title="View formula chain" class="nodrag nopan" style="position: absolute; transform: translate(-50%, -50%) translate(3065.49px, -955.041px); pointer-events: auto; cursor: pointer;"><span class="flex flex-col items-center leading-tight"><span class="whitespace-nowrap rounded-[3px] bg-paper px-1 text-[11px] font-semibold text-ink-soft">800 kcal/cycle/plant</span></span></span><span aria-hidden="true" data-oni-edge-label="e_281" data-oni-edge-result="final" title="View formula chain" class="nodrag nopan" style="position: absolute; transform: translate(-50%, -50%) translate(3176.59px, -796.194px); pointer-events: auto; cursor: pointer;"><span class="flex flex-col items-center leading-tight"><span class="whitespace-nowrap rounded-[3px] bg-paper px-1 text-[11px] font-semibold text-ink-soft">5.33 kg/cycle/plant</span></span></span><span aria-hidden="true" data-oni-edge-label="e_283" data-oni-edge-result="final" title="View formula chain" class="nodrag nopan" style="position: absolute; transform: translate(-50%, -50%) translate(3184.57px, -730.234px); pointer-events: auto; cursor: pointer;"><span class="flex flex-col items-center leading-tight"><span class="whitespace-nowrap rounded-[3px] bg-paper px-1 text-[11px] font-semibold text-ink-soft">59.67 kg/cycle/building</span></span></span><span aria-hidden="true" data-oni-edge-label="e_284" data-oni-edge-result="final" title="View formula chain" class="nodrag nopan" style="position: absolute; transform: translate(-50%, -50%) translate(2917.43px, -719.021px); pointer-events: auto; cursor: pointer;"><span class="flex flex-col items-center leading-tight"><span class="whitespace-nowrap rounded-[3px] bg-paper px-1 text-[11px] font-semibold text-ink-soft">59.67 kg/cycle/building</span></span></span></div><div class="react-flow__nodes" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px;"><div class="react-flow__node react-flow__node-process nopan selectable draggable" data-id="proc_271" data-testid="rf__node-proc_271" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(2951.2px, -930.873px); pointer-events: all; visibility: visible;"><div class="group relative"><div data-nodeid="proc_271" data-handlepos="left" data-id="1-proc_271-null-target" class="react-flow__handle react-flow__handle-left nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 target"></div><div class="oni-ranch-block flex w-max max-w-[280px] flex-col gap-1.5 rounded-[10px] px-2.5 py-2" title="Click to open details" style="border: 1.5px solid var(--color-canvas-line); background: transparent;"><div class="flex items-center gap-3"><div class="flex w-[88px] shrink-0 flex-col items-center pt-0.5 leading-tight"><div class="relative"><img alt="" class="oni-mat-icon h-9 w-9 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/BasicSingleHarvestPlant-f5dd3d6c.webp" loading="eager" decoding="async" draggable="false"></div><span class="mt-0.5 text-center text-[13px] font-bold leading-tight text-ink" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">Mealwood</span><span class="whitespace-nowrap text-[11px] font-bold text-info" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">× 1 plant</span></div><div class="flex flex-col gap-px"><div class="flex flex-col gap-px"><span title="Domesticated plants grow at normal speed." class="block w-fit max-w-[200px] cursor-help whitespace-normal break-words [overflow-wrap:anywhere] text-[11px] font-medium leading-tight text-ink-soft" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">· Domesticated</span><span title="Exuberant mutation; mutated plants are sterile and do not produce seeds." class="block w-fit max-w-[200px] cursor-help whitespace-normal break-words [overflow-wrap:anywhere] text-[11px] font-medium leading-tight text-ink-soft" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">· Mutation: Exuberant</span><span title="A Duplicant harvests the plant as soon as it matures." class="block w-fit max-w-[200px] cursor-help whitespace-normal break-words [overflow-wrap:anywhere] text-[11px] font-medium leading-tight text-ink-soft" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">· Harvest: Manual</span></div></div></div></div><div data-nodeid="proc_271" data-handlepos="right" data-id="1-proc_271-null-source" class="react-flow__handle react-flow__handle-right nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 source"></div></div></div><div class="react-flow__node react-flow__node-material nopan selectable draggable" data-id="mat_276" data-testid="rf__node-mat_276" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(2817.42px, -783.617px); pointer-events: all; visibility: visible;"><div class="group relative flex items-center" style=""><div class="relative flex items-center gap-2 px-1"><div data-nodeid="mat_276" data-handlepos="left" data-id="1-mat_276-null-target" class="react-flow__handle react-flow__handle-left nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 target"></div><span class="absolute right-full top-1/2 mr-2 flex -translate-y-1/2 flex-col items-center gap-1"><div class="flex flex-col items-center whitespace-nowrap leading-tight" title="Dirt balance breakpoint; currently importing" role="group" aria-label="Dirt balance breakpoint; currently importing" data-material-priority-target="external"><img alt="" class="h-9 w-9 shrink-0 object-contain drop-shadow-sm" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20210%20209'%20role='img'%20aria-label='Balance%20breakpoint%20input'%3e%3crect%20x='11'%20y='10'%20width='188'%20height='189'%20rx='8'%20fill='%232b2b29'%20stroke='%23f59e0b'%20stroke-width='10'/%3e%3cpath%20fill='%23f59e0b'%20d='M75%2028h60l-14%2050h38l-54%2048-54-48h38L75%2028Z'/%3e%3cpath%20fill='%23f59e0b'%20d='M55%20127h18v34h64v-34h18v54H55v-54Z'/%3e%3c/svg%3e" loading="eager" decoding="async" draggable="false"><span class="mt-0.5 text-[13px] font-bold text-amber-700" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">Input</span><span class="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-amber-700" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);"><span>−9.67 kg/cycle</span><img alt="" class="oni-mat-icon h-4 w-4 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/Dirt-8f18a842.webp" loading="eager" decoding="async" draggable="false"></span></div></span><div class="relative flex flex-col items-center leading-tight"><div data-handleid="oni-material-body" data-nodeid="mat_276" data-handlepos="left" data-id="1-mat_276-oni-material-body-target" class="react-flow__handle react-flow__handle-left nodrag nopan !pointer-events-none !border-0 !opacity-0 target" data-oni-material-body="mat_276" style="left: -4px; top: 0px; width: calc(100% + 8px); height: 100%; transform: none;"></div><div class="relative" title="Balance breakpoint"><img alt="" class="oni-mat-icon h-9 w-9 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/Dirt-8f18a842.webp" loading="eager" decoding="async" draggable="false"></div><span class="oni-material-name mt-0.5 text-[14px] font-bold text-ink" data-material-settlement="breakpoint" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);" title="Balance breakpoint">Dirt</span></div><div data-nodeid="mat_276" data-handlepos="right" data-id="1-mat_276-null-source" class="react-flow__handle react-flow__handle-right nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 source"></div></div></div></div><div class="react-flow__node react-flow__node-material nopan selectable draggable" data-id="mat_278" data-testid="rf__node-mat_278" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(3036.76px, -1042.58px); pointer-events: all; visibility: visible;"><div class="group relative flex items-center"><div class="relative flex items-center gap-2 px-1"><div data-nodeid="mat_278" data-handlepos="left" data-id="1-mat_278-null-target" class="react-flow__handle react-flow__handle-left nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 target"></div><div class="relative flex flex-col items-center leading-tight"><div data-handleid="oni-material-body" data-nodeid="mat_278" data-handlepos="left" data-id="1-mat_278-oni-material-body-target" class="react-flow__handle react-flow__handle-left nodrag nopan !pointer-events-none !border-0 !opacity-0 target" data-oni-material-body="mat_278" style="left: -4px; top: 0px; width: calc(100% + 8px); height: 100%; transform: none;"></div><div class="relative"><img alt="" class="oni-mat-icon h-9 w-9 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/BasicPlantFood-3015bbce.webp" loading="eager" decoding="async" draggable="false"></div><span class="oni-material-name mt-0.5 text-[14px] font-bold text-ink" data-material-settlement="normal" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">Meal Lice</span></div><span class="flex flex-col items-center gap-1"><div class="flex flex-col items-center whitespace-nowrap leading-tight" title="Meal Lice automatic output" role="group" aria-label="Meal Lice automatic output" data-material-priority-target="external"><img alt="" class="h-9 w-9 shrink-0 object-contain drop-shadow-sm" src="/docs/static-ui/settlement-assets/output-b92084a8.webp" loading="eager" decoding="async" draggable="false"><span class="mt-0.5 text-[13px] font-bold text-ink" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">Output</span><span class="flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-emerald-700" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);"><span>+800 kcal/cycle</span><img alt="" class="oni-mat-icon h-4 w-4 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/BasicPlantFood-3015bbce.webp" loading="eager" decoding="async" draggable="false"></span></div></span><div data-nodeid="mat_278" data-handlepos="right" data-id="1-mat_278-null-source" class="react-flow__handle react-flow__handle-right nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 source"></div></div></div></div><div class="react-flow__node react-flow__node-material nopan selectable draggable" data-id="mat_280" data-testid="rf__node-mat_280" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(3259.17px, -788.281px); pointer-events: all; visibility: visible;"><div class="group relative flex items-center" style=""><div class="relative flex items-center gap-2 px-1"><div data-nodeid="mat_280" data-handlepos="left" data-id="1-mat_280-null-target" class="react-flow__handle react-flow__handle-left nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 target"></div><div class="relative flex flex-col items-center leading-tight"><div data-handleid="oni-material-body" data-nodeid="mat_280" data-handlepos="left" data-id="1-mat_280-oni-material-body-target" class="react-flow__handle react-flow__handle-left nodrag nopan !pointer-events-none !border-0 !opacity-0 target" data-oni-material-body="mat_280" style="left: -4px; top: 0px; width: calc(100% + 8px); height: 100%; transform: none;"></div><div class="relative"><img alt="" class="oni-mat-icon h-9 w-9 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/RotPile-95caed0b.webp" loading="eager" decoding="async" draggable="false"></div><span class="oni-material-name mt-0.5 text-[14px] font-bold text-ink" data-material-settlement="normal" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">RotPile</span></div><div data-nodeid="mat_280" data-handlepos="right" data-id="1-mat_280-null-source" class="react-flow__handle react-flow__handle-right nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 source"></div></div></div></div><div class="react-flow__node react-flow__node-process nopan selectable draggable" data-id="proc_282" data-testid="rf__node-proc_282" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(2973.43px, -692.819px); pointer-events: all; visibility: visible;"><div class="group relative"><div data-nodeid="proc_282" data-handlepos="left" data-id="1-proc_282-null-target" class="react-flow__handle react-flow__handle-left nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 target"></div><div class="oni-ranch-block flex w-max max-w-[280px] flex-col gap-1.5 rounded-[10px] px-2.5 py-2" title="Click to open details" style="border: 1.5px solid var(--color-canvas-line); background: transparent;"><div class="flex items-center gap-3"><div class="flex w-[88px] shrink-0 flex-col items-center leading-tight"><div class="relative"><img alt="" class="oni-mat-icon h-9 w-9 shrink-0 object-contain" src="/docs/static-ui/settlement-assets/Compost-853108eb.webp" loading="eager" decoding="async" draggable="false"></div><span class="mt-0.5 text-center text-[13px] font-bold leading-tight text-ink" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">Compost</span><div class="flex items-center justify-center gap-1.5 whitespace-nowrap"><span class="whitespace-nowrap text-[11px] font-bold text-accent" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">Build 1 building · 9% utilization</span></div></div><div class="flex flex-col items-start gap-0.5 leading-tight"><div class="flex flex-col gap-px"><div class="flex flex-col gap-px"><span title="Base 1 + Strength 20 × 25%；Final multiplier ×6 (attribute/workspace portion has a minimum of ×0.5)." class="block w-fit max-w-[200px] cursor-help whitespace-normal break-words [overflow-wrap:anywhere] text-[11px] font-medium leading-tight text-ink-soft" style="text-shadow: 0 1px 3px var(--color-paper), 0 0 2px var(--color-paper);">· Strength: 20</span></div></div></div></div></div><div data-nodeid="proc_282" data-handlepos="right" data-id="1-proc_282-null-source" class="react-flow__handle react-flow__handle-right nodrag nopan nodrag !h-2 !w-2 !min-w-0 !border-0 !bg-transparent !opacity-0 source"></div></div></div></div><div class="react-flow__viewport-portal"></div></div></div></div><svg class="react-flow__background" data-testid="rf__background" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; --xy-background-pattern-color-props: var(--color-grid);"><pattern id="pattern-1" x="-1.1545909893049426" y="22.8417501835156" width="26.4" height="26.4" patternUnits="userSpaceOnUse" patternTransform="translate(-14.2,-14.2)"><circle cx="0.96" cy="0.96" r="0.96" class="react-flow__background-pattern dots"></circle></pattern><rect x="0" y="0" width="100%" height="100%" fill="url(#pattern-1)"></rect></svg><div class="oni-zoom nodrag nopan oni-main-zoom " role="toolbar" aria-label="Canvas zoom and calculation"><button type="button" role="switch" aria-checked="true" aria-busy="false" aria-label="Disable Auto-Calculate" class="oni-auto-solve-text is-on" tabindex="-1"><span>Auto-Calculate</span><svg class="oni-auto-solve-switch" viewBox="0 0 40 24" aria-hidden="true"><rect class="oni-auto-solve-track" x="1" y="1" width="38" height="22" rx="11"></rect><circle class="oni-auto-solve-thumb" cx="12" cy="12" r="8.5"></circle></svg></button><span class="oni-auto-solve-divider" aria-hidden="true"></span><button type="button" class="oni-zoom-step" aria-label="Zoom out" tabindex="-1">−</button><button type="button" class="oni-zoom-reset" aria-label="Current zoom: 120%. Reset to 100%" tabindex="-1">120%</button><button type="button" class="oni-zoom-step" aria-label="Zoom in" tabindex="-1">+</button></div><div id="react-flow__node-desc-1" style="display: none;">Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel.</div><div id="react-flow__edge-desc-1" style="display: none;">Press Enter or Space to open this edge's calculation chain.</div><div id="react-flow__aria-live-1" aria-live="assertive" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(100%);"></div></div></div>
+    <script>
+    const scroller = document.querySelector('#oni-static-ui-root .oni-scroll');
+    const images = document.querySelectorAll('#oni-static-ui-root img[data-src]');
+    const load = (image) => {
+      image.src = image.dataset.src;
+      image.removeAttribute('data-src');
+    };
+    if ('IntersectionObserver' in window && scroller) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          load(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { root: scroller, rootMargin: '240px 0px' });
+      images.forEach((image) => observer.observe(image));
+    } else {
+      images.forEach(load);
+    }
+
+    const initializeSolvedCanvas = () => {
+      const root = document.querySelector('#oni-static-ui-root');
+      const viewport = root?.querySelector('.react-flow__viewport');
+      const nodes = Array.from(root?.querySelectorAll('.react-flow__node') ?? []);
+      if (!root || !viewport || nodes.length === 0) return;
+      const match = viewport.style.transform.match(/translate\(([-0-9.]+)px,\s*([-0-9.]+)px\)\s*scale\(([-0-9.]+)\)/);
+      if (!match) return;
+      let x = Number(match[1]);
+      let y = Number(match[2]);
+      let zoom = Number(match[3]);
+      let fittedView = null;
+      const expandedView = new URLSearchParams(window.location.search).get('view') === 'expanded';
+      if (expandedView) {
+        window.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape') return;
+          event.preventDefault();
+          window.parent.postMessage({ type: 'oni-doc-canvas-escape' }, new URL(window.location.href).origin);
+        });
+      }
+
+      const zoomButtons = Array.from(root.querySelectorAll('.oni-main-zoom button'));
+      const zoomSteps = zoomButtons.filter((button) => button.classList.contains('oni-zoom-step'));
+      const zoomReset = root.querySelector('.oni-main-zoom .oni-zoom-reset');
+      zoomButtons.forEach((button) => { button.disabled = false; });
+
+      const render = () => {
+        viewport.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(' + zoom + ')';
+        const defaultZoom = fittedView?.zoom ?? zoom;
+        const displayedZoom = Math.round(expandedView ? 100 * zoom : 50 * zoom / defaultZoom);
+        if (zoomReset) {
+          zoomReset.textContent = displayedZoom + '%';
+          if (expandedView) zoomReset.title = document.documentElement.lang === 'en' ? 'Fit graph' : '查看全图';
+          zoomReset.setAttribute(
+            'aria-label',
+            (document.documentElement.lang === 'en' ? 'Current zoom ' : '当前缩放 ') + displayedZoom + '%'
+              + (expandedView ? (document.documentElement.lang === 'en' ? '; fit graph' : '，查看全图') : ''),
+          );
+        }
+        if (zoomSteps[0]) zoomSteps[0].disabled = zoom <= (expandedView ? Math.min(0.1, defaultZoom) : defaultZoom) + 0.0001;
+        if (zoomSteps.at(-1)) zoomSteps.at(-1).disabled = zoom >= (expandedView ? 2 : defaultZoom * 2) - 0.0001;
+      };
+
+      const fit = () => {
+        // External input/output badges extend beyond the node's own box.
+        const content = [...nodes, ...nodes.flatMap(node => [...node.querySelectorAll('*')]),
+          ...root.querySelectorAll('[data-oni-edge-label]')];
+        const boxes = content.map(element => element.getBoundingClientRect())
+          .filter(box => box.width > 0 && box.height > 0);
+        const left = Math.min(...boxes.map((box) => box.left));
+        const right = Math.max(...boxes.map((box) => box.right));
+        const top = Math.min(...boxes.map((box) => box.top));
+        const bottom = Math.max(...boxes.map((box) => box.bottom));
+        const rootBox = root.getBoundingClientRect();
+        if (!expandedView && true) {
+          // Keep the supplied loop layout and the same camera with and without the port.
+          const narrow = rootBox.width < 600;
+          zoom = narrow ? 0.7 : Math.min(0.95, (rootBox.width - 28) / 680, (rootBox.height - 56) / 570);
+          x = rootBox.width / 2 - (narrow ? 2935 : 3030) * zoom;
+          y = (rootBox.height - 32) / 2 + 817 * zoom;
+          fittedView = { x, y, zoom };
+          render();
+          return;
+        }
+        if (!expandedView && false) {
+          if (false) {
+            // Start at the cut and its consumers; the source remains available by panning.
+            const narrow = rootBox.width < 600;
+            zoom = narrow ? 0.52 : Math.min(0.75, (rootBox.width - 40) / 1500, (rootBox.height - 48) / 480);
+            x = rootBox.width / 2 - (narrow ? 875 : 1300) * zoom;
+            y = (rootBox.height - 32) / 2 - 210 * zoom;
+            fittedView = { x, y, zoom };
+            render();
+            return;
+          }
+          // Preserve the author's layout and the same camera in all three comparisons.
+          // Small screens start at the two boundaries; the entire graph remains pannable.
+          const narrow = rootBox.width < 600;
+          zoom = narrow ? 0.5 : Math.min(0.9, (rootBox.width - 48) / 1250, (rootBox.height - 64) / 710);
+          x = rootBox.width / 2 - (narrow ? 1480 : 1190) * zoom;
+          y = (rootBox.height - 32) / 2 - (narrow ? 420 : 515) * zoom;
+          fittedView = { x, y, zoom };
+          render();
+          return;
+        }
+        if (!expandedView && false && rootBox.width < 600) {
+          // Focus the lesson on the hatch-to-egg route; side products remain available by panning.
+          zoom = 0.55;
+          x = rootBox.width / 2 - 340 * zoom;
+          y = (rootBox.height - 40) / 2 - 220 * zoom;
+          fittedView = { x, y, zoom };
+          render();
+          return;
+        }
+        const naturalWidth = Math.max(1, (right - left) / zoom);
+        const naturalHeight = Math.max(1, (bottom - top) / zoom);
+        const graphCenterX = ((left + right) / 2 - rootBox.left - x) / zoom;
+        const graphCenterY = ((top + bottom) / 2 - rootBox.top - y) / zoom;
+        const narrow = rootBox.width < 600;
+        const safeLeft = expandedView ? 24 : narrow ? 34 : 82;
+        const safeRight = expandedView ? 24 : narrow ? 54 : 122;
+        const safeTop = 18;
+        const safeBottom = narrow ? 58 : 54;
+        const availableWidth = Math.max(1, rootBox.width - safeLeft - safeRight);
+        const availableHeight = Math.max(1, rootBox.height - safeTop - safeBottom);
+        zoom = Math.min(expandedView ? 1.5 : 0.72, availableWidth / naturalWidth, availableHeight / naturalHeight);
+        x = safeLeft + availableWidth / 2 - graphCenterX * zoom;
+        y = safeTop + availableHeight / 2 - graphCenterY * zoom;
+        fittedView = { x, y, zoom };
+        render();
+      };
+
+      const zoomAt = (nextZoom, pointX, pointY) => {
+        const defaultZoom = fittedView?.zoom ?? zoom;
+        nextZoom = Math.min(expandedView ? 2 : defaultZoom * 2, Math.max(expandedView ? Math.min(0.1, defaultZoom) : defaultZoom, nextZoom));
+        const ratio = nextZoom / zoom;
+        x = pointX - (pointX - x) * ratio;
+        y = pointY - (pointY - y) * ratio;
+        zoom = nextZoom;
+        render();
+      };
+
+      root.addEventListener('wheel', (event) => {
+        event.preventDefault();
+        const box = root.getBoundingClientRect();
+        const factor = Math.exp(-event.deltaY * 0.0015);
+        zoomAt(zoom * factor, event.clientX - box.left, event.clientY - box.top);
+      }, { passive: false });
+
+      let pointer = null;
+      root.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('.oni-main-zoom')) return;
+        pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        root.classList.add('is-panning');
+        root.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+      root.addEventListener('pointermove', (event) => {
+        if (!pointer || pointer.id !== event.pointerId) return;
+        x += event.clientX - pointer.x;
+        y += event.clientY - pointer.y;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        render();
+      });
+      const stopPanning = (event) => {
+        if (!pointer || pointer.id !== event.pointerId) return;
+        pointer = null;
+        root.classList.remove('is-panning');
+      };
+      root.addEventListener('pointerup', stopPanning);
+      root.addEventListener('pointercancel', stopPanning);
+
+      zoomSteps[0]?.addEventListener('click', () => {
+        const box = root.getBoundingClientRect();
+        zoomAt(zoom / 1.2, box.width / 2, box.height / 2);
+      });
+      zoomSteps.at(-1)?.addEventListener('click', () => {
+        const box = root.getBoundingClientRect();
+        zoomAt(zoom * 1.2, box.width / 2, box.height / 2);
+      });
+      zoomReset?.addEventListener('click', () => {
+        if (!fittedView) return;
+        ({ x, y, zoom } = fittedView);
+        render();
+      });
+
+      requestAnimationFrame(fit);
+      window.addEventListener('resize', () => requestAnimationFrame(fit));
+    };
+    requestAnimationFrame(initializeSolvedCanvas);
+  </script>
+  </body>
+</html>
