@@ -2,6 +2,8 @@
   "entry": {
     "feedback": "Feedback & Discussion",
     "feedbackTitle": "Report an issue, suggest a feature, or talk with the developer",
+    "githubStar": "Give a Star",
+    "githubStarTitle": "View the source code and star ONI Canvas on GitHub",
     "help": "Help",
     "helpTitle": "View help and keyboard shortcuts"
   },
@@ -11,7 +13,9 @@
     "close": "Close feedback and discussion"
   },
   "discussion": {
-    "description": "Found an incorrect calculation, ran into a problem, or have a feature in mind? Leave a comment on the public beta post on Bilibili so we can continue the conversation there.",
+    "description": "Found an incorrect calculation, ran into a problem, or have a feature in mind? Open an issue on GitHub, or leave a comment on the public beta post on Bilibili.",
+    "githubTitle": "Open GitHub Issues",
+    "githubDescription": "Report bugs, data corrections, or feature requests",
     "linkTitle": "Open Bilibili Feedback",
     "linkDescription": "Leave a comment on the public beta post",
     "hint": "A screenshot or canvas share link will help us identify the issue. If you would rather not post publicly, open the author's profile and send the developer a private message."

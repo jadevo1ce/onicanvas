@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from '../externalLinks';
+import { GitHubIcon } from './GitHubIcon';
 
 const BILIBILI_FEEDBACK_URL = 'https://www.bilibili.com/opus/1242656410972454920';
 
@@ -20,10 +22,33 @@ function CloseIcon() {
 
 function BilibiliIcon() {
   return (
-    <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-      <path d="m8.5 3.5 3 3M19.5 3.5l-3 3" strokeLinecap="round" />
-      <rect x="3" y="7" width="22" height="17" rx="4" />
-      <path d="M9.5 13v4M18.5 13v4" strokeLinecap="round" />
+    <svg viewBox="0 0 44 44" width="44" height="44" fill="none" aria-hidden>
+      {[4.5, 22.5].map((x) => (
+        <g key={x} transform={`translate(${x}, 0)`}>
+          <path
+            d="M1.2 15.8V27.6"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinecap="round"
+          />
+          <ellipse
+            cx="3.7"
+            cy="24.4"
+            rx="2.5"
+            ry="3.15"
+            stroke="currentColor"
+            strokeWidth="2.15"
+          />
+          <path
+            d="M9.4 21.4V27.6M12.6 15.8V27.6M15.8 21.4V27.6"
+            stroke="currentColor"
+            strokeWidth="2.15"
+            strokeLinecap="round"
+          />
+          <circle cx="9.4" cy="17.2" r="1.25" fill="currentColor" />
+          <circle cx="15.8" cy="17.2" r="1.25" fill="currentColor" />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -60,7 +85,7 @@ export function FeedbackButton({ open, onOpenChange }: {
   return (
     <>
       <div
-        className="oni-feedback-entry absolute right-4 top-[76px] z-40 flex items-center text-[12px] font-semibold text-ink-soft"
+        className="oni-feedback-entry absolute right-4 top-[76px] z-40 flex items-center gap-4 text-[12px] font-semibold text-ink-soft"
         style={{ textShadow: '0 1px 2px var(--color-paper), 0 0 3px var(--color-paper)' }}
       >
         <button
@@ -73,6 +98,16 @@ export function FeedbackButton({ open, onOpenChange }: {
           <FeedbackIcon size={14} />
           {t('entry.feedback')}
         </button>
+        <a
+          href={GITHUB_REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4"
+          title={t('entry.githubStarTitle')}
+        >
+          <GitHubIcon size={14} />
+          {t('entry.githubStar')}
+        </a>
       </div>
 
       {open && (
@@ -107,24 +142,45 @@ export function FeedbackButton({ open, onOpenChange }: {
             <div className="mt-5">
               <p className="text-[13px] leading-6 text-ink">{t('discussion.description')}</p>
 
-              <a
-                href={BILIBILI_FEEDBACK_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => onOpenChange(false)}
-                className="group mt-5 flex items-center gap-3 bg-surface-subtle px-4 py-3 transition hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
-              >
-                <span className="grid h-11 w-11 shrink-0 place-items-center bg-accent-fill text-on-accent transition group-hover:bg-accent-hover">
-                  <BilibiliIcon />
-                </span>
-                <span className="min-w-0">
-                  <span className="flex items-center gap-1.5 text-[13px] font-bold text-ink transition group-hover:text-accent">
-                    {t('discussion.linkTitle')}
-                    <ExternalLinkIcon />
+              <div className="mt-5 space-y-2.5">
+                <a
+                  href={GITHUB_ISSUES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onOpenChange(false)}
+                  className="group flex items-center gap-3 rounded-[8px] bg-surface-subtle px-4 py-3 transition hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] border border-border/60 bg-[#24292f] text-white transition group-hover:bg-[#1b1f23]">
+                    <GitHubIcon size={24} />
                   </span>
-                  <span className="mt-0.5 block text-[11px] text-ink-soft">{t('discussion.linkDescription')}</span>
-                </span>
-              </a>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-[13px] font-bold text-ink transition group-hover:text-accent">
+                      {t('discussion.githubTitle')}
+                      <ExternalLinkIcon />
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-ink-soft">{t('discussion.githubDescription')}</span>
+                  </span>
+                </a>
+
+                <a
+                  href={BILIBILI_FEEDBACK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onOpenChange(false)}
+                  className="group flex items-center gap-3 rounded-[8px] bg-surface-subtle px-4 py-3 transition hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[8px] bg-[#fb7299] text-white transition group-hover:bg-[#f25d8e]">
+                    <BilibiliIcon />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-[13px] font-bold text-ink transition group-hover:text-accent">
+                      {t('discussion.linkTitle')}
+                      <ExternalLinkIcon />
+                    </span>
+                    <span className="mt-0.5 block text-[11px] text-ink-soft">{t('discussion.linkDescription')}</span>
+                  </span>
+                </a>
+              </div>
 
               <p className="mt-4 text-[11px] leading-5 text-ink-soft">{t('discussion.hint')}</p>
             </div>

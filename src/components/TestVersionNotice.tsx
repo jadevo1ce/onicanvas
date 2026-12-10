@@ -1,20 +1,47 @@
-import { useEffect, useState } from 'react';
-import { Trans, useTranslation } from 'react-i18next';
-import { BILIBILI_DEVELOPER_COLUMN_URL } from '../externalLinks';
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { GITHUB_REPO_URL } from '../externalLinks';
+import { GitHubIcon } from './GitHubIcon';
 
-function NoticeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-      <path d="M12 3.5 21 20H3L12 3.5Z" strokeLinejoin="round" />
-      <path d="M12 9v5" strokeLinecap="round" />
-      <circle cx="12" cy="17.25" r=".9" fill="currentColor" stroke="none" />
-    </svg>
-  );
+export const OPEN_SOURCE_NOTICE_STORAGE_KEY = 'oni-canvas.open-source-notice.v1';
+
+type NoticeStorage = Pick<Storage, 'getItem' | 'setItem'>;
+
+function defaultNoticeStorage(): NoticeStorage | null {
+  try {
+    return typeof window === 'undefined' ? null : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function shouldShowOpenSourceNotice(storage: NoticeStorage | null = defaultNoticeStorage()): boolean {
+  if (!storage) return true;
+  try {
+    return storage.getItem(OPEN_SOURCE_NOTICE_STORAGE_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
+
+export function markOpenSourceNoticeDismissed(storage: NoticeStorage | null = defaultNoticeStorage()): void {
+  if (!storage) return;
+  try {
+    storage.setItem(OPEN_SOURCE_NOTICE_STORAGE_KEY, '1');
+  } catch {
+    // Storage unavailable (e.g. private browsing); still dismiss for the current session.
+  }
 }
 
 export function TestVersionNotice() {
   const { t } = useTranslation('shell');
-  const [open, setOpen] = useState(true);
+  const { t: tCommon } = useTranslation('common');
+  const [open, setOpen] = useState(() => shouldShowOpenSourceNotice());
+
+  const dismiss = useCallback(() => {
+    markOpenSourceNoticeDismissed();
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -22,15 +49,18 @@ export function TestVersionNotice() {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      setOpen(false);
+      dismiss();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [open]);
+  }, [dismiss, open]);
 
   if (!open) return null;
+
+  const brandAccent = tCommon('app.brandAccent');
+  const brandBody = tCommon('app.brandBody');
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-overlay p-4 backdrop-blur-[1px]">
@@ -39,48 +69,43 @@ export function TestVersionNotice() {
         aria-modal="true"
         aria-labelledby="test-version-notice-title"
         data-escape-layer="test-version-notice"
-        className="oni-floating-window flex max-h-[calc(100vh-2rem)] w-full max-w-[620px] flex-col overflow-hidden border border-border bg-surface shadow-[var(--shadow-dialog)]"
+        className="oni-floating-window flex max-h-[calc(100vh-2rem)] w-full max-w-[476px] flex-col overflow-hidden border border-border bg-surface shadow-[var(--shadow-dialog)]"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="flex items-center gap-3 px-6 py-4">
-          <span className="text-accent"><NoticeIcon /></span>
-          <div>
-            <div className="mb-0.5 text-[10px] font-bold tracking-[0.14em] text-accent">{t('testNotice.eyebrow')}</div>
-            <h2 id="test-version-notice-title" className="text-[17px] font-bold text-ink">{t('testNotice.title')}</h2>
-          </div>
+        <header className="px-7 pt-6">
+          <h2
+            id="test-version-notice-title"
+            className="whitespace-nowrap text-[23px] font-black leading-none tracking-[-0.045em]"
+            aria-label={t('openSourceNotice.title')}
+          >
+            <span className="text-codex-maroon/90">{brandAccent}</span>
+            <span className="text-ink/72">{brandBody}</span>
+          </h2>
         </header>
 
-        <div className="min-h-0 space-y-4 overflow-y-auto px-6 py-5 text-[13px] leading-6 text-ink">
-          <p className="font-semibold">{t('testNotice.welcome')}</p>
-
-          <p>{t('testNotice.development')}</p>
-
-          <p>
-            <Trans
-              i18nKey="testNotice.accuracy"
-              ns="shell"
-              components={{ feedback: <span className="font-bold text-accent" /> }}
-            />
-          </p>
-
-          <p className="text-ink-soft">{t('testNotice.support')}</p>
+        <div className="min-h-0 space-y-3 overflow-y-auto px-7 pb-6 pt-4 text-[13.5px] leading-[1.7] text-ink">
+          <p>{t('openSourceNotice.intro')}</p>
+          <p>{t('openSourceNotice.starPitch')}</p>
+          <p className="pt-1.5 text-[12px] leading-5 text-ink-soft">{t('openSourceNotice.license')}</p>
         </div>
 
-        <footer className="flex flex-wrap items-center justify-end gap-2 bg-surface-subtle px-6 py-4">
+        <footer className="flex flex-wrap items-center justify-end gap-2.5 border-t border-divider bg-surface-subtle px-7 py-3.5">
           <a
-            href={BILIBILI_DEVELOPER_COLUMN_URL}
+            href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-10 items-center justify-center border border-border bg-control px-5 py-2.5 text-[13px] font-bold text-fg transition hover:border-accent/45 hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            onClick={dismiss}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-[6px] border border-border bg-control px-4 text-[13px] font-bold text-fg transition hover:border-accent/45 hover:bg-surface-hover hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
-            {t('testNotice.developerAction')}
+            <GitHubIcon size={15} />
+            {t('openSourceNotice.starAction')}
           </a>
           <button
             type="button"
-            onClick={() => setOpen(false)}
-            className="bg-accent-fill px-6 py-2.5 text-[13px] font-bold text-on-accent transition hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            onClick={dismiss}
+            className="inline-flex h-10 items-center justify-center rounded-[6px] bg-accent-fill px-5 text-[13px] font-bold text-on-accent transition hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
-            {t('testNotice.enter')}
+            {t('openSourceNotice.enter')}
           </button>
         </footer>
       </section>
