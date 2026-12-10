@@ -1,10 +1,14 @@
 # Changelog
 
-本文件记录缺氧计算画布面向用户的重要变化。项目仍处于测试阶段，尚未建立稳定的发布节奏和兼容性承诺。
+本文件记录缺氧计算画布面向用户的重要变化。
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号计划遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
 ## [Unreleased]
+
+### 1.0 正式版准备
+
+- 首次打开画布时显示开源说明和 GitHub Star 邀请。选择「进入画布」或按 Esc 后，此浏览器会记住选择。画布右上角保留 Star 入口，帮助窗口可查看源码，反馈窗口可进入 GitHub Issues。
 
 ### Added
 

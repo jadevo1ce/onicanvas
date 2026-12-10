@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PROJECT_REPOSITORY_URL } from '../externalLinks';
+import { GitHubStarLink } from './GitHubStarLink';
 
 const BILIBILI_FEEDBACK_URL = 'https://www.bilibili.com/opus/1242656410972454920';
 
@@ -60,19 +62,20 @@ export function FeedbackButton({ open, onOpenChange }: {
   return (
     <>
       <div
-        className="oni-feedback-entry absolute right-4 top-[76px] z-40 flex items-center text-[12px] font-semibold text-ink-soft"
+        className="oni-project-actions absolute right-4 top-[76px] z-40 flex items-center gap-4 text-[12px] font-semibold text-ink-soft"
         style={{ textShadow: '0 1px 2px var(--color-paper), 0 0 3px var(--color-paper)' }}
       >
         <button
           type="button"
           onClick={() => onOpenChange(true)}
           aria-haspopup="dialog"
-          className="flex items-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4"
+          className="oni-feedback-entry flex items-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4"
           title={t('entry.feedbackTitle')}
         >
           <FeedbackIcon size={14} />
           {t('entry.feedback')}
         </button>
+        <GitHubStarLink className="inline-flex items-center justify-center gap-1.5 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring" />
       </div>
 
       {open && (
@@ -108,11 +111,21 @@ export function FeedbackButton({ open, onOpenChange }: {
               <p className="text-[13px] leading-6 text-ink">{t('discussion.description')}</p>
 
               <a
+                href={`${PROJECT_REPOSITORY_URL}/issues`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 flex min-h-11 items-center gap-2 bg-surface-subtle px-4 text-[13px] font-bold text-ink hover:bg-surface-hover hover:text-accent focus-visible:ring-2 focus-visible:ring-focus-ring"
+              >
+                {t('discussion.github')}
+                <ExternalLinkIcon />
+              </a>
+
+              <a
                 href={BILIBILI_FEEDBACK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => onOpenChange(false)}
-                className="group mt-5 flex items-center gap-3 bg-surface-subtle px-4 py-3 transition hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+                className="group mt-2 flex items-center gap-3 bg-surface-subtle px-4 py-3 transition hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <span className="grid h-11 w-11 shrink-0 place-items-center bg-accent-fill text-on-accent transition group-hover:bg-accent-hover">
                   <BilibiliIcon />

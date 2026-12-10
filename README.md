@@ -10,22 +10,21 @@ ONI Canvas is a visual calculator for *Oxygen Not Included*. Connect buildings, 
 
 **Licensing:** Original ONI Canvas code is [AGPL-3.0-only](LICENSE). Klei game artwork, names, text, official translations, and game materials in screenshots and data exports are excluded. See the [third-party asset notice](THIRD_PARTY_ASSETS.md).
 
-The project is in beta. Game data, formulas, the save format, and the interface may change. To report a problem, open **Feedback & Discussion** in the upper-right corner of the canvas.
+This branch contains the ONI Canvas 1.0 release. To report a problem, open **Feedback & Discussion** in the upper-right corner of the canvas.
 
 > ONI Canvas is an independent fan project. Klei Entertainment has no affiliation with the project and has not endorsed it. The *Oxygen Not Included* name, game content, and related assets belong to their respective rights holders.
 
 ## Deploy the production version
 
-The initial `main` snapshot reproduces the application from release `20261124-u60-b6fab52`, built from commit `b6fab525f642b04c3754f1c14ccc9dbc8c562ebc`. It includes the original game images, tutorial screenshots, data files, and translations used by that release. Use Node.js 24.12.0 and pnpm 11.5.3 to reproduce the build.
+Build and serve ONI Canvas with Node.js 24.12.0 and pnpm 11.5.3. The repository includes the images, tutorials, data files, and translations used by the application.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
-node scripts/check-production-build.mjs
 pnpm start
 ```
 
-The server listens on port 8787 by default. Visit `/api/health` to check it. The build check compares all 1,936 frontend files and 15 server, dependency, and license files with the release. It also verifies the two updated repository files (`package.json` and the third-party notice) against their public snapshot hashes. Use this command to reproduce the initial release. Feature branches can change the build output.
+The server listens on port 8787 by default. Visit `/api/health` to check it. To reproduce the earlier U60 deployment (`20261124-u60-b6fab52`), follow the [verification steps at its source snapshot](https://github.com/jadevo1ce/onicanvas/tree/edeb6f43135db4e8711d18147e473a8f4a28084a#deploy-the-production-version).
 
 For a new installation, configure administrator access, email, persistent storage, and the reverse proxy using the [service configuration guide](docs/feedback-service.md). When updating a running site, preserve older client assets and saved canvases as described in the [release and rollback guide](docs/solver-release-runbook.md).
 

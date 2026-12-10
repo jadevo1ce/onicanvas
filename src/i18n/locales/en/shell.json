@@ -58,17 +58,15 @@
     "description": "Rendering stopped to prevent the error from spreading. Reload the page, or clear the active cache and start with a blank canvas if the problem continues.",
     "details": "Error Details"
   },
-  "testNotice": {
-    "eyebrow": "TEST VERSION",
-    "title": "Test Version Notice",
-    "welcome": "Welcome to the ONI Canvas test version!",
-    "development": "This version is still evolving quickly. This update preserves your older browser save and stores the updated copy separately; edits in older and newer pages are not merged automatically. Export important canvases regularly, and follow any save or recovery messages shown.",
-    "accuracy": "Some data, formulas, and calculations may still be incorrect. Select a connection to inspect its complete calculation. If you find an error, have a suggestion, or want a new calculation scenario, use <feedback>Feedback & Discussion</feedback> in the top-right corner or menu. A screenshot or canvas share link will help us identify the issue.",
-    "support": "ONI Canvas is independently developed and continuously maintained by a fellow player. Development notes, design ideas, and update details are published in our Bilibili developer column in Chinese. If the canvas helps you, following the column and liking the public beta post will help more Oxygen Not Included players discover it.",
-    "developerAction": "Developer Column",
+  "openSourceNotice": {
+    "title": "ONI Canvas is open source",
+    "invitation": "Help improve a calculation, fix a translation, or build a new feature. You can find the source code and contributing guide on GitHub.",
+    "star": "If the canvas helps you plan your colony, a star on GitHub would mean a lot.",
+    "license": "The project code is licensed under AGPL-3.0-only. Game assets remain subject to their respective owners’ terms.",
     "enter": "Enter Canvas"
   },
   "help": {
+    "repository": "Source code on GitHub",
     "title": "Help",
     "close": "Close help",
     "intro": "Place a node from the sidebar, then choose a Source or Consumer in its panel. Related nodes and connections are created automatically—no manual wiring required.",

@@ -3,7 +3,8 @@
     "feedback": "Feedback & Discussion",
     "feedbackTitle": "Report an issue, suggest a feature, or talk with the developer",
     "help": "Help",
-    "helpTitle": "View help and keyboard shortcuts"
+    "helpTitle": "View help and keyboard shortcuts",
+    "star": "Star on GitHub"
   },
   "dialog": {
     "title": "Feedback & Discussion",
@@ -11,9 +12,10 @@
     "close": "Close feedback and discussion"
   },
   "discussion": {
-    "description": "Found an incorrect calculation, ran into a problem, or have a feature in mind? Leave a comment on the public beta post on Bilibili so we can continue the conversation there.",
+    "description": "Found a calculation that differs from the game, or have a feature in mind? Open an issue on GitHub or leave a comment on Bilibili.",
     "linkTitle": "Open Bilibili Feedback",
-    "linkDescription": "Leave a comment on the public beta post",
-    "hint": "A screenshot or canvas share link will help us identify the issue. If you would rather not post publicly, open the author's profile and send the developer a private message."
+    "linkDescription": "Leave a comment on the project post",
+    "hint": "A small example canvas or screenshot helps us reproduce the issue. For a private message, use the developer’s Bilibili profile.",
+    "github": "Open GitHub Issues"
   }
 }

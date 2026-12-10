@@ -12,7 +12,7 @@ import { Toast } from './components/Toast';
 import { ToolBar } from './components/ToolBar';
 import { CanvasMenu } from './components/CanvasMenu';
 import { FeedbackButton } from './components/FeedbackButton';
-import { TestVersionNotice } from './components/TestVersionNotice';
+import { OpenSourceNotice } from './components/OpenSourceNotice';
 import { ShareDialog } from './components/ShareDialog';
 import { SharedCanvasDialog } from './components/SharedCanvasDialog';
 import { HelpDialog } from './components/HelpDialog';
@@ -353,7 +353,7 @@ export default function App() {
           <HelpDialog open={helpOpen} onOpenChange={setHelpOpen} />
           <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
           <SharedCanvasDialog />
-          <TestVersionNotice />
+          <OpenSourceNotice />
           {documentationDocumentId && (
             <DocumentationCenter documentId={documentationDocumentId} onExit={closeDocumentation} />
           )}

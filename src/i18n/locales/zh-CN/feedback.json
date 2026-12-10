@@ -3,7 +3,8 @@
     "feedback": "反馈与交流",
     "feedbackTitle": "反馈问题、提出建议或与开发者交流",
     "help": "帮助说明",
-    "helpTitle": "查看帮助说明和快捷键"
+    "helpTitle": "查看帮助说明和快捷键",
+    "star": "去 GitHub 点 Star"
   },
   "dialog": {
     "title": "反馈与交流",
@@ -11,9 +12,10 @@
     "close": "关闭反馈与交流窗口"
   },
   "discussion": {
-    "description": "发现计算错误、遇到使用问题，或者有希望加入的功能，欢迎到 B 站公开测试动态留言，我们可以在评论区继续讨论。",
+    "description": "算出的结果与游戏不一致，或有希望加入的功能？欢迎在 GitHub 提交 Issue，也可以到 B 站留言。",
     "linkTitle": "前往 B 站反馈",
-    "linkDescription": "在公开测试动态下留言",
-    "hint": "附上截图或画布分享链接会更容易定位问题；如果内容不方便公开，也可以进入作者主页私信开发者。"
+    "linkDescription": "在项目动态下留言",
+    "hint": "附上最小复现画布或截图，能帮助我们复查问题。如需私下联系，可通过 B 站作者主页发送私信。",
+    "github": "前往 GitHub Issues"
   }
 }
