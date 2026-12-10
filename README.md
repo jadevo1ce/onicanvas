@@ -16,7 +16,7 @@ Try it directly in your browser at <https://onicanvas.com/> *(supports both Engl
 
 ![ONI Canvas interface showing an Oxygen Not Included production chain](docs/assets/preview-en.jpg)
 
-> ONI Canvas is an independent fan project still in public beta. It is not affiliated with or endorsed by Klei Entertainment. *Oxygen Not Included*, its names, game content, and visual assets belong to their respective rights holders.
+> ONI Canvas is an independent, open-source fan project. It is not affiliated with or endorsed by Klei Entertainment. *Oxygen Not Included*, its names, game content, and visual assets belong to their respective rights holders.
 
 ## What it is like to use
 

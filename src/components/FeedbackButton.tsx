@@ -85,14 +85,14 @@ export function FeedbackButton({ open, onOpenChange }: {
   return (
     <>
       <div
-        className="oni-feedback-entry absolute right-4 top-[76px] z-40 flex items-center gap-4 text-[12px] font-semibold text-ink-soft"
+        className="oni-project-actions absolute right-4 top-[76px] z-40 flex items-center gap-4 text-[12px] font-semibold text-ink-soft"
         style={{ textShadow: '0 1px 2px var(--color-paper), 0 0 3px var(--color-paper)' }}
       >
         <button
           type="button"
           onClick={() => onOpenChange(true)}
           aria-haspopup="dialog"
-          className="flex items-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4"
+          className="oni-feedback-entry flex items-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4"
           title={t('entry.feedbackTitle')}
         >
           <FeedbackIcon size={14} />
@@ -102,11 +102,12 @@ export function FeedbackButton({ open, onOpenChange }: {
           href={GITHUB_REPO_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4"
+          aria-label={t('entry.githubStarTitle')}
+          className="inline-flex items-center justify-center gap-1.5 transition hover:text-codex-maroon hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           title={t('entry.githubStarTitle')}
         >
           <GitHubIcon size={14} />
-          {t('entry.githubStar')}
+          <span>{t('entry.githubStar')}</span>
         </a>
       </div>
 

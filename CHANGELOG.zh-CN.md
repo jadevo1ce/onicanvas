@@ -2,20 +2,22 @@
 
 [English](CHANGELOG.md) · **简体中文**
 
-本文件记录缺氧计算画布（ONI Canvas）面向用户的重要变化。项目目前处于公开测试阶段，尚未建立固定发布节奏或长期存档兼容性承诺。
+本文件记录缺氧计算画布（ONI Canvas）面向用户的重要变化。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本（SemVer）](https://semver.org/lang/zh-CN/)。
 
-格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，未来正式版本计划遵循 [语义化版本（SemVer）](https://semver.org/lang/zh-CN/)。
+## [1.0.0] - 2026-12-10
 
-## [Unreleased]
+缺氧计算画布首个正式开源版本。
 
 ### Added
 
-- 全套中英双语开源说明与治理文档（README、贡献指南、安全/隐私/商标/数据来源/第三方素材/依赖声明、模型文档及双语 GitHub Issue/PR 模板）；
+- 新增仅在首次访问显示的开源欢迎弹窗（含双色品牌字标与「给个 Star」入口，关闭后保存在本地浏览器），并在画布桌面/移动端右上角添加 GitHub Star 入口、在「反馈与交流」中加入 GitHub Issues 卡片、在帮助窗口中加入源码链接；
+- 全套中英双语开源说明与治理文档（含明暗自适应字标与画布实景截图的 README、贡献指南、安全/隐私/商标/数据来源/第三方素材/依赖声明、模型文档及双语 GitHub Issue/PR 模板）；
 - 新增行为准则（`CODE_OF_CONDUCT.md` / `CODE_OF_CONDUCT.zh-CN.md`）与数据导出模组跨平台说明（`mod/README.md` / `mod/README.zh-CN.md`）。
 
 ### Changed
 
-- 统一各文档中的本地运行说明、站内反馈入口名称（「反馈与交流」）以及 `jadevo1ce/onicanvas` 仓库链接；
+- 正式从测试版升级为 `1.0.0`，移除界面与文档中的测试版表述；
+- 「反馈与交流」弹窗入口统一采用原品牌配色（炭黑 GitHub Issues 与哔哩粉 `bilibili` 字标），全仓链接统一至 `jadevo1ce/onicanvas`；
 - 修复火箭说明文档中的失效内部链接，并更新展示画布说明以适配公开仓库。
 
 ## [20261124-u60-b6fab52] - 公开源码快照
@@ -49,4 +51,4 @@
 
 公开测试阶段使用的早期版本系列，持续快速迭代，暂不保证旧画布存档与后续版本兼容，也未建立对应的正式 GitHub Release。
 
-[Unreleased]: https://github.com/jadevo1ce/onicanvas/commits/main
+[1.0.0]: https://github.com/jadevo1ce/onicanvas/commits/main

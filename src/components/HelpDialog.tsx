@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { GITHUB_REPO_URL } from '../externalLinks';
 import {
   CANVAS_SHORTCUTS,
   DOCUMENT_SHORTCUTS,
@@ -139,7 +140,15 @@ export function HelpDialog({ open, onOpenChange }: { open: boolean; onOpenChange
 
         <div className="min-h-0 flex-1 overflow-y-auto px-7 pb-7 pt-5 max-md:px-5 max-md:pb-6">
           <p className="mb-7 max-w-[720px] text-[13px] font-normal leading-6 text-ink/56">
-            {t('help.intro')}
+            {t('help.intro')}{' '}
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent underline underline-offset-4 hover:text-accent-hover"
+            >
+              {t('help.repository')}
+            </a>
           </p>
           <div className="grid grid-cols-2 items-start gap-10 max-md:grid-cols-1 max-md:gap-7">
             <ShortcutSection title={t('help.sections.tools')} entries={TOOL_SHORTCUTS} />

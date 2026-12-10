@@ -1,4 +1,4 @@
-# Deployment & Beta Feedback Service
+# Deployment & Feedback Service
 
 **English** · [简体中文](feedback-service.zh-CN.md)
 
@@ -92,7 +92,7 @@ data/feedback/
 
 ## Current limitations
 
-- File-based storage designed for early beta scale; the admin console is read-only and does not offer search, workflow statuses, or deletion.
+- File-based storage designed for small-to-medium community scale; the admin console is read-only and does not offer search, workflow statuses, or deletion.
 - Rate limiting is in-memory per process; multi-instance deployments should enforce unified rate limiting at the gateway layer.
 - Operators should back up the data directory regularly and restrict filesystem access to the service account and authorized maintainers.
 - At larger scale, `storeFeedback` can be swapped to object storage and a database without changing frontend APIs.

@@ -66,20 +66,11 @@
     "starAction": "Give a Star",
     "enter": "Enter Canvas"
   },
-  "testNotice": {
-    "eyebrow": "TEST VERSION",
-    "title": "Test Version Notice",
-    "welcome": "Welcome to the ONI Canvas test version!",
-    "development": "This version is still evolving quickly. This update preserves your older browser save and stores the updated copy separately; edits in older and newer pages are not merged automatically. Export important canvases regularly, and follow any save or recovery messages shown.",
-    "accuracy": "Some data, formulas, and calculations may still be incorrect. Select a connection to inspect its complete calculation. If you find an error, have a suggestion, or want a new calculation scenario, use <feedback>Feedback & Discussion</feedback> in the top-right corner or menu. A screenshot or canvas share link will help us identify the issue.",
-    "support": "ONI Canvas is independently developed and continuously maintained by a fellow player. Development notes, design ideas, and update details are published in our Bilibili developer column in Chinese. If the canvas helps you, following the column and liking the public beta post will help more Oxygen Not Included players discover it.",
-    "developerAction": "Developer Column",
-    "enter": "Enter Canvas"
-  },
   "help": {
     "title": "Help",
     "close": "Close help",
     "intro": "Place a node from the sidebar, then choose a Source or Consumer in its panel. Related nodes and connections are created automatically—no manual wiring required.",
+    "repository": "Source code on GitHub",
     "or": "or",
     "gestures": {
       "wheel": "Wheel",

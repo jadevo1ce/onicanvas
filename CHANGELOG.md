@@ -2,20 +2,22 @@
 
 **English** · [简体中文](CHANGELOG.zh-CN.md)
 
-This file records notable user-facing changes in ONI Canvas. The project is in public beta and does not yet commit to a fixed release cadence or long-term save compatibility guarantee.
+This file records notable user-facing changes in ONI Canvas. Format inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), following [Semantic Versioning](https://semver.org/).
 
-Format inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with future formal releases planned to follow [Semantic Versioning](https://semver.org/).
+## [1.0.0] - 2026-12-10
 
-## [Unreleased]
+First formal open-source release of ONI Canvas.
 
 ### Added
 
-- Full bilingual (English & Simplified Chinese) documentation across README, contributing guide, governance policies, data/asset guides, model docs, and GitHub issue/PR templates.
+- One-time open-source welcome dialog with the two-tone brand wordmark and a direct GitHub Star link (persisted locally after dismissal), plus desktop and mobile top-right GitHub Star entries, a GitHub Issues card in **Feedback & Discussion**, and a source link in the Help dialog.
+- Full bilingual (English & Simplified Chinese) documentation across README (with light/dark wordmarks and canvas screenshots), contributing guide, governance policies, data/asset guides, model docs, and GitHub issue/PR templates.
 - Contributor Covenant Code of Conduct (`CODE_OF_CONDUCT.md` / `CODE_OF_CONDUCT.zh-CN.md`) and cross-platform build/deploy guide for the local dumper mod (`mod/README.md` / `mod/README.zh-CN.md`).
 
 ### Changed
 
-- Aligned local setup instructions, UI feedback label references (**Feedback & Discussion**), and `jadevo1ce/onicanvas` repository links across all documentation.
+- Graduated from beta to `1.0.0`, removing beta labels from UI copy and project documentation.
+- Updated **Feedback & Discussion** channel cards to original brand colors (GitHub Issues & Bilibili wordmark) and unified all repository links to `jadevo1ce/onicanvas`.
 - Fixed broken internal research links in the rocketry guide and refreshed showcase documentation for the public repository.
 
 ## [20261124-u60-b6fab52] - Public Source Snapshot
@@ -49,4 +51,4 @@ First public source snapshot corresponding to the live `20261124-u60-b6fab52` de
 
 Rapidly evolving early public test builds prior to the public source snapshot. Save formats in this series are not guaranteed to remain forward-compatible and do not have formal GitHub Releases.
 
-[Unreleased]: https://github.com/jadevo1ce/onicanvas/commits/main
+[1.0.0]: https://github.com/jadevo1ce/onicanvas/commits/main

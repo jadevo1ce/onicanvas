@@ -1,7 +1,7 @@
 {
   "name": "oni-canvas",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Visual calculation canvas for Oxygen Not Included players",
   "license": "AGPL-3.0-only",
   "homepage": "https://onicanvas.com/",

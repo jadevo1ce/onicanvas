@@ -4,7 +4,7 @@
 
 ## Supported versions
 
-ONI Canvas is currently in public beta. Security fixes target the live deployment on <https://onicanvas.com/> and the latest code on the `main` branch. Older commits, third-party forks, and self-hosted modifications are not separately maintained.
+Security fixes target the live deployment on <https://onicanvas.com/> and the latest code on the `main` branch. Older commits, third-party forks, and self-hosted modifications are not separately maintained.
 
 ## Reporting a vulnerability privately
 
@@ -34,7 +34,7 @@ Maintainers will make a best effort to:
 3. Deploy a fix to the live service and commit the patch;
 4. Publish a concise security note for broadly impactful issues, crediting the reporter with their permission.
 
-During beta we do not commit to a fixed SLA, but we prioritize issues that could lead to remote code execution, authentication bypass, feedback attachment disclosure, arbitrary file access, cross-site scripting (XSS), or service abuse.
+As a community-maintained project, we do not commit to a fixed SLA, but we prioritize issues that could lead to remote code execution, authentication bypass, feedback attachment disclosure, arbitrary file access, cross-site scripting (XSS), or service abuse.
 
 ## Good-faith research boundaries
 

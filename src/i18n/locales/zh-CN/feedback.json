@@ -13,11 +13,11 @@
     "close": "关闭反馈与交流窗口"
   },
   "discussion": {
-    "description": "发现计算错误、遇到使用问题，或者有希望加入的功能，可以在 GitHub Issues 提交，或前往 B 站公开测试动态留言讨论。",
+    "description": "发现计算错误、遇到使用问题，或者有希望加入的功能，可以在 GitHub Issues 提交，或前往 B 站项目动态留言讨论。",
     "githubTitle": "前往 GitHub Issues",
     "githubDescription": "提交 Bug、数据纠错或功能建议",
     "linkTitle": "前往 B 站反馈",
-    "linkDescription": "在公开测试动态下留言",
+    "linkDescription": "在项目动态下留言",
     "hint": "附上截图或画布分享链接会更容易定位问题；如果内容不方便公开，也可以进入作者主页私信开发者。"
   }
 }

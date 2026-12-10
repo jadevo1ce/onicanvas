@@ -13,11 +13,11 @@
     "close": "Close feedback and discussion"
   },
   "discussion": {
-    "description": "Found an incorrect calculation, ran into a problem, or have a feature in mind? Open an issue on GitHub, or leave a comment on the public beta post on Bilibili.",
+    "description": "Found an incorrect calculation, ran into a problem, or have a feature in mind? Open an issue on GitHub, or leave a comment on the project post on Bilibili.",
     "githubTitle": "Open GitHub Issues",
     "githubDescription": "Report bugs, data corrections, or feature requests",
     "linkTitle": "Open Bilibili Feedback",
-    "linkDescription": "Leave a comment on the public beta post",
+    "linkDescription": "Leave a comment on the Bilibili post",
     "hint": "A screenshot or canvas share link will help us identify the issue. If you would rather not post publicly, open the author's profile and send the developer a private message."
   }
 }
