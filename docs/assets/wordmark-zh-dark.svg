@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="缺氧计算画布">
+  <title>缺氧计算画布</title>
+  <text
+    x="160"
+    y="47"
+    text-anchor="middle"
+    font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif"
+    font-size="44"
+    font-weight="900"
+    letter-spacing="-2"
+  ><tspan fill="#dfa0c0" fill-opacity="0.82">缺氧</tspan><tspan fill="#f1f1ee" fill-opacity="0.76">计算画布</tspan></text>
+</svg>
