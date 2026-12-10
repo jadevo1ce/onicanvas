@@ -1,67 +1,69 @@
-# 数据来源与校正规则
+# Data Sources & Correction Rules
 
-最后更新：2026-08-23
+**English** · [简体中文](DATA_SOURCES.zh-CN.md)
 
-缺氧计算画布同时使用游戏导出数据、官方本地化文本、Wiki 交叉校验、游戏内实测和项目自行定义的建模规则。本文说明这些来源如何进入项目，以及发生冲突时应怎样处理。
+Last updated: 2026-12-10
 
-## 来源层级
+ONI Canvas combines runtime game exports, official localization files, Wiki cross-checks, reproducible in-game measurements, and project-defined modeling rules. This document explains how those sources enter the repository and how conflicts are resolved.
 
-对可由游戏程序直接决定的数值，通常按以下顺序判断：
+## Source hierarchy
 
-1. **当前游戏版本的运行时行为或结构化导出**：用于确认实际执行的配方、速率、状态和配置；
-2. **游戏自带数据与本地化文件**：用于稳定 ID、名称、描述和静态属性；
-3. **Klei 官方说明与版本记录**：用于确认设计意图和版本变化；
-4. **Oxygen Not Included Wiki 的固定修订**：用于补充说明和交叉校验；
-5. **可重复的游戏内实测**：用于处理运行时难以直接导出的机制；
-6. **项目建模规则**：用于把离散事件、概率或玩家配置转换为画布上的平均速率。
+For values directly determined by game code, prioritize sources in the following order:
 
-层级不是机械裁决。游戏运行时、数据文件和界面显示可能因为难度、DLC、世界特质、模组或舍入方式产生差异。遇到冲突时应同时记录来源、版本和复现条件。
+1. **Runtime behavior or structured exports from the current game build:** Confirms active recipes, rates, states, and configurations.
+2. **Bundled game data and official localization files:** Provides stable IDs, names, descriptions, and static properties.
+3. **Official Klei release notes and announcements:** Clarifies design intent and balance changes across updates.
+4. **Pinned revisions of the official *Oxygen Not Included* Wiki:** Supplements explanations and cross-checks edge cases.
+5. **Reproducible in-game measurements:** Resolves mechanics that cannot be dumped cleanly from static definitions.
+6. **Project modeling rules:** Translates discrete events, probabilities, or player choices into steady-state canvas rates.
 
-## 仓库中的数据
+This hierarchy is not mechanical. Runtime values, data files, and in-game displays can differ due to difficulty settings, DLCs, world traits, mods, or rounding. Whenever sources disagree, document all sources, build versions, and reproduction conditions explicitly.
 
-| 路径 | 内容 | 生成或维护方式 |
+## Data stored in this repository
+
+| Path | Contents | Maintenance workflow |
 | --- | --- | --- |
-| `src/data/oni/dump/**` | 建筑、配方、元素、动植物、复制人等运行时导出快照 | 使用 `mod/**` 辅助工具在用户自己的游戏安装中导出 |
-| `src/data/oni/*.json` | 面向前端使用的整理后数据 | 由 `scripts/extract-*.mjs`、`scripts/enrich-*.mjs` 等脚本生成或补充 |
-| `src/data/oni/wiki/**` | Wiki 结构化交叉校验数据 | 由 `scripts/fetch-wiki-*.mjs` 从固定页面或 API 获取 |
-| `src/data/*.ts` | 项目建模代码、手工规则和少量经核实常量 | 代码评审、研究文档与自动检查共同维护 |
-| `docs/*research*.md`、`docs/audit/**` | 机制研究、来源链接、冲突与验证记录 | 人工研究和自动审计输出的可读总结 |
+| `src/data/oni/dump/**` | Structured runtime snapshots of buildings, recipes, elements, critters, plants, and Duplicants | Exported from a local game install using the helper mod in [`mod/README.md`](mod/README.md) |
+| `src/data/oni/*.json` | Normalized datasets consumed by the frontend and solver | Generated or enriched via `scripts/extract-*.mjs` and `scripts/enrich-*.mjs` |
+| `src/data/oni/wiki/**` | Structured Wiki cross-check datasets | Fetched from pinned pages or APIs |
+| `src/data/*.ts` | Project modeling code, hand-verified rules, and curated constants | Maintained through code review, research notes, and automated `.check.ts` suites |
+| `docs/research/**`, `docs/audit/**` | Mechanic research notes, audit fixtures, and verification records | Maintained alongside model updates and regression checks |
 
-脚本只读取用户自己指定或默认探测的本地游戏目录；游戏 DLL、AssetRipper 输出目录和完整原始资源不应提交到仓库。
+Extraction scripts read only from local game directories explicitly supplied or discovered on the developer's machine. Never commit game DLLs, AssetRipper dumps, or raw asset bundles to Git.
 
-## 生成数据的要求
+## Requirements for updating data snapshots
 
-新增或更新快照时，应在 Pull Request 中记录：
+When adding or refreshing a game data snapshot, include the following in your pull request:
 
-- 游戏公开版本号或构建号；
-- 启用的 DLC、语言和会影响数值的设置；
-- 数据获取日期；
-- 使用的脚本、模组版本或提交；
-- 是否经过手工编辑，以及编辑原因；
-- 与上一快照的差异和对应测试。
+- Public game version or build number;
+- Enabled DLCs, language, and any settings affecting values;
+- Date the data was collected;
+- Scripts, mod version, or commit used to generate the data;
+- Whether any manual edits were applied and why;
+- Diff summary against the previous snapshot plus corresponding regression checks.
 
-当前历史快照尚未统一携带机器可读的游戏版本清单，因此不能仅凭文件内容保证其对应某个精确构建。后续重新生成数据时应补充统一来源清单；在此之前，相关数值需要结合 Git 历史、研究文档和游戏内复测判断。
+Historical snapshots in the repository do not yet carry a uniform machine-readable build manifest, so file contents alone do not guarantee alignment to a single exact game build. Future regenerations should add a unified source manifest; until then, verify contested numbers using Git history, research notes, and in-game testing.
 
-## Wiki 与社区来源
+## Wiki and community sources
 
-官方 Wiki：<https://oxygennotincluded.wiki.gg/>
+Official Wiki: <https://oxygennotincluded.wiki.gg/>
 
-引用 Wiki 时应尽量链接到具体页面和固定修订，并记录访问日期。Wiki 适合帮助发现遗漏和解释机制，不应在与当前游戏运行时冲突时被静默视为更高优先级。社区帖子、视频和其他 Wiki 可以作为线索，但关键结论应尽量通过运行时数据或可重复实测确认。
+When citing the Wiki, link to the specific page and pinned revision (or record the access date). The Wiki is helpful for spotting omissions and explaining mechanics, but it must not silently override current runtime game behavior when they conflict. Forum posts, videos, and third-party wikis are useful leads, yet key conclusions should be verified via runtime data or repeatable in-game testing.
 
-Wiki 页面的文字许可不当然覆盖其中由 Klei 或其他权利人拥有的图片。素材授权边界见 [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md)。
+Wiki text licenses do **not** automatically cover images owned by Klei or other rights holders embedded on those pages. See [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md) for asset boundaries.
 
-## 计算模型与舍入
+## Modeling and rounding
 
-项目通常把游戏中的离散事件换算为每秒、每周期或每个对象的平均流量。任何此类转换都应明确：
+ONI Canvas converts discrete in-game events into average rates per second, per cycle, or per building/critter/plant. Every conversion should make clear:
 
-- 原始常量及其单位；
-- 使用的倍率、概率、占空比和时间基准；
-- 是否是期望值、上限、稳态值或瞬时值；
-- 展示舍入与内部精度的区别；
-- 哪些条件来自用户配置，哪些来自游戏事实。
+- Original constants and their units;
+- Multipliers, probabilities, duty cycles, and time bases;
+- Whether the number represents an expected value, cap, steady-state average, or instantaneous peak;
+- The distinction between internal calculation precision and display rounding;
+- Which inputs come from user configuration versus fixed game facts.
 
-画布连线的“完整计算过程”应尽可能暴露这些中间量，而不是只显示最终结果。
+Edge calculation breakdowns should expose these intermediate quantities rather than showing only a final number (see [`src/calculation/README.md`](src/calculation/README.md) *(in Chinese)*).
 
-## 报告数据问题
+## Reporting data issues
 
-可以通过网站右上角「反馈问题」或仓库的数据修正 Issue 提交。请提供游戏版本、最小复现、当前值、期望值和来源。含版权素材的截图只需覆盖说明问题的必要区域，不要上传完整游戏资源包。
+Report numeric or mechanical bugs via **Feedback & Discussion** in the top-right corner of <https://onicanvas.com/> or the [Data or Formula Correction issue template](https://github.com/jadevo1ce/onicanvas/issues/new?template=data_correction.yml). Include the game version, minimal reproduction, observed value, expected value, and source. Keep screenshots containing game assets cropped strictly to the relevant evidence.

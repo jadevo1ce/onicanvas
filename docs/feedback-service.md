@@ -1,83 +1,81 @@
-# 测试版反馈服务
+# Deployment & Beta Feedback Service
 
-反馈入口位于画布右上角。用户可以提交问题描述、最多 3 张图片，并自行选择是否附带当前画布存档。存档默认不上传。
+**English** · [简体中文](feedback-service.zh-CN.md)
 
-## 本地开发
+The in-app **Feedback & Discussion** dialog lives in the top-right corner of the canvas. Users can submit a description, up to 3 images, and optionally attach their current canvas JSON (unchecked by default).
 
-```bash
+## Local development
+
+```sh
 pnpm dev
 ```
 
-这个命令会同时启动：
+This starts both processes together:
 
-- Vite 前端：`http://localhost:5173`
-- 反馈 API：`http://localhost:8787`
+- Vite frontend: `http://localhost:5173`
+- Feedback & share API: `http://localhost:8787`
 
-Vite 会把 `/api/*` 代理到反馈 API。开发反馈默认写入 `data/feedback/`，该目录已加入 `.gitignore`。
+Vite proxies `/api/*` to the local API server. Development feedback writes to `data/feedback/` by default (ignored by Git).
 
-## 生产启动
+## Production startup
 
-```bash
+```sh
 pnpm install --frozen-lockfile
 pnpm build
 PORT=8080 FEEDBACK_DATA_DIR=/data/feedback pnpm start
 ```
 
-生产服务是一个无额外运行时依赖的 Node.js 进程，同时托管构建后的前端和 `/api/feedback`。部署时需要给 `FEEDBACK_DATA_DIR` 配置可持久化磁盘；如果容器文件系统会随发布重建，不应使用默认目录。
+The production server is a lightweight Node.js process serving both the built frontend and `/api/*` endpoints (feedback, `/s/` shares, and `/c/` showcases). Always point `FEEDBACK_DATA_DIR` to persistent storage—do not rely on the default path when deploying on ephemeral container filesystems.
 
-环境变量：
+### Environment variables
 
-- `PORT`：监听端口，默认 `8787`
-- `HOST`：监听地址，默认 `0.0.0.0`
-- `FEEDBACK_DATA_DIR`：反馈持久化目录，默认 `<项目>/data/feedback`
-- `FEEDBACK_ADMIN_USERNAME`、`FEEDBACK_ADMIN_PASSWORD`：反馈后台的 HTTP Basic 登录凭据；两项都配置后才启用后台
-- `FEEDBACK_SMTP_HOST`、`FEEDBACK_SMTP_PORT`、`FEEDBACK_SMTP_USER`、`FEEDBACK_SMTP_PASSWORD`：可选 SMTP 配置
-- `FEEDBACK_NOTIFY_FROM`、`FEEDBACK_NOTIFY_TO`：可选通知邮件的发件人与收件人
-- `FEEDBACK_ADMIN_BASE_URL`：邮件中反馈详情链接的站点地址，例如 `https://onicanvas.com`
+- `PORT` — Listening port (default `8787`)
+- `HOST` — Bind address (default `0.0.0.0`)
+- `FEEDBACK_DATA_DIR` — Persistent directory for feedback, shares, and showcases (default `<repo>/data/feedback`)
+- `FEEDBACK_ADMIN_USERNAME`, `FEEDBACK_ADMIN_PASSWORD` — HTTP Basic credentials for `/feedback-admin/` (both must be set to enable the admin UI)
+- `FEEDBACK_SMTP_HOST`, `FEEDBACK_SMTP_PORT`, `FEEDBACK_SMTP_USER`, `FEEDBACK_SMTP_PASSWORD` — Optional SMTP settings
+- `FEEDBACK_NOTIFY_FROM`, `FEEDBACK_NOTIFY_TO` — Optional notification email sender and recipient
+- `FEEDBACK_ADMIN_BASE_URL` — Public site origin used for links inside notification emails (for example `https://onicanvas.com`)
+- `CDN_TRUST_TOKEN` — Optional shared secret for trusting CDN client-IP headers (see below)
 
-生产环境示例见 `deploy/oni-canvas.env.example`。真实环境文件位于 `/etc/oni-canvas.env`，应设置为
-`root:root` 且权限 `0600`，不得提交到仓库。
+See [`deploy/oni-canvas.env.example`](../deploy/oni-canvas.env.example) for a full template. On production hosts, store the real file at `/etc/oni-canvas.env` owned by `root:root` with mode `0600`, and never commit it to Git.
 
-健康检查地址为 `GET /api/health`。
+Health check endpoint: `GET /api/health`.
 
-仓库中的 `deploy/` 提供当前单机部署所用的 systemd 与 Nginx 配置。应用只监听
-`127.0.0.1:8787`，公网请求由 Nginx 转发；反馈限流仅在请求来自本机反向代理时读取
-`X-Forwarded-For`。Nginx 会覆盖访客自行提供的该请求头，避免伪造限流来源。
+### Reverse proxy, systemd, and CDN
 
-接入阿里云 CDN 后，CDN 通过 `Ali-Cdn-Real-Ip` 传递客户端地址，并额外发送
-`X-Oni-Cdn-Verify`。服务器在 `/etc/oni-canvas.env` 中配置相同的
-`CDN_TRUST_TOKEN` 后才会信任 CDN 地址；没有匹配令牌时仍回退到 Nginx 看到的直接连接地址。
+Reference single-host `systemd` and Nginx configurations live in [`deploy/`](../deploy/). The Node.js server binds only to `127.0.0.1:8787` behind Nginx; rate limiting honors `X-Forwarded-For` only from the local reverse proxy, and Nginx overwrites any visitor-supplied header to prevent spoofing.
 
-静态缓存策略按资源用途区分：构建产物 `assets/` 使用一年不可变缓存，`oni-icons/`
-缓存 30 天，favicon 缓存 1 天，HTML 不缓存。CDN 必须为 `/api/` 配置 0 秒缓存，
-确保健康检查和反馈提交始终回源。
+When sitting behind Alibaba Cloud CDN, the CDN forwards the real client address in `Ali-Cdn-Real-Ip` alongside `X-Oni-Cdn-Verify`. The server trusts the CDN header only when `CDN_TRUST_TOKEN` matches; otherwise it falls back to the direct peer address seen by Nginx.
 
-## 反馈后台
+Static caching policy by asset type:
 
-配置后台用户名和密码后，可以访问 `/feedback-admin/`。后台目前为只读模式，支持：
+- `assets/` (hashed build bundles): 1 year immutable
+- `oni-icons/`: 30 days
+- `favicon.svg`: 1 day
+- HTML documents: no cache
+- `/api/*`, `/feedback-admin*`, `/api/admin/feedback/*`: **0s / bypass cache** on CDN and proxies so health checks, submissions, and admin views always hit origin.
 
-- 按时间倒序查看最近 500 条反馈；
-- 查看问题描述和基础浏览器环境；
-- 预览图片；
-- 下载用户主动附带的画布 JSON。
+## Feedback admin console
 
-后台页面、图片和 JSON 均返回 `Cache-Control: no-store`，并要求每次请求携带 HTTP Basic
-凭据。同一来源在 15 分钟内连续失败 20 次后会被临时限制。Nginx 配置也会明确禁止这些路径被代理缓存。接入 CDN 时，还必须为
-`/feedback-admin*` 和 `/api/admin/feedback/*` 配置 0 秒缓存/不缓存规则。
+When `FEEDBACK_ADMIN_USERNAME` and `FEEDBACK_ADMIN_PASSWORD` are configured, `/feedback-admin/` exposes a read-only admin UI supporting:
 
-后台内容全部按纯文本转义。图片只接受经过文件签名校验的 PNG、JPEG、WebP 和 GIF，画布下载使用
-固定文件名，避免用户输入成为可执行页面内容。
+- Viewing the most recent 500 submissions in reverse chronological order;
+- Inspecting descriptions and basic browser metadata;
+- Previewing attached images;
+- Downloading user-attached canvas JSON files.
 
-## 邮件通知
+All admin pages, images, and JSON downloads return `Cache-Control: no-store` and require HTTP Basic authentication on every request. Twenty consecutive auth failures from the same source within 15 minutes trigger temporary rate limiting.
 
-SMTP 配置完整时，新反馈写入成功后会创建持久化的 `notification.json` 通知任务。后台进程每
-30 秒检查待发送任务：发送成功后记录 `sent` 状态；失败则按指数退避重试，最长间隔 1 小时。
-邮件失败不会影响反馈提交。
+All user text is rendered as escaped plain text. Uploaded images are validated by magic bytes (PNG, JPEG, WebP, GIF only), and canvas downloads use a fixed filename so user input is never served as executable HTML.
 
-通知邮件只包含反馈编号、文字、附件数量和受保护后台的详情链接，不直接附加图片或画布存档。
-阿里云 ECS 推荐使用 DirectMail 的 SSL 465 端口。
+## Email notifications
 
-## 存储结构
+When SMTP variables are configured, each saved submission writes a persistent `notification.json` task. A background loop checks pending notifications every 30 seconds, marks successful deliveries as `sent`, and retries failures with exponential backoff up to 1 hour. Email errors never fail a user's feedback submission.
+
+Notification emails contain only the feedback ID, description text, attachment count, and a link to the protected admin view—never raw images or canvas JSON attachments. On Alibaba Cloud ECS, DirectMail over SSL port `465` is recommended.
+
+## Storage layout
 
 ```text
 data/feedback/
@@ -90,11 +88,11 @@ data/feedback/
       notification.json
 ```
 
-`feedback.json` 保存描述、提交时间、附件清单和基础浏览器环境。服务不主动记录账号、邮箱或 IP。图片与画布仅在用户提交时写入，画布只在用户勾选后上传。
+`feedback.json` stores the description, submission timestamp, attachment list, and basic browser metadata. The service does not intentionally record accounts, emails, or IP addresses. Images and canvases are written only when explicitly provided by the user.
 
-## 当前边界
+## Current limitations
 
-- 这是适合首轮小规模测试的文件存储方案，后台目前只读且不提供搜索、状态流转或删除。
-- 单进程内置简单频率限制；多实例部署时应在网关层统一限流。
-- 运维侧需要定期备份反馈目录，并限制该目录只有应用与授权人员可访问。
-- 测试规模扩大后，可以保持前端接口不变，把 `storeFeedback` 替换为对象存储与数据库。
+- File-based storage designed for early beta scale; the admin console is read-only and does not offer search, workflow statuses, or deletion.
+- Rate limiting is in-memory per process; multi-instance deployments should enforce unified rate limiting at the gateway layer.
+- Operators should back up the data directory regularly and restrict filesystem access to the service account and authorized maintainers.
+- At larger scale, `storeFeedback` can be swapped to object storage and a database without changing frontend APIs.

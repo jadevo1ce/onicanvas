@@ -1,65 +1,53 @@
-# 官方展示画布
+# Official Showcase Canvases
 
-把准备放到 B 站公告、视频简介或项目介绍中的画布 JSON 统一保存在这个文件夹里。
+**English** · [简体中文](README.zh-CN.md)
 
-这里存放的是由项目维护者挑选、准备公开展示的画布，不是普通用户分享或反馈的存储目录。
+This directory stores curated example canvas JSON files selected by the maintainers for public demonstrations, documentation, announcements, and videos. It is **not** a storage directory for regular user shares or feedback.
 
-## 如何放置
+## Current permanent showcase links
 
-1. 在缺氧计算画布中准备好示例，使用「保存」导出 JSON 存档。
-2. 将导出的 `.json` 文件放到本目录，与这个 README 同级。
-3. 建议改为简短、稳定的英文小写文件名，用连字符分词，例如：
-   - `bilibili-intro.json`：B 站首次公告的展示画布；
-   - `oxygen-production.json`：制氧计算示例；
-   - `heat-and-power.json`：热量与电力示例。
+`manifest.json` defines each file, title, and stable slug. Current published showcases:
 
-不要新建空 JSON 或手动修改存档版本号，应使用网站实际导出的完整文件。
+| Source file | Title | Live link |
+| --- | --- | --- |
+| `霸王鹦养殖.json` | Rhex Ranching (`霸王鹦养殖`) | <https://onicanvas.com/c/raptor> |
+| `5调谐火山.json` | 5× Geotuned Volcano (`五调谐火山`) | <https://onicanvas.com/c/volcano> |
+| `原油裂化.json` | Crude Oil Cracking (`原油裂化`) | <https://onicanvas.com/c/oil> |
+| `汉堡星舰.json` | Frost Burger Starship (`汉堡星舰`) | <https://onicanvas.com/c/burger> |
 
-## 更新约定
+Showcase links (`/c/<slug>`) do not expire automatically and are updated by maintainers; regular user `/s/` share links still expire after 180 days. Opening either kind of link loads a local browser copy and never modifies server records.
 
-- 同一张展示画布更新后保留原文件名，方便后续维持固定展示地址。
-- 大版本更新后重新打开这些画布，确认能够加载且计算正确，再导出当前版本存档。
-- 已提交的版本可以通过 Git 历史找回；覆盖未提交文件前，请自行保留副本。
-- 本目录中的文件可以随仓库提交，未来公开仓库时也可能对外公开。请勿放入私人信息、密钥或未经允许公开的他人画布。
+## Adding or updating files
 
-## 固定展示链接
+1. Build the example in ONI Canvas and export a complete JSON save via **Save**.
+2. Place the `.json` file directly in this directory alongside this README.
+3. For new examples, prefer short, stable lowercase kebab-case filenames (for example `oxygen-production.json` or `heat-and-power.json`). Keep existing filenames unchanged when updating an already published showcase so slugs stay stable.
+4. Never hand-craft empty JSON files or manually edit save schema versions—always export from the app.
+5. After major schema updates, re-open and re-verify each canvas to confirm it loads and solves cleanly, then re-export.
+6. Files in this directory are committed to the public repository—never include private information, secrets, or someone else's canvas without permission.
 
-`manifest.json` 指定文件、标题和固定名称。当前四张展示画布：
+## Maintainer publishing workflow
 
-| 原始文件 | 展示链接 |
-| --- | --- |
-| `霸王鹦养殖.json` | <https://onicanvas.com/c/raptor> |
-| `5调谐火山.json` | <https://onicanvas.com/c/volcano> |
-| `原油裂化.json` | <https://onicanvas.com/c/oil> |
-| `汉堡星舰.json` | <https://onicanvas.com/c/burger> |
+Adding a JSON file here does **not** upload or publish it automatically.
 
-展示链接不自动过期，由维护者更新内容；普通用户的 `/s/` 分享仍保留 180 天。打开任何一种链接都只导入访客的本地副本，不修改服务器存档。
+1. From the repository root, run:
+   ```sh
+   pnpm exec tsx scripts/prepare-showcases.ts
+   ```
+   This migrates legacy saves through the real app import, solve, and export pipeline, confirms every showcase solves deterministically with no lost nodes or edges, re-imports the exported result to verify round-trip fidelity, and writes validated files to `output/showcase-prepared/` without modifying source JSONs. Unresolved transport directions or incomplete solves block publishing.
 
-## 维护者发布流程
+2. Transfer the validated files to the server and publish each slug (for example, `raptor`):
+   ```sh
+   node server/publish-showcase.mjs \
+     --dir /var/lib/oni-canvas/feedback/showcases \
+     --file /path/to/prepared/raptor.json \
+     --slug raptor --title '霸王鹦养殖'
+   ```
 
-放入文件**不会自动上传**。先在项目根目录运行：
+Publishing notes:
 
-```bash
-pnpm exec tsx scripts/prepare-showcases.ts
-```
-
-该命令通过应用实际导入、求解和导出流程迁移旧存档，检查四张图都有确定结果、节点连线没有丢失，并对导出结果重新导入验证。全部通过后写入 `output/showcase-prepared/`，不改动原始 JSON。需要人工处理的运输方向或未完成的计算会阻止发布。
-
-把经过验证的生成文件传到服务器后，在服务器上运行（以霸王鹦为例）：
-
-```bash
-node server/publish-showcase.mjs \
-  --dir /var/lib/oni-canvas/feedback/showcases \
-  --file /path/to/prepared/raptor.json \
-  --slug raptor --title '霸王鹦养殖'
-```
-
-发布目录应与应用的 `SHOWCASE_DATA_DIR` 一致，默认是 `FEEDBACK_DATA_DIR/showcases`。只有能写入该目录的维护者能够发布；公开接口仅允许读取，没有发布或更新接口。无需开放新的公网端口。
-
-更新时保留 `slug`，链接不会改变。相同内容重复发布不会产生新版本；更改内容或标题时保留不可变的历史快照，再原子切换 `current.json`。发布中断留下的 `.publish-lock` 应由维护者确认没有运行中的发布进程后再清理。
-
-回退时，从对应 `revisions/*.json` 中取出 `archive`，保存为 JSON，再用相同 `slug` 发布即可。旧快照不会被普通分享的过期清理删除。整个展示数据目录需要和反馈、分享数据一同备份。
-
-“不自动过期”不等于跨版本永远兼容；后续存档格式变动时仍需重新验证并更新示例。
-
-本目录没有放在 `public/` 下，不会仅因前端构建而成为可直接访问的静态资源。
+- The target directory must match `SHOWCASE_DATA_DIR` (defaults to `FEEDBACK_DATA_DIR/showcases`). Public APIs are read-only; only maintainers with write access on the host can publish, and no extra public port is required.
+- Re-publishing under the same `slug` keeps the URL unchanged. Identical content is a no-op; content or title changes retain an immutable snapshot under `revisions/*.json` before atomically switching `current.json`. If a publish is interrupted, verify no publish process is running before removing `.publish-lock`.
+- To roll back, extract `archive` from the desired `revisions/*.json` file, save it as JSON, and re-publish under the same `slug`. Historical revisions are never removed by regular share cleanup. Back up the showcase directory alongside feedback and share data.
+- “Non-expiring” does not guarantee permanent cross-version compatibility; re-verify and refresh showcases when save schemas change.
+- Because `showcase/` is outside `public/`, frontend builds do not expose these JSON files directly as static assets.

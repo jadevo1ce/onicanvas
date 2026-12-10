@@ -1,38 +1,52 @@
 # Changelog
 
-本文件记录缺氧计算画布面向用户的重要变化。项目仍处于测试阶段，尚未建立稳定的发布节奏和兼容性承诺。
+**English** · [简体中文](CHANGELOG.zh-CN.md)
 
-格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号计划遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
+This file records notable user-facing changes in ONI Canvas. The project is in public beta and does not yet commit to a fixed release cadence or long-term save compatibility guarantee.
+
+Format inspired by [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with future formal releases planned to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
 ### Added
 
-- 添加菜单支持跨类别搜索，包含个人系统；搜索时显示类别，清空后回到原目录，桌面和手机均可使用；
-- 增加《眼冒金星》火箭组装、推进资源、航程与构型检查；
-- 增加可独立分享的使用文档链接，以及平衡断点的交互演示与循环补入示例；
-- 支持将指定输入输出设为不关心，并在画布与存档中保留设置；
-- 增加 AGPL-3.0-only 许可正文、许可边界和第三方素材说明；
-- 增加贡献、DCO、安全、隐私、数据来源、商标与依赖声明；
-- 增加公开仓库卫生检查，阻止本地路径、密钥和生成产物被误提交。
+- Full bilingual (English & Simplified Chinese) documentation across README, contributing guide, governance policies, data/asset guides, model docs, and GitHub issue/PR templates.
+- Contributor Covenant Code of Conduct (`CODE_OF_CONDUCT.md` / `CODE_OF_CONDUCT.zh-CN.md`) and cross-platform build/deploy guide for the local dumper mod (`mod/README.md` / `mod/README.zh-CN.md`).
 
 ### Changed
 
-- 计算冲突优先指出“全部处理”缺少去处的具体节点，支持定位及打开折叠内部设置；明确区分已确认阻碍与建议检查，并复用未变化分量的诊断；
-- 修正计算冲突提示中的复制人与仿生人名称，避免显示内部编号，并与画布名称的语言保持一致；
-- 对有明确供给却只能零运行的循环显示常驻“循环无法平衡”提示；通过独立可行性检查避免把正常停机、无目标或未完成诊断误报为图错误；
-- 补回经液温调节器向上游传递热需求的修复，避免已有加热链仍显示额外热量输入而设备停转；
-- 禁止从外部合并同一折叠子图的端口，避免蔗糖等入口被意外接成内部循环后消失；嵌套子图采用相同规则；
-- 修复折叠子图轻拖物料时误合并，合并改按当前画布物料主体的实际重叠判断；子图支持剪刀、嵌套与共享端口剪切；
-- 微芯片默认平衡断点；无产出器械的独立耗材入口也默认断点，同时保留使用次数的全部处理、公共生产支路和手动配置；
-- 热量等画布资源统一支持“全部处理”，温度待求时也按完整热量收支检查盈余；
-- 修正平衡断点剪开后两侧固定条件的计算，并让无固定条件的一侧按图的语义继承推动量；
-- 改进存档迁移与启动异常恢复，意外恢复失败时保留原缓存；
-- 清理历史中被跟踪的浏览器调试、审计输出和本地生成文件；
-- 数据导出脚本改为使用可配置路径，不再写死个人电脑目录。
+- Aligned local setup instructions, UI feedback label references (**Feedback & Discussion**), and `jadevo1ce/onicanvas` repository links across all documentation.
+- Fixed broken internal research links in the rocketry guide and refreshed showcase documentation for the public repository.
+
+## [20261124-u60-b6fab52] - Public Source Snapshot
+
+First public source snapshot corresponding to the live `20261124-u60-b6fab52` deployment.
+
+### Added
+
+- Cross-category search in the add palette (including personal custom systems), displaying category labels while searching and restoring the previous category when cleared on both desktop and mobile.
+- *Spaced Out!* rocketry assembly, per-cycle propellant requirements, range/endurance calculations, and configuration validation.
+- Shareable direct links for in-app guides, plus interactive balance-breakpoint demos and closed-loop refill examples.
+- Support for marking specific inputs or outputs as ignored, preserved across the canvas and saved JSON files.
+- Open-source governance suite: `AGPL-3.0-only` license, third-party asset boundaries, contributing guide, DCO 1.1, security policy, privacy policy, data sources, trademark policy, and dependency notices.
+- Automated public repository hygiene checks preventing accidental commits of local paths, secrets, or generated artifacts.
+
+### Changed
+
+- Conflict diagnostics now pinpoint specific nodes where **Process all** lacks a sink, support jumping to and opening folded internals, distinguish confirmed blockers from suggested checks, and reuse diagnostics for unchanged graph components.
+- Fixed Duplicant and Bionic Duplicant display names in conflict messages to avoid exposing internal IDs and to follow the canvas language.
+- Added a persistent “Loop cannot balance” indicator when a cycle has active supply yet can only run at zero flow, backed by an independent feasibility check so normal shutdowns or unconstrained graphs are not misreported.
+- Restored upstream heat-demand propagation through Liquid Tepidizers so existing heating chains do not request spurious external heat and stall.
+- Prevented merging ports of the same folded subgraph from outside (including nested subgraphs) so inputs such as Sucrose cannot accidentally short-circuit into disappearing internal loops.
+- Fixed accidental merges during light drags on folded subgraphs by checking actual material body overlap; extended scissor cuts to nested subgraphs and shared ports.
+- Enabled balance breakpoints by default for Microchips and standalone consumable inputs on non-producing buildings, while preserving **Process all** usage counts, shared production branches, and manual overrides.
+- Unified **Process all** support across heat and other canvas resources, checking full thermal surplus even when temperature is still solved dynamically.
+- Refined fixed-condition solving on both sides of a balance-breakpoint cut so the unconstrained side inherits driving flow semantically.
+- Improved save migration and startup recovery, preserving original local cache bytes if recovery fails.
+- Removed legacy tracked debug/audit artifacts and replaced hardcoded personal paths in data extraction scripts with configurable arguments.
 
 ## 0.1.x test series
 
-公开测试阶段使用的版本系列。该系列持续快速迭代，暂不保证旧画布存档与后续版本兼容，也尚未建立对应的正式 GitHub Release。
+Rapidly evolving early public test builds prior to the public source snapshot. Save formats in this series are not guaranteed to remain forward-compatible and do not have formal GitHub Releases.
 
 [Unreleased]: https://github.com/jadevo1ce/onicanvas/commits/main

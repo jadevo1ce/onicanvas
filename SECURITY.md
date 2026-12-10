@@ -1,43 +1,48 @@
-# 安全政策
+# Security Policy
 
-## 支持范围
+**English** · [简体中文](SECURITY.zh-CN.md)
 
-缺氧计算画布目前处于测试阶段。安全修复以线上运行版本和 `main` 分支的最新代码为主；旧提交、第三方分支和自行修改的部署不承诺单独维护。
+## Supported versions
 
-## 私下报告漏洞
+ONI Canvas is currently in public beta. Security fixes target the live deployment on <https://onicanvas.com/> and the latest code on the `main` branch. Older commits, third-party forks, and self-hosted modifications are not separately maintained.
 
-请不要在公开 Issue、QQ群、评论区或社交平台中首先披露尚未修复的漏洞细节。
+## Reporting a vulnerability privately
 
-在公开仓库启用 GitHub Private Vulnerability Reporting 前，请通过 <https://onicanvas.com/> 右上角的「反馈问题」提交，并在开头注明 **[安全问题]**。请不要附带真实用户数据、线上密钥或能够直接接管系统的完整凭据。
+**Please do not disclose unpatched security vulnerabilities publicly** in GitHub issues, discussions, comment sections, group chats, or social media.
 
-报告最好包含：
+Use one of the following private channels:
 
-- 受影响的页面、接口和版本或提交；
-- 最小复现步骤与预期影响；
-- 测试所用浏览器、系统和网络环境；
-- 已采取的临时规避方式；
-- 在不泄露敏感信息前提下的截图或请求样例。
+1. **GitHub Private Vulnerability Reporting** (preferred when enabled): submit a private advisory via the repository's **Security → Advisories** tab on GitHub.
+2. **In-app fallback:** open **Feedback & Discussion** in the top-right corner of <https://onicanvas.com/> and prefix your message with **`[Security]`**. Do **not** attach real user data, live secrets, or full credentials capable of taking over a system.
 
-若反馈入口本身不可用，可先提交一个不包含漏洞细节的普通 Issue，请维护者建立私下沟通渠道。
+A helpful report includes:
 
-## 处理方式
+- Affected page, API endpoint, and release or commit hash;
+- Minimal reproduction steps and expected impact;
+- Browser, operating system, and network environment used for testing;
+- Any temporary workaround you identified;
+- Redacted screenshots or request samples (with no sensitive data).
 
-维护者会尽力：
+If both channels are unavailable, open a minimal public issue **without any vulnerability details** asking the maintainer to establish a private channel.
 
-1. 确认收到报告并判断影响范围；
-2. 与报告者协调必要的补充信息；
-3. 在修复可用后更新线上版本；
-4. 对具有普遍影响的问题发布简明安全说明，并在征得同意后致谢报告者。
+## Response process
 
-测试阶段暂不承诺固定响应时限，但会优先处理可能导致代码执行、身份验证绕过、反馈附件泄露、任意文件访问、跨站脚本或服务滥用的问题。
+Maintainers will make a best effort to:
 
-## 安全研究边界
+1. Acknowledge receipt and assess severity and scope;
+2. Coordinate with the reporter if additional details are needed;
+3. Deploy a fix to the live service and commit the patch;
+4. Publish a concise security note for broadly impactful issues, crediting the reporter with their permission.
 
-欢迎在自己的画布和测试数据上进行善意验证。请勿：
+During beta we do not commit to a fixed SLA, but we prioritize issues that could lead to remote code execution, authentication bypass, feedback attachment disclosure, arbitrary file access, cross-site scripting (XSS), or service abuse.
 
-- 访问、修改或公开其他用户的反馈、附件或分享内容；
-- 进行会明显影响正常用户的压力测试或自动化高频请求；
-- 利用漏洞建立持久访问、横向移动或读取无关数据；
-- 在修复部署前公开可直接复现的攻击细节。
+## Good-faith research boundaries
 
-本政策不是悬赏计划，也不授权违反适用法律或第三方服务条款的行为。
+We welcome good-faith security testing against your own canvases and test data. Please do **not**:
+
+- Access, modify, or disclose other users' feedback submissions, attachments, or shared canvases;
+- Run high-frequency automated scans or load tests that disrupt normal users;
+- Establish persistent access, move laterally, or read unrelated host data;
+- Publicly release exploit details before a fix is deployed.
+
+This policy is not a bug bounty program and does not authorize activity that violates applicable laws or third-party terms of service.

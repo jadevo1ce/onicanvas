@@ -1,50 +1,52 @@
-# 火箭计算
+# Rocketry Calculations (*Spaced Out!*)
 
-当前支持《眼冒金星》的 8 种引擎和 24 种非引擎模块。每张火箭卡设置一艘具体构型，按选定驾驶条件下的连续巡航工况计算。数量最大为 1，可以用 0～1 的小数表示利用率，例如 0.38 表示使用这艘火箭 38% 的额定能力。
+**English** · [简体中文](rocketry.zh-CN.md)
 
-## 开始组装
+ONI Canvas currently models **8 rocket engines** and **24 non-engine modules** from *Oxygen Not Included: Spaced Out!*. Each rocket card represents one concrete stack evaluated under continuous cruise conditions for the chosen piloting setup. Its count is capped at `1`, with fractional values in `0–1` representing utilization (for example, `0.38` means using 38% of that rocket's rated capacity).
 
-1. 打开底部「火箭」类别，把引擎拖到画布。
-2. 在火箭详情中添加前锥、驾驶模块和推进储舱。前锥等顶部限定模块自动置顶，引擎固定在底部，普通模块可用上下按钮排序。画布图标按当前构型堆叠游戏模块素材，随添加、删除、排序和撤销同步更新。
-3. 燃料由引擎自动确定。安装氧化剂舱后才生成对应输入：液体舱自动使用液氧；固体舱可在该舱设置中选择氧石或肥料，同艘固体舱共用这一选择。移除最后一个氧化剂舱时，对应输入随之移除；已安装的空舱仍保留额定输入。默认按满载计算，也可以分别填写各个储舱的装载量。
-4. 设置驾驶条件；输入端可接入现有生产链。
-5. 点击航行资源，在「需求量」中填写需要的星图格/周期。火箭数量留空时，求解器在 0～1 内反推利用率与原料需求；也可以固定利用率计算产出。需求超过单艘能力时会报告供需不足。
-6. 查看单艘高度、装载航程、等效续航，以及航行资源的总流量。
+## Getting started
 
-每种引擎都是独立的节点类型，创建后固定；需要另一种引擎时，从「火箭」类别另建一艘。同类储舱可以重复添加，排序时各舱的装载量跟随原实例。
+1. Open the **Rocketry** category at the bottom and place an engine on the canvas.
+2. In the rocket inspector, add a nosecone, piloting module, and propellant tanks. Top-only modules (such as nosecones) snap to the top automatically, the engine stays anchored at the bottom, and middle modules can be reordered with the up/down buttons. The stacked module icon updates live with additions, removals, reordering, and undo.
+3. Fuel is determined automatically by the engine. Oxidizer inputs appear only after installing an oxidizer tank: liquid tanks automatically require Liquid Oxygen, while solid tanks let you pick Oxylite or Fertilizer (shared across solid tanks on the same rocket). Removing the last oxidizer tank removes its input; an installed empty tank still preserves the rated input port. Tanks default to full capacity and can also be filled individually.
+4. Configure piloting attributes and bonuses, then connect fuel/oxidizer/data-bank inputs into your production chain.
+5. Select the travel output node and enter a required **hexes/cycle** demand. When rocket count is left unconstrained, the solver back-calculates utilization in `0–1` and the required propellant rates; alternatively, pin utilization directly to calculate travel output. Demands exceeding a single rocket's capacity report a shortfall.
+6. Inspect rocket height, loaded range, equivalent endurance, and total travel flow.
 
-八种引擎分别注册独立计算模型，固定各自的燃料、储舱适配、动力、负担和燃料效率；共同的飞行公式复用基础函数。模块库只提供当前引擎可用的推进舱。每艘使用一种氧化剂，切换固体与液体储舱时须先移除现有氧化剂舱；输入端随后自动更新，距离节点保持原身份。
+Each engine is a distinct node type fixed at creation—to use a different engine, add another rocket from the **Rocketry** category. Identical tank modules can be added multiple times, and each tank's fill amount follows its instance when reordered.
 
-## 如何理解结果
+All 8 engines register independent calculation models fixing their fuel, compatible tanks, engine power, burden, and fuel efficiency while sharing common flight formulas. Only tanks compatible with the chosen engine appear in the module picker. Each rocket uses a single oxidizer type; to switch between solid and liquid oxidizer tanks, remove the existing oxidizer tank first—input ports update automatically while the travel node preserves its identity.
 
-| 结果 | 含义 |
+## Understanding the results
+
+| Metric | Meaning |
 | --- | --- |
-| 每周期燃料、氧化剂、数据库输入 | 以当前额定巡航速度持续推进的等效资源需求 |
-| 星图格/周期 | 航行资源为各火箭构型的航速 × 利用率之和；火箭详情显示单艘额定航速 |
-| 高度 / 上限 | 各模块的实际建筑格高度之和，以及当前引擎的高度限制 |
-| 满载最远 / 当前装载最远 | 燃料、氧化剂当量及必要机器人数据库共同支持的完整推进距离 |
-| 等效续航 | 推进距离除以无临时任务控制加成的基准速度 |
+| Fuel, oxidizer, and Data Bank input / cycle | Equivalent resource demand for continuous propulsion at the rated cruise speed |
+| Hexes / cycle | Travel resource equals the sum of `cruise speed × utilization` across rockets; the inspector shows single-rocket rated cruise speed |
+| Height / limit | Sum of tile heights for installed modules versus the engine's height cap |
+| Full-load max range / Current loaded range | Complete propulsion distance supported by loaded fuel, oxidizer equivalent, and required Robo-Pilot Data Banks |
+| Equivalent endurance | Loaded propulsion range divided by the baseline speed without temporary Mission Control buffs |
 
-装载量决定单次航程，增加模块还会增加负担并改变速度。等效续航没有计入起降、装卸、停驻或路线安排，因此不能当作实际往返任务时间。任务控制加成只用于其生效时的额定工况；数据库耗尽会改变驾驶状态时，续航会显示待计算。
+Tank fill determines single-trip range, while adding modules increases burden and changes speed. Equivalent endurance excludes launch/landing, loading/unloading, idling, and route scheduling, so it is not a literal round-trip mission time. Mission Control buffs apply only to the rated operating point while active; if Data Bank depletion would alter piloting state, endurance is shown as pending.
 
-航行按引擎区分为普通资源，例如「液氢火箭航行」「小型石油火箭航行」。同引擎的航行节点可以合并，合并后各构型仍保留自己的航速和耗料比例；不同引擎不能合并。支持固定供需、自动平衡、转运、拆分、复制及系统接口。距离保持星图格单位，没有质量或温度属性。
+Travel outputs are ordinary resources keyed by engine (for example, *Liquid Hydrogen Rocket Travel* or *Small Petroleum Rocket Travel*). Travel nodes for the same engine can be merged—each stack keeps its own speed and propellant ratio—while different engines cannot be merged. Travel resources support fixed supply/demand, balance breakpoints, transport channels, splitting, copying, and custom system ports. Distance uses hexes and carries no mass or temperature properties.
 
-固定航行需求会在每个火箭节点 0～1 的范围内反推利用率，并同步缩放耗料。同引擎需要更大总能力时，应添加第二个火箭节点并合并航行资源。燃料供给不足、需求超过单艘能力或固定利用率与需求矛盾时，按普通供需规则反馈；单艘航速不会随利用率改变。
+A fixed travel demand solves utilization within `0–1` per rocket node and scales propellant rates proportionally. When you need more capacity from the same engine class, add a second rocket node and merge their travel outputs. Fuel shortages, demands exceeding single-rocket capacity, or conflicting fixed utilization and demand are reported through standard conservation diagnostics; a single rocket's rated cruise speed does not change with utilization.
 
-## 示例
+## Worked example
 
-小型石油引擎、小型固体氧化剂舱、单太空员前锥；装石油 450 kg、氧石 225 kg，驾驶属性 0、无任务控制加成：
+Small Petroleum Engine + Small Solid Oxidizer Tank + Solo Spacefarer Nosecone; loaded with 450 kg Petroleum and 225 kg Oxylite, Piloting skill `0`, no Mission Control buff:
 
-- 高度 9 / 20 格，最远 10 星图格。
-- 巡航 3.1 星图格/周期，等效续航约 3.23 周期。
-- 单艘每周期需要石油 139.5 kg、氧石 69.75 kg。
-- 单个节点固定输出 1.178 星图格/周期时，计算为 0.38 艘利用率，需要石油 53.01 kg/周期、氧石 26.505 kg/周期。单次最远仍为 10 星图格。
-- 单个节点要求 6.2 星图格/周期会超过 1 艘上限；需要添加第二艘同引擎火箭，并合并两者的航行资源。
+- **Height:** `9 / 20` tiles; **Max range:** `10` hexes.
+- **Cruise speed:** `3.1` hexes/cycle; **Equivalent endurance:** `~3.23` cycles.
+- **Per-cycle demand (1 full rocket):** `139.5 kg` Petroleum and `69.75 kg` Oxylite.
+- Pinning output to `1.178` hexes/cycle solves to `0.38` rocket utilization (`53.01 kg/cycle` Petroleum and `26.505 kg/cycle` Oxylite), while single-trip max range remains `10` hexes.
+- Requesting `6.2` hexes/cycle on one rocket exceeds the 1-rocket cap; add a second Small Petroleum Rocket and merge their travel outputs.
 
-## 构型与保存
+## Validation & persistence
 
-缺前锥、缺驾驶模块、缺必要推进储舱、超高、燃料不兼容或超容量会显示具体错误，相关距离输出暂停认证。修复构型后自动恢复计算；模块操作支持撤销。
+Missing nosecones, missing piloting modules, missing required propellant tanks, excess height, incompatible fuels, or over-filled tanks show specific validation errors and pause distance certification until fixed. Fixing the stack restores solving automatically; module edits support undo.
 
-货运、科研、钻采和投送等功能模块目前参与构型、容量与负担计算，任务资源收益留待后续扩展。各氧化剂舱采用同一种适配氧化剂。
+Cargo, research, drillcone, and payload modules currently participate in layout, capacity, and burden calculations; mission yield outputs are left for future expansion.
 
-火箭可随画布保存、分享、折叠及作为自定义系统复用；模板实例化为火箭和模块分配独立实例身份，航行资源保留相同引擎类型。旧 v11 画布会转换航行身份，并保留原来固定一艘的工况；取消数量固定后即可由需求反推。详细规则与来源见[研究报告](rocketry-research.md)和[实现记录](rocketry-implementation-plan.md)。
+Rockets save, share, fold, and instantiate inside custom systems normally; template instantiation assigns fresh rocket and module instance IDs while keeping engine-typed travel resources intact. Legacy v11 saves migrate travel resource identity automatically while preserving the original fixed count of 1 (unpin the count to let demand solve utilization). For schema and migration details, see [`src/persistence/README.md`](../src/persistence/README.md) *(in Chinese)*.

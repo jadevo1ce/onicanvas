@@ -1,55 +1,55 @@
-# 隐私说明
+# Privacy Policy
 
-生效日期：2026-08-23
+**English** · [简体中文](PRIVACY.zh-CN.md)
 
-本说明适用于由项目维护者运营的 <https://onicanvas.com/>。自行部署的第三方实例由其运营者负责，可能采用不同的日志、存储和隐私做法。
+Effective date: 2026-08-23 (last reviewed: 2026-12-10)
 
-## 不主动提交时
+This policy applies to the official instance operated by the project maintainers at <https://onicanvas.com/>. Third-party self-hosted instances are operated independently and may have different logging, storage, and privacy practices.
 
-画布会保存在浏览器本地存储中，以便刷新后继续编辑。普通画布编辑不需要账号，也不会因为自动保存而把完整画布上传到官方服务器。
+## Normal local use (without explicit submission)
 
-为避免版本切换时仍打开的旧页面覆盖新版存档，不同存档格式使用独立的本地副本。升级会读取旧副本并保留原文；之后新旧版本的编辑分别保存，不会自动合并。清空当前画布不删除其他版本的副本；清除浏览器对此站点的全部数据会一并删除这些副本。
+Your canvas is saved in your browser's local storage so you can continue editing across refreshes. Normal editing requires no account and does **not** automatically upload your canvas to official servers.
 
-当前应用未集成广告、第三方行为分析或跨站追踪代码。浏览器、CDN、Nginx 和云服务商仍可能为传输、安全、限流和故障排查处理常规技术信息，例如 IP 地址、请求时间、请求路径、User-Agent 和错误日志。这些基础设施日志不属于画布内容，但可能按各运营环境的配置保留。
+To prevent an older open browser tab from overwriting a newer save schema during version upgrades, different save versions use separate local storage keys. Upgrades read the older copy while preserving it untouched; edits across versions remain isolated and are never merged automatically. Clearing the active canvas does not remove older version copies; clearing all site data in your browser removes all local copies.
 
-## 反馈问题
+The app currently includes **no** advertising scripts, third-party behavioral analytics, or cross-site trackers. Infrastructure components (browser, CDN, Nginx, and cloud hosting) may still process standard technical logs—such as IP addresses, request timestamps, paths, User-Agent strings, and error logs—for delivery, security, rate limiting, and troubleshooting.
 
-只有在你主动点击提交反馈时，服务器才会接收：
+## In-app feedback
 
-- 你填写的问题描述；
-- 你主动添加的最多 3 张图片；
-- 页面地址、浏览器 User-Agent、视口尺寸和浏览器语言；
-- 仅在你勾选“上传当前画布存档”后提交的画布 JSON。
+Only when you explicitly submit feedback through **Feedback & Discussion** does the server receive:
 
-应用不会把 IP 地址写入反馈内容文件，但服务器会在内存中按来源地址实施频率限制，反向代理或云服务仍可能记录网络日志。反馈用于复现问题、校正数据、改进功能、防止滥用以及在已配置时向维护者发送通知。
+- The problem description you write;
+- Up to 3 images you choose to attach;
+- Page URL, browser User-Agent, viewport dimensions, and browser language;
+- Your current canvas JSON **only if** you check the option to attach it.
 
-反馈当前保留到维护者人工删除或后续引入明确的自动清理策略为止。后台只向拥有管理凭据的维护人员开放。不要在反馈中填写账号密码、访问令牌、真实存档中的私人信息，或无权分享的内容。
+The application does not write IP addresses into saved feedback records, though the server performs in-memory per-IP rate limiting and reverse proxies or cloud infrastructure may retain standard access logs. Feedback is used to reproduce bugs, verify game data, improve features, prevent abuse, and notify maintainers when email notifications are configured.
 
-## 分享链接
+Feedback is currently retained until manually deleted by maintainers or until an explicit automated retention policy is introduced. The admin interface is restricted to maintainers with administrative credentials. Please do not include passwords, access tokens, private personal details, or content you do not have the right to share.
 
-维护者发布的 `/c/` 展示画布不自动过期，并保留历史版本，以便长期展示、更新和回退。普通用户无法通过公开接口创建或修改此类展示画布。访客打开后编辑的是自己的本地副本，不会回传到展示存档。
+## Share links and official showcases
 
-当你主动生成分享链接时，服务器会保存当前画布 JSON，以及创建时间、到期时间、文件大小、存档版本、节点数和连线数。分享链接：
+- **Official `/c/` showcases:** Maintained by project maintainers, do not expire automatically, and retain revision history for demonstration and rollback. Visitors cannot create or modify `/c/` showcases via public APIs; editing an opened showcase only modifies your local browser copy.
+- **User `/s/` share links:** When you explicitly generate a share link, the server stores your canvas JSON along with creation time, expiration time, file size, save version, node count, and edge count. Share links:
+  - Use unpredictable random IDs, but anyone with the link can view the canvas;
+  - Expire after **180 days** by default and are automatically cleaned up;
+  - Are not intended for secrets, personal data, or long-term archival backups;
+  - Cannot currently be revoked by users ahead of expiry—contact the maintainers promptly if sensitive content was shared by mistake.
 
-- 使用不可预测的随机标识，但任何获得链接的人都可以读取对应画布；
-- 默认保存 180 天，到期后由服务自动清理；
-- 不适合保存秘密、个人信息或长期唯一备份；
-- 目前不能由用户提前撤销，因此误发敏感内容时应尽快联系维护者。
+## Local data and user choices
 
-## 本地数据和用户选择
+You can clear locally stored canvases and unit/language preferences at any time via your browser's site-data settings. Clearing browser data, using private browsing, or schema migrations can result in loss of local data; back up important canvases by exporting JSON or PNG files.
 
-你可以通过浏览器的站点数据设置清除本地画布和偏好。清除浏览器数据、使用隐私模式或版本迁移都可能导致本地内容丢失；重要画布应自行导出 JSON 或 PNG 备份。
+You can opt out of attaching screenshots, uploading canvases with feedback, or creating share links. Core local calculation features do not depend on any server upload.
 
-你可以选择不提交反馈附件、不上传画布存档，也可以不使用分享链接。核心本地计算功能不依赖这些主动上传功能。
+## Data sharing and security
 
-## 数据共享与安全
+We do not sell feedback or canvas data. Infrastructure providers (hosting, CDN, storage, email delivery, and DDoS/security tooling) may process data strictly as technical service providers. Maintainers may also use anonymized summaries of reported issues to improve automated tests, documentation, and public bug tracking.
 
-项目不出售反馈或画布数据。为托管网站、CDN、存储、邮件通知和安全防护所必需时，基础设施服务商可能作为技术提供方处理相关数据。维护者也可能在去除私人或可识别内容后，用问题摘要改进测试、文档和公开缺陷记录。
+We apply access controls, strict attachment type and size checks, rate limiting, and `no-store` headers on admin routes, though no internet service can guarantee absolute security.
 
-项目采用访问控制、附件类型与大小校验、限流和不缓存后台页面等措施，但任何互联网服务都无法保证绝对安全。
+## Access, deletion, and policy updates
 
-## 查询、删除与变更
+To inquire about or request deletion of feedback or a share link you submitted, contact the maintainers via **Feedback & Discussion** in the top-right corner of <https://onicanvas.com/> and include the feedback ID or full share URL along with enough context to confirm ownership. Because the service has no user accounts, maintainers may be unable to verify anonymous ownership; when ownership cannot be confirmed, we prioritize preventing unauthorized disclosure.
 
-如需查询或删除自己提交的反馈或分享内容，请通过网站右上角「反馈问题」联系维护者，提供反馈编号或完整分享链接，以及足以说明你是提交者的信息。由于当前没有用户账号，维护者可能无法可靠确认匿名内容的归属；在无法核验时会优先避免向请求者泄露内容。
-
-功能或数据处理方式发生实质变化时，本文件会更新日期并在 [`CHANGELOG.md`](CHANGELOG.md) 记录。正式公开前还应根据实际运营主体、服务器日志与适用法律进行一次隐私合规复核。
+Material changes to data handling will update this document and be noted in [`CHANGELOG.md`](CHANGELOG.md).

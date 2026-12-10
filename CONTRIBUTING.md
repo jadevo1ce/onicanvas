@@ -2,39 +2,122 @@
 
 **English** · [简体中文](CONTRIBUTING.zh-CN.md)
 
-Start from `main`. Small bug fixes, translation improvements, and game-data corrections are welcome. For a new feature, major interface change, or model redesign, open an [issue](https://github.com/jadevo1ce/onicanvas/issues) to discuss the scope first. Report security issues [privately](SECURITY.md).
+Thank you for helping improve ONI Canvas! Start from `main`. Small bug fixes, translation improvements, documentation edits, and game-data corrections backed by clear evidence are especially welcome.
 
-## Run your copy
+All participation in this repository and community spaces is governed by our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-Fork the repository on GitHub, clone your fork, and create a topic branch from `main`. Install Node.js 24.12.0 (`nvm install` in this directory if you use nvm) and pnpm 11.5.3. This snapshot includes the data needed for development and tests.
+## Before you start
+
+- For new features, significant UI redesigns, or solver/model refactors, open a [GitHub Issue](https://github.com/jadevo1ce/onicanvas/issues) or [Discussion](https://github.com/jadevo1ce/onicanvas/discussions) first to align on direction.
+- Small, unambiguous fixes (typos, minor doc edits, targeted bug fixes) can go straight to a pull request.
+- **Do not disclose security vulnerabilities publicly.** Follow [`SECURITY.md`](SECURITY.md) instead.
+- Never commit secrets, live user feedback, private canvases, build artifacts, or local absolute paths (checked automatically by `pnpm check:repo-hygiene` and CI).
+- Never add third-party game assets, game DLLs, decompiled source code, or wiki files without clear provenance and rights.
+
+## Run your copy locally
+
+Fork the repository on GitHub, clone your fork, and create a topic branch from `main`.
+
+- **Recommended toolchain:** Node.js `24.12.0` (`nvm install` / `nvm use` in this directory via [`.nvmrc`](.nvmrc)) and pnpm `11.5.3`
+- **Minimum toolchain:** Node.js `>= 20` and pnpm `>= 10` (see [`package.json`](package.json))
+
+This branch includes the game data and assets required for development and tests, so you can start right away:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open `http://localhost:5173`. The local API listens on `http://localhost:8787`. To try a small check, run `node --import tsx src/i18n/locale.check.ts` and find the rule for `en_GB` in `src/i18n/locale.ts`.
+Open `http://localhost:5173` (the local API server listens on `http://localhost:8787`).
+
+> **Quick warm-up exercise:** Run `node --import tsx src/i18n/locale.check.ts`, then locate the `en_GB` handling rule in `src/i18n/locale.ts`.
+
+### Starting points by task
 
 | If you are changing | Start here | Focused check |
 | --- | --- | --- |
-| Interface text or translations | `src/components/`, `src/i18n/locales/` | `pnpm check:i18n` |
-| A calculation or solver rule | [Calculation models](src/calculation/README.md), `src/solver/` | Run a nearby check, e.g. `node --import tsx src/calculation/providers/steamTurbine.check.ts` |
-| Feedback, sharing, or site serving | `server/` | `pnpm test:server` |
+| UI copy, controls, or localization | `src/components/`, `src/i18n/locales/` | `pnpm check:i18n` |
+| Calculation formulas or solver rules | [`src/calculation/README.md`](src/calculation/README.md) *(in Chinese)*, `src/solver/` | Run a nearby check, e.g. `node --import tsx src/calculation/providers/steamTurbine.check.ts` |
+| Explainability traces | [`src/explain/README.md`](src/explain/README.md) *(in Chinese)* | `node --import tsx src/explain/playerCalculationDocument.check.ts` |
+| Save formats, caching, or migrations | [`src/persistence/README.md`](src/persistence/README.md) *(in Chinese)* | `node --import tsx src/persistence/canvasDocument.check.ts` |
+| Directional transport pools & breakpoints | [`docs/pool-model.md`](docs/pool-model.md), `src/transportGraph.ts` | `node --import tsx src/transportGraph.check.ts` |
+| *Spaced Out!* rocketry calculations | [`docs/rocketry.md`](docs/rocketry.md), `src/data/` | `node --import tsx src/solver/rocket.store.check.ts` |
+| Feedback, shares, or site serving | `server/`, [`docs/feedback-service.md`](docs/feedback-service.md) | `pnpm test:server` |
+| Local game data dumper mod | [`mod/README.md`](mod/README.md) | Build with `dotnet build` locally |
+| Curated `/c/` showcases | [`showcase/README.md`](showcase/README.md) | `pnpm exec tsx scripts/prepare-showcases.ts` |
 
 ## Verify a change
 
-Run `pnpm check`, `pnpm test:server`, and `pnpm build` before submitting code. The first command includes TypeScript, localization, repository hygiene, and the calculation regression suite. For a documentation-only change, check affected links and say which checks you ran. For UI changes, exercise the affected flow on both desktop and touch layouts.
+GitHub Actions (`.github/workflows/checks.yml`) runs `pnpm test:server`, `pnpm build`, and `pnpm check` on pushes and PRs to `main`. Before opening a pull request, run:
 
-Keep calculation steps explainable. For a data correction, include the game build and DLCs, relevant settings, a small reproducible canvas or in-game steps, the expected and observed calculations, a verifiable source, and a regression check. Record disagreements between sources in the change. See [data sources](DATA_SOURCES.md).
+```sh
+pnpm typecheck
+pnpm test:server
+pnpm check
+pnpm build
+```
 
-Keep existing saves usable when changing a file format. Server changes should validate input sizes and structures. Update the [privacy policy](PRIVACY.md) when adding data collection or network calls. Leave credentials, private feedback, personal saves, and build output out of commits.
+- `pnpm check` runs TypeScript checks, bilingual localization audits (`pnpm check:i18n`), repository hygiene checks (`pnpm check:repo-hygiene`), and the full `*.check.ts` regression suite.
+- For documentation-only PRs, run `pnpm check:repo-hygiene`, verify modified links, and state in the PR description which checks were skipped.
+- If you add or modify calculation formulas, provider ports, or metrics, refresh the coverage baseline in the same PR:
 
-## Open a pull request
+```sh
+pnpm coverage:baseline
+```
 
-Target `main`. Describe the user-visible change, how you tested it, and any effect on saved canvases, deployment, privacy, or licenses. Include before-and-after screenshots for UI changes when useful.
+- For UI changes, verify both desktop and touch/mobile layouts. Do not commit Playwright captures or local debug outputs.
 
-Sign each commit with `git commit -s` under the [Developer Certificate of Origin](DCO.txt). The sign-off becomes part of the public Git history. Use your GitHub privacy email if preferred. Copyright stays with contributors. Original contributions use the project's [AGPL-3.0-only license](LICENSE) unless a file specifies other terms. No separate CLA is required.
+## Data and formula corrections
+
+Numeric or mechanical changes should include verifiable evidence:
+
+1. **Game version & DLC:** Public build number, enabled DLCs, and relevant game settings.
+2. **Reproduction:** In-game steps or a minimal canvas demonstrating the discrepancy.
+3. **Authoritative source:** Runtime game data, in-game measurement, or a pinned official Wiki revision.
+4. **Calculation diff:** Current result, expected result, and intermediate formula steps.
+5. **Automated regression check:** A `.check.ts` assertion covering the corrected rule.
+
+When sources disagree, record the disagreement explicitly instead of silently picking one number. See [`DATA_SOURCES.md`](DATA_SOURCES.md) for the source hierarchy and generation rules.
+
+## Engineering principles
+
+- **Keep calculations explainable:** Avoid bare magic numbers without traceable sources or formula evidence.
+- **Extend the canonical model:** Improve existing providers/models rather than creating a parallel second implementation.
+- **Maintain bilingual UI parity:** Keep `src/i18n/locales/en/` and `src/i18n/locales/zh-CN/` synchronized and pass `pnpm check:i18n`.
+- **Protect user saves:** Any save schema change must handle migration, clear error messages, and backward compatibility.
+- **Validate all backend inputs:** Enforce size limits, schema checks, and plain-text escaping (never execute user content as HTML).
+- **Keep governance docs in sync:**
+  - New network requests or user data handling → update [`PRIVACY.md`](PRIVACY.md) and [`PRIVACY.zh-CN.md`](PRIVACY.zh-CN.md).
+  - New third-party dependencies or assets → update [`NOTICE.md`](NOTICE.md) / [`NOTICE.zh-CN.md`](NOTICE.zh-CN.md) or [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md) / [`THIRD_PARTY_ASSETS.zh-CN.md`](THIRD_PARTY_ASSETS.zh-CN.md).
+
+## Commits, Pull Requests, and DCO
+
+Target `main`, and keep each commit focused on a single, self-contained change. In your pull request, describe:
+
+- Motivation and user-visible impact;
+- Verification steps and test results;
+- Sources for any game data or formulas;
+- Any impact on saved canvases, deployment, privacy, or licensing boundaries;
+- Before/after screenshots for UI changes (paste them in the GitHub PR description rather than committing temporary captures).
+
+### Developer Certificate of Origin (DCO)
+
+This project uses the [Developer Certificate of Origin 1.1](DCO.txt). Every commit must include a sign-off line:
+
+```text
+Signed-off-by: Your Name <your.email@example.com>
+```
+
+Git adds this automatically with `-s`:
+
+```sh
+git commit -s -m "Describe your change"
+```
+
+Sign-off metadata becomes part of the public Git history; configure a GitHub no-reply email if you prefer not to publish a personal address. Copyright stays with contributors. Unless a file specifies other terms, original contributions use the project's **`AGPL-3.0-only`** license. No separate CLA is required.
 
 ## Third-party content
 
-Klei game assets are outside the software license. Record the source and terms for every new third-party asset or dependency. Submit only material you have the right to contribute. Keep game assemblies, raw asset bundles, decompiled game source, and wholesale copies of game or wiki text out of pull requests. See [third-party assets](THIRD_PARTY_ASSETS.md) and [dependency notices](NOTICE.md).
+Klei game assets remain outside the software license. Submit only material you have the right to contribute, and record the source and terms for any new third-party asset or dependency. Keep game DLLs, raw asset bundles, decompiled game source, and wholesale copies of game or wiki text out of pull requests.
+
+See [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md) and [`NOTICE.md`](NOTICE.md).

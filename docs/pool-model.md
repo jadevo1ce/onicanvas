@@ -1,10 +1,16 @@
-# 运输：送入、取出与虚拟池供给
+# Transport: Send, Receive & Virtual Pool Supply
 
-运输把各个本地物质节点接入同频道、同物质身份的虚拟池。每个端点明确选择“送入”或“取出”，并可设置优先级。本地节点保持独立，不再作为同一逻辑节点的布局副本。
+**English** · [简体中文](pool-model.zh-CN.md)
 
-虚拟池没有存储容量、运输设备台数或损耗。供给规则只看同池有没有送入端：没有任何送入端时，池可以自动从图外输入；只要有送入端，即使流量为零，也只能使用图内送入的资源，供给不足不能触发池自动补入。池从不自动外排，也不是平衡断点。
+Transport connects local material nodes to a virtual pool shared by channel and material identity. Each endpoint explicitly chooses **Send** (`deposit`) or **Receive** (`withdraw`) and an optional priority. Local nodes stay independent rather than acting as layout clones of a single logical node.
 
-## 数据与身份
+A virtual pool has no storage capacity, building count, or loss. Its supply rule depends solely on whether any **Send** endpoint exists in the same pool:
+
+- **No Send endpoints:** the pool automatically imports from outside the canvas to satisfy Receive demand.
+- **At least one Send endpoint (even at zero flow):** the pool can only use in-canvas supply from Send endpoints; shortfalls never trigger automatic pool import.
+- **Exports:** pools **never** export automatically and are not balance breakpoints.
+
+## Data model & pool identity
 
 ```ts
 MaterialNodeData.transport?: {
@@ -17,82 +23,67 @@ MaterialNodeData.externalPort?:
   | { mode: 'balance'; dir?: 'in' | 'out'; priority?: number };
 ```
 
-`deposit` 表示本地物质送入池，`withdraw` 表示从池取回本地物质。优先级为1–9整数，缺省为5，较大的值优先；优先级参与现有分配规则，不改变资源守恒和硬约束。
+- `deposit` sends local material into the pool; `withdraw` draws material from the pool into the local node.
+- `priority` is an integer in `1–9` (default `5`, higher value takes precedence). Priority guides allocation without overriding conservation or hard constraints.
+- Omitted `role` exists only to preserve unresolved endpoints migrated from legacy shared-node saves. Missing `role` is neither bidirectional nor an implicit import/export; both UI and solver report it as pending configuration.
+- Pool identity is determined jointly by normalized channel name and material identity (including effective primary element for multi-material items). Different materials or primary elements never mix just because they share a channel name. Each endpoint keeps its own node ID, position, and real edges; untagged nodes of the same material stay independent.
 
-`role` 可缺省仅为保留历史共享存档中待配置的端点。缺角色不表示双向，不参与隐式转运，也不能被当成自动输入或输出；求解与界面必须明确报告待配置。
+## Conservation rules
 
-池身份由规范化频道和物质身份共同确定。物质身份包括多材料物品的有效主要元素；相同频道或名称不能让不同物质、不同主要元素串货。每个端点保留自己的节点ID、位置和真实连接，未标记运输的同材节点仍独立。
-
-## 计算规则
-
-每个已配置端点引入一个非负连续转运量，其方向固定：
+Each configured endpoint introduces a non-negative continuous transfer flow in its chosen direction:
 
 ```text
-有送入端：本地物质 ── deposit ──> 闭合虚拟池 ── withdraw ──> 本地物质
-无送入端：图外自动输入 ──────────> 虚拟池 ── withdraw ──> 本地物质
+With Send endpoint(s):  Local material ── deposit ──> Closed virtual pool ── withdraw ──> Local material
+Without Send endpoints: External auto-in ───────────> Virtual pool        ── withdraw ──> Local material
 
-池：所有 deposit 量之和 + 池自动输入 − 所有 withdraw 量之和 = 0
-有任意 deposit 端点：池自动输入 = 0
-没有 deposit 端点：池自动输入 ≥ 0，按实际需求求解
-本地节点：真实生产 − 真实消费 − deposit + withdraw + 外部输入 − 外部输出 = 0
+Pool:       sum(deposit) + pool_auto_in - sum(withdraw) = 0
+            If any deposit endpoint exists:  pool_auto_in = 0
+            If no deposit endpoint exists:   pool_auto_in >= 0 (solved by demand)
+Local node: production - consumption - deposit + withdraw + external_in - external_out = 0
 ```
 
-同一端点只具有所选方向的转运量。判断送入端是否存在，只看同频道、同物质身份且已配置为 `deposit` 的节点，不看当前代表解、流量、优先级或供给是否足够。送入端在折叠系统内也同样计入；零流量不能让池退回自动输入模式。角色待配置时先报告待配置，不能把它当成取出端绕过检查。
+- Whether a pool has a Send endpoint is decided structurally by the presence of any `deposit`-configured node in the same channel and material identity (including inside folded systems), never from the current representative solution, flow rate, priority, or supply adequacy. Zero flow never reverts a pool to auto-import; unresolved `role` endpoints report pending configuration first and cannot be treated as Receive endpoints.
+- A pool with Send endpoints stays strictly closed—integer search and fallback solvers may never add external import or surplus vents to it. A pool with only Send endpoints and no Receive endpoints cannot vent surplus either. Standard integer-surplus rules still place unconsumed integer remainders on real local material nodes, never inside a virtual pool.
+- Example: if a pool has two Receive endpoints demanding `10` total, it auto-imports `10`. Adding a Send endpoint that supplies only `6` stops auto-import—the missing `4` is not topped up automatically. The solver adjusts flexible scales, uses explicit local boundaries, or reports a deficit. Dropping that Send flow to `0` still keeps auto-import disabled until the Send configuration is removed or changed.
+- Endpoint transfer flows are internal transfers and are never double-counted in canvas total external inputs/outputs. When no Send endpoint exists, the pool's actual auto-import is counted once; when Send endpoints exist, total Send equals total Receive.
 
-有送入端的池保持严格守恒，整数搜索和后备求解也不能为它增加外部输入或余量排放口。只有送入、没有取出的池同样不能自动排掉资源。普通物料的整数余量规则仍然适用：取整后无法继续消耗的盈余可以留在真实本地节点，不能留在虚拟池。需要指定供给量、需求量或盈余结算位置时，在相应本地物质节点上明确设置。
+## Relationship with balance breakpoints
 
-例如，同池只有两个取出端、合计需求10时，池自动输入10；添加一个送入端后，若它只能送入6，剩余4不会由池自动补齐。求解器只能调整可变规模、使用显式允许的本地边界，或报告缺口。将这个送入端的流量降到0，也不会恢复池自动输入；必须移除或改变该送入端的运输配置。
+Transport and balance breakpoints are orthogonal. A single local material node may configure both a transport role (`deposit` / `withdraw`) and an explicit fixed boundary or balance breakpoint. Neither setting broadcasts to other nodes on the same channel, nor turns the virtual pool into a breakpoint.
 
-端点转运量不能作为画布总外部输入或输出重复计入。无送入端时，池的实际自动输入只汇总一次；有送入端时，池总送入等于总取出。显式本地边界仍按各节点结算，欠定转运量不能用已确定端口的部分和伪造完整净额。
+- A balance breakpoint cuts the local node's production and consumption sides during solving projection so each side solves against its conditions and settles net imbalance locally, without altering the source graph or user pins.
+- Certified finite supply ranges stay in the joint conservation model instead of turning an upper bound into a fixed input; returning self-originated flows never re-drive ancestor regions; named transport pools keep shared conservation via internal ledgers and are never split or converted into auto-supply ports.
+- A local breakpoint's net balance is `production + withdraw - consumption - deposit` (transfer flows are not separate external transactions). Breakpoints strictly minimize external fill before consuming inherited supply and never inject external input into a closed virtual pool.
+- Auto-import on a Receive-only pool is a structural pre-solve supply, not a breakpoint fallback and not a duplicate supply copied across regions. Adding a Send endpoint disables it; priorities allocate flow without re-enabling it.
 
-## 与平衡断点的关系
+## Local settings & system references
 
-运输与平衡断点是正交设置。一个本地节点可以同时选择送入/取出和一个显式固定边界或平衡断点。设置不会广播到同频道的其他节点，也不会把虚拟池变成断点。
+Pinned supply/demand, balance breakpoints, and temperature belong strictly to each local material node. Endpoints on the same channel may hold distinct settings; channels never add temperature-equality constraints, copy constraints, or deduplicate demand.
 
-平衡断点从建模起把本地物质的生产侧与消费侧剪开，各自按供需条件计算，差额在此结算。来自其他区域的已确定供给是可用量上限并提供尽量利用的目标，已确定需求是必须保留的下限；不把同一区域自身盈余重新当成一份输入。剪开只影响求解投影，不修改源图或用户固定值；剩余相互依赖仍需保留，不能保证两侧一定独立可解。
+System ports still reference their underlying material entity and do not carry a duplicate copy of transport, boundary, or temperature settings. A system interface referencing the same entity is distinct from two separate entities connected to the same pool.
 
-供给仍欠定但有限范围已经认证时，利用目标保留在原来的联合守恒模型中，不能把范围上界变成固定输入。独立路径较晚送达的供给会继续推进；带着自身来源返回的流量不重新驱动祖先区域增加可变消费。同名运输池仍通过内部账本保持共享守恒，不能因供给规划而被拆散、复制或改成补入口。
+## Legacy canvas migration
 
-本地断点的净额为「真实生产 + 从池取出 − 真实消费 − 送入池」，转运量不另算一笔外部交易。断点允许结算明确条件产生的真实缺口，但严格最小化外补后才利用继承供给，不能为消耗盈余而补入。派生边界不能给有送入端的虚拟池增加图外输入，池自身的禁入规则保持不变。
+Current file v10 / storage v11 introduced directional transport semantics, with explicit migration support from:
 
-无送入端的池自动输入是求解前由连接结构确定的普通供给，不依赖断点兜底，也不切开任何本地节点。它是按需计算的输入，不是可反复复制给多个区域的已知有限资源。添加送入端会关闭这项自动供给；运输优先级只能分配流量，不能在缺料时重新打开它。运输配置不会自动创建平衡断点。
+- **File v7 / storage v8:** Legacy folded view (validates and restores system entity ownership first).
+- **File v8 / storage v9:** Legacy system source graph.
+- **File v9 / storage v10:** Undirected shared-node source graph.
 
-## 本地设置与系统引用
+Migration rules:
 
-供给量/需求量、平衡断点和温度属于各个本地物质节点。不同端点可以有不同明确设置；同频道不会附加温度相等式，不复制条件，不去重需求。两个节点即使保存相同的舍入流量，也分别保留其原始单位输入事实。
+1. Legacy v7/v8 `externalPort: { mode: 'pool', role: 'deposit' | 'withdraw', pool?, priority? }` converts into `transport: { channel, role, priority? }`, preserving explicit role and priority (defaulting omitted channel to legacy green), removing the old `pool` external port without adding breakpoints or external pins. Explicit legacy roles are never silently rewritten even if topology differs.
+2. Shared-node v9 `transport: { channel }` infers direction **only** from real process edges and declared hidden driver edges: production-only → `deposit`; consumption-only → `withdraw`; bidirectional or unattached → keeps channel with omitted `role` and prompts the user to choose. Visual system edges, pending links, pending heat edges, pins, and cached numbers are never used to guess. Unresolved v10 endpoints are not re-inferred on reload.
+3. All nodes, real edges, local pins, breakpoints, material identities, and temperature facts are preserved intact without guessing which duplicated legacy settings to delete. Because rules change, migration notices never claim numeric outputs are guaranteed identical.
+4. New shares upload the current file schema; historical shares remain immutable and migrate client-side according to their recorded file version. See [`src/persistence/README.md`](../src/persistence/README.md) *(in Chinese)* for complete version routing and metadata details.
 
-系统端口仍只引用所属物质实体，不拥有第二份运输、边界或温度数据。系统结构引用同一实体，与两个不同实体接入同一个池，是两种不同关系；前者仍须满足所有权和端口一致性校验。
+## Verification invariants
 
-## 旧画布迁移
-
-当前文件 v10、缓存 v11 保存有向运输语义。明确兼容以下入口：
-
-- 文件 v7 / 缓存 v8：旧折叠视图，先验证并恢复系统实体所有权。
-- 文件 v8 / 缓存 v9：旧系统源图。
-- 文件 v9 / 缓存 v10：无方向的共享节点源图。
-
-旧 v7/v8 的字段：
-
-```ts
-externalPort: { mode: 'pool', role: 'deposit' | 'withdraw', pool?: string, priority?: number }
-```
-
-转换为 `transport: { channel, role, priority? }`。明确保存的角色与优先级不变，缺省频道仍为默认绿色；删除旧 `pool` 外部端口，不添加本地断点或外部边界。迁移后按整池连接判断供给：无送入端才自动输入，有送入端则严格图内供给，均不自动外排。旧角色即使与当前拓扑不一致，也不能在迁移时偷偷改写。
-
-共享版 `transport: { channel }` 只依据真实过程端口和声明的隐藏转化边推断角色：只有生产则送入，只有消费则取出；同时生产消费或没有明确实际流量边则保留频道、缺角色，并提示用户选择。系统视觉边、待连接边、待求热边、固定值及旧计算结果都不能作为猜测依据。已迁移到 v10 的缺角色记录在再次载入时不重新推断。
-
-所有节点、真实连线、本地固定值、断点、物质身份和温度事实均保留。旧共享版曾复制到多个节点的设置也逐项保留，不能臆测其来源后删除或合并。因此迁移可能改变方案，导入提示不能声称旧图数值完全不变。
-
-新分享只上传当前文件版本。已存在的历史分享保持不可变，由客户端按其真实文件版本迁移。详细版本路由和迁移元数据见 [持久化说明](../src/persistence/README.md)。
-
-## 验证要求
-
-- 有送入端时总送入等于总取出；送入不足或为零都不自动补入。
-- 无送入端、仅有取出端时允许自动输入，实际输入等于总取出，外部汇总只计一次。
-- 仅有送入端时不自动外排；添加、删除或改变送入角色后，供给规则按连接重新判定，不依赖上次求解结果。
-- 所选方向不可反向使用；优先级不能绕过硬约束或闭合守恒。
-- 运输和本地断点可同时设置，不向其他节点广播断点或固定值。
-- 不同频道、不同物质和不同主要元素独立，不因名称或颜色相似合并。
-- 文件、缓存和个人系统模板往返保留方向、优先级、本地条件及待配置状态。
-- 迁移判断不依赖节点排序、旧代表解或净流量；同材双向即使净零也不能猜成单向。
-- 相比共享节点版，有向模型恢复了端点连续转运变量及池守恒方程。它不会增加运输整数台数，但也不能承诺更快或能拆出更多独立区域；性能需要单独测量。
+- With Send endpoints: `sum(deposit) === sum(withdraw)`; insufficient or zero Send flow never triggers auto-import.
+- With Receive endpoints only: auto-import equals `sum(withdraw)` and is counted once in canvas totals.
+- With Send endpoints only: never auto-exports; adding, removing, or changing a Send role re-evaluates supply mode purely from topology.
+- Chosen directions cannot reverse; priorities cannot bypass hard constraints or closed conservation.
+- Transport and local breakpoints compose without broadcasting conditions to other channel members.
+- Distinct channels, materials, and primary elements stay isolated regardless of similar names or colors.
+- File, storage, and custom system templates round-trip direction, priority, local boundaries, and unresolved state.
+- Migration never depends on node ordering, previous representative solutions, or net-zero flows.

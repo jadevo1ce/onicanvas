@@ -1,42 +1,44 @@
-# 项目名称与标识使用说明
+# Project Name & Trademark Policy
 
-最后更新：2026-08-23
+**English** · [简体中文](TRADEMARKS.zh-CN.md)
 
-本说明用于减少官方版本、社区分支和镜像服务之间的混淆。它不是软件许可证的一部分，也不限制 AGPL 已授予的代码使用、研究、修改和再分发权利。
+Last updated: 2026-12-10
 
-## 项目标识
+This policy helps prevent confusion between the official ONI Canvas service, community forks, and independent mirrors. It is **not** part of the software license and does not restrict any rights granted under `AGPL-3.0-only` to use, study, modify, or redistribute the source code.
 
-本项目使用的标识包括但不限于：
+## Project marks
 
-- 「缺氧计算画布」和「ONI Canvas」名称；
-- 项目 Logo、favicon、导出图片水印及其近似视觉组合；
-- `onicanvas.com` 域名和以该域名表明官方来源的方式。
+The project's brand identifiers include, without limitation:
 
-这些项目标识可能受到商标、著作权和反不正当竞争规则保护，无论它们是否已经注册为商标。AGPL-3.0-only 不授予使用这些标识来冒充官方版本或造成来源混淆的权利。
+- The names **“ONI Canvas”** and **“缺氧计算画布”**;
+- The project logo, favicon, exported image watermark, and confusingly similar visual marks;
+- The `onicanvas.com` domain and presentations implying official affiliation with it.
 
-## 通常可以接受的使用
+These marks may be protected by trademark, copyright, or unfair-competition laws regardless of formal registration. `AGPL-3.0-only` does not grant permission to use these marks in a way that impersonates the official service or causes confusion about origin.
 
-- 如实写明“基于 ONI Canvas”或“ONI Canvas 的一个分支”；
-- 在文章、评测、兼容性说明和学术讨论中指称本项目；
-- 在保留原始版权与许可说明的源码副本中出现项目名称；
-- 链接到官方站点或官方源码仓库说明上游来源。
+## Generally acceptable uses
 
-上述使用应当准确、克制，且不能暗示项目维护者或 Klei 对你的产品、服务或内容提供背书。
+- Truthfully stating “Based on ONI Canvas” or “A fork of ONI Canvas”;
+- Referring to the project in articles, reviews, compatibility notes, and discussions;
+- Retaining the project name inside unmodified copyright and license notices in source copies;
+- Linking to the official site or repository to attribute upstream.
 
-## 独立分支和镜像服务
+All such uses must be accurate, restrained, and must not imply endorsement by the project maintainers or Klei Entertainment.
 
-如果你修改代码后公开运营独立网站、应用或长期分支，请：
+## Public forks and mirrors
 
-1. 更换面向用户的产品名称、Logo、favicon 和导出水印；
-2. 不使用会被误认为 `onicanvas.com` 官方子站的域名、页面标题或宣传文案；
-3. 在“关于”或同等显著位置写明这是独立维护的分支，并链接到上游项目；
-4. 不把 Klei 或其他第三方素材包装为你自己的品牌资产；
-5. 继续履行 AGPL 和第三方素材各自的许可义务。
+If you operate a public website, application, or long-lived fork based on modified code, please:
 
-短期、私有、仅用于开发验证的本地部署通常无需重新设计品牌；一旦向公众提供服务，就应避免来源混淆。
+1. Replace the user-facing product name, logo, favicon, and export watermark;
+2. Avoid domain names, page titles, or promotional copy that look like an official `onicanvas.com` sub-site;
+3. State clearly in an “About” section or equivalent prominent place that your service is an independently maintained fork and link back to upstream;
+4. Do not present Klei or other third-party assets as your own brand assets;
+5. Continue complying with `AGPL-3.0-only` and all applicable third-party asset terms.
 
-## 《缺氧》与 Klei 标识
+Short-term, private local deployments used strictly for development or testing do not require rebranding; once offered publicly, clearly distinguish your service from upstream.
 
-“Oxygen Not Included”“缺氧”、游戏角色、图标和其他游戏标识不属于本项目。本说明不代表 Klei 授权，也不能替代 [Klei Player Creation Guidelines](https://support.klei.com/hc/en-us/articles/360029880791-Player-Creation-Guidelines)。
+## *Oxygen Not Included* and Klei marks
 
-如果你认为某项使用会造成混淆，请通过 `onicanvas.com` 右上角的「反馈问题」联系维护者。
+“Oxygen Not Included”, “缺氧”, in-game characters, icons, and other game marks do not belong to this project. This policy does not represent authorization from Klei Entertainment and does not supersede the [Klei Player Creation Guidelines](https://support.klei.com/hc/en-us/articles/360029880791-Player-Creation-Guidelines).
+
+If you believe a particular use may cause confusion, please contact the maintainers via **Feedback & Discussion** in the top-right corner of <https://onicanvas.com/>.

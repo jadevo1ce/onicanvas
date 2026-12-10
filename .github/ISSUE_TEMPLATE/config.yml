@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Website feedback / 网站内反馈
+  - name: In-App Feedback / 站内反馈与交流
     url: https://onicanvas.com/
-    about: Use Feedback & Discussion on the canvas. 也可通过网站的「反馈与交流」提交。
-  - name: Security / 安全问题
+    about: Prefer not to use GitHub? Open "Feedback & Discussion" in the top-right corner of onicanvas.com. / 不方便使用 GitHub 时，可点击网站右上角的「反馈与交流」。
+  - name: Discussions / 社区讨论
+    url: https://github.com/jadevo1ce/onicanvas/discussions
+    about: Ask questions, share canvases, and discuss ideas. / 提问、分享画布与交流想法。
+  - name: Security Vulnerability / 安全漏洞私下报告
     url: https://github.com/jadevo1ce/onicanvas/security/policy
-    about: Use the private reporting instructions. 请按安全政策私下报告。
+    about: Please report security issues privately — do not disclose details in public issues. / 请先阅读安全政策并私下报告，切勿公开漏洞细节。

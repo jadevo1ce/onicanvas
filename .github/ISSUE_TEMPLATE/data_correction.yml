@@ -1,14 +1,14 @@
-name: Data correction / 数据或公式修正
-description: Report incorrect values or formulas / 报告数值或公式问题
-title: "[数据] "
+name: Data or Formula Correction / 数据或公式修正
+description: Report an Oxygen Not Included value, formula, or game mechanic discrepancy / 报告《缺氧》数值、公式或机制计算偏差
+title: "[Data] "
 labels:
   - data
 body:
   - type: input
     id: game-version
     attributes:
-      label: Game version and DLC / 游戏版本与 DLC
-      description: 请注明公开构建号、DLC 和会影响结果的设置。
+      label: Game version & DLC / 游戏版本与 DLC
+      description: Public build number, enabled DLCs, and relevant settings / 请注明公开构建号、DLC 与相关设置
     validations:
       required: true
   - type: input
@@ -20,8 +20,8 @@ body:
   - type: textarea
     id: current
     attributes:
-      label: Observed result / 当前结果
-      description: 请包含显示值和连线中的完整计算过程。
+      label: Current result / 当前结果
+      description: Include displayed numbers and the calculation steps shown on the edge / 请包含显示值及连线中展示的完整计算过程
     validations:
       required: true
   - type: textarea
@@ -33,12 +33,12 @@ body:
   - type: textarea
     id: evidence
     attributes:
-      label: Evidence and reproduction / 依据与复现
-      description: 提供游戏内步骤、运行时数据、官方 Wiki 固定修订或其他可核验来源。
+      label: Evidence & reproduction / 依据与复现
+      description: In-game steps, runtime data, pinned official Wiki revision, or reproducible measurement / 提供游戏内步骤、运行时数据、官方 Wiki 固定修订或可复现实测
     validations:
       required: true
   - type: textarea
     id: canvas
     attributes:
-      label: Canvas or screenshot / 最小画布或截图
-      description: 可提供分享链接或去除私人内容的 JSON。
+      label: Minimal canvas or screenshot / 最小画布或截图
+      description: Share link, screenshot, or minimal JSON save / 可提供分享链接、截图或去敏后的最小 JSON 存档
