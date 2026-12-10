@@ -14,6 +14,8 @@ If you have ever played *Oxygen Not Included* with a calculator in one hand and 
 
 Try it directly in your browser at <https://onicanvas.com/> *(supports both English and Simplified Chinese)*.
 
+![ONI Canvas interface showing an Oxygen Not Included production chain](docs/assets/preview-en.jpg)
+
 > ONI Canvas is an independent fan project still in public beta. It is not affiliated with or endorsed by Klei Entertainment. *Oxygen Not Included*, its names, game content, and visual assets belong to their respective rights holders.
 
 ## What it is like to use
