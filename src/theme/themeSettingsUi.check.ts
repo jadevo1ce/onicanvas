@@ -73,6 +73,10 @@ check('首帧脚本在应用入口前同步主题、color-scheme 与 theme-color
   && htmlSource.includes('meta[name="theme-color"]')
   && htmlSource.indexOf("const storageKey = 'oni-canvas-theme'") < htmlSource.indexOf('src="/src/main.tsx"')
 ));
+const externalFontStylesheets = (htmlSource.match(/<link\b[^>]*>/gi) ?? [])
+  .filter((tag) => tag.includes('fonts.googleapis.com') && tag.includes('rel="stylesheet"'));
+check('首屏不等待外部字体样式，加载成功后启用字体', externalFontStylesheets.every((tag) =>
+  tag.includes('media="print"') && tag.includes("this.media='all'")));
 check('React 渲染前初始化长期运行的主题同步', (
   mainSource.includes("import { initializeTheme } from './theme'")
   && mainSource.indexOf('initializeTheme();') < mainSource.indexOf('createRoot(')
