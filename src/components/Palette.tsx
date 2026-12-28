@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from '../store';
 import { processes, groupByEntity, type EntityGroup } from '../data/processes';
+import { SWEEPY_DOCK_ID } from '../data/robotEnergyModel';
+import { SAP_TREE_ID } from '../data/sapTreeModel';
 import { foods, iconUrl as materialIconUrl } from '../data/database';
 import { SYSTEM_TEMPLATES, type SystemTemplateId } from '../data/systemTemplates';
 import { isPaletteItem, isPaletteSolid } from '../data/itemCatalog';
@@ -43,7 +45,13 @@ const PALETTE_GAME_DOMAIN: Partial<Record<CatKey, GameCatalogDomain>> = {
   rocket: 'recipes',
 };
 
-function localizePaletteItem(it: PItem, cat: CatKey, locale: SupportedLocale): PItem {
+// 玩家常用的机器人名称和 52B 写法只用于检索，保留目录原名和现有配方。
+const processSearchAliases = new Map<string, readonly string[]>([
+  [SWEEPY_DOCK_ID, ['扫扫机']],
+  [SAP_TREE_ID, ['实验体52B', '实验体 52B', '试验体 52B']],
+]);
+
+export function localizePaletteItem(it: PItem, cat: CatKey, locale: SupportedLocale): PItem {
   if (it.systemSource === 'user') return it;
   if (cat === 'system') {
     const safeExistingEnglish = it.nameEn && it.nameEn !== it.id ? it.nameEn : null;
@@ -61,7 +69,7 @@ function localizePaletteItem(it: PItem, cat: CatKey, locale: SupportedLocale): P
       ...it,
       name: localizedName,
       nameEn: englishName !== it.name ? englishName : it.nameEn,
-      searchNames: [it.name, it.nameEn, localizedName, englishName]
+      searchNames: [it.name, it.nameEn, localizedName, englishName, ...(processSearchAliases.get(it.group.entityId) ?? [])]
         .filter((value): value is string => !!value),
     };
   }

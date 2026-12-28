@@ -32,7 +32,7 @@ const naturalBasic = splitAnnotations(plantAnnotations({
   config: { ...DEFAULT_PLANT_CONFIG, harvestMode: 'natural', considerSeeds: true, farmingLevel: 12 },
 }));
 check('普通植物显示自然掉落方式', naturalBasic.statuses.some((item) => item.label === '收获：自然掉落'));
-check('自然掉落不显示无效的耕种属性', !naturalBasic.statuses.some((item) => item.id === 'plant.farming-level'));
+check('自然掉落不显示收获者农业属性', !naturalBasic.statuses.some((item) => item.id === 'plant.farming-level'));
 
 const configured = splitAnnotations(plantAnnotations({
   entityId: 'PrickleFlower',
@@ -52,7 +52,7 @@ const configured = splitAnnotations(plantAnnotations({
 }));
 check('变异使用紧凑配置文案', configured.statuses.some((item) => item.label === '变异：富饶'));
 check('农业站使用游戏原词“农民的呵护”', configured.statuses.some((item) => item.label === '农民的呵护'));
-check('变异株不产种子时不显示无效耕种属性', !configured.statuses.some((item) => item.id === 'plant.farming-level'));
+check('变异株不产种子时不显示收获者农业属性', !configured.statuses.some((item) => item.id === 'plant.farming-level'));
 check('旧覆盖率字段不影响完整授粉注解', configured.statuses.some((item) => (
   item.label === '授粉：虫果果虫'
   && item.title?.includes('完整授粉增速')
@@ -74,7 +74,8 @@ const seededHarvest = splitAnnotations(plantAnnotations({
   entityId: 'PrickleFlower',
   config: { ...DEFAULT_PLANT_CONFIG, considerSeeds: true, farmingLevel: 10 },
 }));
-check('耕种属性只在实际参与种子计算时显示', seededHarvest.statuses.some((item) => item.label === '耕种属性：10'));
+check('收获者农业属性只在实际参与种子计算时显示', seededHarvest.statuses.some((item) =>
+  item.id === 'plant.farming-level' && item.label === '收获者农业属性：10' && item.title?.includes('种子掉落概率')));
 
 const irrigation = splitAnnotations(plantAnnotations({
   entityId: 'TubeWorm',
