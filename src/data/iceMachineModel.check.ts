@@ -46,8 +46,11 @@ check('one full 60 kg load duration matches the steady throughput',
 check('gross cooling and building heat give 64 kDTU/s net deletion',
   ICE_MACHINE_HEAT_REMOVAL_KDTU_S - ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S
     === ICE_MACHINE_NET_HEAT_DELETION_KDTU_S
-  && model.inputs.find((port) => port.materialId === 'Heat')?.rate === ICE_MACHINE_NET_HEAT_DELETION_KDTU_S
-  && model.outputs.length === 1);
+  && model.meta.netHeatDeletionKDTUPerS === 64);
+check('only room heat is exported, with no heat input or solid temperature on the heat port',
+  model.inputs.length === 1 && model.inputs[0].materialId === 'Water'
+  && model.outputs.length === 2 && model.outputs[1].materialId === 'Heat'
+  && model.outputs[1].rate === 16 && model.outputs[1].temperatureC == null);
 check('invalid settings normalize to safe current-game options', (() => {
   const normalized = normalizeIceMachineNodeConfig({ inputTemperatureC: Number.NaN, outputMaterialId: 'Ice' });
   return normalized.inputTemperatureC === 20 && normalized.outputMaterialId === 'Ice';

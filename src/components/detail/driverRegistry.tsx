@@ -112,10 +112,13 @@ import {
 } from '../../data/algaeHabitatModel';
 import {
   DEFAULT_ICE_MACHINE_NODE_CONFIG,
+  ICE_MACHINE_EXHAUST_HEAT_KDTU_S,
+  ICE_MACHINE_HEAT_REMOVAL_KDTU_S,
   ICE_MACHINE_ID,
   ICE_MACHINE_MAX_INPUT_TEMPERATURE_C,
   ICE_MACHINE_MIN_INPUT_TEMPERATURE_C,
   ICE_MACHINE_POWER_W,
+  ICE_MACHINE_SELF_HEAT_KDTU_S,
   ICE_MACHINE_TARGET_TEMPERATURE_C,
   ICE_MACHINE_WATER_STORAGE_KG,
   iceMachineNodePorts,
@@ -1406,6 +1409,7 @@ function IceMachineSummary({ ctx }: { ctx: DriverCtx<IceMachineNodeConfig> }) {
     <CalculationDisclosure summary={driverText('dynamic.d162', {
       value0: solid ? flowLabel(solid.materialId, solid.rate) : '0',
       value1: ICE_MACHINE_TARGET_TEMPERATURE_C,
+      value2: flowLabel('Heat', ports.meta.environmentHeatKDTUPerS),
     })}>
       <MetricRows rows={[
         { label: driverText('text.t467'), value: driverText('dynamic.d163', { value0: ICE_MACHINE_WATER_STORAGE_KG, value1: round(ports.meta.batchSeconds) }) },
@@ -3806,7 +3810,11 @@ export const REGISTRY: Record<DriverKind, DriverSpec<any>> = {
       { t: 'node', render: (ctx) => <IceMachineInputTemperature ctx={ctx} /> },
       { t: 'node', render: (ctx) => <IceMachineSummary ctx={ctx} /> },
     ],
-    footer: () => driverText('text.t472'),
+    footer: () => driverText('text.t472', {
+      selfHeat: ICE_MACHINE_SELF_HEAT_KDTU_S,
+      exhaustHeat: ICE_MACHINE_EXHAUST_HEAT_KDTU_S,
+      cooling: ICE_MACHINE_HEAT_REMOVAL_KDTU_S,
+    }),
   },
 
   // ── 蒸汽涡轮:真实建筑节点 ───────────────────────────────────────────
