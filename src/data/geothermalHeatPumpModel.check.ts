@@ -212,5 +212,27 @@ check('切换入口和档位会原子替换动态端口',
   && connectedMaterials().includes('MoltenGlass')
   && !connectedMaterials().includes('Water'));
 
+// #4：单排气口连续处理 12 t/794 s。上游仅供 1.58 kg/s 时，差额应记为缺口。
+state().setGeothermalHeatPumpConfig(nodeId, {
+  ventCount: 1,
+  inputMode: 'single',
+  inputs: [{ materialId: 'Brine', share: 1, temperatureC: -10 }],
+});
+const inlet = state().edges.find((edge) => edge.target === nodeId)!.source;
+const source = state().addTestDriverNode({ x: -500, y: 0 });
+const ports = (state().nodes.find((node) => node.id === source)!.data as ProcessNodeData).testDriver!.ports;
+const outlet = ports.find((port) => port.direction === 'output')!;
+state().removeTestDriverPort(source, ports.find((port) => port.direction === 'input')!.id);
+state().setTestDriverPortMaterial(source, outlet.id, inlet);
+state().setTestDriverPortAmount(source, outlet.id, 1.58 * 600); // kg/周期
+state().setProcessCount(source, 1);
+state().calculateNow();
+const brine = state().balance.find((entry) => entry.nodeId === inlet);
+const demandGs = 12_000_000 / 794;
+check('单排气口供给不足时保留整批需求，并显示浓盐水缺口',
+  state().conflict == null && nodeData()?.count === 1 && nodeData()?.pinned === true
+  && brine?.materialId === 'Brine' && near(brine.flow, demandGs)
+  && near(brine.net, 1580 - demandGs), brine);
+
 if (failures > 0) process.exit(1);
 console.log('\n地热热泵模型检查全部通过 ✅');
