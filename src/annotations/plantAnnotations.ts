@@ -156,8 +156,8 @@ function statusAnnotations(ctx: AnnotationContext<PlantConfig>): GraphAnnotation
   if (usesFarmingLevelForSeeds) {
     result.push(statusAnnotation({
       id: 'plant.farming-level',
-      label: runtimeT('annotations', 'plant.farmingAttribute', '耕种属性：{{level}}', { level: Math.max(0, Number(config.farmingLevel) || 0) }),
-      title: runtimeT('annotations', 'plant.farmingAttributeTitle', '人工收割者的耕种属性；用于计算种子掉落概率。'),
+      label: runtimeT('annotations', 'plant.farmingAttribute', '收获者农业属性：{{level}}', { level: Math.max(0, Number(config.farmingLevel) || 0) }),
+      title: runtimeT('annotations', 'plant.farmingAttributeTitle', '负责收割的复制人的农业属性会影响种子掉落概率。'),
       order: 35,
     }));
   }

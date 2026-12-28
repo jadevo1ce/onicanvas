@@ -53,6 +53,13 @@ for (const scenario of scenarios) {
     activeRecipeIds: [ICE_MACHINE_PROCESS_ID],
   });
   const expected = iceMachineNodePorts(scenario.config.iceMachine);
+  const heat = bundle.visiblePorts.filter(port => port.materialId === 'Heat');
+  const displayed = heat[0]?.playerValue.exact;
+  const net = bundle.metrics['ice-machine.net-deletion']?.exact;
+  if (heat.length !== 1 || heat[0].direction !== 'output' || rateOf(heat[0]) !== 16
+    || heat[0].temperature || bundle.evidence.evidence(heat[0].solverCoefficient.evidenceKey).kind !== 'formula'
+    || displayed?.kind !== 'quantity' || !near(displayed.value, 9.6)
+    || net?.kind !== 'quantity' || net.value !== 64) issues.push(`${scenario.scenarioId}/room-heat`);
   const expectedPorts = [
     ...expected.inputs.map((port) => ({ ...port, direction: 'input' as const })),
     ...expected.outputs.map((port) => ({ ...port, direction: 'output' as const })),

@@ -1,9 +1,10 @@
 // 制冰机接线与实际求解回归：node --import tsx src/solver/iceMachine.store.check.ts
 import { materialPlacementIntents } from '../calculation/capabilities/materialCapabilities';
+import { edgeCalculationEvidenceRef } from '../calculation/integration/graphEvidence';
 import { driverKindOf } from '../components/detail/driverRegistry';
 import {
   DEFAULT_ICE_MACHINE_NODE_CONFIG,
-  ICE_MACHINE_NET_HEAT_DELETION_KDTU_S,
+  ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S,
   ICE_MACHINE_PROCESS_ID,
   ICE_MACHINE_TARGET_TEMPERATURE_C,
   iceMachineNodePorts,
@@ -11,6 +12,7 @@ import {
 import { powerSummaryForNodes } from '../data/powerModel';
 import { processById } from '../data/processes';
 import { useStore } from '../store';
+import { compileSystemGraph, type SystemSourceGraph } from '../systems/systemGraph';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
 import { solveIntMinMax } from './linsolve';
 import { storeToLinear } from './store-bridge';
@@ -70,15 +72,17 @@ const processNodeId = state().addProcessNode(ICE_MACHINE_PROCESS_ID, { x: 0, y: 
 let ports = graphPorts(processNodeId);
 let data = state().nodes.find((node) => node.id === processNodeId)?.data as ProcessNodeData | undefined;
 const defaultModel = iceMachineNodePorts(DEFAULT_ICE_MACHINE_NODE_CONFIG);
-check('放置后立即激活动态过程并生成 Water、Ice 与净 Heat 端口',
+check('放置后只消耗水，产出冰并向环境排热',
   data?.recipeIds?.includes(ICE_MACHINE_PROCESS_ID) === true
   && data.iceMachine?.inputTemperatureC === 20
   && data.iceMachine.outputMaterialId === 'Ice'
   && ports.length === 3
   && near(port(ports, 'Water', 'input')?.rate, defaultModel.meta.throughputGs)
   && near(port(ports, 'Ice', 'output')?.rate, defaultModel.meta.throughputGs)
-  && near(port(ports, 'Heat', 'input')?.rate, ICE_MACHINE_NET_HEAT_DELETION_KDTU_S)
-  && !port(ports, 'Heat', 'output'),
+  && near(port(ports, 'Heat', 'output')?.rate, 16)
+  && !port(ports, 'Heat', 'input')
+  && port(ports, 'Heat', 'output')?.temperatureC == null
+  && !port(ports, 'Heat', 'output')?.fixedProducerTemperature,
   ports);
 check('入口水与固体产物边保留温度语义',
   port(ports, 'Water', 'input')?.temperatureC === 20
@@ -99,20 +103,23 @@ check('切换到 40°C 制雪会原子替换产物并重算质量吞吐',
   && port(ports, 'Water', 'input')?.temperatureC === 40
   && port(ports, 'Snow', 'output')?.temperatureC === ICE_MACHINE_TARGET_TEMPERATURE_C,
   ports);
-check('切换产物和水温仍只保留净 Heat 账本',
+check('切换产物和水温仍只保留向环境排热的输出',
   ports.filter((candidate) => candidate.materialId === 'Heat').length === 1
-  && near(port(ports, 'Heat', 'input')?.rate, ICE_MACHINE_NET_HEAT_DELETION_KDTU_S)
-  && !port(ports, 'Heat', 'output'),
+  && near(port(ports, 'Heat', 'output')?.rate, ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S)
+  && !port(ports, 'Heat', 'input'),
   ports);
 
 // 画布端口正确还不够：实际 LP 配方必须包含 Snow，并采用当前水温的系数。
 const snowOutput = requiredPort(processNodeId, 'Snow', 'output');
 const waterInput = requiredPort(processNodeId, 'Water', 'input');
+const heatOutput = requiredPort(processNodeId, 'Heat', 'output');
 const { graph: snowGraph } = storeToLinear(state().nodes, state().edges, { autoSlackOpenEnds: true });
 const snowRecipe = snowGraph.drivers.find((driver) => driver.id === processNodeId)?.recipes[0];
 check('40°C 制雪进入求解器时保留水雪守恒与原生精确系数',
   near(snowRecipe?.rates[waterInput.nodeId], -snowModel.meta.throughputGs)
   && near(snowRecipe?.rates[snowOutput.nodeId], snowModel.meta.throughputGs)
+  && near(snowRecipe?.rates[heatOutput.nodeId], 16)
+  && snowRecipe?.exactRates?.[heatOutput.nodeId] != null
   && snowRecipe?.exactRates?.[waterInput.nodeId] != null
   && snowRecipe.exactRates[snowOutput.nodeId] != null,
   snowRecipe);
@@ -129,14 +136,13 @@ for (const inputTemperatureC of [40, 20, 95]) {
   ));
   const throughput = iceMachineNodePorts({ inputTemperatureC, outputMaterialId: 'Snow' }).meta.throughputGs;
   const actualScale = 100 / throughput;
-  const heatInput = requiredPort(processNodeId, 'Heat', 'input');
-  check(`${inputTemperatureC}°C 水制雪满足 100g/s 需求，水、雪和净热量同步缩放`,
+  check(`${inputTemperatureC}°C 水制雪满足 100g/s 需求，水、雪和环境排热同步缩放`,
     solved.status === 'determined'
     && solvedFlow(waterInput.nodeId)?.determined === true
     && solvedFlow(snowOutput.nodeId)?.determined === true
     && near(solvedFlow(waterInput.nodeId)?.value, 100)
     && near(solvedFlow(snowOutput.nodeId)?.value, 100)
-    && near(solvedFlow(heatInput.nodeId)?.value, ICE_MACHINE_NET_HEAT_DELETION_KDTU_S * actualScale),
+    && near(solvedFlow(heatOutput.nodeId)?.value, ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S * actualScale),
     solved);
 
   state().calculateNow();
@@ -149,6 +155,7 @@ for (const inputTemperatureC of [40, 20, 95]) {
     && near(trace.actualScale, actualScale)
     && near(nodeData?.count, actualScale) && nodeData?.pinned === false
     && near(power.consumedW, 240 * actualScale)
+    && near(state().balance.find((row) => row.nodeId === heatOutput.nodeId)?.net, 16 * actualScale)
     && near(state().balance.find((row) => row.nodeId === waterInput.nodeId)?.net, -100)
     && near(state().balance.find((row) => row.nodeId === snowOutput.nodeId)?.net, 0),
     { conflict: state().conflict, trace, power, nodeData });
@@ -181,10 +188,49 @@ for (const outputMaterialId of ['Ice', 'Snow', 'Ice'] as const) {
     && water.temperatureC === 40
     && solid.temperatureC === ICE_MACHINE_TARGET_TEMPERATURE_C
     && solid.fixedProducerTemperature === true
+    && near(state().balance.find((row) => row.materialId === 'Heat')?.net, 16)
     && near(state().balance.find((row) => row.nodeId === water.nodeId)?.net, -snowModel.meta.throughputGs)
     && near(state().balance.find((row) => row.nodeId === solid.nodeId)?.flow, snowModel.meta.throughputGs)
     && near(powerSummaryForNodes(state().nodes, state().solveTrace.processes).consumedW, 240),
     { ports: currentPorts, balance: state().balance });
+}
+
+// 旧文件以反向的 64 kDTU/s 热量输入表示净删热。恢复时不能新建独立热量节点，
+// 也不能让折叠卡的旧输入方向或旧版端口证据覆盖真实排热。
+const room = requiredPort(fullLoadId, 'Heat', 'output').nodeId;
+const water = requiredPort(fullLoadId, 'Water', 'input').nodeId;
+for (const folded of [false, true]) {
+  if (folded) {
+    useStore.setState({ nodes: state().nodes.map(node => ({
+      ...node, selected: node.id === fullLoadId || node.id === water,
+    })) });
+    state().foldSelection('制冰');
+  }
+  const legacy: SystemSourceGraph = JSON.parse(state().exportCanvas());
+  const group = legacy.nodes.find(node => node.data.kind === 'system')?.data;
+  const scope = group?.kind === 'system' ? group.implementation : legacy;
+  if (group?.kind === 'system') {
+    group.implementation.ports.find(binding => binding.materialNodeId === room)!.direction = 'input';
+  }
+  const old = scope.edges.find(edge => edge.source === fullLoadId && edge.target === room)!;
+  old.source = room;
+  old.target = fullLoadId;
+  old.data = { rate: 64, continuous: true, calculationEvidence: {
+    schemaVersion: 1, nodeId: fullLoadId, providerId: 'ice-machine', providerVersion: 1,
+    portKey: 'ice-machine/input/Heat/1',
+  } };
+  state().importCanvas(JSON.stringify(legacy));
+  for (let round = 0; round < 2; round++) {
+    if (round) state().importCanvas(state().exportCanvas());
+    state().calculateNow();
+    const heat = compileSystemGraph(state().sourceGraph).edges.filter(edge => edge.target === room || edge.source === room);
+    const ref = heat.length === 1 ? edgeCalculationEvidenceRef(heat[0]) : undefined;
+    check(`${folded ? '折叠' : '普通'}旧存档第 ${round + 1} 次导入仅向原热量节点排热`,
+      heat.length === 1 && heat[0].id === old.id && heat[0].source === fullLoadId && heat[0].target === room
+      && ref?.providerVersion === 2 && ref.portKey === 'ice-machine/output/Heat/1'
+      && state().edges.some(edge => edge.target === room)
+      && near(state().balance.find(row => row.nodeId === room)?.net, 16), heat);
+  }
 }
 
 // 从糖心树的耗雪端添加制冰机，覆盖玩家的实际物质目录入口。

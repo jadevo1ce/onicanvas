@@ -1,18 +1,21 @@
 import { nameOf } from '../../data/database';
 import {
   DEFAULT_ICE_MACHINE_NODE_CONFIG,
+  ICE_MACHINE_EXHAUST_HEAT_KDTU_S,
   ICE_MACHINE_FREEZE_TEMPERATURE_C,
   ICE_MACHINE_HEAT_REMOVAL_KDTU_S,
   ICE_MACHINE_ID,
   ICE_MACHINE_OUTPUT_STORAGE_KG,
   ICE_MACHINE_POWER_W,
   ICE_MACHINE_PROCESS_ID,
+  ICE_MACHINE_SELF_HEAT_KDTU_S,
   ICE_MACHINE_TARGET_TEMPERATURE_C,
   ICE_MACHINE_WATER_STORAGE_KG,
   iceMachineNodePorts,
   normalizeIceMachineNodeConfig,
 } from '../../data/iceMachineModel';
-import { quantity, quantitiesNear } from '../../explain/core';
+import { add, derived, fact, input, quantity, quantitiesNear, subtract,
+  type CalculationBinding, type Expression } from '../../explain/core';
 import type { IceMachineNodeConfig } from '../../types';
 import {
   CalculationSession,
@@ -30,7 +33,7 @@ import {
 import { playerFlowUnitId, projectPlayerFlowValue, solverFlowUnitId } from './playerFlow';
 
 export const ICE_MACHINE_CALCULATION_PROVIDER_ID = 'ice-machine';
-export const ICE_MACHINE_CALCULATION_PROVIDER_VERSION = 1;
+export const ICE_MACHINE_CALCULATION_PROVIDER_VERSION = 2;
 
 export type IceMachineCalculationProviderConfig = Readonly<{
   iceMachine: Readonly<Required<IceMachineNodeConfig>>;
@@ -39,6 +42,7 @@ export type IceMachineCalculationProviderConfig = Readonly<{
 const SOURCE_GAME = 'ice-machine.source.decompiled-game-data';
 const SOURCE_SETTING = 'ice-machine.source.current-setting';
 const SOURCE_RULE = 'ice-machine.source.thermal-throughput-rule';
+const SOURCE_HEAT = 'ice-machine.source.room-heat-rule';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value != null && typeof value === 'object' && !Array.isArray(value);
@@ -77,6 +81,7 @@ function evaluateIceMachine(
   session.registerSource({ id: SOURCE_GAME, label: '当前游戏反编译数据', kind: 'game-data' });
   session.registerSource({ id: SOURCE_SETTING, label: '当前制冰机设置', kind: 'player-setting' });
   session.registerSource({ id: SOURCE_RULE, label: '制冰机分段显热吞吐公式', kind: 'model-rule' });
+  session.registerSource({ id: SOURCE_HEAT, label: '制冰机向环境排放机身热量与排气热量', kind: 'model-rule' });
 
   const builder = new ProcessCalculationBundleBuilder({
     providerId: ICE_MACHINE_CALCULATION_PROVIDER_ID,
@@ -93,6 +98,7 @@ function evaluateIceMachine(
     session,
   });
 
+  const values: Record<string, CalculationBinding> = {};
   const metric = (
     id: string,
     label: string,
@@ -106,18 +112,33 @@ function evaluateIceMachine(
       unitId,
       kind: sourceId === SOURCE_SETTING ? 'setting' : sourceId === SOURCE_RULE ? 'result' : 'fact',
     });
-    const calculated = session.direct(
-      id,
-      quantity(value, session.semantics.units.get(unitId)),
-      sourceId,
-    );
+    const exact = quantity(value, session.semantics.units.get(unitId));
+    const calculated = session.direct(id, exact, sourceId);
+    values[id] = fact(id, exact, sourceId);
     builder.metric(calculated);
     return calculated;
   };
 
   metric('ice-machine.water-storage', '入口水容量', 'kg', ICE_MACHINE_WATER_STORAGE_KG);
   metric('ice-machine.output-storage', '冰雪储存容量', 'kg', ICE_MACHINE_OUTPUT_STORAGE_KG);
-  metric('ice-machine.heat-removal', '工作时移除热量', 'kDTU/second/process', ICE_MACHINE_HEAT_REMOVAL_KDTU_S);
+  const heatUnit = solverFlowUnitId('Heat');
+  const heatResult = (id: string, label: string, expression: Expression) => {
+    session.registerMetric({ id, label, unitId: heatUnit, kind: 'derived' });
+    const formulaId = `formula.${id}`;
+    session.formulas.register({ id: formulaId, metricId: id, expression, outputUnitId: heatUnit, ruleSourceId: SOURCE_HEAT });
+    const trace = session.engine.evaluateFormula(formulaId, { values });
+    values[id] = derived(trace);
+    const result = session.fromTrace(trace);
+    builder.metric(result);
+    return result;
+  };
+  metric('ice-machine.heat-removal', '从水和固体移热', heatUnit, ICE_MACHINE_HEAT_REMOVAL_KDTU_S);
+  metric('ice-machine.self-heat', '机身发热', heatUnit, ICE_MACHINE_SELF_HEAT_KDTU_S);
+  metric('ice-machine.exhaust-heat', '排气发热', heatUnit, ICE_MACHINE_EXHAUST_HEAT_KDTU_S);
+  const environmentHeat = heatResult('ice-machine.environment-heat', '向环境排热',
+    add(input('ice-machine.self-heat'), input('ice-machine.exhaust-heat')));
+  heatResult('ice-machine.net-deletion', '净删热（仅统计）',
+    subtract(input('ice-machine.heat-removal'), input('ice-machine.environment-heat')));
   metric('ice-machine.power', '工作时耗电', 'watt/process', ICE_MACHINE_POWER_W);
   metric('ice-machine.freeze-temperature', '强制冻结温度', 'celsius', ICE_MACHINE_FREEZE_TEMPERATURE_C);
   metric('ice-machine.target-temperature', '目标产物温度', 'celsius', ICE_MACHINE_TARGET_TEMPERATURE_C);
@@ -150,16 +171,12 @@ function evaluateIceMachine(
   const explained = sourcePorts.map(({ direction, port, index }) => {
     const prefix = `ice-machine.port.${direction}.${port.materialId}.${index}`;
     const unitId = solverFlowUnitId(port.materialId);
-    const derived = port.materialId === 'Heat'
-      || port.materialId === 'Water'
-      || port.materialId === 'Ice'
-      || port.materialId === 'Snow';
-    const solverCoefficient = metric(
+    const solverCoefficient = port.materialId === 'Heat' ? environmentHeat : metric(
       `${prefix}.solver`,
       `${nameOf(port.materialId)}${direction === 'input' ? '输入' : '输出'}系数`,
       unitId,
       port.rate,
-      derived ? SOURCE_RULE : SOURCE_GAME,
+      SOURCE_RULE,
     );
     const expected = quantity(port.rate, session.semantics.units.get(unitId));
     if (solverCoefficient.exact.kind !== 'quantity'
@@ -242,6 +259,7 @@ function capability(
     expose: Object.freeze([
       { direction: 'input' as const, materialId: 'Water' },
       { direction: 'output' as const, materialId: outputMaterialId },
+      { direction: 'output' as const, materialId: 'Heat' },
     ]),
   });
 }

@@ -1,4 +1,8 @@
 import { readFileSync } from 'node:fs';
+import { groupByEntity, processes } from '../data/processes';
+import { SWEEPY_DOCK_ID, SWEEPY_ENERGY_PROCESS_ID } from '../data/robotEnergyModel';
+import { SAP_TREE_ID, SAP_TREE_PROCESS_ID } from '../data/sapTreeModel';
+import { localizePaletteItem } from './Palette';
 
 const source = readFileSync(new URL('./Palette.tsx', import.meta.url), 'utf8');
 const balanceSource = readFileSync(new URL('./BalanceBar.tsx', import.meta.url), 'utf8');
@@ -33,6 +37,22 @@ const check = (label: string, condition: boolean) => {
   if (!condition) failures += 1;
   console.log(`${condition ? '✅' : '❌'} ${label}`);
 };
+
+for (const [category, id, processId, alias, zh, en] of [
+  ['building', SWEEPY_DOCK_ID, SWEEPY_ENERGY_PROCESS_ID, '扫扫机', '扫扫基站', "Sweepy's Dock"],
+  ['plant', SAP_TREE_ID, SAP_TREE_PROCESS_ID, '实验体52B', '试验体52B', 'Experiment 52B'],
+] as const) {
+  const groups = groupByEntity(processes.filter((p) => (p.paletteKind ?? p.kind) === category));
+  for (const locale of ['zh-CN', 'en'] as const) {
+    const matches = groups.map((group) => localizePaletteItem({
+      id: group.entityId, category, name: group.entityName, iconUrl: group.iconUrl, drag: 'process', group,
+    }, category, locale)).filter((item) => item.searchNames?.includes(alias));
+    check(`${locale} 搜索「${alias}」只命中原有节点并保留目录名称`,
+      matches.length === 1 && matches[0].id === id && matches[0].group?.recipes[0].id === processId
+      && matches[0].name === (locale === 'en' ? en : zh)
+      && !!matches[0].searchNames?.includes(zh) && matches[0].searchNames.includes(en));
+  }
+}
 
 check('系统目录只给内置节点显示来源提示',
   (source.match(/it\.systemSource === 'builtin'/g) ?? []).length === 3

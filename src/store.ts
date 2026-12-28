@@ -99,7 +99,7 @@ import {
   DEFAULT_ICE_MACHINE_NODE_CONFIG,
   ICE_MACHINE_ID,
   ICE_MACHINE_PROCESS_ID,
-  ICE_MACHINE_TARGET_TEMPERATURE_C,
+  ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S,
   iceMachineNodePorts,
   normalizeIceMachineNodeConfig,
 } from './data/iceMachineModel';
@@ -743,7 +743,49 @@ function sanitizeGraphBundle(rawNodes: unknown, rawEdges: unknown): GraphBundle 
   const nodes = Array.isArray(rawNodes) ? rawNodes as AppNode[] : [];
   const edges = Array.isArray(rawEdges) ? rawEdges as Edge[] : [];
   const migrated = migrateSpaceRacerUseEvents(nodes, edges);
-  return sanitizeGraphScope(migrated.nodes, migrated.edges);
+  const graph = sanitizeGraphScope(migrated.nodes, migrated.edges);
+  const changedHeatIds = new Set<string>();
+  const upgraded = migrateIceMachineHeat(graph, changedHeatIds);
+  // Rebuild derived fold arrows from the corrected internal connections.
+  return changedHeatIds.size ? projectSystemGraph(systemSourceFromView(upgraded.nodes, upgraded.edges)) : upgraded;
+}
+
+/** Older canvases drew 64 kDTU/s from the room. Keep the shared material and
+ * edge ID, but replace the old coefficients and let the new provider bind evidence. */
+function migrateIceMachineHeat(graph: GraphBundle, changed: Set<string>): GraphBundle {
+  const byId = new Map(graph.nodes.map(node => [node.id, node.data]));
+  const edges = graph.edges.map(edge => {
+    const target = byId.get(edge.target);
+    const source = byId.get(edge.source);
+    if (target?.kind !== 'process' || target.processId !== ICE_MACHINE_PROCESS_ID
+      || source?.kind !== 'material' || source.materialId !== 'Heat') return edge;
+    changed.add(edge.source);
+    const rate = ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S;
+    const { sourceHandle: _source, targetHandle: _target, ...rest } = edge;
+    return {
+      ...rest, source: edge.target, target: edge.source,
+      data: { rate, continuous: true, label: perCycleLabel(rate, 'Heat'), thermalSide: '制冰机向环境排热' },
+    };
+  });
+  const nodes = graph.nodes.map((node): AppNode => {
+    const data = node.data;
+    if (data.kind === 'process' && data.processId === ICE_MACHINE_PROCESS_ID && data.ignoredPorts) {
+      const ignoredPorts = data.ignoredPorts.map((port): IgnoredProcessPort =>
+        port.materialId === 'Heat' && port.direction === 'input' ? { ...port, direction: 'output' } : port);
+      return { ...node, data: { ...data, ignoredPorts } };
+    }
+    if (data.kind !== 'group') return node;
+    const nested = new Set<string>();
+    const child = migrateIceMachineHeat(data.subgraph, nested);
+    for (const id of nested) changed.add(id);
+    // A shared Heat node can have independent directions in sibling systems.
+    // Re-infer direction only in systems containing the flipped connection.
+    const children = child.nodes.map(childNode =>
+      nested.has(childNode.id) && childNode.data.kind === 'material' && childNode.data.foldPortDirection === 'input'
+        ? { ...childNode, data: { ...childNode.data, foldPortDirection: undefined } } : childNode);
+    return { ...node, data: { ...data, subgraph: { ...data.subgraph, nodes: children, edges: child.edges } } };
+  });
+  return { nodes, edges };
 }
 
 function sanitizeGraphScope(
@@ -3382,21 +3424,15 @@ function desiredIceMachinePorts(
     materialId: port.materialId,
     rate: port.rate,
     dir: 'in',
-    edgeData: port.materialId === 'Water'
-      ? { temperatureC: ports.meta.config.inputTemperatureC, thermalSide: '制冰机入口水' }
-      : port.materialId === 'Heat'
-        ? { thermalSide: '制冰机净删除热量' }
-        : undefined,
+    edgeData: { temperatureC: ports.meta.config.inputTemperatureC, thermalSide: '制冰机入口水' },
   });
   for (const port of ports.outputs) desired.set(`${port.materialId}|out`, {
     materialId: port.materialId,
     rate: port.rate,
     dir: 'out',
-    edgeData: {
-      temperatureC: ICE_MACHINE_TARGET_TEMPERATURE_C,
-      fixedProducerTemperature: true,
-      thermalSide: '制冰机低温产物',
-    },
+    edgeData: port.materialId === 'Heat'
+      ? { thermalSide: '制冰机向环境排热' }
+      : { temperatureC: port.temperatureC, fixedProducerTemperature: true, thermalSide: '制冰机低温产物' },
   });
   return desired;
 }

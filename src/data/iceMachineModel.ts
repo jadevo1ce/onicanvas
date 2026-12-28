@@ -71,7 +71,6 @@ export function iceMachineNodePorts(config: Partial<IceMachineNodeConfig> = {}) 
   return {
     inputs: [
       { materialId: 'Water', rate: throughputGs },
-      { materialId: 'Heat', rate: ICE_MACHINE_NET_HEAT_DELETION_KDTU_S },
     ],
     outputs: [
       {
@@ -79,6 +78,9 @@ export function iceMachineNodePorts(config: Partial<IceMachineNodeConfig> = {}) 
         rate: throughputGs,
         temperatureC: ICE_MACHINE_TARGET_TEMPERATURE_C,
       },
+      // Cooling is already reflected in the solid's temperature and throughput.
+      // Only heat released to the room belongs on the canvas Heat network.
+      { materialId: 'Heat', rate: ICE_MACHINE_ENVIRONMENT_HEAT_KDTU_S },
     ],
     meta: {
       config: normalized,

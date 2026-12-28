@@ -45,7 +45,7 @@ check('复制人暴露全部真实食物、药物、设施、蚋虱叮咬、气�
     total: declaredExposes('duplicant'),
   });
 check('研究性反应堆水冷却暴露 Water 与 Steam', declaredExposes('research-reactor') === 2, declaredExposes('research-reactor'));
-check('制冰机暴露 Water→Ice 与 Water→Snow 两种能力', declaredExposes('ice-machine') === 4, declaredExposes('ice-machine'));
+check('制冰、制雪各有水输入、固体输出和排热输出', declaredExposes('ice-machine') === 6, declaredExposes('ice-machine'));
 check('间歇泉地质调谐暴露 41 个真实可达实体端口', declaredExposes('geyser') === 41, declaredExposes('geyser'));
 
 function intentFor(
@@ -163,6 +163,10 @@ const iceMachine = place('Snow', 'output', 'ice-machine');
 check('雪可原子放置并配置制冰机的产雪模式',
   iceMachine.data?.iceMachine?.outputMaterialId === 'Snow' && iceMachine.edgeOk,
   iceMachine.data);
+
+const roomHeat = place('Heat', 'output', 'ice-machine');
+check('可从热量来源添加制冰机，耗热设备中不出现制冰机',
+  roomHeat.edgeOk && !materialPlacementIntents('Heat', 'input').some(intent => intent.process.calculation.providerId === 'ice-machine'));
 
 const geyser = place('BleachStone', 'input', 'geyser');
 check('漂白石可原子放置一台调谐仪配置的间歇泉',

@@ -61,6 +61,8 @@ check('煤炭净额不变', Math.abs(after.carbon - before.carbon) < 1, `${Math.
 check('肉净额不变', Math.abs(after.meat - before.meat) < 1, `${Math.round(after.meat)} vs ${Math.round(before.meat)}`);
 check('蛋壳净额不变', Math.abs(after.shell - before.shell) < 0.1, `${after.shell.toFixed(2)} vs ${before.shell.toFixed(2)}`);
 
+const ranchSave = st().exportCanvas();
+
 // ── 展开还原 ──
 st().unfoldGroup(gid!);
 check('卡片已删', !st().nodes.find((n) => n.id === gid));
@@ -70,6 +72,13 @@ check('fold 视觉边已删', !st().edges.some((e) => (e.data as { fold?: boolea
 const restored = { count: hatchCount(), carbon: netOf('Carbon'), meat: netOf('Meat') };
 check('展开后结果不变', restored.count === before.count && Math.abs(restored.carbon - before.carbon) < 1 && Math.abs(restored.meat - before.meat) < 1,
   `count=${restored.count} carbon=${Math.round(restored.carbon)}`);
+
+// 从已展开的画布重新读入折叠存档，确认内部蛋节点没有同时被序列化成外部物质。
+st().importCanvas(ranchSave);
+st().calculateNow();
+const eggs = subgraphOf(gid!)?.nodes.filter((n) => n.data.kind === 'material' && n.data.materialId === 'HatchEgg');
+check('读档后哈奇蛋仅存在于牧场内且保留原节点', eggs?.length === 1 && eggs[0].id === eggEdge.target && !nodeFor('HatchEgg'));
+check('读档后肉和蛋壳净额不变', Math.abs(netOf('Meat') - before.meat) < 1 && Math.abs(netOf('EggShell') - before.shell) < 0.1);
 
 // ── 画中画内节点配置:旧的顶层-only setter 必须能直接改到子图并立刻重算 ──
 useStore.setState({ nodes: [], edges: [], balance: [], conflict: null, undetermined: [] });

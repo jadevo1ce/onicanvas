@@ -28,6 +28,12 @@ console.log('\n— 试验体52B cap/run 求解 —');
   check('落子即固定 1 棵', pd.pinned === true && pd.count === 1, pd);
   check('无可切换运行模式', pd.mode === undefined, pd);
 
+  for (const count of [0.5, undefined]) {
+    st().setProcessCount(pid, count);
+    const data = st().nodes.find((n) => n.id === pid)!.data as ProcessNodeData;
+    check(`尝试设置数量为 ${count ?? '自动'} 后仍固定 1 棵`, data.pinned === true && data.count === 1, data);
+  }
+
   const { graph } = storeToLinear(st().nodes as AppNode[], st().edges, { autoSlackOpenEnds: true });
   const drv = graph.drivers.find((d) => d.id === pid)!;
   check('一棵固定运行', drv.capCount == null && drv.fixedCount === 1, drv);

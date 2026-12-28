@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fingerprint": "f768b82619819461",
+  "fingerprint": "5d03d299db06255b",
   "providers": [
     {"providerId":"algae-habitat","providerVersion":1,"fingerprint":"6fbfec284a5472d3","total":54,"portSubjects":44,"metricSubjects":10,"full":54,"partial":0,"native":54,"adapter":0,"missing":0,"evidenceKinds":{"direct":27,"formula":27,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"bionic","providerVersion":8,"fingerprint":"4ddca80d9a56f7e4","total":378,"portSubjects":378,"metricSubjects":0,"full":378,"partial":0,"native":378,"adapter":0,"missing":0,"evidenceKinds":{"direct":65,"formula":313,"solver":0,"unexplained":0},"unexplainedByReason":{}},
@@ -16,7 +16,7 @@
     {"providerId":"geothermal-heat-pump","providerVersion":2,"fingerprint":"328227cbb896657c","total":81,"portSubjects":48,"metricSubjects":33,"full":81,"partial":0,"native":81,"adapter":0,"missing":0,"evidenceKinds":{"direct":57,"formula":24,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"geyser","providerVersion":2,"fingerprint":"2f53ff27419ad240","total":2468,"portSubjects":767,"metricSubjects":1701,"full":2468,"partial":0,"native":2468,"adapter":0,"missing":0,"evidenceKinds":{"direct":5,"formula":2463,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"heat-transfer","providerVersion":2,"fingerprint":"20cd88aa35c17658","total":450,"portSubjects":200,"metricSubjects":250,"full":450,"partial":0,"native":450,"adapter":0,"missing":0,"evidenceKinds":{"direct":0,"formula":450,"solver":0,"unexplained":0},"unexplainedByReason":{}},
-    {"providerId":"ice-machine","providerVersion":1,"fingerprint":"5b7563c0e78157b5","total":51,"portSubjects":24,"metricSubjects":27,"full":51,"partial":0,"native":51,"adapter":0,"missing":0,"evidenceKinds":{"direct":42,"formula":9,"solver":0,"unexplained":0},"unexplainedByReason":{}},
+    {"providerId":"ice-machine","providerVersion":2,"fingerprint":"6c7112d63fbd4075","total":60,"portSubjects":24,"metricSubjects":36,"full":60,"partial":0,"native":60,"adapter":0,"missing":0,"evidenceKinds":{"direct":45,"formula":15,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"liquid-tepidizer","providerVersion":1,"fingerprint":"53f4737902033883","total":4,"portSubjects":4,"metricSubjects":0,"full":4,"partial":0,"native":4,"adapter":0,"missing":0,"evidenceKinds":{"direct":0,"formula":4,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"manual-generator","providerVersion":1,"fingerprint":"2631cca1934ad3ba","total":45,"portSubjects":0,"metricSubjects":45,"full":45,"partial":0,"native":45,"adapter":0,"missing":0,"evidenceKinds":{"direct":25,"formula":20,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"manual-work","providerVersion":4,"fingerprint":"f1519ab659410578","total":15551,"portSubjects":9131,"metricSubjects":6420,"full":15551,"partial":0,"native":15551,"adapter":0,"missing":0,"evidenceKinds":{"direct":101,"formula":15450,"solver":0,"unexplained":0},"unexplainedByReason":{}},
@@ -54,7 +54,7 @@
     {"providerId":"geothermal-heat-pump","providerVersion":2,"label":"地热热泵","owner":"calculation-provider/geothermal-heat-pump","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"geyser","providerVersion":2,"label":"间歇泉与地质调谐","owner":"calculation-provider/geyser","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"heat-transfer","providerVersion":2,"label":"温控器热量搬运","owner":"calculation-provider/heat-transfer","maturity":"native","evidencePolicy":{"mode":"native-only"}},
-    {"providerId":"ice-machine","providerVersion":1,"label":"制冰机热力吞吐","owner":"calculation-provider/ice-machine","maturity":"native","evidencePolicy":{"mode":"native-only"}},
+    {"providerId":"ice-machine","providerVersion":2,"label":"制冰机热力吞吐","owner":"calculation-provider/ice-machine","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"liquid-tepidizer","providerVersion":1,"label":"液体加热器","owner":"calculation-provider/liquid-tepidizer","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"manual-generator","providerVersion":1,"label":"人力发电机长期稳态","owner":"calculation-provider/manual-generator","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"manual-work","providerVersion":4,"label":"人工工作与批次配方","owner":"calculation-provider/manual-work","maturity":"native","evidencePolicy":{"mode":"native-only"}},
