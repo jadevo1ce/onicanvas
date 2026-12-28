@@ -147,6 +147,20 @@ function sameLegacyPorts(
     && result.evidence.evidence(shell.solverCoefficient.evidenceKey).kind === 'formula');
 }
 
+// Compare a single adult at neutral happiness, without averaging in juveniles.
+for (const species of ['Snail', 'SnailIron']) {
+  for (const [tame, habitat, kgPerCycle] of [
+    [true, 'liquid', 15], [true, 'dryland', 30],
+    [false, 'liquid', 3.75], [false, 'dryland', 7.5],
+  ] as const) {
+    const result = bundle(species, cfg({ tame, habitat, fed: true, happiness: 0, replenish: 'adult' }));
+    const mucus = result.visiblePorts.filter((port) => port.direction === 'output' && port.materialId === 'Mucus');
+    check(`${species} ${tame ? '驯化' : '野生'} ${habitat} 黏蛋白 ${kgPerCycle} kg/周期`,
+      mucus.length === 1 && near(playerNumber(mucus[0]), kgPerCycle)
+      && near(numberOf(mucus[0]), flowToGs('Mucus', kgPerCycle)), mucus);
+  }
+}
+
 // Oakshell combines death, maturation and conditional periodic molts into one explained material port.
 {
   const config = cfg({
