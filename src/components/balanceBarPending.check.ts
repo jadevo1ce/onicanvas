@@ -7,8 +7,9 @@ import { selectionBalanceScope } from './balanceScope';
 import { flowLabel, nameOf } from '../data/database';
 import { TEST_DRIVER_PROCESS_ID } from '../data/testNodes';
 import { i18n, initializeI18n } from '../i18n';
-import { useStore, type AppNode } from '../store';
-import { storeToLinear } from '../solver/store-bridge';
+import { useStore, type AppNode, type SolveGraphOptions } from '../store';
+import type { SystemSourceGraph } from '../systems/systemGraph';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import type { MaterialTransport } from '../types';
 
 await initializeI18n();
@@ -102,11 +103,17 @@ st().setAutoSolve(true);
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
 const originalWorker = Object.getOwnPropertyDescriptor(globalThis, 'Worker');
-let queuedTimers = 0, workerRequests = 0, terminatedWorkers = 0;
+let queuedTimers = 0;
+// 排队时可先加载模块。区分未收到请求的预加载实例和实际执行求解的实例。
+type Request = SystemSourceGraph & { id: number; options?: SolveGraphOptions };
+const workers: PendingWorker[] = [];
 class PendingWorker {
+  readonly requests: Request[] = [];
+  terminations = 0;
+  constructor() { workers.push(this); }
   addEventListener() {}
-  postMessage() { workerRequests++; }
-  terminate() { terminatedWorkers++; }
+  postMessage(request: Request) { this.requests.push(structuredClone(request)); }
+  terminate() { this.terminations++; }
 }
 Object.defineProperty(globalThis, 'window', { configurable: true, writable: true, value: {
   // 只拦截调度，不伪造求解状态；状态均由 setMaterialTransport/calculateNow 更新。
@@ -121,6 +128,9 @@ try {
     && closed.strictClosedMaterials?.length === 1
     && !closed.boundaries.some((boundary) => boundary.material.startsWith('pool:'))
     && near(st().poolBalance[0]?.autoInput?.value, 1000));
+  const prepared = workers[0];
+  check('排队时只预加载一个Worker，尚未发出求解请求',
+    workers.length === 1 && prepared.requests.length === 0 && prepared.terminations === 0);
   checkBothScopesHidden('自动求解排队');
   check('门禁确实遮蔽仍保留的选区流量，没有依赖清空旧trace才通过',
     selectionBalanceScope(st().nodes, st().edges, st().solveTrace).flowEntries.length === 2);
@@ -129,16 +139,33 @@ try {
   check('排队时关闭自动模式，状态回到idle但仍待求且旧账本未清空',
     !st().autoSolve && st().solveStatus === 'idle' && st().solveDirty
     && near(st().poolBalance[0]?.autoInput?.value, 1000));
+  check('取消排队只释放预加载实例，不触发求解',
+    workers.length === 1 && prepared.requests.length === 0 && prepared.terminations === 1);
   checkBothScopesHidden('取消排队后待求');
 
   st().setAutoSolve(true);
+  const running = workers[1], request = running?.requests[0];
+  const sent = request?.nodes.find(node => node.id === 'empty-send')?.data;
   check('重新启用自动模式实际发出Worker请求并进入running',
-    workerRequests === 1 && st().solveStatus === 'running' && st().solveDirty);
+    workers.length === 2 && running !== prepared && running.terminations === 0
+    && prepared.requests.length === 0 && running.requests.length === 1 && request.id === 1
+    && st().solveStatus === 'running' && st().solveDirty);
+  check('首次请求包含关闭池的送入端，沿用默认整数预算',
+    sent?.kind === 'material' && sent.transport?.role === 'deposit' && sent.transport.channel === BLUE
+    && request.options?.maxIntegerSearchNodes === undefined);
   checkBothScopesHidden('后台运行中');
+  st().setAutoSolve(true);
+  st().calculateNow({ maxIntegerSearchNodes: 0 });
+  check('运行时重复启用自动模式或手动计算不会重复派发或替换当前请求',
+    workers.length === 2 && running.requests.length === 1 && running.requests[0] === request
+    && running.terminations === 0 && st().solveStatus === 'running' && st().solveDirty);
   st().setAutoSolve(false);
   check('取消运行会终止Worker，旧物质汇总仍被待求状态遮蔽',
-    terminatedWorkers === 1 && st().solveStatus === 'idle' && st().solveDirty
-    && !hasMaterialItems(renderCurrent()));
+    workers.length === 2 && prepared.terminations === 1 && prepared.requests.length === 0
+    && running.terminations === 1 && running.requests.length === 1
+    && !st().autoSolve && st().solveStatus === 'idle' && st().solveDirty
+    && near(st().poolBalance[0]?.autoInput?.value, 1000) && !hasMaterialItems(renderCurrent()));
+  checkBothScopesHidden('取消运行后待求');
 } finally {
   st().setAutoSolve(false);
   if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);

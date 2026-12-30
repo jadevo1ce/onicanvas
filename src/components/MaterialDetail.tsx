@@ -1,4 +1,7 @@
-import { temperatureLabel } from '../units/temperature';
+import type { Edge } from '@xyflow/react';
+import { streamOutlet, streamsEnabled } from '../graph/streamJunction';
+import { useStreamHighlight } from './streamHighlight';
+import { temperatureFromC, temperatureLabel } from '../units/temperature';
 import { presentQuantityText } from '../units/presentation';
 import { useUnitPreferences } from '../units/useUnitPreferences';
 import { materialSettlementContext } from '../utils/materialSettlementContext';
@@ -7,8 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { findNodeDeep, useStore, type AppNode } from '../store';
 import { DEFAULT_BIONIC_CONFIG, defaultCritterConfigForProcess, defaultCritterPortsForProcess, processesProducing, processesConsuming, groupByEntity, processById, driverTransformsConsuming, driverTransformsProducing, driverTransformOutputs, eggConversionsOf, isEggConversion, type DriverTransform, type Process } from '../data/processes';
 import { nameOf, iconUrl, isPlantGrowthMaterial } from '../data/database';
-import { flowDisplayValue, flowLabel, flowUnitLabel } from '../units/flowPresentation';
-import { flowSourceDisplayValue } from '../units/flowPresentation';
+import { detailRate, flowDisplayValue, flowLabel, flowSourceInputValue, flowUnitLabel } from '../units/flowPresentation';
+import { rateLabel } from '../diagnostics/flowAmounts';
 import {
   carnivorePlantPreyForMaterial,
   MIMIKA_PLANT_ID,
@@ -26,10 +29,10 @@ import { MaterialSettlementIcon } from './detail/MaterialSettlementIcon';
 import type { FoldNodeData, MaterialExternalPort, MaterialSettlement, MaterialNodeData, MaterialTemperatureConfig, MaterialTransport, PlantConfig } from '../types';
 import { canTemperatureChangeMaterial, defaultTransitionTemperatureC, materialTemperatureRangeC, materialTemperatureRangeLabel, TEMPERATURE_COOLING, TEMPERATURE_HEATING, transitionForProcessId } from '../data/heatModel';
 import type { DisplayedMaterialTemperatureInfo } from '../utils/temperatureSource';
-import { materialTemperaturePresentation } from '../utils/materialTemperaturePresentation';
+import { materialTemperaturePresentation, processInletPresentation } from '../utils/materialTemperaturePresentation';
 import { materialSettlement, supportsMaterialSurplusPolicy } from '../utils/materialSurplusPolicy';
 import { materialQuantityPresentation, type MaterialQuantityPresentation } from '../utils/materialQuantityPresentation';
-import { materialQuantityInput } from '../utils/materialQuantityInput';
+import { materialQuantityInput, materialStreamInput } from '../utils/materialQuantityInput';
 import { MAX_TEMPERATURE_VARIABLE_NAME_CODE_POINTS, normalizeTemperatureVariableName, temperatureVariablesOf, type TemperatureVariableSummary } from '../temperatureVariables';
 import { logisticsPortIcon, transportPhaseOfMaterial, type TransportPhase } from './logisticsIcons';
 import { DEFAULT_LOGISTICS_PRIORITY, LOGISTICS_CHANNELS, logisticsChannelMeta, normalizeLogisticsChannel } from '../logisticsChannels';
@@ -430,7 +433,7 @@ export function MaterialDetail({ nodeId, foldGroupPath = [], mobile = false, onC
   const temperatureGraph = foldGraphAtPath(nodesForLogisticsChannels, edgesForTemperature, foldGroupPath)
     ?? { nodes: nodesForLogisticsChannels, edges: edgesForTemperature, groupPath: [] };
   const logisticsChannelUsage = useMemo(() => logisticsChannelUsageOf(nodesForLogisticsChannels), [nodesForLogisticsChannels]);
-  const temperatureVariables = useMemo(() => temperatureVariablesOf(nodesForLogisticsChannels), [nodesForLogisticsChannels]);
+  const temperatureVariables = useMemo(() => temperatureVariablesOf(nodesForLogisticsChannels, edgesForTemperature), [nodesForLogisticsChannels, edgesForTemperature]);
   const temperaturePresentation = useMemo(
     () => materialTemperaturePresentation(temperatureGraph.nodes, temperatureGraph.edges, nodeId, solveDirty),
     [nodeId, solveDirty, temperatureGraph.edges, temperatureGraph.nodes],
@@ -438,6 +441,10 @@ export function MaterialDetail({ nodeId, foldGroupPath = [], mobile = false, onC
   const temperatureValueC = temperaturePresentation.visible ? temperaturePresentation.valueC : undefined;
   const temperatureSource = temperaturePresentation.visible ? temperaturePresentation.source : undefined;
   const temperatureRelevant = temperaturePresentation.visible;
+  const stream = materialNodeData && streamOutlet(temperatureGraph.nodes, temperatureGraph.edges, nodeId, materialNodeData);
+  const streamResult = temperatureValueC != null ? temperatureLabel(temperatureValueC)
+    : temperaturePresentation.visible && temperaturePresentation.minimumC != null
+      ? '≥' + temperatureLabel(temperaturePresentation.minimumC) : t('material.temperaturePending');
   const runPlacementAction = useLocalPlacementViewport(nodeId);
   const [open, setOpen] = useState<string | null>(null);
   const setSettlement = (port: MaterialExternalPort | null) => setExternalPort(nodeId, port,
@@ -899,7 +906,36 @@ export function MaterialDetail({ nodeId, foldGroupPath = [], mobile = false, onC
           onSet={(primaryElementId) => setItemMaterial(nodeId, primaryElementId)}
         />
       )}
-      {canTemperatureChangeMaterial(matId) && temperatureRelevant && (
+      {stream?.kind === 'mix' ? (
+        <section className="mb-3 flex flex-col gap-2" data-stream-inlets>
+          <div className="flex items-center justify-between gap-1 font-bold">
+            <span>{t('material.streams.title')}</span>
+            <span className="text-blue-600">{t('material.streams.mixed')} {streamResult}</span>
+          </div>
+          <div className={streamGrid + ' text-[11px] text-ink-soft'}>
+            <span>{t('material.streams.source')}</span>
+            <span>{t('material.streams.flow')}</span>
+            <span>{t('material.streams.temperature')}</span>
+          </div>
+          {stream.incoming.map((edge, index) => (
+            <StreamInputRow key={edge.id} edge={edge} index={index} nodes={temperatureGraph.nodes}
+              inputs={stream.incoming}
+              edges={temperatureGraph.edges} variables={temperatureVariables} solveDirty={solveDirty} />
+          ))}
+          {stream.incoming.every(edge => edge.data?.streamInlet) && (
+            <CalculationDisclosure summary={t('material.streams.outlet')}>
+              <TemperatureSection matId={matId} config={materialNodeData?.temperature}
+                valueC={temperatureValueC} solveDirty={solveDirty} variables={temperatureVariables}
+                onSet={config => setMaterialTemperature(nodeId, config)}
+                onVariableNameCommit={name => setTemperatureVariableName(nodeId, name)} />
+            </CalculationDisclosure>
+          )}
+        </section>
+      ) : stream?.kind === 'process' && temperaturePresentation.visible && !temperaturePresentation.editable ? (
+        <div className="mb-3 flex items-center justify-between gap-2 font-semibold">
+          <span>{t('material.streams.outlet')}</span><span className="text-blue-600">{streamResult}</span>
+        </div>
+      ) : canTemperatureChangeMaterial(matId) && (temperatureRelevant || (streamsEnabled && !materialNodeData?.testMaterial)) && (temperatureRelevant ? (
         <TemperatureSection
           matId={matId}
           config={materialNodeData?.temperature}
@@ -910,7 +946,13 @@ export function MaterialDetail({ nodeId, foldGroupPath = [], mobile = false, onC
           onSet={(config) => setMaterialTemperature(nodeId, config)}
           onVariableNameCommit={(name) => setTemperatureVariableName(nodeId, name)}
         />
-      )}
+      ) : (
+        <CalculationDisclosure summary={t('material.temperatureEditor.mode')} className="mb-3">
+          <TemperatureSection matId={matId} config={materialNodeData?.temperature} solveDirty={solveDirty}
+            variables={temperatureVariables} onSet={(config) => setMaterialTemperature(nodeId, config)}
+            onVariableNameCommit={(name) => setTemperatureVariableName(nodeId, name)} />
+        </CalculationDisclosure>
+      ))}
       {setSystemInterfaceDirection && (
         <SystemInterfaceSection
           matId={matId}
@@ -967,6 +1009,96 @@ function ItemMaterialSection({ materialId, binding, onSet }: {
           : t('material.primaryUnspecifiedHint')}</p>
       </CalculationDisclosure>
     </section>
+  );
+}
+
+const streamGrid = 'grid grid-cols-[minmax(50px,0.75fr)_minmax(0,1.28fr)_minmax(0,1fr)] items-center gap-1.5';
+
+function StreamInputRow({ edge, index, nodes, edges, inputs, variables, solveDirty }: {
+  inputs: readonly Edge[];
+  edge: Edge; index: number; nodes: readonly AppNode[]; edges: readonly Edge[];
+  variables: readonly TemperatureVariableSummary[]; solveDirty: boolean;
+}) {
+  const { t } = useTranslation('detail');
+  const { t: interaction, i18n } = useTranslation('interaction');
+  const setInlet = useStore(s => s.setInletTemperature);
+  const [expanded, setExpanded] = useState(false);
+  const setTemperature = useStore(s => s.setMaterialTemperature);
+  const setVariable = useStore(s => s.setTemperatureVariableName);
+  const setPort = useStore(s => s.setExternalPort);
+  const highlight = (active: boolean) => {
+    if (active || useStreamHighlight.getState().edgeId === edge.id) useStreamHighlight.setState({ edgeId: active ? edge.id : undefined });
+  };
+  useEffect(() => () => {
+    if (useStreamHighlight.getState().edgeId === edge.id) useStreamHighlight.setState({edgeId: undefined});
+  }, [edge.id]);
+  const src = nodes.find(n => n.id === edge.source)?.data;
+  const data = src?.kind === 'process' ? nodes.find(n => n.id === edge.target)?.data : src;
+  if (data?.kind !== 'material' || !src) return null;
+  const direct = processInletPresentation(edge,src,data,solveDirty);
+  const view = direct ?? materialTemperaturePresentation(nodes, edges, edge.source, solveDirty);
+  const config = direct?.config ?? data.temperature;
+  const locked = view.visible && !view.editable && view.source === 'producer';
+  const flow = solveDirty ? undefined : edge.data?.streamFlowGs;
+  const external = !direct && (!data.externalPort || (data.externalPort.mode === 'pin' && data.externalPort.value <= 0))
+    && !edges.some(e => e.target === edge.source || (e.source === edge.source && e.id !== edge.id));
+  const update = (next: MaterialTemperatureConfig) => direct
+    ? setInlet(edge.id,edge.target,next) : setTemperature(edge.source,next);
+  const updateVariable = (name:string) => direct
+    ? setInlet(edge.id,edge.target,{mode:'variable',variableName:name}) : setVariable(edge.source,name);
+  const port = data.externalPort;
+  const pin = port?.mode === 'pin' ? port : undefined;
+  const amount = pin ? flowSourceInputValue(data.materialId, pin.value, pin.source)
+    ?? detailRate(data.materialId, Math.abs(pin.value)) : undefined;
+  const producerTitle = (candidate:Edge) => {
+    const node = nodes.find(n=>n.id===candidate.source)?.data;
+    const proc = node?.kind==='process' ? processById.get(node.processId) : undefined;
+    return proc && materialCandidateEntityTitle(proc, i18n.resolvedLanguage==='en'?'en':'zh-CN');
+  };
+  const name = producerTitle(edge);
+  const same = name ? inputs.filter(e=>producerTitle(e)===name) : [];
+  const title = !name ? interaction('material.streamInput', { index: index+1 })
+    : same.length>1 ? name+' '+(same.findIndex(e=>e.id===edge.id)+1) : name;
+  const pending = t('material.temperatureEditor.modeOptions.pending');
+  const fixed = config?.mode === 'fixed' || config?.mode === 'default';
+  const temperature = view.visible ? view.valueC : undefined;
+  return (
+    <div data-stream-source={edge.id} onMouseEnter={() => highlight(true)} onMouseLeave={() => highlight(false)}
+      onFocus={() => highlight(true)} onBlur={() => highlight(false)}>
+      <div className={streamGrid}>
+        {locked ? <span className="text-xs font-semibold">{title}</span> : (
+          <button type="button" className="min-h-10 text-left text-xs font-semibold text-accent"
+            aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{title} {expanded ? '▴' : '▾'}</button>
+        )}
+        {external ? (
+          <label aria-label={title + ' ' + t('material.streams.flow')}>
+            <DraftNumberUnitField min={0} fieldSize="compact" tone="fixed" value={amount ?? ''}
+              onUnedited={() => {}}
+              unit={flowUnitLabel(data.materialId)} placeholder={typeof flow === 'number' ? String(flowDisplayValue(data.materialId, flow)) : pending}
+              onCommit={raw => {
+                if (!raw.trim()) return setPort(edge.source, null);
+                const next = materialStreamInput(raw, data.materialId);
+                if (next) setPort(edge.source, next);
+              }} />
+          </label>
+        ) : <span className="text-xs">{typeof flow === 'number' ? flowLabel(data.materialId, flow) : pending}</span>}
+        {locked || config?.mode === 'variable'
+          ? <span className="text-xs font-semibold">{config?.variableName} {temperature != null ? temperatureLabel(temperature)
+            : direct?.minimumC!=null ? '≥'+temperatureLabel(direct.minimumC) : pending}</span>
+          : <label aria-label={title + ' ' + t('material.streams.temperature')}>
+            <DraftNumberUnitField unit="°C" step={0.1} tone="fixed" fieldSize="compact"
+              onUnedited={() => {}}
+              value={fixed ? temperature ?? '' : ''} placeholder={temperature == null ? pending : String(Number(temperatureFromC(temperature).toFixed(2)))}
+              onCommit={raw => {
+                if (!raw.trim()) update({mode:'solve'});
+                else if (Number.isFinite(Number(raw))) update({mode:'fixed',valueC:Number(raw)});
+              }} />
+          </label>}
+      </div>
+      {expanded && !locked && <TemperatureSection matId={data.materialId} config={config}
+        valueC={temperature} source={view.visible ? view.source : undefined} solveDirty={solveDirty} variables={variables}
+        onSet={update} onVariableNameCommit={updateVariable} />}
+    </div>
   );
 }
 
@@ -1292,10 +1424,10 @@ function ExternalSection({ matId, port, settlement, settlementIntermediate = tru
   const legacyBalance = settlement == null && port?.mode === 'balance';
   const processAllActive = settlement === 'all' && settlementIntermediate;
   const pin = port?.mode === 'pin';
-  const sourceDisplayValue = port?.mode === 'pin' ? flowSourceDisplayValue(matId, port.value, port.source) : undefined;
+  const sourceDisplayValue = port?.mode === 'pin' ? flowSourceInputValue(matId, port.value, port.source) : undefined;
   const portKind: BKind = pin ? (port!.value < 0 ? 'in' : 'out') : sourceOnDemand ? 'in' : legacyBalance ? 'balance' : 'none';
   const [sel, setSel] = useState<BKind>(portKind);
-  const [invalidAmount, setInvalidAmount] = useState(false);
+  const [invalidAmount, setInvalidAmount] = useState<false | 'amount' | 'decimal'>(false);
   useEffect(() => setSel(portKind), [portKind]);
   const unit = flowUnitLabel(matId);
   const cards: { k: BKind; name: string; icon: ReactNode; tip: string }[] = [
@@ -1328,7 +1460,7 @@ function ExternalSection({ matId, port, settlement, settlementIntermediate = tru
     const dir: 'in' | 'out' = sel === 'in' ? 'in' : 'out';
     const nextPort = materialQuantityInput(raw, matId, dir);
     if (!nextPort) {
-      setInvalidAmount(true);
+      setInvalidAmount(Number(raw) > 0 && Number.isFinite(Number(raw)) ? 'decimal' : 'amount');
       setSel(portKind);
       return;
     }
@@ -1336,8 +1468,22 @@ function ExternalSection({ matId, port, settlement, settlementIntermediate = tru
     onSet(nextPort);
     onFixedValueCommit?.();
   };
+  const amount = pin && portKind === sel ? sourceDisplayValue ?? detailRate(matId, Math.abs(port!.value)) ?? '' : '';
+  // Keep ordinary amounts aligned with a single tile. Exact decimals,
+  // long unit labels and the on-demand placeholder need a second tile.
+  const digits = String(amount).length;
+  const wideAmount = digits > 4 || unit.length > 6 || sourceOnDemand;
+  const amountField = (
+    <DraftNumberUnitField key={pin ? port!.value : sel} min={0} unit={unit}
+      value={amount}
+      onBadInput={() => { setInvalidAmount('decimal'); setSel(portKind); }}
+      onUnedited={pin && portKind === sel
+        ? () => { setInvalidAmount(false); onFixedValueCommit?.(); } : undefined}
+      placeholder={sourceOnDemand ? t('material.boundary.onDemand') : '0'} onCommit={setVal} />
+  );
   return (
-    <section className="mb-3 flex flex-col gap-2.5" data-material-settlement>
+    <section className="mb-3 flex flex-col gap-2.5" data-material-settlement
+      data-long-amount={digits + unit.length > 18 || undefined}>
       <div className="text-xs font-bold text-ink" title={t('material.settlementHint')}>
         {t('material.settlement')}
       </div>
@@ -1370,20 +1516,24 @@ function ExternalSection({ matId, port, settlement, settlementIntermediate = tru
           {t(settlement === 'all' ? 'material.surplus.allHint' : 'material.surplus.holdHint')}
         </p>
       )}
-      {(sel === 'in' || sel === 'out') && (
+      {(sel === 'in' || sel === 'out') && (wideAmount ? (
+        <TwoCardSettingRow label={t(sel === 'in' ? 'material.fixedInputAmount' : 'material.fixedOutputAmount')}>
+          {amountField}
+        </TwoCardSettingRow>
+      ) : (
         <OneCardSettingRow label={t(sel === 'in' ? 'material.fixedInputAmount' : 'material.fixedOutputAmount')} labelClassName="text-xs font-bold text-ink">
-          <DraftNumberUnitField key={pin ? port!.value : sel} min={0} unit={unit}
-            value={pin && portKind === sel ? sourceDisplayValue ?? flowDisplayValue(matId, Math.abs(port!.value)) : ''}
-            placeholder={sourceOnDemand ? t('material.boundary.onDemand') : '0'} onCommit={setVal} />
+          {amountField}
         </OneCardSettingRow>
-      )}
-      {invalidAmount && <p role="alert" className="text-xs text-danger">{t('material.positiveAmountRequired')}</p>}
+      ))}
+      {invalidAmount && <p role="alert" className="text-xs text-danger">
+        {t(invalidAmount === 'decimal' ? 'common.decimalInputLimit' : 'material.positiveAmountRequired')}
+      </p>}
       {(pin || sourceOnDemand) && (
         <MetricRows rows={quantity.ready ? [
           { label: tInteraction(portKind === 'in' ? 'material.quantity.actualInput' : 'material.quantity.actualOutput'),
-            value: flowLabel(matId, portKind === 'in' ? quantity.actualInput! : quantity.actualOutput!) },
+            value: (pin ? rateLabel : flowLabel)(matId, portKind === 'in' ? quantity.actualInput! : quantity.actualOutput!) },
           ...(pin && port.value < 0 ? [{ label: tInteraction('material.quantity.unusedSupply'),
-            value: flowLabel(matId, quantity.unusedSupply ?? 0) }] : []),
+            value: rateLabel(matId, quantity.unusedSupply ?? 0) }] : []),
         ] : [{ label: tInteraction('material.quantity.result'), value: tInteraction('material.quantity.pending') }]} />
       )}
       {processAllActive && (

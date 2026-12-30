@@ -4,7 +4,7 @@ import { itemPrimaryElementIds, recipeItemMaterialBinding } from '../data/itemPh
 import { processById, processes } from '../data/processes';
 import { useStore, type AppNode } from '../store';
 import { compileSystemGraph } from '../systems/systemGraph';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const recipeId = (base: string, glass: string) => 'SuitFabricator_I_' + base + '_' + glass + '_O_Lead_Suit';
 const recipes = new Map(complexRecipes.map((recipe) => [recipe.id, recipe]));

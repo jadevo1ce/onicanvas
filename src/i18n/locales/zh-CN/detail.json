@@ -5,6 +5,7 @@
     "done": "完成"
   },
   "common": {
+    "decimalInputLimit": "未更改原值。请输入可表示的十进制数，含符号最多 1240 个字符，指数须在 −1200 到 1200 之间。",
     "itemCount": "{{count}} 项",
     "selectedCount": "已选 {{count}}",
     "pending": "待求",
@@ -354,7 +355,15 @@
     "temperaturePending": "温度待求",
     "temperatureSourceLabel": "温度来源",
     "stableRange": "稳定范围",
-    "temperatureHint": "温度配置保存在当前物质节点；只有连接了开启热量核算的升温、降温或相变节点时才显示。",
+    "temperatureHint": "固定温度可直接填写。选择待求后，计算会使用已知的流量和热量。",
+    "streams": {
+      "title": "来料温度",
+      "mixed": "混合后",
+      "outlet": "出口温度",
+      "source": "来源",
+      "flow": "流量",
+      "temperature": "温度"
+    },
     "temperatureEditor": {
       "mode": "温度设置",
       "modeOptions": {

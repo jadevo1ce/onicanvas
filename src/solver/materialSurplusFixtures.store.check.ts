@@ -1,11 +1,11 @@
 import { strict as assert } from 'node:assert';
 import loadHighs from 'highs';
 import { createSolveGraphRuntime, solveGraph, useStore } from '../store';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { createHighsProbeKernel } from './highsProbeKernel';
 import { createHighsMipKernel } from './highsMipKernel';
-import { setNumericProbeSolver } from './numericProbeBackend';
-import { setNativeIntegerSolver } from './nativeIntegerBackend';
+import { setNumericProbeSolver } from '@engine-test/numericProbeBackend';
+import { setNativeIntegerSolver } from '@engine-test/nativeIntegerBackend';
 import { materialSettlement } from '../utils/materialSurplusPolicy';
 import foodFixture from '../../docs/research/calculator-optimization/crop-surplus-original.canvas.json';
 import waterFixture from '../../docs/research/calculator-optimization/net-water-loop.canvas.json';

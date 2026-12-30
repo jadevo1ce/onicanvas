@@ -9,7 +9,7 @@
 // 所以这里只比对「确定量」(连续解 + 质量守恒),并标注哪些差异来自取整。
 // ============================================================================
 
-import { solve, type Graph, type SolveResult } from './linsolve';
+import { solve, type Graph, type SolveResult } from '@engine-test/linsolve';
 import { processToRecipe } from './bridge';
 
 let failures = 0;

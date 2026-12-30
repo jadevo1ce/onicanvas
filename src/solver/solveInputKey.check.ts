@@ -1,4 +1,4 @@
-import { solveInputKey } from './solveInputKey';
+import { solveInputKey } from '../calculation/worker/solveInputKey';
 import type { SystemSourceGraph } from '../systems/systemGraph';
 
 const check = (condition: boolean, message: string) => {

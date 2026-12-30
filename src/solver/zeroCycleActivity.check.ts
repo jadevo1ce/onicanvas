@@ -1,9 +1,11 @@
 import { strict as assert } from 'node:assert';
 import loadHighs from 'highs';
-import { probeCycleActivity, solveIntMinMax, type Graph } from './linsolve';
-import { analyzeZeroCycles } from './diagnostics/analyzeZeroCycles';
+import { rattleOnly } from '@engine-test/rt/execution';
+import { beginRattleFrame } from '@engine-test/rt/native';
+import { probeCycleActivity, solveIntMinMax, type Graph } from '@engine-test/linsolve';
+import { analyzeZeroCycles } from '@engine-test/diagnostics/analyzeZeroCycles';
 import { createHighsMipKernel } from './highsMipKernel';
-import { setNativeIntegerSolver } from './nativeIntegerBackend';
+import { setNativeIntegerSolver } from '@engine-test/nativeIntegerBackend';
 
 const graph = (returned: number): Graph => ({ drivers: [
   { id: 'source', fixedCount: 1, recipes: [{ id: 'source', rates: { A: 10 } }] },
@@ -72,13 +74,13 @@ held.boundaries[0].maxImport = 10; held.boundaries[0].maximizeImport = true;
 assert.deepEqual(analyzeZeroCycles(held, solveIntMinMax(held, { exactVerification: false }), options), [],
   'An explicit stock policy is an intentional destination');
 
-const highs = await loadHighs(), mip = createHighsMipKernel(highs);
-setNativeIntegerSolver(mip.begin);
+const mip = rattleOnly ? undefined : createHighsMipKernel(await loadHighs());
+setNativeIntegerSolver(mip?.begin ?? beginRattleFrame);
 try {
-  assert.equal(probeCycleActivity(integer, ids), 'zero-only', 'Integer-only inactivity uses a native MIP proof');
+  assert.equal(probeCycleActivity(integer, ids), 'zero-only', 'Integer-only inactivity needs an integer proof');
   const healthyInteger = structuredClone(integer); healthyInteger.drivers[1].capCount = 2;
   assert.equal(probeCycleActivity(healthyInteger, ids), 'positive');
-} finally { setNativeIntegerSolver(undefined); mip.dispose(); }
+} finally { setNativeIntegerSolver(undefined); mip?.dispose(); }
 setNativeIntegerSolver(() => ({ spent: 0, solve: () => { throw new Error('Diagnostic budget exhausted'); } }));
 try { assert.equal(probeCycleActivity(integer, ids), 'unknown'); }
 finally { setNativeIntegerSolver(undefined); }

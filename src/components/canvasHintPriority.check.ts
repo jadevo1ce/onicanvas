@@ -149,4 +149,8 @@ check(
   ], []),
 );
 
+check('未完成的计算在普通提示之前显示', canvasHintMode({ ...base, hasReview: true }) === 'review-results');
+check('阻断问题优先于未完成提示', canvasHintMode({ ...base, hasReview: true, hasBlockingError: true }) === 'blocking-error');
+check('空画布不展示上次计算的提示', canvasHintMode({ ...base, hasReview: true, showEmptyCanvas: true }) === 'empty-canvas');
+
 if (failures > 0) process.exitCode = 1;

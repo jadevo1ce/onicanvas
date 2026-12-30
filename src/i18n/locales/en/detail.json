@@ -5,6 +5,7 @@
     "done": "Done"
   },
   "common": {
+    "decimalInputLimit": "The previous value was kept. Enter a representable decimal of up to 1,240 characters including the sign, with an exponent between −1,200 and 1,200.",
     "itemCount_one": "{{count}} item",
     "itemCount_other": "{{count}} items",
     "selectedCount": "{{count}} selected",
@@ -363,7 +364,15 @@
     "temperaturePending": "Temperature pending",
     "temperatureSourceLabel": "Temperature Source",
     "stableRange": "Stable Range",
-    "temperatureHint": "Temperature is stored on this material node and shown only while connected to a heat-enabled Heating, Cooling, or Phase Change process.",
+    "temperatureHint": "Enter a fixed temperature or leave it unknown to solve from available flow and heat data.",
+    "streams": {
+      "title": "Inlet temperatures",
+      "mixed": "Mixed",
+      "outlet": "Output temperature",
+      "source": "Source",
+      "flow": "Flow",
+      "temperature": "Temperature"
+    },
     "temperatureEditor": {
       "mode": "Temperature Setting",
       "modeOptions": {

@@ -1,0 +1,445 @@
+{
+  "format": "oni-canvas",
+  "version": 18,
+  "nodes": [
+    {
+      "id": "water",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": {
+          "mode": "pin",
+          "value": 1800
+        }
+      },
+      "position": {
+        "x": 895,
+        "y": 280
+      }
+    },
+    {
+      "id": "water-sieve-1",
+      "type": "process",
+      "data": {
+        "kind": "process",
+        "processId": "b:WaterPurifier#0:Sand",
+        "recipeIds": [
+          "b:WaterPurifier#0:Sand"
+        ]
+      },
+      "position": {
+        "x": 344,
+        "y": 86
+      }
+    },
+    {
+      "id": "sand-1",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Sand",
+        "externalPort": {
+          "mode": "pin",
+          "value": -100,
+          "source": {
+            "rawDisplayValue": "-60",
+            "rawTime": "cycle",
+            "rawHeat": "MDTU",
+            "schemaVersion": 1,
+            "materialId": "Sand",
+            "unit": "kg",
+            "displayValue": -60
+          }
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 150
+      }
+    },
+    {
+      "id": "polluted-water-1",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater",
+        "externalPort": {
+          "mode": "pin",
+          "value": -530
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 38
+      }
+    },
+    {
+      "id": "polluted-dirt-1",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "ToxicSand"
+      },
+      "position": {
+        "x": 628,
+        "y": 38
+      }
+    },
+    {
+      "id": "water-sieve-2",
+      "type": "process",
+      "data": {
+        "kind": "process",
+        "processId": "b:WaterPurifier#0:Sand",
+        "recipeIds": [
+          "b:WaterPurifier#0:Sand"
+        ]
+      },
+      "position": {
+        "x": 344,
+        "y": 310
+      }
+    },
+    {
+      "id": "sand-2",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Sand",
+        "externalPort": {
+          "mode": "pin",
+          "value": -100,
+          "source": {
+            "rawDisplayValue": "-60",
+            "rawTime": "cycle",
+            "rawHeat": "MDTU",
+            "schemaVersion": 1,
+            "materialId": "Sand",
+            "unit": "kg",
+            "displayValue": -60
+          }
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 374
+      }
+    },
+    {
+      "id": "polluted-water-2",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater",
+        "externalPort": {
+          "mode": "pin",
+          "value": -550
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 262
+      }
+    },
+    {
+      "id": "polluted-dirt-2",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "ToxicSand"
+      },
+      "position": {
+        "x": 628,
+        "y": 262
+      }
+    },
+    {
+      "id": "water-sieve-3",
+      "type": "process",
+      "data": {
+        "kind": "process",
+        "processId": "b:WaterPurifier#0:Sand",
+        "recipeIds": [
+          "b:WaterPurifier#0:Sand"
+        ]
+      },
+      "position": {
+        "x": 344,
+        "y": 534
+      }
+    },
+    {
+      "id": "sand-3",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Sand",
+        "externalPort": {
+          "mode": "pin",
+          "value": -100
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 598
+      }
+    },
+    {
+      "id": "polluted-water-3",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater",
+        "externalPort": {
+          "mode": "pin",
+          "value": -650
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 486
+      }
+    },
+    {
+      "id": "polluted-dirt-3",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "ToxicSand"
+      },
+      "position": {
+        "x": 628,
+        "y": 486
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "sand-to-water-sieve-1",
+      "source": "sand-1",
+      "target": "water-sieve-1",
+      "type": "rate",
+      "data": {
+        "label": "600 kg/周期",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-1",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/Sand/material/0"
+        }
+      }
+    },
+    {
+      "id": "polluted-water-to-water-sieve-1",
+      "source": "polluted-water-1",
+      "target": "water-sieve-1",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-1",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/DirtyWater/material/1",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "water-sieve-to-water-1",
+      "source": "water-sieve-1",
+      "target": "water",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-1",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/output/Water/material/0",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "water-sieve-to-polluted-dirt-1",
+      "source": "water-sieve-1",
+      "target": "polluted-dirt-1",
+      "type": "rate",
+      "data": {
+        "label": "120 kg/周期",
+        "rate": 200,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-1",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/output/ToxicSand/material/1",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "sand-to-water-sieve-2",
+      "source": "sand-2",
+      "target": "water-sieve-2",
+      "type": "rate",
+      "data": {
+        "label": "600 kg/周期",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/Sand/material/0"
+        }
+      }
+    },
+    {
+      "id": "polluted-water-to-water-sieve-2",
+      "source": "polluted-water-2",
+      "target": "water-sieve-2",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/DirtyWater/material/1",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "water-sieve-to-water-2",
+      "source": "water-sieve-2",
+      "target": "water",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/output/Water/material/0",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "water-sieve-to-polluted-dirt-2",
+      "source": "water-sieve-2",
+      "target": "polluted-dirt-2",
+      "type": "rate",
+      "data": {
+        "label": "120 kg/周期",
+        "rate": 200,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/output/ToxicSand/material/1",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "sand-to-water-sieve-3",
+      "source": "sand-3",
+      "target": "water-sieve-3",
+      "type": "rate",
+      "data": {
+        "label": "600 kg/周期",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-3",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/Sand/material/0"
+        }
+      }
+    },
+    {
+      "id": "polluted-water-to-water-sieve-3",
+      "source": "polluted-water-3",
+      "target": "water-sieve-3",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-3",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/DirtyWater/material/1",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "water-sieve-to-water-3",
+      "source": "water-sieve-3",
+      "target": "water",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-3",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/output/Water/material/0",
+          "groupPath": []
+        }
+      }
+    },
+    {
+      "id": "water-sieve-to-polluted-dirt-3",
+      "source": "water-sieve-3",
+      "target": "polluted-dirt-3",
+      "type": "rate",
+      "data": {
+        "label": "120 kg/周期",
+        "rate": 200,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve-3",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/output/ToxicSand/material/1",
+          "groupPath": []
+        }
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

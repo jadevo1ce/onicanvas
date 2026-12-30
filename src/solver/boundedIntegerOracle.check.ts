@@ -3,11 +3,11 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import loadHighs from 'highs';
-import { solveIntMinMax, type Graph } from './linsolve';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
 import { createHighsProbeKernel } from './highsProbeKernel';
 import { createHighsMipKernel } from './highsMipKernel';
-import { setNumericProbeSolver } from './numericProbeBackend';
-import { setNativeIntegerSolver } from './nativeIntegerBackend';
+import { setNumericProbeSolver } from '@engine-test/numericProbeBackend';
+import { setNativeIntegerSolver } from '@engine-test/nativeIntegerBackend';
 
 // Wasm runs synchronously; only the parent can enforce a hard test deadline if
 // a future backend regression again ignores its internal time limit.

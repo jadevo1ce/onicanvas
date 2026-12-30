@@ -1,7 +1,7 @@
 // 精确负 basic 修复：相近上限选错基可重试，真实缺口、原约束与共享预算不能改变。
 import { isDeepStrictEqual } from 'node:util';
 import { compareRational, rationalFromIntegers, rationalFromNumber } from '../explain/core/rational';
-import { lpMin } from './lp';
+import { lpMin } from '@engine-test/lp';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

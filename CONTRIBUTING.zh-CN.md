@@ -37,7 +37,7 @@ pnpm dev
 | 改动领域 | 从哪里开始 | 针对性单项验证 |
 | --- | --- | --- |
 | 界面按钮、文案与中英文翻译 | `src/components/`、`src/i18n/locales/` | `pnpm check:i18n` |
-| 计算公式与求解器规则 | [`src/calculation/README.md`](src/calculation/README.md)、`src/solver/` | 运行对应测试，如 `node --import tsx src/calculation/providers/steamTurbine.check.ts` |
+| 计算公式与内核接入 | [计算 Provider](src/calculation/README.md)、[建图和求解](docs/flow-engine.zh-CN.md) | 运行 `pnpm example:electrolyzer` 和涉及的回归用例 |
 | 可解释公式与证据链路 | [`src/explain/README.md`](src/explain/README.md) | `node --import tsx src/explain/playerCalculationDocument.check.ts` |
 | 存档格式、版本隔离与迁移 | [`src/persistence/README.md`](src/persistence/README.md) | `node --import tsx src/persistence/canvasDocument.check.ts` |
 | 有向运输池与平衡断点 | [`docs/pool-model.zh-CN.md`](docs/pool-model.zh-CN.md)、`src/transportGraph.ts` | `node --import tsx src/transportGraph.check.ts` |
@@ -114,7 +114,7 @@ Signed-off-by: Your Name <your.email@example.com>
 git commit -s -m "说明本次改动"
 ```
 
-签署信息会随公开 Git 历史长期保存；如果不希望公开私人邮箱，建议先在 GitHub 账号中配置隐私邮箱（no-reply）。著作权仍归贡献者所有；除文件另有明确说明外，原创贡献以 **`AGPL-3.0-only`** 许可进入项目，无需额外签署 CLA。
+签署信息会保存在公开 Git 历史中，可在 GitHub 配置隐私邮箱。著作权归各贡献者所有，无需另签 CLA。画布原创贡献默认采用 **`AGPL-3.0-only`**。通用求解器改动请提交到[独立内核仓库](https://github.com/jadevo1ce/rattle-flow-engine)，该仓库的原创代码采用 MIT。上游代码保留原条款。
 
 ## 第三方内容
 

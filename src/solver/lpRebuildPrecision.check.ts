@@ -1,7 +1,7 @@
 // Independent oracle: an invertible triangular system has exactly the chosen
 // positive solution. Permutations, redundant rows and power-of-two scaling
 // exercise refactor pivots and every four-element loop remainder.
-import { lpMin } from './lp';
+import { lpMin } from '@engine-test/lp';
 
 let cases = 0;
 const widths = new Set<number>();

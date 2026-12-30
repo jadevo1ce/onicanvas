@@ -1,3 +1,4 @@
+import { decimalSource, isDecimalText, checkedQuantities } from 'rattle-flow-engine';
 import { u60IconPath } from './u60IconPaths';
 import { U60_RECREATION } from './u60Recreation';
 // 数据库统一数据层：加载全部 ONI 数据 + 构建「转换为/用于」关系图 + 查询。
@@ -32,6 +33,7 @@ import {
   compostSteadyStats,
 } from './compostModel';
 import type { FlowUnit, GeyserConfig, GeyserConfigMode, GeyserRateInputMode } from '../types';
+import { divideRational } from '../explain/core/rational';
 import { expandCategoryInputPorts } from './materialCategoryModel';
 import {
   RESEARCH_POINT_IDS,
@@ -59,6 +61,8 @@ import { rocketTravelMaterialOf } from './rocketTravelMaterials.mjs';
 import { isRocketTravelMaterialId, rocketEngineIdFromProcessId } from './rocketIdentity';
 import { activeLocale, type SupportedLocale } from '../i18n';
 import { officialGameName } from '../i18n/game';
+
+const divideSource = checkedQuantities.divideRational;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const syntheticMaterials = [
@@ -630,12 +634,38 @@ function defaultGeyserConfig(g: any): Required<Pick<GeyserConfig,
   };
 }
 
+/** Archival evidence is independent of the arithmetic backend and its
+ * fraction limit. A derived, edited or clamped peak has no such evidence. */
+export function validatedGeyserPeakInput(cfg?: GeyserConfig | null): GeyserConfig['gamePeakInput'] {
+  if (!cfg) return;
+  const { gamePeakInput: input, gamePeakRateGs: peak } = cfg;
+  if (cfg.mode !== 'game' || cfg.gameRateMode !== 'peak' || input?.schemaVersion !== 1
+    || (input.rawTime !== 's' && input.rawTime !== 'cycle')
+    || !isDecimalText(input.rawDisplayValue)
+    || peak == null || !Number.isFinite(peak) || peak <= 0) return;
+  const rawDisplayValue = input.rawDisplayValue.trim();
+  const seconds = input.rawTime === 'cycle' ? GEYSER_SEC_PER_CYCLE : 1;
+  if (Number(rawDisplayValue) / seconds !== peak) return;
+  return { schemaVersion: 1, rawDisplayValue, rawTime: input.rawTime };
+}
+
+export function replayGeyserPeakInput(cfg: GeyserConfig, solving = false) {
+  const input = validatedGeyserPeakInput(cfg);
+  if (!input) return;
+  const raw = decimalSource(input.rawDisplayValue, solving);
+  const divide = solving ? divideSource : divideRational;
+  const rate = raw && input.rawTime === 'cycle'
+    ? divide(raw, { numerator: String(GEYSER_SEC_PER_CYCLE), denominator: '1' }) : raw;
+  if (rate) return { rate, input };
+}
+
 export function normalizeGeyserConfig(g: any, cfg: GeyserConfig = {}): GeyserConfig {
   const d = defaultGeyserConfig(g);
   const mode: GeyserConfigMode = cfg.mode ?? 'quick';
   const tuners = Math.max(0, Math.min(GEYSER_MAX_TUNERS, Math.round(finiteOr(cfg.tuners, d.tuners))));
   if (mode === 'game') {
     const rateMode: GeyserRateInputMode = cfg.gameRateMode ?? d.gameRateMode;
+    const peak = validatedGeyserPeakInput(cfg);
     const eruptionPeriodSec = positiveOr(cfg.eruptionPeriodSec, d.eruptionPeriodSec);
     const eruptionDurationSec = clampRange(finiteOr(cfg.eruptionDurationSec, d.eruptionDurationSec), 0, eruptionPeriodSec);
     const activePeriodCycles = positiveOr(cfg.activePeriodCycles, d.activePeriodCycles);
@@ -650,6 +680,7 @@ export function normalizeGeyserConfig(g: any, cfg: GeyserConfig = {}): GeyserCon
       tuners,
       gameRateMode: rateMode,
       gamePeakRateGs: Math.max(0, finiteOr(cfg.gamePeakRateGs, d.gamePeakRateGs)),
+      ...(peak ? { gamePeakInput: peak } : {}),
       gameAverageRateGs,
       eruptionPeriodSec: roundGeyser(eruptionPeriodSec, 2),
       eruptionDurationSec: roundGeyser(eruptionDurationSec, 2),

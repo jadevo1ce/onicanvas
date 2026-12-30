@@ -51,10 +51,11 @@ check('所有循环断点均经过重新求解验证',
   cycleDiagnostic?.remedies);
 const cyclePresentation = presentDiagnostic(cycleDiagnostic, state().nodes);
 check('循环文案说明原因和操作',
-  cyclePresentation.title.includes('循环')
-  && cyclePresentation.detail.includes('物料闭环')
-  && cyclePresentation.detail.includes('外部补入点')
-  && cyclePresentation.remedies.some((remedy) => remedy.label.includes('泥土') && remedy.label.includes('图外补入')),
+  cyclePresentation.title === '循环无法自行平衡'
+  && cyclePresentation.detail.includes('在循环中的产量和用量不匹配')
+  && cyclePresentation.detail.includes('请选择一个外部补入点')
+  && ['泥土', '腐烂物'].every((name) => cyclePresentation.detail.includes(name)
+    && cyclePresentation.remedies.some((remedy) => remedy.label.includes(name) && remedy.label.includes('图外补入'))),
   cyclePresentation);
 
 console.log('\n诊断② 已有泥土平衡 + 两台堆肥满载 → 腐烂物供给不足');

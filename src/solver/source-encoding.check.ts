@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
-import type { DriverNode, Graph, Mat } from './linsolve';
-import { legacyBoundaryFlowMaterials } from './source-encoding';
+import type { DriverNode, Graph, Mat } from '@engine-test/linsolve';
+import { legacyBoundaryFlowMaterials } from '@engine-test/source-encoding';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

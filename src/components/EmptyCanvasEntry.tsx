@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 type BrandWordmark = Readonly<{
@@ -6,26 +5,6 @@ type BrandWordmark = Readonly<{
   body: string;
   domain: string;
 }>;
-
-function GuideArrow({ viewBox, path, className }: {
-  viewBox: string;
-  path: string;
-  className?: string;
-}) {
-  const markerId = `oni-empty-arrow-${useId().replace(/:/g, '')}`;
-  return (
-    <svg className={className} viewBox={viewBox} fill="none" aria-hidden>
-      <defs>
-        <marker id={markerId} viewBox="0 0 13 12" refX="11" refY="6" markerWidth="14" markerHeight="13"
-          orient="auto-start-reverse" markerUnits="userSpaceOnUse">
-          <path className="oni-empty-guide-arrow-head"
-            d="M1 3.6 Q 6.5 4.7 11 6 Q 6.5 7.3 1 8.4" />
-        </marker>
-      </defs>
-      <path className="oni-empty-guide-arrow-line" d={path} markerEnd={`url(#${markerId})`} />
-    </svg>
-  );
-}
 
 function OpenIcon() {
   return (
@@ -53,48 +32,6 @@ function DocumentationIcon() {
       <path d="M12 6.25C10.83 5.48 9.25 5 7.5 5S4.17 5.48 3 6.25v13C4.17 18.48 5.75 18 7.5 18s3.33.48 4.5 1.25" />
       <path d="M12 6.25C13.17 5.48 14.75 5 16.5 5s3.33.48 4.5 1.25v13C19.83 18.48 18.25 18 16.5 18s-3.33.48-4.5 1.25" />
     </svg>
-  );
-}
-
-function MenuGuide() {
-  const { t } = useTranslation('shell');
-  return (
-    <div className="oni-empty-guide oni-empty-guide-menu" aria-hidden>
-      <GuideArrow viewBox="0 0 60 32" path="M58 18C42 20 25 18 10 13" />
-      <span>{t('empty.guides.menu')}</span>
-    </div>
-  );
-}
-
-function AddGuide() {
-  const { t } = useTranslation('shell');
-  return (
-    <div className="oni-empty-guide oni-empty-guide-add" aria-hidden>
-      <span>{t('empty.guides.add')}</span>
-      <GuideArrow className="oni-empty-guide-arrow-desktop" viewBox="0 0 70 70"
-        path="M66 5C40 8 22 26 17 64" />
-    </div>
-  );
-}
-
-function ToolsGuide() {
-  const { t } = useTranslation('shell');
-  return (
-    <div className="oni-empty-guide oni-empty-guide-tools" aria-hidden>
-      <span>{t('empty.guides.tools')}</span>
-      <GuideArrow className="oni-empty-guide-arrow-desktop" viewBox="0 0 54 70"
-        path="M4 5C23 8 37 28 40 64" />
-    </div>
-  );
-}
-
-function BalanceGuide() {
-  const { t } = useTranslation('shell');
-  return (
-    <div className="oni-empty-guide oni-empty-guide-balance" aria-hidden>
-      <span>{t('empty.guides.balance')}</span>
-      <GuideArrow viewBox="0 0 72 58" path="M4 54C18 34 37 20 66 16" />
-    </div>
   );
 }
 
@@ -127,22 +64,16 @@ export function EmptyCanvasEntry({
   onOpenCanvas,
   onOpenHelp,
   onOpenDocumentation,
-  showBalanceGuide,
 }: {
   brand: BrandWordmark;
   inputMode: 'click' | 'drag';
   onOpenCanvas: () => void;
   onOpenHelp: () => void;
   onOpenDocumentation: () => void;
-  showBalanceGuide: boolean;
 }) {
   const { t } = useTranslation('shell');
   return (
     <div className="oni-empty-canvas pointer-events-none absolute inset-0 z-[35] select-none">
-      <MenuGuide />
-      <AddGuide />
-      <ToolsGuide />
-      {showBalanceGuide && <BalanceGuide />}
       <EmptyBalancePreview />
 
       <section className="oni-empty-entry pointer-events-auto absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"

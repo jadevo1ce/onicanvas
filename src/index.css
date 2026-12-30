@@ -1,6 +1,10 @@
 @import '@xyflow/react/dist/style.css';
 @import 'tailwindcss' source(none);
 @source './';
+@source not './solver';
+@source not './**/*.check.ts';
+@source not './**/*.spec.ts';
+@source not './**/*.test.ts';
 @source '../release/tailwind-candidates.txt';
 
 .oni-mobile-only {
@@ -379,6 +383,11 @@ html[data-theme='dark'] {
 
 .oni-setting-row--span-2 > .oni-setting-value {
   grid-column: 2 / span 2;
+}
+
+/* 长小数和单位共用一行时，把字段移到标签下方，给数字留足三列。 */
+[data-material-settlement][data-long-amount] > .oni-setting-row--span-2 > :is(.oni-setting-label, .oni-setting-value) {
+  grid-column: 1 / -1;
 }
 
 .oni-setting-row--auto,
@@ -1665,13 +1674,8 @@ body {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-.oni-empty-entry-copy,
-.oni-empty-guide {
-  color: rgba(43, 43, 41, 0.29);
-  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
-}
-
 .oni-empty-entry-copy {
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
   color: rgba(43, 43, 41, 0.34);
   font-size: 14px;
   font-weight: 400;
@@ -1695,115 +1699,289 @@ body {
   outline: none;
 }
 
-.oni-empty-guide {
-  position: absolute;
-  font-size: 12px;
+/* Leave the canvas actions reachable between the controls in landscape. */
+@media (max-height: 565px) {
+  .oni-empty-canvas .oni-empty-entry {
+    top: calc(50% - 41px);
+    max-height: max(64px, calc(100dvh - 210px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .oni-empty-canvas .oni-empty-entry-wordmark {
+    font-size: 28px;
+  }
+  .oni-empty-canvas .oni-empty-entry > p {
+    font-size: 12px;
+    max-width: 100%;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+  .oni-empty-canvas .oni-empty-entry-actions {
+    margin-top: 10px;
+  }
+}
+
+@media (max-height: 565px) and (max-width: 767px) {
+  .oni-empty-canvas .oni-empty-entry {
+    top: calc(50% - 38px);
+    max-height: max(64px, calc(100dvh - 180px));
+  }
+}
+
+@media (max-height: 374px) {
+  .oni-empty-canvas .oni-empty-entry > p,
+  .oni-empty-canvas .oni-empty-entry-actions {
+    margin-top: 4px;
+  }
+  .oni-empty-canvas .oni-empty-entry-wordmark {
+    font-size: 24px;
+  }
+}
+
+/* The diagnostic takes the place of the ordinary centered hint. */
+.oni-feedback-dialog {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.oni-canvas-hint[data-result] {
+  --issue-space: calc(100dvh - 224px);
+  width: min(422px, 100% - 24px);
+  z-index: 32;
+  max-height: max(64px, var(--issue-space));
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  gap: 6px;
+}
+
+.oni-diagnostic {
+  --issue-accent: #985011;
+  --issue-glass: rgb(255 253 248 / 97%);
+  --issue-solid: #fffdf8;
+  --issue-copy: #423e39;
+  --issue-edge: inset 0 0 0 1px rgb(137 91 31 / 23%);
+  flex: none;
+  max-width: 100%;
+  color: var(--color-ink-soft);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-shadow: 0 1px 2px var(--color-paper), 0 0 3px var(--color-paper);
+  line-height: 1.5;
+}
+
+html[data-theme='dark'] .oni-diagnostic {
+  --issue-accent: #ffca72;
+  --issue-glass: rgb(19 22 30 / 90%);
+  --issue-solid: #171920;
+  --issue-copy: #e7e8ec;
+  --issue-edge: none;
+}
+
+.oni-diagnostic:has([data-collapsed="false"]) {
+  width: 100%;
+}
+
+.oni-message-heading {
+  font-size: inherit;
+}
+
+.oni-message-toggle,
+.oni-message-notice,
+.oni-message-more {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  margin-inline: auto;
+  max-width: 100%;
+  font-weight: 550;
+  font-size: 14px;
+  text-align: left;
+  text-shadow: inherit;
+}
+
+.oni-message-toggle,
+.oni-message-more {
+  pointer-events: auto;
+  padding: 2px 5px;
+}
+
+.oni-message-mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.oni-message-toggle[data-message-toggle="warning"] {
+  color: var(--issue-accent);
+}
+
+.oni-message-toggle::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: -3px 4px 0 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.oni-message-more {
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.oni-diagnostic button:not([aria-expanded="true"]):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oni-diagnostic button:focus-visible {
+  outline: 1px solid var(--color-focus-ring);
+  outline-offset: -1px;
+}
+
+html[data-theme='dark'] .oni-message[data-collapsed="false"] {
+  --issue-accent: #ffce80;
+  --color-ink: #f2f3f6;
+  --color-focus-ring: #ffe6b1;
+}
+
+.oni-message[data-collapsed="false"] {
+  padding: 9px 15px 13px;
+  color: var(--issue-copy);
+  background: var(--issue-glass);
+  box-shadow: var(--issue-edge);
+  pointer-events: auto;
+  text-shadow: none;
+}
+
+.oni-message-toggle[aria-expanded="true"] {
+  width: 100%;
+  padding-inline: 0;
+  font-weight: 650;
+}
+
+.oni-message-toggle[aria-expanded="true"]::after {
+  margin: 3px 3px 0 auto;
+  transform: rotate(-135deg);
+}
+
+.oni-message-body {
+  padding: 4px 5px 0 25px;
+  user-select: text;
+  font-size: 13px;
+  line-height: 1.65;
   font-weight: 400;
-  line-height: 1.35;
 }
 
-.oni-empty-guide svg {
-  display: block;
-  overflow: visible;
+.oni-message-quantity {
+  display: inline-block;
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
 }
 
-.oni-empty-guide-arrow-line,
-.oni-empty-guide-arrow-head {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+.oni-message-body > p:not(:last-child) {
+  margin-bottom: 7px;
+  text-wrap: balance;
 }
 
-.oni-empty-guide-menu {
-  left: 54px;
-  top: 32px;
-  height: 32px;
-  width: 320px;
+.oni-message-action {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 28px;
+  padding: 3px 0;
+  color: var(--issue-accent);
+  text-align: left;
+  text-wrap: pretty;
+  font-weight: 550;
 }
 
-.oni-empty-guide-menu svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 32px;
-  width: 60px;
+.oni-message-action::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
 }
 
-.oni-empty-guide-menu > span {
-  position: absolute;
-  top: 8px;
-  left: 68px;
-  white-space: nowrap;
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .oni-message[data-collapsed="false"] {
+    background: var(--issue-solid);
+  }
 }
 
-.oni-empty-guide-add {
-  left: 28px;
-  bottom: 94px;
-  height: 90px;
-  width: 370px;
+@media (min-width: 768px) {
+  .oni-canvas-hint[data-result] {
+    top: 80px;
+  }
+
+  .oni-message[data-collapsed="true"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 12px;
+  }
+
+  /* Keep the two project links and the left-hand editor free. */
+  .oni-canvas-hint[data-result][data-panel-open] {
+    left: max(50%, min(636px, 50% + 202px));
+    width: min(422px, 100% - 432px);
+  }
+
+  .oni-canvas-hint[data-result][data-fold-open] {
+    --issue-space: calc(100dvh - 340px);
+  }
 }
 
-.oni-empty-guide-add > span {
-  position: absolute;
-  top: 8px;
-  left: 75px;
-  white-space: nowrap;
+@media (min-width: 768px) and (max-width: 1279px) {
+  .oni-canvas-hint[data-result][data-panel-open] {
+    top: 103px;
+  }
+  .oni-canvas-hint[data-result][data-panel-open]:not([data-fold-open]) {
+    --issue-space: calc(100dvh - 246px);
+  }
 }
 
-.oni-empty-guide-add .oni-empty-guide-arrow-desktop {
-  position: absolute;
-  top: 20px;
-  left: 0;
-  height: 70px;
-  width: 70px;
+@media (min-width: 768px) and (max-width: 900px) {
+  .oni-canvas-hint[data-result] {
+    top: 103px;
+  }
 }
 
-.oni-empty-guide-tools {
-  right: 24px;
-  bottom: 83px;
-  height: 90px;
-  width: min(500px, 58vw);
-  text-align: right;
+@media (max-width: 767px) {
+  .oni-canvas-hint[data-result] {
+    --issue-space: calc(100dvh - 200px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    max-height: max(44px, var(--issue-space));
+  }
+  .oni-diagnostic button {
+    min-height: 44px;
+  }
+  .oni-message[data-collapsed="false"] {
+    padding: 2px 12px 8px;
+  }
+  .oni-message-body {
+    padding: 0 2px;
+    font-size: 14px;
+  }
 }
 
-.oni-empty-guide-tools > span {
-  position: absolute;
-  top: 0;
-  right: 224px;
-  white-space: nowrap;
-}
-
-.oni-empty-guide-tools .oni-empty-guide-arrow-desktop {
-  position: absolute;
-  top: 12px;
-  right: 171px;
-  height: 70px;
-  width: 54px;
-}
-
-.oni-empty-guide-balance {
-  top: 18px;
-  right: 254px;
-  width: 320px;
-  height: 72px;
-}
-
-.oni-empty-guide-balance > span {
-  position: absolute;
-  top: 48px;
-  right: 78px;
-  white-space: nowrap;
-}
-
-.oni-empty-guide-balance svg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 72px;
-  height: 58px;
+@media (min-width: 768px) and (max-height: 400px) {
+  .oni-canvas-hint[data-result][data-fold-open] { display: none; }
+  .oni-app-shell .oni-fold-preview {
+    top: 80px !important;
+    bottom: 12px;
+    max-height: calc(100% - 92px) !important;
+  }
 }
 
 /* 空画布结果栏预览：与顶部栏使用同一尺寸算法，静态紧凑排列。 */
@@ -2045,20 +2223,6 @@ body {
 
   .oni-empty-entry-actions {
     gap: 24px;
-  }
-
-  .oni-empty-guide {
-    font-size: 11px;
-  }
-
-  .oni-empty-guide-menu {
-    display: none;
-  }
-
-  .oni-empty-guide-add,
-  .oni-empty-guide-tools,
-  .oni-empty-guide-balance {
-    display: none;
   }
 
   .oni-empty-balance-preview {
@@ -2788,6 +2952,10 @@ html[data-theme='dark'] :where(
   color: var(--color-fg);
 }
 
+html[data-theme='dark'] [data-stream-inlets] .oni-unit-field.is-fixed {
+  color: var(--color-info);
+}
+
 html[data-theme='dark'] :where(.oni-setting-row select, .oni-select-field) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' stroke='%23b7b8bd' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -2980,7 +3148,7 @@ html[data-theme='dark'] :where(
   filter: brightness(1.18) drop-shadow(0 0 2px rgba(255, 255, 255, 0.72)) drop-shadow(0 0 6px rgba(223, 160, 192, 0.5));
 }
 
-html[data-theme='dark'] :where(.oni-empty-entry-copy, .oni-empty-guide) {
+html[data-theme='dark'] :where(.oni-empty-entry-copy) {
   color: color-mix(in srgb, var(--color-fg-muted) 48%, transparent);
 }
 

@@ -62,11 +62,18 @@ function memoryPersistStorage(): StorePersistStorage | undefined {
  * 更新版本的缓存单独保留，不能因程序回退而清除用户画布。
  * 启动门只负责阻止它进入 store，随后从可渲染的空状态继续。
  */
-export function clearActiveCanvasCache(): boolean {
+export function clearActiveCanvasCache(rejected?: string): boolean {
   const storage = browserStorage();
   if (!storage) return true;
   try {
-    storage.removeItem(CANVAS_PERSIST_KEY);
+    if (rejected === undefined) storage.removeItem(CANVAS_PERSIST_KEY);
+    else {
+      // A stale validation failure must not clear another page's newer
+      // document. Clear the adapter's observed value along with the slot.
+      const current = storage.getItem(CANVAS_PERSIST_KEY);
+      if (current !== null && current !== rejected) return false;
+      useStore.persist.clearStorage();
+    }
     return storage.getItem(CANVAS_PERSIST_KEY) == null;
   } catch (error) {
     console.error('[persist] 无法清除活动画布缓存:', error);
@@ -87,7 +94,7 @@ function clearObsoleteCanvasStorage(storage: Storage | null): void {
 }
 
 async function hydrateEmptyCanvas(reason: string, raw: string | null): Promise<PersistenceBootstrapResult> {
-  const cleared = raw == null || clearActiveCanvasCache();
+  const cleared = raw == null || clearActiveCanvasCache(raw);
   if (!cleared) {
     // 浏览器拒绝清除时也不能让坏数据进入 store；本次会话完全脱离主存储。
     const memory = memoryPersistStorage();
@@ -109,9 +116,10 @@ async function hydrateEmptyCanvas(reason: string, raw: string | null): Promise<P
   }
   return {
     recovered: true,
+    ...(!cleared ? { cachePreserved: true } : {}),
     reason: cleared
       ? `${reason}，已清除缓存并使用空白画布`
-      : `${reason}；浏览器拒绝清除缓存，本次已使用内存空白画布`,
+      : `${reason}；缓存已更改或无法清除，本次已使用内存空白画布`,
   };
 }
 

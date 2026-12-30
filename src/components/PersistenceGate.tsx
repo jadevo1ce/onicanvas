@@ -138,7 +138,7 @@ export function PersistenceGate({ children }: { children: ReactNode }) {
 
   const canvasNotice = storageFailure
     ? {
-        message: t('persistence.storageFailure'),
+        message: t(storageFailure.reason === 'conflict' ? 'persistence.storageConflict' : 'persistence.storageFailure'),
         tone: 'danger' as const,
       }
     : result.recovered && !dismissed

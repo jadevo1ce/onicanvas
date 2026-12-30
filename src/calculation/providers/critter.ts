@@ -18,6 +18,7 @@ import {
   isPuftPrince,
   isRanchable,
   isSnail,
+  normalizeCritterFeeding,
   normalizeCritterSpecialConfig,
   type CritterPorts,
 } from '../../data/critterModel';
@@ -63,7 +64,8 @@ import {
 import { playerFlowUnitId, projectPlayerFlowValue } from './playerFlow';
 
 export const CRITTER_CALCULATION_PROVIDER_ID = 'critter';
-export const CRITTER_CALCULATION_PROVIDER_VERSION = 16;
+// v17 retains the visit count and living share before unit conversion.
+export const CRITTER_CALCULATION_PROVIDER_VERSION = 17;
 
 const CRITTER_EGG_IDS = new Set(
   critters.flatMap((critter) => critter.eggId ? [critter.eggId] : []),
@@ -219,7 +221,7 @@ function normalizeCritterConfig(critterId: string, raw: unknown): CritterConfig 
     replenish: normalizeReplenish(input.replenish),
     ...(happyMods ? { happyMods } : {}),
   } as CritterConfig;
-  return normalizeCritterSpecialConfig(critterId, normalized);
+  return normalizeCritterFeeding(normalizeCritterSpecialConfig(critterId, normalized));
 }
 
 export function normalizeCritterProviderConfig(raw: unknown): CritterCalculationProviderConfig {

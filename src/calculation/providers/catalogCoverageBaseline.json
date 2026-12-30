@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "fingerprint": "5d03d299db06255b",
+  "fingerprint": "59dd7efd3a59afd3",
   "providers": [
     {"providerId":"algae-habitat","providerVersion":1,"fingerprint":"6fbfec284a5472d3","total":54,"portSubjects":44,"metricSubjects":10,"full":54,"partial":0,"native":54,"adapter":0,"missing":0,"evidenceKinds":{"direct":27,"formula":27,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"bionic","providerVersion":8,"fingerprint":"4ddca80d9a56f7e4","total":378,"portSubjects":378,"metricSubjects":0,"full":378,"partial":0,"native":378,"adapter":0,"missing":0,"evidenceKinds":{"direct":65,"formula":313,"solver":0,"unexplained":0},"unexplainedByReason":{}},
-    {"providerId":"critter","providerVersion":16,"fingerprint":"d5905a49a856bb4c","total":291495,"portSubjects":86802,"metricSubjects":204693,"full":291495,"partial":0,"native":291495,"adapter":0,"missing":0,"evidenceKinds":{"direct":34,"formula":291461,"solver":0,"unexplained":0},"unexplainedByReason":{}},
+    {"providerId":"critter","providerVersion":17,"fingerprint":"545a5464b84c9cfb","total":291495,"portSubjects":86802,"metricSubjects":204693,"full":291495,"partial":0,"native":291495,"adapter":0,"missing":0,"evidenceKinds":{"direct":34,"formula":291461,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"data-miner","providerVersion":1,"fingerprint":"7dc80fe51eb13c3f","total":51,"portSubjects":12,"metricSubjects":39,"full":51,"partial":0,"native":51,"adapter":0,"missing":0,"evidenceKinds":{"direct":33,"formula":18,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"duplicant","providerVersion":16,"fingerprint":"e4ea92c471f5d7d3","total":786,"portSubjects":786,"metricSubjects":0,"full":786,"partial":0,"native":786,"adapter":0,"missing":0,"evidenceKinds":{"direct":0,"formula":786,"solver":0,"unexplained":0},"unexplainedByReason":{}},
     {"providerId":"duplicant-facility","providerVersion":7,"fingerprint":"3db04e81fe1ed324","total":277,"portSubjects":272,"metricSubjects":5,"full":277,"partial":0,"native":277,"adapter":0,"missing":0,"evidenceKinds":{"direct":131,"formula":146,"solver":0,"unexplained":0},"unexplainedByReason":{}},
@@ -42,7 +42,7 @@
   "providerManifests": [
     {"providerId":"algae-habitat","providerVersion":1,"label":"藻类箱同步转换","owner":"calculation-provider/algae-habitat","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"bionic","providerVersion":8,"label":"仿生人物质账本","owner":"calculation-provider/bionic","maturity":"native","evidencePolicy":{"mode":"native-only"}},
-    {"providerId":"critter","providerVersion":16,"label":"小动物生态","owner":"calculation-provider/critter","maturity":"native","evidencePolicy":{"mode":"native-only"}},
+    {"providerId":"critter","providerVersion":17,"label":"小动物生态","owner":"calculation-provider/critter","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"data-miner","providerVersion":1,"label":"数据挖掘仪温度效率","owner":"calculation-provider/data-miner","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"duplicant","providerVersion":16,"label":"标准复制人物质账本","owner":"calculation-provider/duplicant","maturity":"native","evidencePolicy":{"mode":"native-only"}},
     {"providerId":"duplicant-facility","providerVersion":7,"label":"人物卫生与娱乐设施","owner":"calculation-provider/duplicant-facility","maturity":"native","evidencePolicy":{"mode":"native-only"}},

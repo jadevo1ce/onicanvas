@@ -32,7 +32,6 @@ import {
   CanvasDocumentError,
   canvasDocumentErrorTranslationKey,
 } from './persistence/canvasDocument';
-import { useCanvasPersistenceNotice } from './persistence/canvasPersistenceNotice';
 import { isHelpShortcut, TOOL_SHORTCUT_BY_KEY } from './canvasShortcuts';
 
 function onAppPointerDownCapture(event: ReactPointerEvent<HTMLDivElement>) {
@@ -116,7 +115,6 @@ export default function App() {
     if (window.location.hash === '#thermal-plugins') window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
   }, []);
   const placementInputMode = usePlacementInputMode();
-  const persistenceNotice = useCanvasPersistenceNotice();
   const [cat, setCat] = useState<CatKey>('building');
   const [paletteOpen, setPaletteOpen] = useState(() => (
     typeof window !== 'undefined'
@@ -304,7 +302,6 @@ export default function App() {
               onOpenCanvas={openCanvasFile}
               onOpenHelp={() => setHelpOpen(true)}
               onOpenDocumentation={openDocumentation}
-              showBalanceGuide={!persistenceNotice.notice}
             />
           )}
           {!emptyEntryVisible && <div className="oni-brand-wordmark oni-desktop-only pointer-events-none absolute left-[72px] top-2 z-10 flex h-14 flex-col items-start justify-center whitespace-nowrap leading-none" aria-hidden>

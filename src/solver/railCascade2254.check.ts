@@ -1,7 +1,7 @@
 // 用户 2254 画布的脱 UI 线性图回归：熟蛋轨道推动灯喙鱼，再经磷矿轨道推动
 // 拟壁虎与芳香百合。保留完整 31-driver 连通分量，避免最小图遗漏分支余量域交互。
 import fixture from './fixtures/rail-cascade-2254.graph.json';
-import { solveIntMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 const graph = fixture as unknown as Graph;
 let failures = 0;

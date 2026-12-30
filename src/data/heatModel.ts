@@ -1,3 +1,4 @@
+import { invertHeat } from 'rattle-flow-engine';
 import materialsRaw from './oni/materials.json';
 import { nameOf, transitionsTo, type Transition } from './database';
 import { ITEM_PHASE_ITEM_IDS, fixedItemPrimaryElementId } from './itemPhaseModel';
@@ -693,63 +694,9 @@ export function solveTemperatureChangeFromHeat(
     toC: config.knownSide === 'input' ? unknownC : knownC,
     phaseChangeMode: singlePhase ? 'single-phase' : 'auto',
   });
-  const residualAt = (unknownC: number): { residual: number; plan: TemperatureChangePlan } => {
-    const plan = planAt(unknownC);
-    return { residual: plan.totalHeatReleasedKDTUPerS - target, plan };
-  };
-  const tolerance = Math.max(1e-8, Math.abs(target) * 1e-9);
-  if (Math.abs(target) <= tolerance) {
-    const plan = planAt(knownC);
-    return { solvedC: knownC, plan };
-  }
-
-  // Solving the output: heating (negative target) moves upward, cooling moves
-  // downward. Solving the input has the opposite temperature/heat relation.
-  const sign = config.knownSide === 'input'
-    ? (target > 0 ? -1 : 1)
-    : (target > 0 ? 1 : -1);
-  const minimumC = -KELVIN_OFFSET;
-  const maximumC = Math.max(10_000, knownC + 10_000);
-  let leftC = knownC;
-  let left = residualAt(leftC);
-  let rightC = knownC;
-  let right = left;
-  let stepC = 1;
-  let bracketed = false;
-  for (let i = 0; i < 64; i++) {
-    rightC = clamp(knownC + sign * stepC, minimumC, maximumC);
-    right = residualAt(rightC);
-    if (Math.abs(right.residual) <= tolerance || left.residual * right.residual <= 0) {
-      bracketed = true;
-      break;
-    }
-    if (rightC === minimumC || rightC === maximumC) break;
-    stepC *= 2;
-  }
-  if (!bracketed) return { error: '现有热量超出可反推的温度范围' };
-  if (Math.abs(right.residual) <= tolerance) return { solvedC: rightC, plan: right.plan };
-
-  let lowC = Math.min(leftC, rightC);
-  let highC = Math.max(leftC, rightC);
-  let low = residualAt(lowC);
-  let bestC = Math.abs(low.residual) <= Math.abs(right.residual) ? lowC : rightC;
-  let best = Math.abs(low.residual) <= Math.abs(right.residual) ? low : right;
-  for (let i = 0; i < 96; i++) {
-    const midC = (lowC + highC) / 2;
-    const mid = residualAt(midC);
-    if (Math.abs(mid.residual) < Math.abs(best.residual)) {
-      bestC = midC;
-      best = mid;
-    }
-    if (Math.abs(mid.residual) <= tolerance || highC - lowC <= 1e-9) break;
-    if (low.residual * mid.residual <= 0) {
-      highC = midC;
-    } else {
-      lowC = midC;
-      low = mid;
-    }
-  }
-  return { solvedC: bestC, plan: best.plan };
+  const input = config.knownSide === 'input';
+  return invertHeat(knownC, target, -KELVIN_OFFSET, input, undefined, planAt)
+    ?? { error: '现有热量超出可反推的温度范围' };
 }
 
 export interface AquatunerCoolantStats {
@@ -1312,13 +1259,12 @@ export function temperatureChangeNodePorts(
     toC: cfg.toC,
     phaseChangeMode: hasTemperatures && !singlePhase ? 'auto' : 'single-phase',
   });
-  const heatMagnitudeKDTUPerS = Math.abs(plan.totalHeatReleasedKDTUPerS);
-  const heatInputKDTUPerS = hasTemperatures && !directionMismatch
-    ? processDirection === 'heating' ? heatMagnitudeKDTUPerS : processDirection === 'cooling' ? 0 : plan.heatConsumedKDTUPerS
-    : 0;
-  const heatOutputKDTUPerS = hasTemperatures && !directionMismatch
-    ? processDirection === 'cooling' ? heatMagnitudeKDTUPerS : processDirection === 'heating' ? 0 : plan.heatProducedKDTUPerS
-    : 0;
+  // 方向容差内的微小反向温差不产生热量。沿用计划按正负拆分的显热，
+  // 使显式升温、降温与 Provider 的 max(0, 有向温差) 一致。
+  const heatInputKDTUPerS = hasTemperatures && !directionMismatch && processDirection !== 'cooling'
+    ? plan.heatConsumedKDTUPerS : 0;
+  const heatOutputKDTUPerS = hasTemperatures && !directionMismatch && processDirection !== 'heating'
+    ? plan.heatProducedKDTUPerS : 0;
   const inputs: ThermalNodePort[] = [{ materialId: cfg.materialId, rate: unitFlowGs }];
   const outputs: ThermalNodePort[] = hasTemperatures && !singlePhase
     ? plan.outputs.map((output) => ({ materialId: output.materialId, rate: output.flowGs }))

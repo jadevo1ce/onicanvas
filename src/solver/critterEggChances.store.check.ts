@@ -5,7 +5,7 @@ import { DEFAULT_CRITTER_CONFIG, critterPorts } from '../data/critterModel';
 import { resolveCritterEggChances } from '../data/critterEggChances';
 import { SWEETLE_TENDING_ID } from '../data/virtualResources';
 import { compileSystemGraph } from '../systems/systemGraph';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import type { ProcessNodeData } from '../types';
 
 const st = useStore.getState;

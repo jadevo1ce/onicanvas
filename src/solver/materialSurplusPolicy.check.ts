@@ -1,4 +1,4 @@
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 const assert = {
   ok(value: unknown, message = 'Expected a truthy value') { if (!value) throw new Error(message); },

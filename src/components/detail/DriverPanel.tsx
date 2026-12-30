@@ -107,7 +107,8 @@ export function DriverPanel({ nodeId, onClose, embedded = false }: {
         {!spec.hideCount && (
           <Row label={spec.countLabel ?? t('driver.quantity')} align={spec.countAlign} prominent>
             <CountField value={data.count} pinned={!!data.pinned} unit={unitWord}
-              oneCardWidth={countOneCardWidth} max={spec.maxCount} onChange={(v) => setProcessCount(nodeId, v)} />
+              oneCardWidth={countOneCardWidth} max={spec.maxCount} countInput={data.countInput}
+              onChange={(v, raw) => setProcessCount(nodeId, v, raw)} />
           </Row>
         )}
         {showRecipeOverview && <DriverRecipeOverview nodeId={nodeId} data={data} entityIcon={processIcon} ports={ports} />}
@@ -637,7 +638,8 @@ function RecipeSection({ nodeId, onClose, embedded = false }: {
           <h3 className="text-xs font-bold text-ink">{t('driver.quantity')}</h3>
           <div className="flex flex-col gap-2.5">
             <Row label={countLabel} prominent>
-              <CountField value={processData.count} pinned={!!processData.pinned} unit={unitWord} oneCardWidth onChange={(v) => setProcessCount(nodeId, v)} />
+              <CountField value={processData.count} pinned={!!processData.pinned} unit={unitWord} oneCardWidth
+                countInput={processData.countInput} onChange={(v, raw) => setProcessCount(nodeId, v, raw)} />
             </Row>
             <DriverRecipeOverview nodeId={nodeId} data={processData} entityIcon={processIcon} />
             <CalculationDisclosure summary={t('driver.quantitySummary')}>

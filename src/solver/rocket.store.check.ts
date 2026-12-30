@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { useStore, allNodesDeep } from '../store';
 import { createRocketModuleInstance, rocketStats } from '../data/rocketModel';
 import { isRocketTravelMaterialId, rocketTravelMaterialId } from '../data/rocketIdentity';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { materialTemperaturePresentation } from '../utils/materialTemperaturePresentation';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
 

@@ -1,3 +1,4 @@
+import { mergeIndeterminateReasons } from 'rattle-flow-engine';
 import { useUnitPreferences } from '../../units/useUnitPreferences';
 import { Handle, Position, type NodeProps } from '@xyflow/react';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +14,6 @@ import { StatusList } from '../annotations/NodeAnnotations';
 import { localizedSystemNodeName } from '../../data/systemTemplates';
 import { localizedProcessUnit } from '../../i18n/processUnit';
 import { withSolverStatusTitle } from '../../i18n/solverStatus';
-import { mergeIndeterminateReasons } from '../../solver/determination';
 import { localizedFoldMemberName } from '../detail/foldMemberPresentation';
 import { CANVAS_COLOR_TOKENS as canvasColor } from '../../theme/canvasPalette';
 import { foldDescendantNodeIds, foldProcessMembers } from '../foldGraphContext';

@@ -228,7 +228,7 @@ export function TestDriverPanel({ nodeId, onClose, embedded = false }: {
       </OneCardSettingRow>
       <Row label={t('testDriver.quantity')} prominent>
         <CountField value={data.count} pinned={!!data.pinned} unit={t('testDriver.portionUnit')} oneCardWidth
-          onChange={(value) => setProcessCount(nodeId, value)} />
+          countInput={data.countInput} onChange={(value, raw) => setProcessCount(nodeId, value, raw)} />
       </Row>
       <TwoCardSettingRow label={t('testDriver.quantityType')}>
         <Seg value={config.discrete}

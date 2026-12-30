@@ -9,7 +9,7 @@ import { processById } from '../data/processes';
 import { containsHan, localizeMetricLabel } from '../explain/presentationLocalization';
 import { useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const process = processById.get(OXYLITE_REFINERY_RECIPE_ID)!;
 const st = useStore.getState;

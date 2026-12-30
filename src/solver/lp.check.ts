@@ -1,5 +1,5 @@
 // LP 单纯形自检 —— 已知答案。运行: npx tsx src/solver/lp.check.ts
-import { lpMin, lpRangeFree } from './lp';
+import { lpMin, lpRangeFree } from '@engine-test/lp';
 
 let failures = 0;
 const check = (label: string, cond: boolean, got?: unknown) => { console.log(`   ${cond ? '✅' : '❌'} ${label}${cond ? '' : `  得到 ${JSON.stringify(got)}`}`); if (!cond) failures++; };

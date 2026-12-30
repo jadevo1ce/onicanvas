@@ -5,7 +5,7 @@ import type { TestPortEdgeData } from '../data/testNodes';
 import { findNodeDeep, useStore, type AppNode } from '../store';
 import type { FoldNodeData, MaterialNodeData, ProcessNodeData, TestDriverPort } from '../types';
 import { isMeaningfulEdgePriority } from '../priorityRules';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = () => useStore.getState();
 const near = (actual: number | undefined, expected: number, tolerance = 1e-6) => (

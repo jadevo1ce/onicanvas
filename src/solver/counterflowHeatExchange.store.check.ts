@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { Edge } from '@xyflow/react';
 import { liquidTepidizerStats, TEMPERATURE_COOLING, TEMPERATURE_HEATING } from '../data/heatModel';
 import { useStore } from '../store';
+import { streamsEnabled } from '../graph/streamJunction';
 import type { MaterialNodeData } from '../types';
 
 let failures = 0;
@@ -265,6 +266,12 @@ st().setExternalPort(unresolvedWater, { mode: 'pin', value: -1000 });
 st().setExternalPort(unresolvedWaterOutput, { mode: 'pin', value: 1000 });
 st().calculateNow();
 const partialLedgerHeaterTrace = st().solveTrace.processes[flexibleHeaterId];
+if (streamsEnabled) {
+  check('待核实的热量账本与热方程矛盾分别报告',
+    st().solveTrace.status === 'underdetermined' && st().solveTrace.verification?.complete === false
+      && st().diagnostics.some(d => d.code === 'thermal.feedback-pending')
+      && !st().diagnostics.some(d => d.code === 'thermal.equation-conflict'), st().diagnostics);
+}
 check('同一 Heat 账本存在未完成热学支路时不会按部分需求启动热源',
   st().conflict?.messages.some((message) => message.includes('未按部分热量启动热源')) === true
   && partialLedgerHeaterTrace?.actualScale == null,

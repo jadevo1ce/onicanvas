@@ -107,7 +107,11 @@ export function SettingsDialog({ open, onOpenChange }: {
 
   useEffect(() => {
     if (!open) return;
-    const timer = window.setTimeout(() => dialogRef.current?.focus(), 0);
+    const timer = window.setTimeout(() => {
+      // Do not steal focus from a switch between Space down and Space up.
+      const dialog = dialogRef.current;
+      if (dialog && !dialog.contains(document.activeElement)) dialog.focus();
+    }, 0);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       event.preventDefault();

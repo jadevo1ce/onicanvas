@@ -7,8 +7,10 @@ import { promoteSystemOpenMaterials, remapSystemMaterialPorts } from '../systems
 import { decodeCanvasDocument } from '../persistence/canvasDocument';
 import { createHighsProbeKernel } from './highsProbeKernel';
 import { createHighsMipKernel } from './highsMipKernel';
-import { setNumericProbeSolver } from './numericProbeBackend';
-import { setNativeIntegerSolver } from './nativeIntegerBackend';
+import { setNumericProbeSolver } from '@engine-test/numericProbeBackend';
+import { nativePublicationStats, setNativeIntegerSolver } from '@engine-test/nativeIntegerBackend';
+import { observeLegacySolve, rattleOnly } from '@engine-test/rt/execution';
+import { prepareNumericProbeSolver } from '../calculation/worker/workerBackend';
 
 const originalText = readFileSync(new URL('../../docs/research/calculator-optimization/fold-sucrose-original.canvas.json', import.meta.url), 'utf8');
 const original = JSON.parse(originalText) as SystemSourceGraph;
@@ -224,10 +226,8 @@ const outer = exposedView.nodes.find((node) => node.id === 'outer')!;
 assert.ok(outer.data.kind === 'group' && outer.data.subgraph.edges.some((edge) => edge.source === 'leaf' && edge.target === 'inner'));
 console.log('Scoped merging: real archive, both drag directions, undo/redo, reload, conflicts, private pools and recursive leaf exposure passed.');
 
-// Complete numeric comparison on the real 8-system graph, using the production acceleration paths.
-const highs = await loadHighs(), lp = createHighsProbeKernel(highs), mip = createHighsMipKernel(highs);
-setNumericProbeSolver(lp.solve); setNativeIntegerSolver(mip.begin);
-try {
+// Complete numeric comparison on the real 8-system graph.
+function compareSolves() {
   const baseline = solveGraph(unmerged.nodes, unmerged.edges, {}, createSolveGraphRuntime());
   loadOriginal();
   st().mergeMaterialNodes('mat_42', 'mat_109');
@@ -258,6 +258,28 @@ try {
   sameResult([...unfolded.balance].sort((a, b) => a.nodeId.localeCompare(b.nodeId)),
     [...folded.balance].sort((a, b) => a.nodeId.localeCompare(b.nodeId)));
   console.log('Real graph: 9 sweetles remain fixed; merging sucrose changes 73 seals to 2, with 28.4 kg/cycle surplus; folded and unfolded full results match.');
+}
+
+// Keep the historical injected acceleration case in every configuration.
+const highs = await loadHighs(), lp = createHighsProbeKernel(highs), mip = createHighsMipKernel(highs);
+setNumericProbeSolver(lp.solve); setNativeIntegerSolver(mip.begin);
+try {
+  compareSolves();
 } finally {
   setNumericProbeSolver(undefined); setNativeIntegerSolver(undefined); lp.dispose(); mip.dispose();
+}
+
+if (rattleOnly) {
+  const routes: string[] = [];
+  const stop = observeLegacySolve((route) => routes.push(route));
+  const previous = nativePublicationStats();
+  try {
+    await prepareNumericProbeSolver(original.nodes);
+    compareSolves();
+    assert.deepEqual(routes, []);
+    assert.ok(nativePublicationStats().accepted > previous.accepted, 'Worker accepted a Rattle integer proposal');
+  } finally {
+    stop();
+    setNativeIntegerSolver(undefined);
+  }
 }

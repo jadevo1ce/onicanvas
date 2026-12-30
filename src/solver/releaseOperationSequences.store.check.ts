@@ -5,8 +5,8 @@ import { useStore, solveGraph, createSolveGraphRuntime, type SolveGraphResult } 
 import { compileSystemGraph } from '../systems/systemGraph';
 import { createHighsProbeKernel } from './highsProbeKernel';
 import { createHighsMipKernel } from './highsMipKernel';
-import { setNumericProbeSolver } from './numericProbeBackend';
-import { setNativeIntegerSolver } from './nativeIntegerBackend';
+import { setNumericProbeSolver } from '@engine-test/numericProbeBackend';
+import { setNativeIntegerSolver } from '@engine-test/nativeIntegerBackend';
 
 const st = () => useStore.getState();
 const fixtures = [

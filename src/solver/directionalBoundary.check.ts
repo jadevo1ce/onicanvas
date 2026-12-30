@@ -1,5 +1,5 @@
 // 外部/物流方向口回归:方向是约束,不是单纯视觉标签。
-import { solveIntMinMax, type Graph } from './linsolve';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
 
 let fails = 0;
 function check(name: string, cond: boolean, extra = '') {

@@ -1,19 +1,10 @@
 import type { Highs, Model } from 'highs';
-import type { LpResult } from './lp';
-import type { NativeIntegerFrame } from './nativeIntegerBackend';
+import type { LpResult } from '@engine-test/lp';
+import type { NativeIntegerFrame } from '@engine-test/nativeIntegerBackend';
 import { createHighsProbeKernel } from './highsProbeKernel';
+import { feasible, rattleProposal } from '@engine-test/rt/native';
 
 const dot = (row: number[], x: number[]) => row.reduce((sum, value, index) => sum + value * x[index], 0);
-function feasible(A: number[][], b: number[], x: number[], n: number, groups: number[][]): boolean {
-  return x.length === n && x.every(value => Number.isFinite(value) && value >= -1e-9)
-    && groups.every(group => {
-      const count = group.reduce((sum, index) => sum + x[index], 0);
-      return Math.abs(count - Math.round(count)) <= 1e-9;
-    }) && A.every((row, index) => {
-      const magnitude = Math.abs(b[index]) + row.reduce((sum, value, j) => sum + Math.abs(value * x[j]), 0);
-      return Math.abs(dot(row, x) - b[index]) <= 1e-8 + 1e-10 * magnitude;
-    });
-}
 function sparse(rows: number[][], n: number) {
   const starts = [0], indices: number[] = [], values: number[] = [];
   for (const row of rows) {
@@ -29,7 +20,7 @@ function sparse(rows: number[][], n: number) {
 export function createHighsMipKernel(highs: Highs) {
   const lp = createHighsProbeKernel(highs, 0);
   let current: { model: Model; rows: number[][]; rhs: number[]; columns: number; groupKey: string } | undefined;
-  const stats = { mipCalls: 0, lpShortcuts: 0, nodes: 0, rejected: 0 };
+  const stats = { mipCalls: 0, lpShortcuts: 0, finiteCalls: 0, mixedCalls: 0, nodes: 0, rejected: 0 };
   const dispose = () => {
     const previous = current; current = undefined;
     try { previous?.model.dispose(); } catch { /* Teardown cannot change the calculation outcome. */ }
@@ -52,6 +43,15 @@ export function createHighsMipKernel(highs: Highs) {
           if (Math.abs(value - relaxed.value) > 1e-10 + 1e-12 * Math.max(Math.abs(value), Math.abs(relaxed.value))) continue;
           previousIntegerPoint = x.slice(); stats.lpShortcuts++;
           return { status: 'optimal', value, x: x.slice() };
+        }
+        const proposal = rattleProposal(A, b, c, groups, budget - frame.spent);
+        if (proposal) {
+          frame.spent += proposal.spent;
+          stats.nodes += proposal.spent;
+          if (proposal.finite) stats.finiteCalls++;
+          else stats.mixedCalls++;
+          previousIntegerPoint = proposal.x.slice();
+          return { status: 'optimal', value: proposal.value, x: proposal.x };
         }
         const n = c.length, columns = n + groups.length;
         const rows = A.map(row => [...row, ...groups.map(() => 0)]);

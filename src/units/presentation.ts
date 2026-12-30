@@ -39,6 +39,11 @@ export function presentationNumber(value: number): number {
 
 const numericQuantity = /([+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:e[+−-]?\d+)?)\s*(MDTU|kDTU|DTU|kcal|MJ|kJ|kW|kg|hex|千克|克|g|t|J|W|%\s*(?:生长度|growth)?|items?|critters?|plants?|trees?|uses|points|batches|visits?|人次|星图格|粒子|个|只|条|株|棵|台|座|份|次|点)(?:\s*\/\s*(周期|cycle|second|秒|s)(?![A-Za-z]))?(?![A-Za-z])/g;
 
+/** Match already formatted values for line wrapping, without reapplying unit conversions. */
+export function quantitySpans(text: string) {
+  return text.matchAll(numericQuantity);
+}
+
 /** Legacy labels and explanatory prose carry explicit units; never rewrite a bare number or a user note. */
 export function presentQuantityText(text: string, prefs: UnitPreferences = getUnitPreferences(), locale = activeLocale()): string {
   const rates = text.replace(numericQuantity, (whole, raw: string, numerator: string, denominator: string | undefined, offset: number) => {

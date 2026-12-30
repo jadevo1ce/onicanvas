@@ -3,8 +3,8 @@
 import type { Edge, Node } from '@xyflow/react';
 import { solveGraph } from '../store';
 import type { AppNodeData, MaterialExternalPort } from '../types';
-import { solveIntMinMax } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { addEmptyUpstreamBranches } from './fixtures/emptyBreakpointUpstream';
 
 let failures = 0;
@@ -351,7 +351,8 @@ const preservesWithdrawOnlySourceChoices = (
     && result.solveTrace.verification?.complete === true
     && result.poolPorts.length === 2
     && result.poolPorts.every((port) => port.role === 'withdraw' && !port.determined
-      && port.indeterminateReason === 'multiple-solutions' && near(port.value, 0))
+      && port.indeterminateReason === 'multiple-solutions' && near(port.value, 0)
+      && port.range?.min === 0 && port.range.max === 2)
     && result.poolBalance.length === 2
     && result.poolBalance.every((pool) => !pool.determined
       && near(pool.deposited, 0) && near(pool.withdrawn, 0) && near(pool.net, 0)
@@ -408,7 +409,9 @@ const suppressesPartialPoolAggregate = (result: typeof mixedPoolOriginal, core: 
     && routes.every((route) => route && !route.determined && near(route.range?.min, 0) && near(route.range?.max, 2))
     && core.externals.every((entry) => !entry.material.startsWith('pool:'))
     && result.poolPorts.length === 3 && deposit?.role === 'deposit' && deposit.determined && near(deposit.value, 2)
-    && withdrawals.length === 2 && withdrawals.every((port) => !port.determined && near(port.value, 0))
+    && withdrawals.length === 2 && withdrawals.every((port) => !port.determined && near(port.value, 0)
+      && port.range?.min === 0 && port.range.max === 2)
+    && deposit.range === undefined
     && result.poolBalance.length === 1 && !aggregate.determined
     && near(aggregate.deposited, 0) && near(aggregate.withdrawn, 0) && near(aggregate.net, 0)
     && result.balance.filter((entry) => entry.nodeId.startsWith('mixed-pool-deposit') || entry.nodeId.startsWith('mixed-pool-withdraw'))

@@ -6,8 +6,8 @@
 // ============================================================================
 
 import { useStore } from '../store';
-import { storeToLinear } from './store-bridge';
-import { solve } from './linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
+import { solve } from '@engine-test/linsolve';
 import type { AppNode } from '../store';
 import type { ProcessNodeData, MaterialNodeData } from '../types';
 

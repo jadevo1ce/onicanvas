@@ -1,5 +1,5 @@
-// 数值近零的余量不等于可删除的出口：清理必须保留整数候选原有的可行性证书。
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+// 保留真实余量。只有整个最优面上都为零的临时出口才允许隐藏。
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {
@@ -14,7 +14,7 @@ const externalOf = (result: SolveResult, material: string) => result.externals.f
 
 // Meal 有完整来源事实；Live 与 Cull 则只有原始浮点系数，不能反推为 2/3。
 // Grazer=5 时，两个产物流合计略大于 Meal 所需的 40/9。
-// 这个真实正余量远小于展示清理阈值，原有只出不进的整数余量口可容纳它。
+// 这个真实正余量远小于历史阈值，原有只出不进的整数余量口可容纳它。
 const graph: Graph = {
   drivers: [
     {
@@ -53,15 +53,16 @@ check('强行关闭全部出口后仍拒绝不一致的原始系数，不能用�
 for (const reverse of [false, true]) {
   const result = solveIntMinMax({ ...graph, drivers: reverse ? [...graph.drivers].reverse() : graph.drivers });
   const label = reverse ? '逆序' : '正序';
-  check(`${label}清理失败恢复原有余量口，整数 5 的方案完整认证`,
+  check(`${label}保留原有余量口，整数 5 的方案完整认证`,
     result.status === 'determined' && result.verification?.complete === true
       && result.integerSearch?.complete === true
       && result.integerSearch.nodeBudget === 512
       && scaleOf(result, 'Grazer')?.determined === true
       && scaleOf(result, 'Grazer')?.value === 5,
     result);
-  check(`${label}恢复只出不进的余量口不改变固定消费或创造外补`,
+  check(`${label}只出不进的余量口保留真实微量盈余，不改变固定消费或创造外补`,
     scaleOf(result, 'Demand')?.value === 8
+      && externalOf(result, 'Meal') < 0
       && near(scaleOf(result, 'Cook')?.value, 1 / 18)
       && result.externals.every((entry) => entry.value <= 0)
       && result.externals.every((entry) => ['Live', 'Meat', 'Meal'].includes(entry.material)),
@@ -86,7 +87,7 @@ check('本来就精确闭合的方案仍清除零余量口',
     && scaleOf(exactClosed, 'Grazer')?.value === 5 && exactClosed.externals.length === 0,
   exactClosed);
 
-// 固定供给的上游截流口由更早的语义清理关闭，不属于本次可撤回的近零清理。
+// 按固定供给规则关闭的上游截流口不能被后续认证重新打开。
 const fixedSupply = solveIntMinMax({
   drivers: [
     { id: 'Source', recipes: [{ id: 'source', rates: { Feed: -3, X: 1 } }] },
@@ -98,7 +99,7 @@ const fixedSupply = solveIntMinMax({
     { material: 'Product', minExport: 2, exportOnly: true },
   ],
 });
-check('清理回退不重新开放固定供给的上游截流口来伪造用满输入',
+check('认证不重新开放固定供给的上游截流口来伪造用满输入',
   fixedSupply.status === 'determined' && fixedSupply.verification?.complete === true
     && scaleOf(fixedSupply, 'Machine')?.value === 2
     && near(externalOf(fixedSupply, 'Feed'), 6)

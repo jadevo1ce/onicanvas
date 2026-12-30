@@ -3,7 +3,7 @@ import type { AppNodeData, MaterialNodeData } from '../types';
 import { processById } from './processes';
 import { SWEETLE_TENDING_ID } from './virtualResources';
 import { isProcessPortIgnored } from '../processPortState';
-import { isIgnoredLinearFlowEdge } from '../solver/diagnostics/analyzeTopology';
+import { isIgnoredLinearFlowEdge } from '../diagnostics/analyzeTopology';
 import { transportPoolKeyOf, transportRoleOf } from '../transportGraph';
 
 /** Receives the compiled graph, so shared system interfaces have their real material identity. */

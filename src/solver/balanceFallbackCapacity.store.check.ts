@@ -3,7 +3,7 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { useStore } from '../store';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { useLegacySettlementForSolverCheck } from './fixtures/legacySettlementForCheck';
 import type { AppNodeData } from '../types';
 import type { Node, Edge } from '@xyflow/react';

@@ -46,4 +46,4 @@ check('复制不复制连线', st().edges.length === 0);
 check('复制操作进入历史', st().historyPast.length === beforeHistory + 1, `history=${st().historyPast.length}`);
 
 console.log(fails === 0 ? '\n物质节点复制 全部通过 ✅' : `\n${fails} 项失败 ❌`);
-process.exit(fails === 0 ? 0 : 1);
+process.exitCode = fails === 0 ? 0 : 1;

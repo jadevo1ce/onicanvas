@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
-import type { Graph, SolveResult } from './linsolve';
-import { analyzeProcessingBlockers } from './diagnostics/analyzeProcessingBlockers';
-import { analyzeSolverConflict } from './diagnostics/analyzeSolverConflict';
+import type { Graph, SolveResult } from '@engine-test/linsolve';
+import { analyzeProcessingBlockers } from '@engine-test/diagnostics/analyzeProcessingBlockers';
+import { analyzeSolverConflict } from '@engine-test/diagnostics/analyzeSolverConflict';
 
 const base: Graph = {
   drivers: [

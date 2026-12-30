@@ -1,4 +1,6 @@
-import { selectedNodesDeep, useStore } from '../store';
+import { useLayoutEffect, useRef } from 'react';
+import { reviewKind } from '../diagnostics/solveOverview';
+import { isIntegerSearchIncompleteNotice, selectedNodesDeep, useStore } from '../store';
 import { useTranslation } from 'react-i18next';
 import type { PlacementSelection } from './Palette';
 import { ConflictBanner } from './ConflictBanner';
@@ -7,8 +9,7 @@ import { useCanvasPersistenceNotice } from '../persistence/canvasPersistenceNoti
 import { builtinSystemDefaultName, SYSTEM_TEMPLATES } from '../data/systemTemplates';
 import type { SupportedLocale } from '../i18n';
 
-// 顶部居中操作提示 —— 照 Excalidraw 的「安静干净」风格:无底框/无阴影,只一行淡灰文字。
-// 纯提示(pointer-events-none / select-none),不挡画布交互。
+// Keep the original centered hint. Only a diagnostic needs an interactive panel.
 export function CanvasHint({ paletteOpen, placement, inputMode, onCancelPlacement }: {
   paletteOpen: boolean;
   placement: PlacementSelection | null;
@@ -40,8 +41,14 @@ export function CanvasHint({ paletteOpen, placement, inputMode, onCancelPlacemen
       || node.data.kind === 'group'
     ))
   ));
-  const notice = useStore((state) => state.notice);
+  const review = useStore(s => s.solveStatus === 'idle' && (!s.solveDirty || !!s.solveIncomplete)
+    && !s.conflict && !s.diagnostics.some(d => d.blocking || d.severity === 'warning')
+    ? reviewKind(s.solveTrace, !!s.solveIncomplete) : undefined);
+  const notice = useStore((state) => review === 'budget' && isIntegerSearchIncompleteNotice(state.notice)
+    ? null : state.notice);
   const showUsageHints = useStore((state) => state.showUsageHints);
+  const inspectedEdge = useStore(s => !!s.inspectedEdge);
+  const preview = useStore(s => !!s.previewGroup);
   const persistenceNotice = useCanvasPersistenceNotice();
   const visibleNotice = notice ?? persistenceNotice.notice?.message ?? null;
   const visibleNoticeTone = notice ? 'warning' : persistenceNotice.notice?.tone ?? 'warning';
@@ -49,12 +56,33 @@ export function CanvasHint({ paletteOpen, placement, inputMode, onCancelPlacemen
     hasNotice: !!visibleNotice,
     hasPlacement: placement != null,
     hasBlockingError,
+    hasReview: !!review,
     showEmptyCanvas: isEmptyCanvas && !paletteOpen,
     showConnectionOnboarding,
     paletteOpen,
     hasPanelSelection,
     materialSelected,
   });
+
+  // A temporary notice must not discard an in-flight supply trial.
+  const result = hasBlockingError || (!!review && !isEmptyCanvas);
+  const hint = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = hint.current;
+    const shell = el?.closest<HTMLElement>('.oni-app-shell');
+    if (!result || !preview || !el || !shell) return;
+    const update = () => {
+      const bottom = el.getBoundingClientRect().bottom - shell.getBoundingClientRect().top;
+      shell.style.setProperty('--oni-diagnostic-bottom', `${Math.ceil(bottom + 8)}px`);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      shell.style.removeProperty('--oni-diagnostic-bottom');
+    };
+  }, [result, preview]);
 
   if (mode === 'empty-canvas') return null;
   if (!showUsageHints && (
@@ -65,8 +93,23 @@ export function CanvasHint({ paletteOpen, placement, inputMode, onCancelPlacemen
   )) return null;
 
   return (
-    <div className="oni-canvas-hint pointer-events-none absolute left-1/2 top-[72px] z-10 flex -translate-x-1/2 select-none flex-col items-center whitespace-nowrap text-[13px] font-medium text-ink/35"
+    <div ref={hint} data-result={result && !placement || undefined} data-fold-open={preview || undefined}
+      data-panel-open={paletteOpen || hasPanelSelection || inspectedEdge || undefined}
+      className="oni-canvas-hint pointer-events-none absolute left-1/2 top-[72px] z-10 flex -translate-x-1/2 select-none flex-col items-center whitespace-nowrap text-[13px] font-medium text-ink/35"
       role="status" aria-live="polite">
+      {result && (
+        <div hidden={!!placement} className="oni-diagnostic" onKeyDown={event => {
+          if (event.key !== 'Escape' || event.defaultPrevented) return;
+          const toggle = event.currentTarget.querySelector<HTMLButtonElement>('[data-message-toggle][aria-expanded="true"]');
+          if (!toggle) return;
+          event.preventDefault();
+          event.stopPropagation();
+          toggle.click();
+          toggle.focus({ preventScroll: true });
+        }}>
+          <ConflictBanner key={review ?? 'issues'} review={review} />
+        </div>
+      )}
       {mode === 'notice' ? (
         <span className={`oni-canvas-notice pointer-events-auto flex max-w-[min(960px,calc(100vw-32px))] items-start justify-center gap-2 whitespace-normal text-center text-[16px] font-medium leading-[1.4] ${visibleNoticeTone === 'danger' ? 'text-danger' : 'text-warning'}`}>
           <span>{visibleNotice}</span>
@@ -90,9 +133,7 @@ export function CanvasHint({ paletteOpen, placement, inputMode, onCancelPlacemen
             {t('actions.cancel', { ns: 'common' })}
           </button>
         </span>
-      ) : mode === 'blocking-error' ? (
-        <ConflictBanner />
-      ) : mode === 'connection-onboarding' ? (
+      ) : result ? null : mode === 'connection-onboarding' ? (
         <span className="oni-canvas-connection-onboarding max-w-[min(960px,calc(100vw-32px))] whitespace-normal text-center">
           {t('hint.connectionOnboarding')}
         </span>

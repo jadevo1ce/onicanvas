@@ -1,6 +1,6 @@
 import type { Highs, Model } from 'highs';
-import type { LpResult } from './lp';
-import type { NumericProbeSolver } from './numericProbeBackend';
+import type { LpResult } from '@engine-test/lp';
+import type { NumericProbeSolver } from '@engine-test/numericProbeBackend';
 
 const MIN_NATIVE_VARIABLES = 80;
 const MAX_INCREMENTAL_COEFFICIENT_CHANGES = 300;

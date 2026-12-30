@@ -1,7 +1,8 @@
 // Lexicographic stages may reuse preparation only while their ordered domain
 // is unchanged. Compare every result to independent, uncached LP calls.
+import { throws } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
-import { createLpStageSession, lpMin, type LpMinOptions } from './lp';
+import { createLpStageSession, lpMin, type LpMinOptions } from '@engine-test/lp';
 
 let comparisons = 0;
 const check = (session: ReturnType<typeof createLpStageSession>, A: number[][], b: number[],
@@ -50,14 +51,23 @@ for (const options of [{}, { certifyOptimalFace: true }, { certifyOptimalFace: t
   { retainExactPrimal: true }, { certifyOptimalFace: false, retainExactPrimal: false }, {}]) {
   check(stage, [[1, 1]], [2], [1, 0], options);
 }
-for (const c of [[NaN, 0], [Infinity, 0], [0], [0, 1, 2], new Array<number>(2)]) {
-  check(stage, [[1, 1]], [2], c);
+for (const c of [[NaN, 0], [Infinity, 0], [0], [0, 1, 2]]) {
+  if (c.length === 2) check(stage, [[1, 1]], [2], c);
+  else for (const solve of [() => stage([[1, 1]], [2], c), () => lpMin([[1, 1]], [2], c)]) {
+    throws(solve, { name: 'RangeError', message: 'Inconsistent LP dimensions' });
+  }
   check(stage, [[1, 1]], [2], [0, 1]);
 }
-for (const matrix of [[[NaN]], [[Infinity]], [new Array<number>(1)]]) {
+const missingCost = new Array<number>(2);
+for (const solve of [stage, lpMin]) throws(() => solve([[1, 1]], [2], missingCost), RangeError);
+check(stage, [[1, 1]], [2], [0, 1]);
+for (const matrix of [[[NaN]], [[Infinity]]]) {
   check(stage, matrix, [1], [1]);
   check(stage, [[1]], [1], [1]);
 }
+const missingRow = [new Array<number>(1)];
+for (const solve of [stage, lpMin]) throws(() => solve(missingRow, [1], [1]), RangeError);
+check(stage, [[1]], [1], [1]);
 check(stage, [[1]], [NaN], [1]);
 check(stage, [[1]], [Infinity], [1]);
 

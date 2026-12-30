@@ -1,3 +1,5 @@
+import { flowEnabled as flowKernelEnabled } from 'rattle-flow-engine';
+import { replayProviderSource } from './sources/providerSource';
 import type { ProcessNodeData } from '../../types';
 import { evaluateProcessNodeCalculations } from '../providers/registry';
 import type { ExplainedPort } from '../runtime';
@@ -14,6 +16,7 @@ export type ProviderRecipeRateProjection = Readonly<{
   materialFlows: Readonly<Record<string, { input: number; output: number }>>;
   /** Optional native source arithmetic, kept separately from display rates. */
   exactRates?: Readonly<Record<string, SourceRational>>;
+  projectionRates?: Readonly<Record<string, SourceRational>>;
   priority?: number;
 }>;
 
@@ -30,6 +33,12 @@ export function projectProcessNodeProviderRecipes(
       const rates: Record<string, number> = {};
       const materialFlows: Record<string, { input: number; output: number }> = {};
       const exactRates: Record<string, SourceRational> = {};
+      const projectionRates: Record<string, SourceRational> = {};
+      // The strict row verifier can run in either mode. Batch rates and
+      // animal diets must replay the same source amounts on both paths.
+      const id = evaluated.bundle.providerId;
+      const enhanced = id === 'manual-work' || id === 'critter' || (flowKernelEnabled &&
+        (id === 'temperature-change' || id === 'thermal-transition'));
       const missingExact = new Set<string>();
       let complete = true;
       for (const port of recipe.ports) {
@@ -49,11 +58,20 @@ export function projectProcessNodeProviderRecipes(
         const signedRate = port.direction === 'input' ? -value.value : value.value;
         rates[nodeId] = (rates[nodeId] ?? 0) + signedRate;
         if (!missingExact.has(nodeId)) {
-          const source = replaySourceQuantity(port.solverCoefficient, evaluated.bundle.evidence);
-          const signedSource = source && (port.direction === 'input' ? negateRational(source.value) : source.value);
-          const total = signedSource && addRational(exactRates[nodeId] ?? rationalFromNumber(0)!, signedSource);
-          if (total) exactRates[nodeId] = total;
-          else { delete exactRates[nodeId]; missingExact.add(nodeId); }
+          const original = replaySourceQuantity(port.solverCoefficient, evaluated.bundle.evidence);
+          const source = enhanced ? replayProviderSource(evaluated.process, evaluated.bundle, port) : original;
+          const append = (map: Record<string, SourceRational>, value: SourceRational | undefined) => {
+            const signed = value && (port.direction === 'input' ? negateRational(value) : value);
+            const total = signed && addRational(map[nodeId] ?? rationalFromNumber(0)!, signed);
+            if (total) map[nodeId] = total;
+            else delete map[nodeId];
+            return total;
+          };
+          if (!append(exactRates, source?.value) || (enhanced && !append(projectionRates, original?.value))) {
+            delete exactRates[nodeId];
+            delete projectionRates[nodeId];
+            missingExact.add(nodeId);
+          }
         }
         const flow = materialFlows[nodeId] ?? { input: 0, output: 0 };
         // A signed coefficient (e.g. heat) can reverse its nominal port direction.
@@ -71,6 +89,8 @@ export function projectProcessNodeProviderRecipes(
         materialFlows: Object.freeze(Object.fromEntries(Object.entries(materialFlows)
           .map(([nodeId, flow]) => [nodeId, Object.freeze(flow)]))),
         ...(Object.keys(exactRates).length ? { exactRates: Object.freeze(exactRates) } : {}),
+        ...(enhanced && !sameExactRates(projectionRates, exactRates)
+          ? { projectionRates: Object.freeze(projectionRates) } : {}),
         ...(recipe.priority != null ? { priority: recipe.priority } : {}),
       }));
     }
@@ -122,6 +142,7 @@ export function applyProviderRecipeRates<T extends {
   rates: Record<string, number>;
   materialFlows?: Record<string, { input: number; output: number }>;
   exactRates?: Readonly<Record<string, SourceRational>>;
+  projectionRates?: Readonly<Record<string, SourceRational>>;
   priority?: number;
 }>(
   recipes: readonly T[],
@@ -151,6 +172,7 @@ export function applyProviderRecipeRates<T extends {
     if (matching[0].exactRates) recipe.exactRates = Object.freeze(Object.fromEntries(Object.entries(matching[0].exactRates)
       .map(([nodeId, value]) => [nodeId, Object.freeze({ ...value })])));
     else delete recipe.exactRates;
+    if (matching[0].projectionRates) recipe.projectionRates = matching[0].projectionRates;
     if (matching[0].priority != null) recipe.priority = matching[0].priority;
     replaced += 1;
   }

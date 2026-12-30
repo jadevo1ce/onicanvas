@@ -18,7 +18,7 @@ import {
 } from '../data/researchModel';
 import { useStore } from '../store';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { transportPhaseOfMaterial } from '../components/logisticsIcons';
 
 const st = () => useStore.getState();

@@ -1,0 +1,123 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "salt-water",
+      "type": "material",
+      "position": {
+        "x": 40,
+        "y": 70
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "SaltWater"
+      }
+    },
+    {
+      "id": "lime",
+      "type": "material",
+      "position": {
+        "x": 40,
+        "y": 300
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Lime"
+      }
+    },
+    {
+      "id": "coral",
+      "type": "process",
+      "position": {
+        "x": 320,
+        "y": 150
+      },
+      "data": {
+        "kind": "process",
+        "processId": "p:OxyCoral",
+        "recipeIds": [],
+        "plant": {
+          "wild": false,
+          "mutation": null
+        }
+      }
+    },
+    {
+      "id": "oxygen",
+      "type": "material",
+      "position": {
+        "x": 620,
+        "y": 150
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen",
+        "settlement": "all"
+      }
+    },
+    {
+      "id": "pump",
+      "type": "process",
+      "position": {
+        "x": 900,
+        "y": 150
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:GasPump:flow:Oxygen",
+        "recipeIds": [
+          "b:GasPump:flow:Oxygen"
+        ],
+        "pinned": true,
+        "count": 1,
+        "countInput": "1"
+      }
+    },
+    {
+      "id": "pumped-oxygen",
+      "type": "material",
+      "position": {
+        "x": 1190,
+        "y": 150
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "salt-water-to-coral",
+      "source": "salt-water",
+      "target": "coral",
+      "type": "rate"
+    },
+    {
+      "id": "lime-to-coral",
+      "source": "lime",
+      "target": "coral",
+      "type": "rate"
+    },
+    {
+      "id": "coral-to-oxygen",
+      "source": "coral",
+      "target": "oxygen",
+      "type": "rate"
+    },
+    {
+      "id": "oxygen-to-pump",
+      "source": "oxygen",
+      "target": "pump",
+      "type": "rate"
+    },
+    {
+      "id": "pump-to-pumped-oxygen",
+      "source": "pump",
+      "target": "pumped-oxygen",
+      "type": "rate"
+    }
+  ],
+  "moduleLabels": {}
+}

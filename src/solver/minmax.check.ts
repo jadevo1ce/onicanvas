@@ -1,6 +1,6 @@
 // 新版 min/max 求解(solveMinMax)自检:npx tsx src/solver/minmax.check.ts
 // 固定值=单向界(输入≤max、输出≥min)+ 目标=最小化动植物台数。验证理想台数、外部流、边、determined、冲突。
-import { solveMinMax, solveIntMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveMinMax, solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let fails = 0;
 const approx = (a: number, b: number, eps = 1e-4) => Math.abs(a - b) <= eps;

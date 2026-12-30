@@ -1,5 +1,5 @@
 // 固定输入语义回归：输入是不可超过的可用量，并在硬约束内严格尽量用满。
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const near = (a: number, b: number, tolerance = 1e-5) => Math.abs(a - b) <= tolerance;

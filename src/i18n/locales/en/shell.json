@@ -12,12 +12,6 @@
   "empty": {
     "ariaLabel": "Empty canvas quick start",
     "unofficialDescription": "An unofficial Oxygen Not Included calculator, developed and maintained by players.",
-    "guides": {
-      "menu": "Open, save, export, and share",
-      "add": "Add materials, buildings, plants, or critters here",
-      "tools": "Box-select, set priority, or disconnect material flows",
-      "balance": "Canvas-wide inputs, outputs, and power appear here"
-    },
     "preview": {
       "input": "Input",
       "water": "Water",
@@ -46,6 +40,7 @@
     "clearAndReload": "Clear Canvas Cache and Reload",
     "clearWarning": "This deletes the current canvas from this browser if it has not been exported.",
     "validating": "Validating canvas data…",
+    "storageConflict": "Another page changed the local save. Changes here are kept in memory only. Export this canvas from the menu before leaving.",
     "storageFailure": "Changes could not be saved locally. Export the canvas from the menu as soon as possible.",
     "recovered": "The local canvas did not pass validation for this version. Its cache was cleared and a blank canvas was opened.",
     "cachePreserved": "The local canvas could not be restored. Its original cache is preserved. Changes in this session stay in memory only; export them before reloading to retry restoration.",

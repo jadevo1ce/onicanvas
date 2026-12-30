@@ -13,7 +13,7 @@ import { flowSourceRational } from '../data/flowSource';
 import { processPortCoefficientLabel } from '../calculation/integration/edgeDisplayPolicy';
 import { materialQuantityInput } from '../utils/materialQuantityInput';
 import { normalizeUnitPreferences, setUnitPreferences } from './preferences';
-import { flowDisplayValue, flowToGs, flowUnitLabel, flowSourceDisplayValue } from './flowPresentation';
+import { detailRate, flowDisplayValue, flowLabel, flowToGs, flowUnitLabel, flowSourceDisplayValue, flowSourceInputValue } from './flowPresentation';
 import { presentQuantityText, unitPresentation } from './presentation';
 import { temperatureFromC, temperatureToC, temperatureDeltaFromC, presentTemperatureText, temperatureInputCommit, temperatureInputValue } from './temperature';
 
@@ -63,6 +63,23 @@ assert.equal(unitPresentation('kg/人次').factor, 1, 'Per-visit coefficients ar
 assert.equal(canonical.flowDisplayValue('Heat', 1000), 600);
 setUnitPreferences({ time: 'cycle', heat: 'MDTU', temperature: 'C' });
 assert.equal(flowDisplayValue('Water', 1000), canonical.flowDisplayValue('Water', 1000));
+assert.equal(flowLabel('Oxygen',0.00148),'0.000888 kg/周期');
+assert.equal(flowLabel('Oxygen',-0.00148,'·台'),'-0.000888 kg/周期·台');
+assert.equal(flowLabel('Water',0),'0 kg/周期');
+assert.equal(flowLabel('Water',0.125),canonical.flowLabel('Water',0.125));
+assert.equal(flowLabel('Water',1e307),'6e+306 kg/周期');
+assert.equal(detailRate('Water',Number.MIN_VALUE),Number.MIN_VALUE);
+for (const dir of ['in', 'out'] as const) {
+  const raw = '40.00000000000001';
+  const pin = materialQuantityInput(raw, 'Sulfur', dir);
+  if (!pin?.source) throw new Error('Missing sulfur source');
+  assert.equal(String(flowSourceInputValue('Sulfur', pin.value, pin.source)), raw);
+  const { rawDisplayValue, rawTime, rawHeat, ...legacy } = pin.source;
+  assert.equal(flowSourceDisplayValue('Sulfur', pin.value, legacy), 40);
+  assert.equal(flowSourceInputValue('Sulfur', pin.value, legacy), Number(raw));
+  assert.equal(flowSourceInputValue('Sulfur', pin.value, { ...legacy, displayValue: 30 }), undefined);
+}
+assert.ok(!flowLabel('Water',1e307,'台').includes('Infinity'));
 console.log('Unit preferences: four combinations, canonical evidence, edit/save round trips, precision, amounts and constants passed.');
 
 for (const temperature of ['C', 'F', 'K'] as const) {

@@ -1,6 +1,6 @@
 import { processById, recipeIdsOf } from '../data/processes';
 import { isServiceRequestResource } from '../data/virtualResources';
-import { isIgnoredLinearFlowEdge } from '../solver/diagnostics/analyzeTopology';
+import { isIgnoredLinearFlowEdge } from '../diagnostics/analyzeTopology';
 import type { SystemSourceGraph, SystemSourceNode } from '../systems/systemGraph';
 import type { MaterialNodeData } from '../types';
 import { defaultMaterialSettlement, materialSettlement, supportsMaterialSurplusPolicy } from './materialSurplusPolicy';

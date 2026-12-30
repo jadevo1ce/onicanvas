@@ -7,7 +7,7 @@ import { canvasMaterialFlowSummary } from '../components/balanceSummary';
 import { transportPoolKeyOf } from '../transportGraph';
 import { solveGraph, useStore, type AppNode } from '../store';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 type Document = { nodes: AppNode[]; edges: Edge[] };
 const st = () => useStore.getState();

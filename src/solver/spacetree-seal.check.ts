@@ -6,8 +6,8 @@ import { useStore } from '../store';
 import { processById } from '../data/processes';
 import { flowDisplayValue } from '../data/database';
 import { SPACE_TREE_NECTAR_FEED_ID } from '../data/specialMaterials';
-import { storeToLinear } from './store-bridge';
-import { solveIntMinMax } from './linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
 import type { AppNode } from '../store';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
 

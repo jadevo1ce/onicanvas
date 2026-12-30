@@ -3,6 +3,7 @@ import type { CritterConfig } from '../../types';
 import { critters } from '../../data/database';
 import {
   DEFAULT_CRITTER_CONFIG,
+  critterCalculationRecord,
   critterPorts,
   critterReproductionCalculation,
   isMooRepro,
@@ -61,6 +62,18 @@ check('Provider 标准化会丢弃旧叮咬部分覆盖字段',
   normalizedLegacyBites.critter.biteBreedBoost == null
   && normalizedLegacyBites.critter.biteHappyDelta == null,
   normalizedLegacyBites.critter);
+
+// 清空食物后残留的喂食开关不能让端口和繁殖证据使用不同的生命周期。
+for (const critterId of ['Hatch', 'Mosquito']) {
+  const raw = cfg({ foodIds: [], fed: true, provideBites: critterId === 'Mosquito' });
+  const record = critterCalculationRecord(critterId, raw);
+  const result = bundle(critterId, raw);
+  check(`${critterId} 显式空食物按未喂食计算，证据和端口占栏周期一致`,
+    !record.config.fed && record.turnover.lifecycle.lifeCycles === record.ports.meta.lifeCycles
+    && valueOf(result.metrics['critter.reproduction.occupancy-cycles'].exact) === record.ports.meta.lifeCycles);
+}
+check('未记录食物的旧画布保留默认食谱', bundle('Hatch', cfg({ fed: true })).visiblePorts
+  .some((port) => port.direction === 'input' && port.materialId === 'Sand'));
 
 // 树鼠 h=5：19 蛋/生，95 周期占栏，毛产 0.2，换代 1/95，净 0.18947。
 {

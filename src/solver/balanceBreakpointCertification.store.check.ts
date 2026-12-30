@@ -3,8 +3,8 @@
 import { isDeepStrictEqual } from 'node:util';
 import { createSolveGraphRuntime, solveGraph, useStore, type AppNode, type SolveGraphOptions, type SolveGraphResult } from '../store';
 import type { ProcessNodeData } from '../types';
-import { solveIntMinMax } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { buildPlayerCalculationDocumentForEdge } from '../explain/playerCalculationDocument';
 import { localizedIndeterminateReason } from '../i18n/solverStatus';
 import {
@@ -265,7 +265,7 @@ const requestWorker = (request: WorkerRequest) => {
   return workerResponses.find((response) => response.id === request.id);
 };
 try {
-  await import('./solveGraph.worker');
+  await import('../calculation/worker/solveGraph.worker');
   const cycle = balanceBreakpointCertificationCycleCanvas();
   const first = requestWorker({ id: 1, nodes: cycle.nodes, edges: cycle.edges, options: { exactVerification: true } });
   const second = requestWorker({ id: 2, nodes: cycle.nodes, edges: cycle.edges, options: { exactVerification: true } });

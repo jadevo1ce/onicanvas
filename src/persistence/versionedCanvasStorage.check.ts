@@ -5,10 +5,13 @@ import { fileURLToPath } from 'node:url';
 import { CANVAS_LEGACY_PERSIST_KEY, CANVAS_PERSIST_KEY, CANVAS_PERSIST_VERSION, readCanvasCache } from './canvasStorageKey';
 
 const original = JSON.parse(readFileSync(new URL('../../docs/research/calculator-optimization/fold-sucrose-original.canvas.json', import.meta.url), 'utf8'));
+const previous = process.argv.includes('--pre-engine');
 const sameSchema = process.argv.includes('--same-schema');
 const quota = process.argv.includes('--quota');
-const legacy = sameSchema || quota ? readFileSync(0, 'utf8') : JSON.stringify({ version: 14, state: { ...original, autoSolve: false, userSystemTemplates: [] } });
-const values = new Map([[CANVAS_LEGACY_PERSIST_KEY, legacy]]);
+const legacy = previous || sameSchema || quota ? readFileSync(0, 'utf8') : JSON.stringify({ version: 14, state: { ...original, autoSolve: false, userSystemTemplates: [] } });
+const oldKey = previous ? 'oni-canvas-v22' : CANVAS_LEGACY_PERSIST_KEY;
+const values = new Map([[oldKey, legacy]]);
+if (previous) values.set('oni-canvas-v21', '{older-broken-copy');
 const writes: string[] = [], deletes: string[] = [];
 const storage = {
   getItem: (key: string) => values.get(key) ?? null,
@@ -20,7 +23,7 @@ const storage = {
 const { useStore } = await import('../store');
 const { bootstrapCanvasPersistence } = await import('./bootstrapCanvasPersistence');
 assert.equal((await bootstrapCanvasPersistence()).recovered, false);
-assert.equal(values.get(CANVAS_LEGACY_PERSIST_KEY), legacy, 'Upgrade must leave the old page its original data');
+assert.equal(values.get(oldKey), legacy, 'Upgrade must leave the old page its original data');
 if (quota) {
   const { getPersistenceStorageFailure } = await import('./storageHealth');
   assert.ok(getPersistenceStorageFailure(), 'Migration quota failure must remain visible to the UI');
@@ -31,6 +34,22 @@ if (quota) {
   process.exit(0);
 }
 assert.equal(JSON.parse(values.get(CANVAS_PERSIST_KEY)!).version, CANVAS_PERSIST_VERSION);
+if (previous) {
+  const before = structuredClone(JSON.parse(legacy).state);
+  const current = JSON.parse(values.get(CANVAS_PERSIST_KEY)!);
+  assert.equal(CANVAS_PERSIST_KEY, 'oni-canvas-v23');
+  for (const key of ['autoSolve', 'userSystemTemplates', 'nodes', 'edges', 'moduleLabels']) {
+    assert.deepEqual(current.state[key], before[key], key + ' changed in the v22 import');
+  }
+  values.set(oldKey, JSON.stringify({ version:22, state:{ ...before, nodes:[], edges:[] } }));
+  await useStore.persist.rehydrate();
+  assert.equal(useStore.getState().sourceGraph.nodes.length, before.nodes.length);
+  useStore.getState().setProcessCount('proc_239', 27);
+  assert.equal(JSON.parse(values.get(oldKey)!).state.nodes.length, 0);
+  assert(writes.length > 0 && writes.every(key => key === CANVAS_PERSIST_KEY));
+  assert(!deletes.includes(oldKey));
+  process.exit(0);
+}
 if (sameSchema) {
   values.set(CANVAS_LEGACY_PERSIST_KEY, '{old-page-overwrite');
   assert.notEqual(readCanvasCache(storage), '{old-page-overwrite', 'Same-schema legacy cache must be protected before the first edit');
@@ -62,5 +81,8 @@ assert.ok(deletes.every(key => key !== CANVAS_PERSIST_KEY && key !== CANVAS_LEGA
 values.set(CANVAS_PERSIST_KEY, '{broken');
 assert.equal(readCanvasCache(storage), '{broken');
 execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(import.meta.url), '--same-schema'], { input: current, timeout: 15000 });
+execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(import.meta.url), '--pre-engine'], {
+  input: JSON.stringify({ ...JSON.parse(current), version:22 }), timeout:15000,
+});
 execFileSync(process.execPath, ['--import', 'tsx', fileURLToPath(import.meta.url), '--quota'], { input: legacy, timeout: 15000 });
 console.log('Versioned cache: real legacy migration, stale old-tab writes, settings/templates, reload and explicit reset remain isolated.');

@@ -3,7 +3,7 @@ import type { AppNode, SolveGraphResult } from '../store';
 import type { FoldNodeData } from '../types';
 import { withBuiltinSystemOrigin } from '../data/userSystemTemplates';
 import { projectSystemGraph, type SystemSourceNode } from '../systems/systemGraph';
-import { solveInputKey } from './solveInputKey';
+import { solveInputKey } from '../calculation/worker/solveInputKey';
 
 const storage = new Map<string, string>();
 const localStorage = {

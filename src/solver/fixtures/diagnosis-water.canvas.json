@@ -1,0 +1,210 @@
+{
+  "format": "oni-canvas",
+  "version": 18,
+  "nodes": [
+    {
+      "id": "water",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": {
+          "mode": "pin",
+          "value": 1250,
+          "source": {
+            "rawDisplayValue": "750",
+            "rawTime": "cycle",
+            "rawHeat": "MDTU",
+            "schemaVersion": 1,
+            "materialId": "Water",
+            "unit": "kg",
+            "displayValue": 750
+          }
+        }
+      },
+      "position": {
+        "x": 628,
+        "y": 138
+      }
+    },
+    {
+      "id": "water-sieve",
+      "type": "process",
+      "data": {
+        "kind": "process",
+        "processId": "b:WaterPurifier#0:Sand",
+        "recipeIds": [
+          "b:WaterPurifier#0:Sand",
+          "b:WaterPurifier#0:Regolith"
+        ],
+        "recipeOrder": [
+          "b:WaterPurifier#0:Sand",
+          "b:WaterPurifier#0:Regolith"
+        ]
+      },
+      "position": {
+        "x": 344,
+        "y": 205
+      }
+    },
+    {
+      "id": "sand",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Sand",
+        "externalPort": {
+          "mode": "pin",
+          "value": -100,
+          "source": {
+            "rawDisplayValue": "-60",
+            "rawTime": "cycle",
+            "rawHeat": "MDTU",
+            "schemaVersion": 1,
+            "materialId": "Sand",
+            "unit": "kg",
+            "displayValue": -60
+          }
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 216
+      }
+    },
+    {
+      "id": "polluted-water",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "DirtyWater",
+        "externalPort": {
+          "mode": "pin",
+          "value": -1000,
+          "source": {
+            "rawDisplayValue": "-600",
+            "rawTime": "cycle",
+            "rawHeat": "MDTU",
+            "schemaVersion": 1,
+            "materialId": "DirtyWater",
+            "unit": "kg",
+            "displayValue": -600
+          }
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 64
+      }
+    },
+    {
+      "id": "polluted-dirt",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "ToxicSand"
+      },
+      "position": {
+        "x": 628,
+        "y": 304
+      }
+    },
+    {
+      "id": "regolith",
+      "type": "material",
+      "data": {
+        "kind": "material",
+        "materialId": "Regolith",
+        "externalPort": {
+          "mode": "pin",
+          "value": -40,
+          "source": {
+            "rawDisplayValue": "-24",
+            "rawTime": "cycle",
+            "rawHeat": "MDTU",
+            "schemaVersion": 1,
+            "materialId": "Regolith",
+            "unit": "kg",
+            "displayValue": -24
+          }
+        }
+      },
+      "position": {
+        "x": 48,
+        "y": 368
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "sand-to-water-sieve",
+      "source": "sand",
+      "target": "water-sieve",
+      "type": "rate",
+      "data": {
+        "label": "600 kg/周期",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Sand/input/Sand/material/0"
+        }
+      }
+    },
+    {
+      "id": "polluted-water-to-water-sieve",
+      "source": "polluted-water",
+      "target": "water-sieve",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true
+      }
+    },
+    {
+      "id": "water-sieve-to-water",
+      "source": "water-sieve",
+      "target": "water",
+      "type": "rate",
+      "data": {
+        "label": "3000 kg/周期",
+        "rate": 5000,
+        "continuous": true
+      }
+    },
+    {
+      "id": "water-sieve-to-polluted-dirt",
+      "source": "water-sieve",
+      "target": "polluted-dirt",
+      "type": "rate",
+      "data": {
+        "label": "120 kg/周期",
+        "rate": 200,
+        "continuous": true
+      }
+    },
+    {
+      "id": "regolith-to-water-sieve",
+      "source": "regolith",
+      "target": "water-sieve",
+      "type": "rate",
+      "data": {
+        "label": "600 kg/周期",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "water-sieve",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:WaterPurifier#0:Regolith/input/Regolith/material/0"
+        }
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

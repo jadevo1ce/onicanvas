@@ -3,7 +3,7 @@ import {
   addRational, compareRational, divideRational, multiplyRational,
   rationalFromNumber, rationalFromIntegers, type SourceRational,
 } from '../../explain/core/rational';
-import { lpMin } from '../../solver/lp';
+import { lpMin } from '@engine-test/lp';
 import { integerizeSourceEquation } from './sourceRational';
 
 let failures = 0;

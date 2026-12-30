@@ -3,8 +3,8 @@ import {
   createLinearComponentSolveCache,
   linearComponentSolveCacheKey,
   partitionLinearGraph,
-} from './component-solve';
-import { solveIntMinMax, type Graph, type SolveResult } from './linsolve';
+} from '@engine-test/component-solve';
+import { solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const near = (actual: number | undefined, expected: number, tolerance = 1e-8) => (

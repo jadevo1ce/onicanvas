@@ -14,8 +14,8 @@ import { processById } from '../data/processes';
 import { useStore } from '../store';
 import { compileSystemGraph, type SystemSourceGraph } from '../systems/systemGraph';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
-import { solveIntMinMax } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const state = () => useStore.getState();
 let failures = 0;

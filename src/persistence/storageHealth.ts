@@ -1,4 +1,5 @@
 export type PersistenceStorageFailure = Readonly<{
+  reason: 'storage' | 'conflict';
   message: string;
   occurredAt: number;
 }>;
@@ -8,9 +9,10 @@ type Listener = (failure: PersistenceStorageFailure) => void;
 let latestFailure: PersistenceStorageFailure | null = null;
 const listeners = new Set<Listener>();
 
-export function reportPersistenceStorageFailure(error: unknown): void {
+export function reportPersistenceStorageFailure(error: unknown, reason: PersistenceStorageFailure['reason'] = 'storage'): void {
   const detail = error instanceof Error ? error.message : String(error);
   latestFailure = {
+    reason,
     message: `本地存储写入失败，本次修改仅保留在当前页面内存中${detail ? `：${detail}` : ''}`,
     occurredAt: Date.now(),
   };

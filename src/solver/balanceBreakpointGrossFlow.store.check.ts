@@ -7,8 +7,8 @@ import { flowDisplayValue, flowLabel, flowUnitLabel } from '../data/database';
 import { fluidPumpProcessId } from '../data/fluidPumpModel';
 import { solveGraph, useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { solveIntMinMax } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const state = () => useStore.getState();
 let failures = 0;

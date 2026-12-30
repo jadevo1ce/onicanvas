@@ -91,15 +91,35 @@ check('仅显示本地端点转运量，不复制其他节点流量或池的总�
   solved.includes('data-transport-flow="determined"') && solved.includes(`+${flowLabel('Water', 12.5)}`)
     && !solved.includes(flowLabel('Water', 900)) && !solved.includes(flowLabel('Water', 1000)));
 
-const unknown = render(water, { poolPorts: [{ ...port, determined: false, indeterminateReason: 'verification-incomplete' }] });
+const varying: PoolPortEntry = {
+  ...port, determined: false, value: 0, range: { min: 544, max: 625 }, indeterminateReason: 'multiple-solutions',
+};
+const range = render(water, { poolPorts: [varying] });
+const withdrawal = render({ ...water, transport: { ...water.transport!, role: 'withdraw' } },
+  { poolPorts: [{ ...varying, role: 'withdraw' }] });
+check('多解端点按本地单位显示上下限，符号描述运输方向，不显示占位零',
+  range.includes('data-transport-flow="range"') && range.includes('+(326.4–375 kg/周期)')
+    && withdrawal.includes('−(326.4–375 kg/周期)') && range.includes('各端的最大值未必能同时达到'));
+for (const patch of [
+  { materialId: 'DirtyWater' }, { poolName: '#e85f5c' }, { role: 'withdraw' as const },
+  { range: { min: 1, max: 1 + 1e-10 } }, { range: { min: -1, max: 0 } }, { range: { min: 0, max: Infinity } },
+]) {
+  const html = render(water, { poolPorts: [{ ...varying, ...patch }] });
+  check('端点已变更、范围无效或舍入后无法区分时隐藏旧上下限 ' + JSON.stringify(patch),
+    !html.includes('data-transport-flow="range"') && !html.includes('各端的最大值'));
+}
+const unknown = render(water, { poolPorts: [{ ...port, range: varying.range, determined: false, indeterminateReason: 'verification-incomplete' }] });
 check('未认证端点仅显示待验证，不泄漏代表数值',
-  unknown.includes('流量待验证') && !unknown.includes(`+${flowLabel('Water', 12.5)}`));
+  unknown.includes('流量待验证') && !unknown.includes(`+${flowLabel('Water', 12.5)}`) && !unknown.includes('326.4'));
 for (const overrides of [
   { solveDirty: true },
   { solveStatus: 'running' as const },
   { solveIncomplete: { reason: 'integer-node-budget' as const, exploredNodes: 0, nodeBudget: 0 } },
 ]) {
   const html = render(water, { poolPorts: [port], ...overrides });
+  const stale = render(water, { poolPorts: [varying], ...overrides });
+  check(`${Object.keys(overrides)[0]} 同时清除上次的范围和提示`,
+    stale.includes('流量待求') && !stale.includes('326.4') && !stale.includes('各端的最大值'));
   check(`${Object.keys(overrides)[0]} 不显示上次已算端点流量，方向配置仍保留`,
     html.includes('流量待求') && html.includes('data-material-transport-role="deposit"')
       && !html.includes(`+${flowLabel('Water', 12.5)}`));
@@ -120,6 +140,9 @@ check('关闭运输后成为孤立端点，保存的断点不生效',
 
 await i18n.changeLanguage('en');
 const english = render(water, { poolPorts: [port] });
+const englishRange = render(water, { poolPorts: [varying] });
+check('英文范围显示本端上下限和联动说明', englishRange.includes('+(326.4–375 kg/cycle)')
+  && englishRange.includes('may reach their maxima in different solutions'));
 const englishPending = render({ ...water, transport: { channel: '#58a65c' } });
 check('英文说明区分端点流量和图外净额，并明确待选方向',
   english.includes('Send to') && english.includes('transfer must not be counted again as external exchange')

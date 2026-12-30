@@ -1,14 +1,19 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import loadHighs from 'highs';
+import { rattleOnly } from '@engine-test/rt/execution';
+import { beginRattleFrame } from '@engine-test/rt/native';
 import { createHighsMipKernel } from './highsMipKernel';
-import { createNumericProbeSession } from './numericProbeBackend';
-import { nativeIntegerProposal, setNativeIntegerSolver } from './nativeIntegerBackend';
-import { lpMin } from './lp';
-import { solveIntMinMax, type Graph } from './linsolve';
+import { createNumericProbeSession } from '@engine-test/numericProbeBackend';
+import { nativeIntegerProposal, setNativeIntegerSolver } from '@engine-test/nativeIntegerBackend';
+import { lpMin } from '@engine-test/lp';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
 
-const kernel = createHighsMipKernel(await loadHighs());
-setNativeIntegerSolver(kernel.begin);
+// Keep the original HiGHS controls in the two comparison realms. The
+// default realm must exercise the same fixtures through the Worker factory.
+const kernel = rattleOnly ? undefined : createHighsMipKernel(await loadHighs());
+const begin = kernel?.begin ?? beginRattleFrame;
+setNativeIntegerSolver(begin);
 const reduced = JSON.parse(readFileSync(new URL('../../docs/research/calculator-optimization/results/native-mip-numeric-reproducer.json', import.meta.url), 'utf8'));
 const input = structuredClone(reduced);
 const scaled = nativeIntegerProposal(() => createNumericProbeSession(lpMin, reduced.groups)(reduced.A, reduced.b, reduced.c), 64)!;
@@ -25,13 +30,24 @@ for (const group of reduced.groups as number[][]) {
   assert.ok(Math.abs(count - Math.round(count)) <= 1e-9);
 }
 const symmetric = JSON.parse(readFileSync(new URL('../../docs/research/calculator-optimization/results/native-mip-symmetry-reproducer.json', import.meta.url), 'utf8'));
-const before = kernel.stats();
+const before = kernel?.stats();
 const session = createNumericProbeSession(lpMin, symmetric.stages[0].groups);
-nativeIntegerProposal(() => {
-  for (const stage of symmetric.stages) assert.equal(session(stage.A, stage.b, stage.c).status, 'optimal');
-}, 32);
-assert.equal(kernel.stats().mipCalls - before.mipCalls, 1);
-assert.equal(kernel.stats().lpShortcuts - before.lpShortcuts, 2);
+const proof = nativeIntegerProposal(() => symmetric.stages.map((stage: typeof reduced) => {
+  const result = session(stage.A, stage.b, stage.c);
+  assert.equal(result.status, 'optimal');
+  return result.value;
+}), 32)!;
+if (kernel && before) {
+  const rattle = process.env.VITE_RATTLE_KERNEL === '1';
+  assert.equal(kernel.stats().mipCalls - before.mipCalls, rattle ? 0 : 1);
+  assert.equal(kernel.stats().mixedCalls - before.mixedCalls, rattle ? 1 : 0);
+  assert.equal(kernel.stats().lpShortcuts - before.lpShortcuts, 2);
+} else {
+  assert.ok(scaled.spent > 0 && scaled.spent <= 64);
+  assert.equal(scaled.result.value, 1.0277337904778485);
+  assert.ok(proof.spent > 0 && proof.spent <= 32);
+  assert.deepEqual(proof.result, [2, 0.5, 2]);
+}
 
 const graph: Graph = { drivers: [
   { id: 'two-recipes', discrete: true, recipes: [
@@ -41,7 +57,7 @@ const graph: Graph = { drivers: [
 for (const budget of [0, 1, 2, 4, 16, 512]) {
   setNativeIntegerSolver(undefined);
   const expected = solveIntMinMax(graph, { exactVerification: false, maxSearchNodes: budget });
-  setNativeIntegerSolver(kernel.begin);
+  setNativeIntegerSolver(begin);
   const actual = solveIntMinMax(graph, { exactVerification: false, maxSearchNodes: budget });
   assert.equal(actual.status, expected.status);
   assert.equal(actual.integerSearch?.complete, expected.integerSearch?.complete);
@@ -115,9 +131,9 @@ for (const test of cases) {
   const before = structuredClone(test);
   setNativeIntegerSolver(undefined);
   const original = solveIntMinMax(test, { exactVerification: false });
-  setNativeIntegerSolver(kernel.begin);
+  setNativeIntegerSolver(begin);
   equal(original, solveIntMinMax(test, { exactVerification: false }));
   assert.deepEqual(test, before);
 }
-setNativeIntegerSolver(undefined); kernel.dispose();
+setNativeIntegerSolver(undefined); kernel?.dispose();
 console.log('Native MIP: reduced burger scaling, original equations, symmetric objective proof, grouped recipes, budgets and failure recovery passed.');

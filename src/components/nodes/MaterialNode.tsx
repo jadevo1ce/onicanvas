@@ -1,4 +1,5 @@
-import { temperatureFromC, temperatureSymbol } from '../../units/temperature';
+import { isStreamInlet, orderedInlets } from '../../graph/streamJunction';
+import { temperatureFromC, temperatureSymbol, temperatureLabel } from '../../units/temperature';
 import { useUnitPreferences } from '../../units/useUnitPreferences';
 import { isRocketTravelMaterialId } from '../../data/rocketIdentity';
 import { Handle, Position, useStoreApi, useUpdateNodeInternals, type NodeProps } from '@xyflow/react';
@@ -8,7 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { useCanvasPresentationStore as useStore } from '../canvasPresentationStore';
 import type { MaterialNodeData } from '../../types';
 import { iconUrl } from '../../data/database';
-import { flowLabel } from '../../units/flowPresentation';
+import { flowDisplayValue, flowLabel, flowUnitLabel } from '../../units/flowPresentation';
+import { rateLabel } from '../../diagnostics/flowAmounts';
+import { itemMaterialIdentityKey } from '../../data/itemPhaseModel';
 import {
   materialTemperaturePresentation,
   type VisibleMaterialTemperaturePresentation,
@@ -49,6 +52,15 @@ const temperatureToneClass: Record<VisibleMaterialTemperaturePresentation['tone'
   variable: 'text-temperature-variable',
   muted: 'text-ink-soft',
 };
+
+// The extrema describe one endpoint on the selected plan. Rounding two
+// different values to the same label must never suggest a unique flow.
+function transportRangeLabel(materialId: string, range: { min: number; max: number }) {
+  if (!(range.min >= 0 && range.min < range.max && Number.isFinite(range.max))) return;
+  const lo = flowDisplayValue(materialId, range.min);
+  const hi = flowDisplayValue(materialId, range.max);
+  if (Number.isFinite(lo) && Number.isFinite(hi) && lo < hi) return `${lo}–${hi} ${flowUnitLabel(materialId)}`;
+}
 
 function localizedLineNoun(phase: TransportPhase, t: InteractionT): string {
   if (phase === 'solid') return t('material.lines.rail');
@@ -102,6 +114,11 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
   const temperatureGraph = foldGraphContainingNodeData(temperatureNodes, temperatureEdges, id, d)
     ?? { nodes: temperatureNodes, edges: temperatureEdges, groupPath: [] };
   // Zustand selector 只能返回稳定快照；presentation 在组件内派生，避免新对象触发无限订阅更新。
+  const inletEdge = temperatureGraph.edges.find(e => e.source === id && isStreamInlet(e));
+  const simpleInlet = inletEdge && !temperatureGraph.edges.some(e =>
+    e.target === id || (e.source === id && e !== inletEdge)) && !d.transport && !d.foldPortDirection;
+  const inletIndex = inletEdge && orderedInlets(temperatureGraph.edges, inletEdge.target)
+    .findIndex(e => e.id === inletEdge.id);
   const temperaturePresentation = materialTemperaturePresentation(
     temperatureGraph.nodes,
     temperatureGraph.edges,
@@ -113,17 +130,20 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
   const officialZhName = !isTestMaterial ? officialGameName(d.materialId, { locale: 'zh-CN' }) : null;
   const officialEnName = !isTestMaterial ? officialGameName(d.materialId, { locale: 'en' }) : null;
   // 仅替换能与官方中文名精确对应的单一名称；生长度、多主要材料物品等复合名保留原样。
-  const mainTitle = i18n.resolvedLanguage === 'en' && officialZhName === name
+  const mainTitle = simpleInlet ? t('material.streamInput', { index: (inletIndex ?? 0) + 1 })
+    : i18n.resolvedLanguage === 'en' && officialZhName === name
     ? officialEnName ?? name
     : name;
   const roundedTemperature = Number.isFinite(temperatureValueC) ? Number(temperatureFromC(temperatureValueC ?? 0).toFixed(2)) : undefined;
-  const tempLabel = !temperaturePresentation.visible || temperaturePresentation.variant === 'ignored'
+  const tempLabel = simpleInlet || !temperaturePresentation.visible || temperaturePresentation.variant === 'ignored'
     ? undefined
     : temperaturePresentation.variant === 'variable'
       ? temperaturePresentation.status === 'pending' || roundedTemperature == null
         ? temperaturePresentation.variableName ?? '?'
         : t('material.temperature.variableSolved', { name: temperaturePresentation.variableName ?? '?', value: roundedTemperature, unit: temperatureSymbol() })
-      : temperaturePresentation.variant === 'solve' && temperaturePresentation.status === 'pending'
+      : temperaturePresentation.status === 'pending' && temperaturePresentation.minimumC != null
+        ? '≥' + temperatureLabel(temperaturePresentation.minimumC)
+      : temperaturePresentation.status === 'pending'
         ? t('material.temperature.pending')
         : roundedTemperature != null
           ? `${roundedTemperature}${temperatureSymbol()}`
@@ -158,7 +178,9 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
   const balPri = ep?.mode === 'balance' ? (ep.priority ?? 1) : 1;
   const showBalPri = balance && ep?.mode === 'balance' && ep.dir === 'in' && (balPri > 1 || priorityTool);
   // 实际求解方向优先：默认输出的平衡断点在严格无解后可能反向兜底输入。
-  const activeExternalDirection = activeExternalFlowDirection(ep, dispVal);
+  const activeExternalDirection = pinned && ep.value !== 0
+    ? ep.value < 0 ? 'in' : 'out'
+    : activeExternalFlowDirection(ep, dispVal, balance ? entry?.verifiedBreakpointNet : undefined);
   const isInput = activeExternalDirection === 'in';
   const isOutput = activeExternalDirection === 'out';
   const phase = transportPhaseOfMaterial(d.materialId, material?.category);
@@ -192,8 +214,13 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
   const transportFlow = transportConfig && transportRole ? poolPorts.find((port) => (
     port.matNodeId === id && port.role === transportRole
       && normalizeLogisticsChannel(port.poolName) === transportConfig.channel
+      && itemMaterialIdentityKey(port.materialId, port.itemMaterial) === itemMaterialIdentityKey(d.materialId, d.itemMaterial)
   )) : undefined;
-  const transportDetermined = !transportSolvePending && !transportConflict && transportFlow?.determined === true;
+  const currentFlow = !transportSolvePending && !transportConflict ? transportFlow : undefined;
+  const transportDetermined = currentFlow?.determined === true;
+  const transportRange = currentFlow && !currentFlow.determined && currentFlow.range
+    && currentFlow.indeterminateReason === 'multiple-solutions'
+    ? transportRangeLabel(d.materialId, currentFlow.range) : undefined;
   const transportPriority = transportConfig?.priority ?? DEFAULT_LOGISTICS_PRIORITY;
   const showTransportPriority = transportRole != null && (transportPriority !== DEFAULT_LOGISTICS_PRIORITY || priorityTool);
   const lineNoun = localizedLineNoun(phase, t);
@@ -207,18 +234,21 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
     ? t('material.logisticsTooltip', { action: transportWord, priority: transportPriority })
     : t('material.transportDirectionRequired');
   const transportIcon = transportRole ? logisticsPortIcon(phase, transportRole) : LOGISTICS_ICON;
-  const transportValue = transportDetermined && transportFlow
-    ? Math.abs(transportFlow.value) > 1e-9
-      ? `${transportRole === 'deposit' ? '+' : '−'}${flowLabel(d.materialId, Math.abs(transportFlow.value))}`
+  const transportSign = transportRole === 'deposit' ? '+' : '−';
+  const transportValue = transportDetermined
+    ? Math.abs(currentFlow.value) > 1e-9
+      ? `${transportSign}${flowLabel(d.materialId, Math.abs(currentFlow.value))}`
       : flowLabel(d.materialId, 0)
-    : t(transportFlow?.indeterminateReason === 'verification-incomplete'
+    : transportRange ? `${transportSign}(${transportRange})`
+    : t(currentFlow?.indeterminateReason === 'verification-incomplete'
       ? 'material.flowVerificationPending'
-      : transportFlow && !transportSolvePending && !transportConflict ? 'material.flowUndetermined' : 'material.flowPending');
+      : currentFlow ? 'material.flowUndetermined' : 'material.flowPending');
   const transportBadge = transport && transportText && (
     <div className="flex w-max max-w-[168px] shrink-0 flex-col items-center leading-tight"
       data-material-transport={transport.id} data-material-transport-role={transportRole ?? 'pending'}
       data-material-priority-target="transport" role="group" aria-label={transportWord}
-      title={withSolverStatusTitle(transportTitle, transportDetermined ? undefined : transportFlow?.indeterminateReason)}
+      title={transportRange ? `${transportTitle}\n${t('material.transportRangeTooltip', { range: transportRange })}`
+        : withSolverStatusTitle(transportTitle, currentFlow?.indeterminateReason)}
       style={{ ...halo, color: canvasChannelTextColor(transport.color) }}>
       <span className={`relative isolate shrink-0 ${transportRole ? 'h-9 w-9' : 'mt-1 h-6 w-6'}`}>
         <img src={transportIcon} alt="" className="absolute inset-0 h-full w-full object-contain"
@@ -228,8 +258,8 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
       </span>
       <span className="mt-0.5 block w-full whitespace-normal text-balance text-center text-[12px] font-bold">{transportWord}</span>
       {transportRole && (
-        <span className="flex items-center gap-1 whitespace-nowrap text-[11px] font-black" data-transport-flow={transportDetermined ? 'determined' : 'pending'}>
-          <span>{transportValue}</span>
+        <span className="flex max-w-full items-center gap-1 text-[11px] font-black" data-transport-flow={transportDetermined ? 'determined' : transportRange ? 'range' : 'pending'}>
+          <span className={transportRange ? 'min-w-0 text-center [overflow-wrap:anywhere]' : 'whitespace-nowrap'}>{transportValue}</span>
           {!isTestMaterial && <img src={materialIconSrc} alt="" className="oni-mat-icon h-4 w-4 shrink-0 object-contain"
             onError={(event) => (event.currentTarget.style.display = 'none')} />}
         </span>
@@ -285,7 +315,8 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
       <span className={`mt-0.5 text-[13px] font-bold ${balance ? externalPresentation.valueClassName : 'text-ink'}`} style={halo}>{roleWord}</span>
       {(isInput || isOutput) && (
         <span className={`flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold ${externalPresentation.valueClassName}`} style={halo}>
-          <span>{pinned ? '' : isOutput ? '+' : '−'}{flowLabel(d.materialId, Math.abs(dispVal))}</span>
+          <span>{pinned ? rateLabel(d.materialId, Math.abs(dispVal))
+            : (isOutput ? '+' : '−') + flowLabel(d.materialId, Math.abs(dispVal))}</span>
           {!isTestMaterial && <img src={materialIconSrc} alt="" className="oni-mat-icon h-4 w-4 shrink-0 object-contain"
             onError={(e) => (e.currentTarget.style.display = 'none')} />}
         </span>
@@ -293,13 +324,13 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
       {pinned && quantity.ready && (
         <span className={`whitespace-nowrap text-[10px] font-semibold ${balance ? externalPresentation.valueClassName : 'text-accent'}`} style={halo}>
           {t(ep.value < 0 ? 'material.quantity.actualInput' : 'material.quantity.actualOutput')}{' '}
-          {flowLabel(d.materialId, ep.value < 0 ? quantity.actualInput! : quantity.actualOutput!)}
+          {rateLabel(d.materialId, ep.value < 0 ? quantity.actualInput! : quantity.actualOutput!)}
         </span>
       )}
       {pinned && !quantity.ready && <span className="mt-0.5 text-[10px] text-ink-soft" style={halo}>{t('material.quantity.pending')}</span>}
       {pinned && quantity.ready && quantity.surplus! > 1e-3 && (
         <span className={`whitespace-nowrap text-[10px] font-semibold ${balance ? externalPresentation.valueClassName : 'text-success'}`} style={halo}>
-          {t('material.quantity.surplus')} {flowLabel(d.materialId, quantity.surplus!)}
+          {t('material.quantity.surplus')} {rateLabel(d.materialId, quantity.surplus!)}
         </span>
       )}
       {/* 旧缓冲优先级数字(游戏风格化图标,1=内部优先,色阶同边):>1 常驻、=1 仅优先级模式显 */}
@@ -334,7 +365,7 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
       <div className="relative flex items-center gap-2 px-1">
         <Handle type="target" position={Position.Left} className={handleCls} isConnectable={false} isConnectableStart={false} isConnectableEnd={false} />
         {/* 本地外部输入/系统接口和取出端悬在左侧，不进入主体测量框。 */}
-        {(showFoldOnLeft || showExternalOnLeft || transportRole === 'withdraw') && (
+        {!simpleInlet && (showFoldOnLeft || showExternalOnLeft || transportRole === 'withdraw') && (
           <span className="absolute right-full top-1/2 mr-2 flex -translate-y-1/2 flex-col items-center gap-1">
             {showFoldOnLeft ? foldIndicator : showExternalOnLeft && indicator}
             {transportRole === 'withdraw' && transportBadge}
@@ -359,7 +390,7 @@ export function MaterialNode({ id, data, selected }: NodeProps) {
               <div className="relative" title={settlementTitle}>
                 {/* 游戏内选中标记：click_marker 贴图悬在图标上方浮动 */}
                 {selected && <img src="/oni-icons/select-marker.png" alt="" className="oni-select-caret" />}
-                {mainIcon}
+                {simpleInlet ? <img src="/oni-icons/boundary/input.png" alt="" className="h-9 w-9 object-contain" /> : mainIcon}
               </div>
               <span className="oni-material-name mt-0.5 text-[14px] font-bold text-ink"
                 data-material-settlement={settlement} title={settlementTitle} style={halo}>{mainTitle}</span>

@@ -2,7 +2,7 @@
 import { presentDiagnostic } from '../diagnostics/presentDiagnostic';
 import { useStore } from '../store';
 import type { MaterialNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const state = () => useStore.getState();
 let failures = 0;

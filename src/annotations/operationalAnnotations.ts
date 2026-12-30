@@ -290,7 +290,7 @@ export const STEAM_TURBINE_ANNOTATION_BINDINGS: readonly AnnotationBinding<Steam
 
 export const GEYSER_ANNOTATION_BINDINGS: readonly AnnotationBinding<GeyserConfig>[] = [{
   id: OPERATIONAL_BINDING_IDS.geyserTuning,
-  fields: ['mode', 'tuners', 'activeAvgGs', 'eruptionPct', 'yearPct', 'gameRateMode', 'gamePeakRateGs', 'gameAverageRateGs', 'eruptionPeriodSec', 'eruptionDurationSec', 'activePeriodCycles', 'activeDurationCycles'],
+  fields: ['mode', 'tuners', 'activeAvgGs', 'eruptionPct', 'yearPct', 'gameRateMode', 'gamePeakRateGs', 'gamePeakInput', 'gameAverageRateGs', 'eruptionPeriodSec', 'eruptionDurationSec', 'activePeriodCycles', 'activeDurationCycles'],
   build: geyserAnnotations,
 }];
 
@@ -361,6 +361,7 @@ export const GEYSER_GRAPH_COVERAGE = {
   yearPct: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),
   gameRateMode: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),
   gamePeakRateGs: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),
+  gamePeakInput: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),
   gameAverageRateGs: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),
   eruptionPeriodSec: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),
   eruptionDurationSec: bindings(OPERATIONAL_BINDING_IDS.geyserTuning),

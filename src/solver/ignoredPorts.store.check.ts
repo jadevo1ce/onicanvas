@@ -9,7 +9,7 @@ import { processById } from '../data/processes';
 import { projectProcessNodeProviderPorts } from '../calculation/integration/providerProjection';
 import { decodeCanvasDocument } from '../persistence/canvasDocument';
 import { findNodeDeep, useStore } from '../store';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import type { IgnoredProcessPort, ProcessNodeData } from '../types';
 
 const s = () => useStore.getState();

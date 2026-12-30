@@ -7,7 +7,7 @@ import { flowDisplayValue } from '../data/database';
 import { DEFAULT_DUPLICANT_CONFIG, processById } from '../data/processes';
 import { useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 function check(condition: unknown, message = 'Check failed'): asserts condition {
   if (!condition) throw new Error(message);
