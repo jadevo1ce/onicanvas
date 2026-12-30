@@ -8,7 +8,7 @@ import { compareRational, rationalFromIntegers } from '../explain/core/rational'
 import { projectProcessNodeProviderRecipes } from '../calculation/integration/solverProjection';
 import { createSolveGraphRuntime, solveGraph, useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { solveIntMinMax, type Graph } from './linsolve';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
 import publicBurger from './fixtures/burger-graph.json';
 
 let failures = 0;

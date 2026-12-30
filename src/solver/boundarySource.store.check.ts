@@ -5,8 +5,8 @@ import { flowToGsWithSource } from '../data/flowSource';
 import { DEFAULT_PLANT_CONFIG } from '../data/plantModel';
 import { compareRational, negateRational, rationalFromIntegers, rationalFromNumber } from '../explain/core/rational';
 import { useStore } from '../store';
-import { solveIntMinMax, solveMinMax, type Graph } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax, solveMinMax, type Graph } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {
@@ -65,14 +65,25 @@ for (const [materialId, processId, amount, scale, expectedLimit] of [
       const morePrecise = flowToGsWithSource(materialId, 100 + 2 ** -46);
       st().setExternalPort(output, { mode: 'pin', value: morePrecise.value, source: morePrecise.source });
       st().calculateNow({ exactVerification: true });
-      check('同一g/s浮点数对应不同原始输入时，不能丢弃微小差异或命中旧确定结果',
+      // Every plant supplies 125/12 g/s and the crusher converts 1:1.
+      // The two authored targets have the same binary64 g/s projection,
+      // but only the first is at most 16 * 125/12. The next integer is
+      // feasible, so the excess is pushed to the final product.
+      const demand = morePrecise.exactValue;
+      check('钻石目标略高于100时按原值证明16株不足，17株足够',
         morePrecise.value === value && morePrecise.source.displayValue !== source.displayValue
-          && st().conflict == null && st().solveTrace.verification?.complete === false
-          && st().solveTrace.status === 'underdetermined'
-          && (st().solveTrace.verification?.issues.length ?? 0) > 0
-          && st().solveTrace.processes[machine.id]?.actualScale == null
-          && !st().balance.some((entry) => entry.nodeId === output),
+          && demand != null && compareRational(demand, rationalFromIntegers(16n * 125n, 12n)!) === 1
+          && compareRational(demand, rationalFromIntegers(17n * 125n, 12n)!) === -1
+          && st().conflict == null && st().solveIncomplete == null
+          && st().solveTrace.verification?.complete === true && st().solveTrace.status === 'determined'
+          && st().solveTrace.processes[plant.id]?.actualScale === 17
+          && near(st().solveTrace.processes[machine.id]?.actualScale, 17 / 720)
+          && near(st().balance.find(entry => entry.nodeId === input.id)?.flow, 17 * 125 / 12)
+          && near(st().balance.find(entry => entry.nodeId === output)?.surplus, 17 * 125 / 12 - value),
         st().solveTrace);
+      st().setExternalPort(output, pin);
+      st().calculateNow({ exactVerification: true });
+      check('钻石目标从同一浮点投影改回100时重新求解为16株', settled(), st().solveTrace);
     }
   }
 }

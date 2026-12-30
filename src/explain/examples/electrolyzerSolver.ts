@@ -1,4 +1,4 @@
-import { solve, solveMinMax, type Graph, type SolveResult } from '../../solver/linsolve';
+import { solveFlowGraph, type ComputationGraph as Graph, type ComponentResult as SolveResult } from 'rattle-flow-engine';
 import {
   ExplainEngine,
   FormulaRegistry,
@@ -41,11 +41,18 @@ const oxygenRate = 888;
 const waterRate = -1000;
 const hydrogenRate = 112;
 
+// This example solves for a continuous operating scale. Construction
+// counts are displayed separately from the machine's utilization.
+function solve(graph: Graph): SolveResult {
+  const reply = solveFlowGraph({ version: 1, graph, maxSearchNodes: 512, exactVerification: false });
+  if (reply.state !== 'result' || reply.unavailable.size) throw new Error('Electrolyzer solver unavailable');
+  return reply.result;
+}
+
 function baseGraph(): Graph {
   return {
     drivers: [{
       id: 'electrolyzer',
-      discrete: true,
       capCount: 2,
       recipes: [{ id: 'electrolysis', rates: { Oxygen: oxygenRate, Water: waterRate, Hydrogen: hydrogenRate } }],
     }],
@@ -92,7 +99,7 @@ export function createElectrolyzerSolverExample(): ElectrolyzerSolverExample {
     priorities: [{ id: 'priority.oxygen-source', label: '氧气来源优先级', sourceId: 'source.current-setting' }],
   });
 
-  const solveResult = solveMinMax(baseGraph(), { exactVerification: false });
+  const solveResult = solve(baseGraph());
   const scale = solveResult.scales.find((item) => item.driver === 'electrolyzer')?.value;
   if (solveResult.status !== 'determined' || scale == null) throw new Error('Electrolyzer example did not produce a determined scale');
   const values = {
@@ -141,6 +148,9 @@ export function createElectrolyzerConflictExample(): ElectrolyzerSolverExample {
   });
   const graph = baseGraph();
   graph.drivers[0].fixedCount = 2;
+  // The example fixes the exact delivery. An unbounded surplus outlet
+  // would allow both buildings to run and export the remaining oxygen.
+  graph.boundaries[0].surplusPolicy = 'all';
   const solveResult = solve(graph);
   if (solveResult.status !== 'conflict') throw new Error('Electrolyzer conflict example did not produce a conflict');
   const values = {
@@ -203,7 +213,7 @@ export function createElectrolyzerUnderdeterminedExample(): ElectrolyzerSolverEx
       { id: 'primary-electrolyzer', recipes: [{ id: 'primary-electrolysis', rates: { Oxygen: oxygenRate } }] },
       { id: 'secondary-electrolyzer', recipes: [{ id: 'secondary-electrolysis', rates: { Oxygen: oxygenRate } }] },
     ],
-    boundaries: [{ material: 'Oxygen', fixedValue: -oxygenRate }],
+    boundaries: [{ material: 'Oxygen', fixedValue: -oxygenRate, surplusPolicy: 'all' }],
   });
   const primary = solveResult.edges.find((edge) => edge.driver === 'primary-electrolyzer' && edge.material === 'Oxygen');
   if (solveResult.status !== 'underdetermined' || !primary?.range || !Number.isFinite(primary.range.max)) {

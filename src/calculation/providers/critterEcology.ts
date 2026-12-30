@@ -2,10 +2,13 @@ import { critters, nameOf } from '../../data/database';
 import {
   CHAMELEON_CHLORINE_KG_PER_CYCLE,
   CRAB_MOLT,
+  DIVERGENT_TENDING_VISITS_PER_CYCLE,
   FEEDER_MATERIAL,
   GLOM_POLLUTED_OXYGEN_KG_PER_CYCLE,
   MILKABLE,
   MILK_FEEDER_KG_PER_CYCLE,
+  MOSQUITO_BITE_VISITS_PROVIDED_PER_CYCLE,
+  MOSQUITO_BITE_VISITS_REQUIRED_PER_CYCLE,
   MUCUS_DRY_LAND_BONUS,
   MUCUS_KG_PER_CYCLE,
   PACU_CLEANER_PURIFICATION_KG_PER_CYCLE,
@@ -427,12 +430,30 @@ function buildOnePort(args: Readonly<{
     || port.materialId === GRUBGRUB_TENDING_ID
     || port.materialId === MOSQUITO_BITE_ID
   ) {
-    solver = directSolver({
-      session,
-      prefix,
-      label,
-      rate: port.rate,
-      sourceId: SOURCE_RULE,
+    // One virtual kg represents one visit. Both life stages provide
+    // the same service, independent of diet and adult metabolism.
+    const visits = port.materialId !== MOSQUITO_BITE_ID
+      ? DIVERGENT_TENDING_VISITS_PER_CYCLE
+      : direction === 'output'
+        ? MOSQUITO_BITE_VISITS_PROVIDED_PER_CYCLE
+        : MOSQUITO_BITE_VISITS_REQUIRED_PER_CYCLE;
+    solver = formulaQuantity({
+      session, prefix, label,
+      outputUnitId: 'g/second/process',
+      facts: [
+        { name: 'visits-per-cycle', label: '每只活体每周期的次数', unitId: 'kg/cycle/critter',
+          value: visits, sourceId: SOURCE_RULE },
+        { name: 'adult-share', label: '完整生命周期中的成年体占比', unitId: 'scalar',
+          value: legacy.meta.popAdultsPerCount, sourceId: SOURCE_RULE },
+        { name: 'baby-share', label: '完整生命周期中的幼崽占比', unitId: 'scalar',
+          value: legacy.meta.popBabiesPerCount, sourceId: SOURCE_RULE },
+        critterPerProcessFact(),
+      ],
+      expression: ids => asUnit(multiply(
+        input(ids['visits-per-cycle']),
+        add(input(ids['adult-share']), input(ids['baby-share'])),
+        input(ids['one-critter']),
+      ), 'g/second/process'),
     });
   } else if (isBeeHive(critterId)) {
     solver = directSolver({ session, prefix, label, rate: port.rate });

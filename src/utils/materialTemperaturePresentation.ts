@@ -1,3 +1,4 @@
+import { isStreamInlet, streamOutlet, processInlet, streamsEnabled } from '../graph/streamJunction';
 import type { Edge } from '@xyflow/react';
 import {
   canTemperatureChangeMaterial,
@@ -7,7 +8,7 @@ import {
 } from '../data/heatModel';
 import { processById } from '../data/processes';
 import type { AppNodeData, MaterialNodeData, MaterialTemperatureConfig, ProcessNodeData } from '../types';
-import { displayedMaterialTemperatureInfo, type MaterialTemperatureSourceKind } from './temperatureSource';
+import { displayedMaterialTemperatureInfo, standaloneGeyserTemperatures, type MaterialTemperatureSourceKind } from './temperatureSource';
 
 export type MaterialTemperatureGraphNode = {
   id: string;
@@ -32,6 +33,7 @@ export type VisibleMaterialTemperaturePresentation = {
   /** A resolved presentation always has `valueC`; pending presentations never expose a stale value. */
   status: 'pending' | 'resolved';
   valueC?: number;
+  minimumC?: number;
   variableId?: string;
   variableName?: string;
   source?: MaterialTemperatureSourceKind | MaterialTemperatureConfig['defaultSource'];
@@ -187,6 +189,16 @@ function presentationForConfig(
   };
 }
 
+export function processInletPresentation(edge: Edge, producer: AppNodeData, target: AppNodeData, solveDirty: boolean) {
+  if(producer.kind!=='process'||target.kind!=='material')return;
+  const {config,locked,rule}=processInlet(edge,producer,target);
+  const solved = typeof edge.data?.inletSolvedC==='number' ? edge.data.inletSolvedC : undefined;
+  const valueC = config.mode==='fixed'?config.valueC:solveDirty?undefined:solved;
+  const presentation = presentationForConfig({...config,valueC},solveDirty,[edge.source]);
+  return {...presentation,config,minimumC:rule?.minimumC,editable:!locked,
+    source:locked?'producer' as const:presentation.source};
+}
+
 /**
  * Produces translation-free UI state for both the material node and its detail
  * editor. Visibility is gated before any stored/legacy temperature value is
@@ -207,7 +219,29 @@ export function materialTemperaturePresentation(
     return { visible: false, reason: 'unsupported-material' };
   }
   const context = materialTemperatureContext(nodes, edges, materialNodeId);
-  if (!context.active) {
+  const stream = streamOutlet(nodes, edges, materialNodeId, materialData);
+  const config = materialData.temperature;
+  // A saved user setting still belongs to the material if the geyser is disconnected later.
+  if (streamsEnabled && config && context.active && !stream) {
+    const valueC = standaloneGeyserTemperatures(nodes, edges).get(materialNodeId);
+    if (valueC != null) return {
+      visible: true, variant: 'derived', status: 'resolved', valueC,
+      editable: false, source: 'producer', tone: 'fixed', stale: false, processNodeIds: context.processNodeIds,
+    };
+  }
+  if (stream && config?.mode !== 'fixed' && config?.mode !== 'variable') {
+    const valueC = solveDirty ? undefined : stream.kind === 'process' && stream.fixedC != null
+      && stream.incoming[0]?.data?.fixedProducerTemperature ? stream.fixedC
+      : config?.mode === 'solve' ? finiteValue(config.valueC) : undefined;
+    return {
+      visible: true, variant: 'derived', status: valueC == null ? 'pending' : 'resolved',
+      valueC, minimumC: stream.kind === 'process' ? stream.minimumC : undefined,
+      editable: stream.kind === 'process' && !!stream.editable, source: 'producer', tone: valueC == null ? 'pending' : 'fixed',
+      processNodeIds: context.processNodeIds, stale: solveDirty,
+    };
+  }
+  const authored = streamsEnabled && !!config?.editedAt && (config.mode === 'fixed' || config.mode === 'variable' || config.mode === 'solve');
+  if (!context.active && !authored && !edges.some(e => e.source === materialNodeId && isStreamInlet(e))) {
     return { visible: false, reason: 'no-active-thermal-context' };
   }
 

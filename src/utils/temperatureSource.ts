@@ -1,6 +1,8 @@
 import type { Edge } from '@xyflow/react';
 import type { AppNodeData, MaterialNodeData, ProcessNodeData } from '../types';
 import { processById } from '../data/processes';
+import { streamsEnabled } from '../graph/streamJunction';
+import { isIgnoredLinearFlowEdge } from '../diagnostics/analyzeTopology';
 import {
   hasTemperatureChangeFromC,
   hasTransitionFromC,
@@ -12,6 +14,32 @@ import {
 } from '../data/heatModel';
 
 type GraphNode = { id: string; data: AppNodeData };
+/** Only a sole geyser supply fixes the inventory itself. At a junction it fixes just its own inlet. */
+export function standaloneGeyserTemperatures(nodes: readonly GraphNode[], edges: readonly Edge[]) {
+  const result = new Map<string, number>();
+  if (!streamsEnabled) return result;
+  const seen = new Set<string>();
+  const byId = new Map(nodes.map((n) => [n.id, n.data]));
+  for (const edge of edges) {
+    if (isIgnoredLinearFlowEdge(edge)) continue;
+    if (seen.has(edge.target)) {
+      result.delete(edge.target);
+      continue;
+    }
+    seen.add(edge.target);
+    const temp = edge.data?.temperatureC;
+    if (edge.data?.fixedProducerTemperature !== true || typeof temp !== 'number' || !Number.isFinite(temp)) continue;
+    const producer = byId.get(edge.source);
+    const material = byId.get(edge.target);
+    if (producer?.kind !== 'process' || processById.get(producer.processId)?.kind !== 'geyser'
+      || material?.kind !== 'material' || material.transport || material.testMaterial || material.temperature?.mode === 'ignore') continue;
+    const port = material.externalPort;
+    if ((port?.mode === 'pin' && port.value < 0) || (port?.mode === 'balance' && port.dir === 'in')) continue;
+    result.set(edge.target, temp);
+  }
+  return result;
+}
+
 export type MaterialTemperatureSourceKind = 'fixed' | 'solved' | 'variable' | 'producer' | 'temperature-change' | 'transition' | 'edge';
 export type DisplayedMaterialTemperatureInfo = { valueC: number; source: MaterialTemperatureSourceKind };
 

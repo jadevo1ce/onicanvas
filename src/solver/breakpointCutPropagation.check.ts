@@ -1,6 +1,6 @@
 // 跨多个平衡断点传播供给必须守恒，并保留相关多解；区内回流不是新的外区供给。
 import { isDeepStrictEqual } from 'node:util';
-import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

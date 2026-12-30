@@ -2,6 +2,7 @@ export type CanvasHintMode =
   | 'notice'
   | 'placement'
   | 'blocking-error'
+  | 'review-results'
   | 'empty-canvas'
   | 'connection-onboarding'
   | 'palette'
@@ -69,6 +70,7 @@ export function canvasHintMode({
   hasNotice,
   hasPlacement,
   hasBlockingError,
+  hasReview,
   showEmptyCanvas,
   showConnectionOnboarding,
   paletteOpen,
@@ -78,6 +80,7 @@ export function canvasHintMode({
   hasNotice: boolean;
   hasPlacement: boolean;
   hasBlockingError: boolean;
+  hasReview?: boolean;
   showEmptyCanvas: boolean;
   showConnectionOnboarding: boolean;
   paletteOpen: boolean;
@@ -88,6 +91,7 @@ export function canvasHintMode({
   if (hasPlacement) return 'placement';
   if (hasBlockingError) return 'blocking-error';
   if (showEmptyCanvas) return 'empty-canvas';
+  if (hasReview) return 'review-results';
   if (showConnectionOnboarding) return 'connection-onboarding';
   if (paletteOpen && !hasPanelSelection) return 'palette';
   if (materialSelected) return 'material-merge';

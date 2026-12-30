@@ -220,13 +220,14 @@ check('缓存保留历史版本并隔离太空过山车事件迁移',
   CANVAS_PERSIST_LEGACY_FOLD_VERSION === 8 && CANVAS_PERSIST_LEGACY_SOURCE_VERSION === 9
   && CANVAS_PERSIST_SHARED_VERSION === 10 && CANVAS_PERSIST_PREVIOUS_VERSION === 11
   && CANVAS_PERSIST_ENGINE_TRAVEL_VERSION === 13 && CANVAS_PERSIST_ROCKET_COUNT_VERSION === 14
-  && CANVAS_PERSIST_VERSION === 22);
+  && CANVAS_PERSIST_VERSION === 23);
 check('缓存版本明确映射到各自文件语义，不把缓存版本直接当文件版本',
   [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].every((version) => canvasFileVersionForPersist(version) === version - 1)
   && canvasFileVersionForPersist(20) === CANVAS_FILE_VERSION
   && canvasFileVersionForPersist(21) === CANVAS_FILE_VERSION
   && canvasFileVersionForPersist(22) === CANVAS_FILE_VERSION
-  && [7, 23, 9.5, NaN].every((version) => canvasFileVersionForPersist(version) === undefined));
+  && canvasFileVersionForPersist(23) === CANVAS_FILE_VERSION
+  && [7, 24, 9.5, NaN].every((version) => canvasFileVersionForPersist(version) === undefined));
 check('紧邻上一版v10本地缓存envelope可进入hydrate', inspectPersistedEnvelope(JSON.stringify({
   version: CANVAS_PERSIST_SHARED_VERSION,
   state: { nodes: [], edges: [] },

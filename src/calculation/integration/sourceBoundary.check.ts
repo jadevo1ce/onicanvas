@@ -4,7 +4,7 @@ import {
   addRational, compareRational, divideRational, negateRational,
   rationalFromIntegers, rationalFromNumber, type SourceRational,
 } from '../../explain/core/rational';
-import { lpMin } from '../../solver/lp';
+import { lpMin } from '@engine-test/lp';
 import { compileSourceBoundary, type SourceBoundaryEncoding } from './sourceBoundary';
 
 let failures = 0;

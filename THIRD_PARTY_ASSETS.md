@@ -2,7 +2,7 @@
 
 **English** · [简体中文](THIRD_PARTY_ASSETS.zh-CN.md)
 
-**The AGPL-3.0-only license covers ONI Canvas's original software. Klei's game materials are excluded from that license.** Klei Entertainment and other rights holders retain their rights in *Oxygen Not Included*, its artwork, names, game text, and official translations. Including these materials in a working copy of the application grants no additional license to extract, redistribute, sublicense, or sell them.
+**The canvas application uses AGPL-3.0-only. Neither that license nor the engine's MIT license covers Klei game materials.** Klei Entertainment and other rights holders retain their rights in *Oxygen Not Included*, its artwork, names, game text, and official translations. Including these materials in a working copy of the application grants no additional license to extract, redistribute, sublicense, or sell them.
 
 | Material | Where to find it | Rights and provenance |
 | --- | --- | --- |

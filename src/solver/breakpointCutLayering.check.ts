@@ -1,8 +1,8 @@
 // 跨区传播既要接住迟到的独立供给，也不能让回流重新放大自己的祖先。
 import { isDeepStrictEqual } from 'node:util';
-import { buildBreakpointCutPlan } from './breakpoint-cut';
-import { planBreakpointSupplies, type BreakpointPlanningGroup } from './breakpoint-supply-planning';
-import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from './linsolve';
+import { buildBreakpointCutPlan } from '@engine-test/breakpoint-cut';
+import { planBreakpointSupplies, type BreakpointPlanningGroup } from '@engine-test/breakpoint-supply-planning';
+import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

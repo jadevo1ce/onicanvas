@@ -3,9 +3,9 @@
 import { isDeepStrictEqual } from 'node:util';
 import type { Edge, Node } from '@xyflow/react';
 import type { AppNodeData, MaterialExternalPort, MaterialNodeData, ProcessNodeData } from '../types';
-import { partitionLinearGraph } from './component-solve';
-import { solveIntMinMax, solveMinMax, type SolveResult } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { partitionLinearGraph } from '@engine-test/component-solve';
+import { solveIntMinMax, solveMinMax, type SolveResult } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import fixture from './fixtures/balance-breakpoint-brine-ice.canvas.json';
 
 type Document = { nodes: Node<AppNodeData>[]; edges: Edge[] };

@@ -1,6 +1,6 @@
 // 最优面回归：determined / range 必须基于完整主目标的最优面，
 // 不能退化为只固定“离散总数 + 连续建筑总量”的更大可行面。
-import { solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const near = (left: number, right: number, tolerance = 1e-6) => Math.abs(left - right) <= tolerance;

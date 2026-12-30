@@ -76,6 +76,8 @@ export interface GeyserConfig {
   /** game 模式：流量输入是游戏面板的喷发秒产量，还是平均产出。 */
   gameRateMode?: GeyserRateInputMode;
   gamePeakRateGs?: number;
+  /** 仅保存游戏模式下明确输入的峰值。原单位为克/秒或克/周期。 */
+  gamePeakInput?: Readonly<{ schemaVersion: 1; rawDisplayValue: string; rawTime: 's' | 'cycle' }>;
   gameAverageRateGs?: number;
   eruptionPeriodSec?: number;
   eruptionDurationSec?: number;
@@ -108,6 +110,10 @@ export type FlowValueSource = {
   materialId: string;
   unit: FlowUnit;
   displayValue: number;
+  /** 带方向的输入原文和当时的显示单位。三项一起保存，旧档只有规范单位下的 displayValue。 */
+  rawDisplayValue?: string;
+  rawTime?: 'cycle' | 's';
+  rawHeat?: 'MDTU' | 'kDTU';
 };
 export type MaterialExternalPort =
   | { mode: 'pin'; value: number; source?: FlowValueSource }
@@ -198,6 +204,8 @@ export type ProcessNodeData = {
   recipeOrder?: string[];
   /** 台数 / 只数 / 株数 / 个数（整个节点的总数）；undefined = 交给求解器计算 */
   count?: number;
+  /** Original decimal for an explicitly edited pin. No imported fraction is trusted. */
+  countInput?: string;
   /** 是否由用户固定运行数量；未固定时交给求解器计算。 */
   pinned?: boolean;
   /** @deprecated 只用于读取旧图；导入时移除，固定数量统一表示运行数量。 */

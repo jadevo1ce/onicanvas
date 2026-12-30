@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { useStore, solveGraph } from '../store';
 import { anonymousCanvasBuilder } from './fixtures/balanceBreakpointCertification';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { materialSettlementContext } from '../utils/materialSettlementContext';
 import { canvasMaterialFlowSummary } from '../components/balanceSummary';
 import { driverOf } from '../driverPortState';

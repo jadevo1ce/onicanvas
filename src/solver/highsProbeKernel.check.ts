@@ -2,8 +2,8 @@
 import { strict as assert } from 'node:assert';
 import loadHighs from 'highs';
 import { createHighsProbeKernel } from './highsProbeKernel';
-import { createLpStageSession, lpMin } from './lp';
-import { createNumericProbeSession, setNumericProbeSolver } from './numericProbeBackend';
+import { createLpStageSession, lpMin } from '@engine-test/lp';
+import { createNumericProbeSession, setNumericProbeSolver } from '@engine-test/numericProbeBackend';
 
 const highs = await loadHighs();
 const kernel = createHighsProbeKernel(highs, 0);

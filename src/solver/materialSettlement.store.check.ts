@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { useStore, solveGraph } from '../store';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { anonymousCanvasBuilder } from './fixtures/balanceBreakpointCertification';
 import { processById } from '../data/processes';
 

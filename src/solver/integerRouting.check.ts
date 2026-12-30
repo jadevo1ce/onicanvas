@@ -1,6 +1,6 @@
 // 整数联合路由回归：下游取整改变需求后，必须重新比较完整来源优先级，
 // 不能为了贴近连续理想台数而留下本可由图内生产消除的外部输入。
-import { solveIntMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 

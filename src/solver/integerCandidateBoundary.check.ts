@@ -1,6 +1,6 @@
 // An uncertified near-integer candidate must not hide the next feasible count.
 // Direction flags and finite limits constrain the same boundary simultaneously.
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {
@@ -80,8 +80,12 @@ for (const reversed of [false, true]) {
   check(`${reversed ? '逆序' : '正序'}方向与数值来源保持原样`, JSON.stringify(graph) === snapshot);
 }
 
-const unsupportedSource = demandGraph(true, false);
-unsupportedSource.boundaries[0].exactLimit = { numerator: '-2000001', denominator: '2000000' };
+// The small factored tableau cannot encode this denominator. The mixed
+// row can carry the supplied rational when its projection matches.
+const wideSource = demandGraph(true, false);
+wideSource.boundaries[0].exactLimit = { numerator: '-2000001', denominator: '2000000' };
+const unsupportedSource = structuredClone(wideSource);
+unsupportedSource.boundaries[0].exactLimit = { numerator: '-2000003', denominator: '2000000' };
 const unsupportedResult = solveIntMinMax(unsupportedSource);
 check('不能认证的真实边界来源保持待定，不借只输出方向猜测需求或发布整数结论',
   unsupportedResult.status === 'underdetermined' && unsupportedResult.conflict == null
@@ -89,25 +93,17 @@ check('不能认证的真实边界来源保持待定，不借只输出方向猜�
     && unsupportedResult.verification.issues.some((issue) => issue.reason === 'source-boundary-unverified')
     && unsupportedResult.scales.every((entry) => !entry.determined), unsupportedResult);
 
-const numericUnsupportedContinuous = solveMinMax(unsupportedSource, { exactVerification: false });
-check('线上数值模式不因来源分数超出认证预算而拒绝连续结果',
-  numericUnsupportedContinuous.status === 'determined'
-    && numericUnsupportedContinuous.verification?.complete === true
-    && near(scale(numericUnsupportedContinuous, 'Maker')?.value, 1.0000005)
-    && !numericUnsupportedContinuous.verification.issues
-      .some((issue) => issue.reason === 'source-boundary-unverified'),
-  numericUnsupportedContinuous);
-
-const numericUnsupportedInteger = solveIntMinMax(unsupportedSource, { exactVerification: false });
-check('线上数值模式不因来源分数超出认证预算而拒绝整数结果',
-  numericUnsupportedInteger.status === 'determined'
-    && numericUnsupportedInteger.verification?.complete === true
-    // 5e-7 lies inside the production feasibility tolerance, so the nearest
-    // integer candidate 1 is deliberately publishable in numeric mode.
-    && scale(numericUnsupportedInteger, 'Maker')?.value === 1
-    && scale(numericUnsupportedInteger, 'Source')?.value === 1
-    && !numericUnsupportedInteger.verification.issues
-      .some((issue) => issue.reason === 'source-boundary-unverified'),
-  numericUnsupportedInteger);
+for (const exactVerification of [false,true]) {
+  const continuous = solveMinMax(wideSource,{exactVerification});
+  check('连续量完整保留原始分数 2000001/2000000',
+    continuous.status === 'determined' && continuous.verification?.complete === true
+      && scale(continuous,'Maker')?.value === 1.0000005,continuous);
+  const integer = solveIntMinMax(wideSource,{exactVerification});
+  check('需求 1.0000005 时排除 1 台并找到可交付的 2 台',
+    integer.status === 'determined' && integer.verification?.complete === true
+      && integer.integerSearch?.complete === true
+      && scale(integer,'Maker')?.value === 2 && scale(integer,'Source')?.value === 2
+      && integer.externals.find(b => b.material === 'P')?.value === -2,integer);
+}
 
 if (failures > 0) throw new Error(`${failures} integer candidate boundary checks failed`);

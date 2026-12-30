@@ -11,7 +11,7 @@ import {
 } from '../data/processes';
 import { useStore } from '../store';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = () => useStore.getState();
 let failures = 0;

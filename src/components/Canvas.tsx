@@ -482,7 +482,8 @@ function FoldPreviewPane({ expanded, setExpanded }: { expanded: boolean; setExpa
         focusable: tool === 'hand' || tool === 'cut',
         ariaRole: tool === 'hand' || tool === 'cut' ? 'button' as const : 'img' as const,
         ariaLabel: tool === 'hand'
-          ? e.data?.driver
+          ? e.data?.streamInlet ? i18n.t('detail:material.streams.title') + ' ' + edgeDisplayLabel(e, edgeLocale, legacyTextTerms)
+          : e.data?.driver
             ? tCalculation('edgeSettings.open', { label: edgeDisplayLabel(e, edgeLocale, legacyTextTerms) })
             : t('canvas.inspectInternalEdge', { label: edgeDisplayLabel(e, edgeLocale, legacyTextTerms) })
           : tool === 'cut' ? t('canvas.cutEdge', { label: edgeDisplayLabel(e, edgeLocale, legacyTextTerms) })
@@ -643,7 +644,8 @@ export function Canvas({ placement = null, onPlacementComplete }: { placement?: 
       focusable: tool === 'hand' || tool === 'cut' || (tool === 'priority' && priorityEdgeIds.has(e.id)),
       ariaRole: (tool === 'hand' || tool === 'cut' || (tool === 'priority' && priorityEdgeIds.has(e.id))) ? 'button' as const : 'img' as const,
       ariaLabel: tool === 'hand'
-        ? e.data?.driver
+        ? e.data?.streamInlet ? i18n.t('detail:material.streams.title') + ' ' + edgeDisplayLabel(e, edgeLocale, legacyTextTerms)
+        : e.data?.driver
           ? tCalculation('edgeSettings.open', { label: edgeDisplayLabel(e, edgeLocale, legacyTextTerms) })
           : t('canvas.inspectEdge', { label: edgeDisplayLabel(e, edgeLocale, legacyTextTerms) })
         : tool === 'cut'

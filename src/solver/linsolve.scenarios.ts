@@ -7,7 +7,7 @@
 //   或:  node --experimental-strip-types src/solver/linsolve.scenarios.ts
 // ============================================================================
 
-import { solve, type Graph, type SolveResult, type EdgeResult } from './linsolve';
+import { solve, type Graph, type SolveResult, type EdgeResult } from '@engine-test/linsolve';
 
 let failures = 0;
 function check(label: string, cond: boolean) {

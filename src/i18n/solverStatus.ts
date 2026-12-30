@@ -1,4 +1,4 @@
-import type { IndeterminateReason } from '../solver/determination';
+import { type IndeterminateReason } from 'rattle-flow-engine';
 import { runtimeT } from './runtime';
 
 export function localizedIndeterminateReason(reason: IndeterminateReason | undefined): string | undefined {

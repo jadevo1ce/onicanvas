@@ -102,11 +102,15 @@ function hasPersistedEvidenceValue(edge: Edge): boolean {
   return !!data && Object.prototype.hasOwnProperty.call(data, EDGE_EVIDENCE_DATA_KEY);
 }
 
+type Evaluated = ReturnType<typeof evaluateProcessNodeCalculations>;
+type Evaluate = (data: ProcessNodeData) => Evaluated;
+
 function distinctCandidates(
   context: ProcessMaterialEdge,
+  bundles: Evaluated,
 ): readonly Readonly<{ bundle: ProcessCalculationBundle; port: ExplainedPort }>[] {
   const unique = new Map<string, Readonly<{ bundle: ProcessCalculationBundle; port: ExplainedPort }>>();
-  for (const evaluated of evaluateProcessNodeCalculations(context.processData)) {
+  for (const evaluated of bundles) {
     for (const port of evaluated.bundle.visiblePorts) {
       if (port.direction !== context.direction
         || port.materialId !== context.materialData.materialId
@@ -127,12 +131,13 @@ function distinctCandidates(
 function compatibleCurrentEvidenceRef(
   context: ProcessMaterialEdge,
   persistedRef: EdgeEvidenceRef,
+  evaluate: Evaluate,
 ): EdgeEvidenceRef | undefined {
   if (persistedRef.nodeId !== context.processNode.id) return undefined;
   const matches = new Map<string, EdgeEvidenceRef>();
-  let evaluated: ReturnType<typeof evaluateProcessNodeCalculations>;
+  let evaluated: Evaluated;
   try {
-    evaluated = evaluateProcessNodeCalculations(context.processData);
+    evaluated = evaluate(context.processData);
   } catch {
     // Evidence is derived. A temporarily unavailable provider (for example
     // during a dev reload) must not abort restoration of the authored graph.
@@ -168,6 +173,15 @@ export function resolveGraphPortEvidence(
   edge: Edge,
   preferredRef?: EdgeEvidenceRef | null,
 ): GraphPortEvidenceResolution {
+  return resolveEdge(nodes, edge, preferredRef, evaluateProcessNodeCalculations);
+}
+
+function resolveEdge(
+  nodes: readonly Node<AppNodeData>[],
+  edge: Edge,
+  preferredRef: EdgeEvidenceRef | null | undefined,
+  evaluate: Evaluate,
+): GraphPortEvidenceResolution {
   const context = processMaterialEdge(nodes, edge);
   if (!context) return Object.freeze({ ok: false, state: 'not-applicable', reason: 'not-process-material' });
 
@@ -176,7 +190,7 @@ export function resolveGraphPortEvidence(
     return Object.freeze({ ok: false, state: 'stale', reason: 'invalid-reference' });
   }
 
-  const evaluated = evaluateProcessNodeCalculations(context.processData);
+  const evaluated = evaluate(context.processData);
   if (evaluated.length === 0) return Object.freeze({ ok: false, state: 'missing', reason: 'inactive-process' });
 
   if (persistedRef) {
@@ -209,7 +223,7 @@ export function resolveGraphPortEvidence(
     return Object.freeze({ ok: false, state: 'stale', reason: 'port-not-found' });
   }
 
-  const candidates = distinctCandidates(context);
+  const candidates = distinctCandidates(context, evaluated);
   if (candidates.length === 0) {
     return Object.freeze({ ok: false, state: 'missing', reason: 'semantic-port-not-found' });
   }
@@ -242,13 +256,22 @@ export function bindCalculationEvidenceRefs(
   groupPath?: readonly string[],
   options: Readonly<{ replaceExisting?: boolean }> = {},
 ): readonly Edge[] {
+  // One binding pass uses the same process configuration for its edges.
+  // Never retain a failed evaluation, or share a result with a later edit.
+  let last: { data: ProcessNodeData; bundles: Evaluated } | undefined;
+  const evaluate = (data: ProcessNodeData): Evaluated => {
+    if (last?.data === data) return last.bundles;
+    const bundles = evaluateProcessNodeCalculations(data);
+    last = { data, bundles };
+    return bundles;
+  };
   return Object.freeze(edges.map((edge) => {
     if ((edge.source !== processNodeId && edge.target !== processNodeId) || !shouldAttemptBind(edge)) return edge;
     if (options.replaceExisting === false && hasPersistedEvidenceValue(edge)) {
       const persistedRef = edgeCalculationEvidenceRef(edge);
       const context = processMaterialEdge(nodes, edge);
       const rebound = persistedRef && context
-        ? compatibleCurrentEvidenceRef(context, persistedRef)
+        ? compatibleCurrentEvidenceRef(context, persistedRef, evaluate)
         : undefined;
       if (!rebound) return edge;
       return Object.freeze({
@@ -261,7 +284,7 @@ export function bindCalculationEvidenceRefs(
     }
     let resolution: GraphPortEvidenceResolution;
     try {
-      resolution = resolveGraphPortEvidence(nodes, edge, null);
+      resolution = resolveEdge(nodes, edge, null, evaluate);
     } catch {
       resolution = Object.freeze({ ok: false, state: 'missing', reason: 'semantic-port-not-found' });
     }

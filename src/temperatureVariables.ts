@@ -1,3 +1,4 @@
+import type { Edge } from '@xyflow/react';
 import type { AppNodeData, FoldNodeData, MaterialNodeData } from './types';
 
 type TemperatureGraphNode = {
@@ -43,11 +44,19 @@ export function validTemperatureVariableRef(config: MaterialNodeData['temperatur
  * 变量目录由物质节点配置派生：没有脱离节点的悬空定义，存档/撤销天然跟随图数据。
  * 规范化名称就是用户看到的等温关系；稳定 ID 仅用于兼容存档与内部引用。
  */
-export function temperatureVariablesOf(nodes: readonly TemperatureGraphNode[]): TemperatureVariableSummary[] {
+export function temperatureVariablesOf(nodes: readonly TemperatureGraphNode[], edges: readonly Edge[] = []): TemperatureVariableSummary[] {
   // 用户语义只认规范化后的名称：同名即同一个等温关系。稳定 ID 只作
   // 存档内部引用；目录按名称聚合，旧档中的同名异 ID 不会重复出现。
   const variables = new Map<string, { id: string; name: string; memberNodeIds: Set<string> }>();
-  const visit = (items: readonly TemperatureGraphNode[]) => {
+  const visit = (items: readonly TemperatureGraphNode[], connections: readonly Edge[]) => {
+    for (const edge of connections) {
+      const config = edge.data?.inletTemperature as MaterialNodeData['temperature'];
+      if (!validTemperatureVariableRef(config)) continue;
+      const name = normalizeTemperatureVariableName(config.variableName);
+      const current = variables.get(name) ?? { id: config.variableId, name, memberNodeIds: new Set<string>() };
+      current.memberNodeIds.add(edge.target);
+      variables.set(name, current);
+    }
     for (const node of items) {
       if (node.data.kind === 'material') {
         const config = (node.data as MaterialNodeData).temperature;
@@ -64,11 +73,12 @@ export function temperatureVariablesOf(nodes: readonly TemperatureGraphNode[]): 
         continue;
       }
       if (node.data.kind === 'group') {
-        visit(((node.data as FoldNodeData).subgraph.nodes ?? []) as TemperatureGraphNode[]);
+        const subgraph = (node.data as FoldNodeData).subgraph;
+        visit(subgraph.nodes as TemperatureGraphNode[], subgraph.edges);
       }
     }
   };
-  visit(nodes);
+  visit(nodes, edges);
   return [...variables.values()]
     .map((value) => ({ id: value.id, name: value.name, memberNodeIds: [...value.memberNodeIds] }))
     .sort((a, b) => a.name.localeCompare(b.name, 'zh-CN') || a.id.localeCompare(b.id));

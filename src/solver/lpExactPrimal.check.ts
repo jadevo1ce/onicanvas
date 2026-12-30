@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from 'node:util';
 import {
   addRational, compareRational, rationalFromIntegers, rationalFromNumber, type SourceRational,
 } from '../explain/core/rational';
-import { lpMin } from './lp';
+import { lpMin } from '@engine-test/lp';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

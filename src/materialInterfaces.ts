@@ -1,6 +1,6 @@
 import type { MaterialExternalPort } from './types';
 
-const EXTERNAL_FLOW_EPSILON = 1e-3;
+export const EXTERNAL_FLOW_EPSILON = 1e-3;
 
 /**
  * 返回物质节点当前真正发生的外部流向。非零求解账本是最终事实：默认只输出的
@@ -10,9 +10,14 @@ const EXTERNAL_FLOW_EPSILON = 1e-3;
 export function activeExternalFlowDirection(
   port: MaterialExternalPort | undefined,
   displayedValue: number,
+  verifiedBreakpointNet?: number,
 ): 'in' | 'out' | null {
-  if (displayedValue < -EXTERNAL_FLOW_EPSILON) return 'in';
-  if (displayedValue > EXTERNAL_FLOW_EPSILON) return 'out';
+  // A certified exchange on a breakpoint survives compact display rounding.
+  // Numeric noise, a stale amount and exact zero keep the ordinary behaviour.
+  const threshold = port?.mode === 'balance' && verifiedBreakpointNet === displayedValue
+    ? 0 : EXTERNAL_FLOW_EPSILON;
+  if (displayedValue < -threshold) return 'in';
+  if (displayedValue > threshold) return 'out';
   return null;
 }
 

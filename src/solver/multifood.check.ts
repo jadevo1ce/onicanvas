@@ -8,8 +8,8 @@ allowUnusedEggsForUnrelatedSolverCheck();
 import { useStore } from '../store';
 import { processById } from '../data/processes';
 import { critterPorts, critterFoods } from '../data/critterModel';
-import { storeToLinear } from './store-bridge';
-import { solveIntMinMax } from './linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
 import type { AppNode } from '../store';
 import type { CritterConfig, MaterialNodeData, ProcessNodeData } from '../types';
 

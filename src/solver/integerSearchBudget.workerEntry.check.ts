@@ -36,7 +36,7 @@ const responses: Response[] = [];
 }).addEventListener = (_type, listener) => { requestListener = listener; };
 (globalThis as unknown as { postMessage: (response: Response) => void }).postMessage = (response) => { responses.push(response); };
 
-await import('./solveGraph.worker');
+await import('../calculation/worker/solveGraph.worker');
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

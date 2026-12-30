@@ -10,7 +10,8 @@ import {
   type SolveGraphResult,
 } from '../store';
 import type { MaterialNodeData } from '../types';
-import { balanceBreakpointCertificationCycleCanvas } from './fixtures/balanceBreakpointCertification';
+import { strictExecution } from 'rattle-flow-engine';
+import { balanceBreakpointCertificationCanvas, balanceBreakpointCertificationCycleCanvas } from './fixtures/balanceBreakpointCertification';
 
 type CanvasFixture = {
   nodes: AppNode[];
@@ -81,9 +82,21 @@ check('输入未变化时左右两个分量全部复用，不再进入求解核�
     && repeated.incrementalSolve.components.every((component) => component.cache === 'hit'),
   repeated.incrementalSolve);
 
-// 数值模式与精确证书会产生不同的可发布状态，不能共享同一个分量缓存项。
-// 压力环在数值模式可直接发布，但精确模式会诚实报告认证预算不足；若发生串用，
-// numeric→exact 的第二次调用会伪装成 determined cache hit。
+// 用健康分量检验缓存命中和切换。即使两种模式的显示值完全相同，
+// 也能检出跨模式复用，或者误把关闭缓存当作隔离成功。
+const branch = balanceBreakpointCertificationCanvas(1);
+const healthyRuntime = createSolveGraphRuntime();
+for (const [exactVerification, hit] of [[false, false], [false, true], [true, false], [true, true]] as const) {
+  const answer = solveGraph(branch.nodes, branch.edges, { exactVerification }, healthyRuntime);
+  check(`${exactVerification ? '精确' : '普通'}模式健康分量${hit ? '命中' : '重新求解'}`,
+    answer.solveTrace.status === 'determined' && answer.solveTrace.verification?.complete === true
+      && answer.incrementalSolve?.cacheHits === Number(hit)
+      && answer.incrementalSolve.cacheMisses === Number(!hit),
+    answer.incrementalSolve);
+}
+
+// 90 行压力环超出认证预算。严格模式在普通请求发布前也会复查原问题，
+// 应保留固定锚点、撤下未证实的环流，并让下一次精确请求重新计算。
 const certificationCycle = balanceBreakpointCertificationCycleCanvas();
 const numericThenExactRuntime = createSolveGraphRuntime();
 const numericBeforeExact = solveGraph(
@@ -99,8 +112,16 @@ const exactAfterNumeric = solveGraph(
   numericThenExactRuntime,
 );
 check('numeric→exact 切换验证模式时强制重算，不复用数值模式的已发布结果',
-  numericBeforeExact.solveTrace.status === 'determined'
-    && numericBeforeExact.solveTrace.verification?.complete === true
+  (strictExecution
+    ? numericBeforeExact.solveTrace.status === 'underdetermined'
+      && numericBeforeExact.solveTrace.verification?.complete === false
+      && numericBeforeExact.solveTrace.verification.issues.some(issue => issue.reason === 'budget')
+      && numericBeforeExact.solveTrace.processes.anchor?.actualScale === 1
+      && numericBeforeExact.solveTrace.processes['leg-0']?.actualScale === undefined
+      && numericBeforeExact.conflict == null
+    : numericBeforeExact.solveTrace.status === 'determined'
+      && numericBeforeExact.solveTrace.verification?.complete === true)
+    && numericBeforeExact.incrementalSolve?.cacheHits === 0
     && numericBeforeExact.incrementalSolve?.cacheMisses === 1
     && exactAfterNumeric.solveTrace.status === 'underdetermined'
     && exactAfterNumeric.solveTrace.verification?.complete === false
@@ -236,6 +257,18 @@ check('整数缓存命中会回放搜索预算，低预算仍明确返回计算�
 check('低预算下的缓存结果与全量冷求解仍完全一致',
   isDeepStrictEqual(withoutIncrementalStats(lowBudgetWarm), lowBudgetCold));
 
+// 这张图恰好只有一个可检查的断点终点。即使随后找不到需要调整的设备，
+// 打开第二阶段时也要有至少一个空闲节点。上面的 +1 可以命中，恰好用完则不能。
+const noSpare = { maxIntegerSearchNodes: firstComponentIntegerCost };
+const noSpareWarm = solveGraph(repeated.nodes, repeated.edges, noSpare, runtime);
+const noSpareCold = solveGraph(repeated.nodes, repeated.edges, noSpare);
+check('整数计费刚好用完时，缓存不能跳过断点第二阶段的启动检查',
+  noSpareWarm.solveIncomplete?.reason === 'integer-node-budget'
+    && noSpareWarm.solveIncomplete.exploredNodes === firstComponentIntegerCost
+    && noSpareWarm.incrementalSolve?.components[0]?.cache === 'miss'
+    && isDeepStrictEqual(withoutIncrementalStats(noSpareWarm), noSpareCold),
+  { incomplete: noSpareWarm.solveIncomplete, stats: noSpareWarm.incrementalSolve });
+
 // 统一断点求解后，此分量消耗 3 个主搜索节点，不再执行外补资格探针。
 // 缓存仍须重放主搜索预算，不能用历史结果绕过较小的预算。
 const fallbackFixture = JSON.parse(readFileSync(
@@ -305,7 +338,7 @@ const workerResponses: WorkerResponse[] = [];
   postMessage: (response: WorkerResponse) => void;
 }).postMessage = (response) => { workerResponses.push(response); };
 
-await import('./solveGraph.worker');
+await import('../calculation/worker/solveGraph.worker');
 check('真实 Worker 模块注册 message 入口', !!requestListener);
 
 requestListener?.({

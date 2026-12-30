@@ -2,7 +2,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { flowDisplayValue } from '../data/database';
 import { solveGraph, useStore } from '../store';
-import { solveIntMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (name: string, condition: boolean, detail?: unknown) => {

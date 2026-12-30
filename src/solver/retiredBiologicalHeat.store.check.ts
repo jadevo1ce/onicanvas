@@ -6,7 +6,7 @@ import { DEFAULT_CRITTER_CONFIG } from '../data/critterModel';
 import { DEFAULT_PLANT_CONFIG } from '../data/plantModel';
 import { processById } from '../data/processes';
 import { isRetiredBiologicalHeatEdge } from '../data/retiredBiologicalHeat';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import type { AppNode } from '../store';
 
 const state = useStore.getState;

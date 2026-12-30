@@ -4,7 +4,7 @@
 
 Copyright (c) 2026 ONI Canvas contributors.
 
-本仓库中的原创软件源代码采用 GNU Affero General Public License version 3 only（`AGPL-3.0-only`）许可。完整条款见 [`LICENSE`](LICENSE)。
+ONI Canvas 画布应用采用 GNU Affero General Public License version 3 only（`AGPL-3.0-only`）许可。完整条款见 [`LICENSE`](LICENSE)。
 
 软件代码中引用了游戏标识与模型参数，本仓库同时附带应用运行所需的游戏图像、文本、导出数据与截图，其权利仍归各自权利人所有，不在 AGPL 授权范围内。详见 [`THIRD_PARTY_ASSETS.zh-CN.md`](THIRD_PARTY_ASSETS.zh-CN.md) 与 [`DATA_SOURCES.zh-CN.md`](DATA_SOURCES.zh-CN.md)。
 
@@ -14,8 +14,9 @@ Copyright (c) 2026 ONI Canvas contributors.
 
 | 包名 | 用途 | 许可证 |
 | --- | --- | --- |
+| [`rattle-flow-engine`](https://github.com/jadevo1ce/rattle-flow-engine) | 计算内核 | 原创代码采用 MIT，上游组件保留 Apache-2.0 等条款 |
 | `@xyflow/react` | 画布图编辑界面 | MIT |
-| `highs` / HiGHS | 可选稀疏线性规划搜索加速（WebAssembly） | MIT；[随包声明](public/licenses/highs.txt) |
+| `highs` / HiGHS | 仅用于隔离的求解器对照测试（WebAssembly） | MIT；[随包声明](public/licenses/highs.txt) |
 | `html-to-image` | PNG 导出与剪贴板图像渲染 | MIT |
 | `i18next`、`react-i18next` | 国际化运行时与 React 绑定 | MIT |
 | `nodemailer` | 可选反馈邮件通知 | MIT-0 |
@@ -36,3 +37,7 @@ pnpm licenses list
 ```
 
 分发构建产物时，请保留实际包含版本所要求的全部版权与许可声明。权威版本清单以 `package.json` 与 `pnpm-lock.yaml` 为准；本摘要不能替代上游许可证原文。
+
+## Rattle 计算内核
+
+[独立计算内核](https://github.com/jadevo1ce/rattle-flow-engine)的原创代码采用 [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE)。内核包附有授权全文、[模块导出表修改说明](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md)、Apache-2.0 许可和上游声明。分发网页和 Worker 时请一并保留 `dist/licenses/` 中对应版本的文本。该授权不覆盖画布和游戏素材。

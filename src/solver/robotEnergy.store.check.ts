@@ -14,7 +14,7 @@ import { materialPlacementIntents } from '../calculation/capabilities/materialCa
 import { driverKindOf } from '../components/detail/driverRegistry';
 import { useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const near = (actual: number | undefined, expected: number) => assert.ok(actual != null && Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
 assert.deepEqual(normalizeRobotEnergyConfig({ utilization: -1 }), { battery: 'reusable', utilization: 0 });

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GITHUB_ISSUES_URL, GITHUB_REPO_URL } from '../externalLinks';
 import { GitHubIcon } from './GitHubIcon';
@@ -68,9 +68,24 @@ export function FeedbackButton({ open, onOpenChange }: {
 }) {
   const { t } = useTranslation('feedback');
 
+  const dialog = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!open) return;
+    const previous = document.activeElement;
+    const controls = dialog.current?.querySelectorAll<HTMLElement>('button, a[href]');
+    const first = controls?.[0], last = controls?.[controls.length - 1];
+    first?.focus({ preventScroll: true });
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab' && first && last) {
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -79,6 +94,9 @@ export function FeedbackButton({ open, onOpenChange }: {
     window.addEventListener('keydown', onKeyDown);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
+      const trigger = previous instanceof HTMLElement && previous !== document.body && previous.isConnected
+        ? previous : document.querySelector<HTMLElement>('.oni-canvas-menu > button');
+      trigger?.focus({ preventScroll: true });
     };
   }, [onOpenChange, open]);
 
@@ -116,7 +134,7 @@ export function FeedbackButton({ open, onOpenChange }: {
           className="oni-feedback-backdrop fixed inset-0 z-[100] flex items-center justify-center bg-overlay p-4 backdrop-blur-[1px]"
           onMouseDown={(event) => { if (event.target === event.currentTarget) onOpenChange(false); }}
         >
-          <section
+          <section ref={dialog}
             role="dialog"
             aria-modal="true"
             aria-labelledby="feedback-title"

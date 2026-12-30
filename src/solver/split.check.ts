@@ -3,7 +3,7 @@
 //   节点 +1、该边的物质端改指新节点、其余边留在枢纽、不丢边、总吞吐守恒。
 import { useStore } from '../store';
 import { processById } from '../data/processes';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = () => useStore.getState();
 let fails = 0;

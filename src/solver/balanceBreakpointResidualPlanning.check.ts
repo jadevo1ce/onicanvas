@@ -1,7 +1,7 @@
 // 平衡断点余量规划的匿名核心语义：先认证满足刚需的整数来源，再在不扩大来源的
 // 前提下，将该来源留下的有限资源继续加工到第一个显式末端断点。
 import { isDeepStrictEqual } from 'node:util';
-import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

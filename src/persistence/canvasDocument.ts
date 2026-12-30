@@ -2,7 +2,7 @@ import { withoutLegacyBuildingMode } from '../utils/processQuantity';
 import { validThermalPluginConfig } from '../data/thermalPluginConfig';
 import { compileSystemGraph, projectSystemGraph, systemSourceFromView, type SystemSourceGraph } from '../systems/systemGraph';
 import { normalizeLogisticsChannel } from '../logisticsChannels';
-import { isIgnoredLinearFlowEdge } from '../solver/diagnostics/analyzeTopology';
+import { isIgnoredLinearFlowEdge } from '../diagnostics/analyzeTopology';
 import type { AppNodeData } from '../types';
 import type { Edge, Node } from '@xyflow/react';
 import { rocketGraphProblem, migrateLegacyRocketTravelGraph, migrateRocketCountCapGraph } from './rocketSchema.mjs';
@@ -28,6 +28,9 @@ export const CANVAS_FILE_LEGACY_SOURCE_VERSION = 8;
 /** Explicit compatibility entrance for the previous folded-view representation. */
 export const CANVAS_FILE_LEGACY_FOLD_VERSION = 7;
 export { CANVAS_PERSIST_KEY, CANVAS_PERSIST_VERSION } from './canvasStorageKey';
+// File v18 is shared. Never let the two solver generations race on the
+// same writable key, even when their document schemas are identical.
+export const CANVAS_PERSIST_PRE_ENGINE_VERSION = 22;
 export const CANVAS_PERSIST_HEAT_PREVIEW_VERSION = 21;
 export const CANVAS_PERSIST_SPACE_RACER_VERSION = 20;
 export const CANVAS_PERSIST_PRE_SPACE_RACER_VERSION = 19;
@@ -47,6 +50,7 @@ export const CANVAS_PERSIST_LEGACY_FOLD_VERSION = 8;
 export function canvasFileVersionForPersist(version: number): 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | undefined {
   switch (version) {
     case CANVAS_PERSIST_VERSION: return CANVAS_FILE_VERSION;
+    case CANVAS_PERSIST_PRE_ENGINE_VERSION: return 18;
     case CANVAS_PERSIST_HEAT_PREVIEW_VERSION: return CANVAS_FILE_VERSION;
     case CANVAS_PERSIST_SPACE_RACER_VERSION: return CANVAS_FILE_VERSION;
     case CANVAS_PERSIST_PRE_SPACE_RACER_VERSION: return CANVAS_FILE_VERSION;

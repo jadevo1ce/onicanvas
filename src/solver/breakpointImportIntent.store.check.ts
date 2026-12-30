@@ -2,8 +2,8 @@
 // downstream requirement may instead settle a shortage at that same breakpoint.
 import { strict as assert } from 'node:assert';
 import { solveGraph, createSolveGraphRuntime, useStore } from '../store';
-import { solveIntMinMax, type Graph } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { anonymousCanvasBuilder } from './fixtures/balanceBreakpointCertification';
 import { addEmptyUpstreamBranches } from './fixtures/emptyBreakpointUpstream';
 

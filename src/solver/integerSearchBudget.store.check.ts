@@ -3,9 +3,9 @@ import { useLegacySettlementForSolverCheck } from './fixtures/legacySettlementFo
 import type { Edge } from '@xyflow/react';
 import { EMPTY_SOLVER_TRACE, solveGraph, useStore, type AppNode } from '../store';
 import type { MaterialExternalPort, MaterialNodeData, ProcessNodeData } from '../types';
-import { solveIntMinMax, type Graph } from './linsolve';
-import { analyzeSolverConflict } from './diagnostics/analyzeSolverConflict';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
+import { analyzeSolverConflict } from '@engine-test/diagnostics/analyzeSolverConflict';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { addEmptyUpstreamBranches } from './fixtures/emptyBreakpointUpstream';
 
 const st = () => useStore.getState();

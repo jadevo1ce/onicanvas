@@ -5,7 +5,7 @@ import { processById } from '../data/processes';
 import { manualWorkStats } from '../data/manualFabricatorModel';
 import { findNodeDeep, useStore, type AppNode } from '../store';
 import type { ManualWorkConfig, MaterialNodeData, ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = () => useStore.getState();
 const reset = () => st().resetCanvas();

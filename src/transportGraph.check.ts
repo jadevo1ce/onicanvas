@@ -9,8 +9,8 @@ import {
   normalizeTransportData, pendingTransportNodeIds, transportChannelOf,
   transportPoolKeyOf, transportPriorityOf, transportRoleOf,
 } from './transportGraph';
-import { storeToLinear } from './solver/store-bridge';
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './solver/linsolve';
+import { storeToLinear } from './calculation/integration/store-bridge';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 type AppNode = Node<AppNodeData>;
 type Document = { nodes: AppNode[]; edges: Edge[] };

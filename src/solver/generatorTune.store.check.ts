@@ -12,8 +12,8 @@ import {
 import { processById } from '../data/processes';
 import { powerSummaryForNodes, processPowerProfile } from '../data/powerModel';
 import { buildPlayerCalculationDocumentForEdge } from '../explain/playerCalculationDocument';
-import { generatorTuneMaintenanceDriverId, storeToLinear } from './store-bridge';
-import { solveIntMinMax } from './linsolve';
+import { generatorTuneMaintenanceDriverId, storeToLinear } from '../calculation/integration/store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
 
 const st = () => useStore.getState();
 const reset = () => st().resetCanvas();

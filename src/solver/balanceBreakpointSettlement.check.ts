@@ -1,7 +1,7 @@
 // 平衡断点剪开模型回归：保留原物质净约束，整数数量与连续流量共同参与求解。
 // 重点覆盖多个断点、净外补保护以及同一配方同时输入/输出同种物质时的完整最优面。
 import { isDeepStrictEqual } from 'node:util';
-import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const near = (actual: number | undefined, expected: number, tolerance = 1e-6) => (

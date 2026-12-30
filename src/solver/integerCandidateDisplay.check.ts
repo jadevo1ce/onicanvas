@@ -1,4 +1,4 @@
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 const check = (condition: boolean, message: string) => {
   if (!condition) throw new Error(message);

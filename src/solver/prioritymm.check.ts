@@ -2,7 +2,7 @@
 // 模型:同物质的「源」(内部产者 + 进口口)按优先级竞争 → 高优先先满足需求、低优先被罚。
 //  · tie-break:等效双产者,给一个高优先 → 它全包,另一个 0。
 //  · 撬台数:高效产者(每台产很多)+ 可进口口,把进口调低 → 求解器宁可多建产者也不进口(自给)。
-import { solveMinMax, solveIntMinMax, type Graph } from './linsolve';
+import { solveMinMax, solveIntMinMax, type Graph } from '@engine-test/linsolve';
 
 let fails = 0;
 const approx = (a: number, b: number, eps = 1e-3) => Math.abs(a - b) <= eps;

@@ -1,6 +1,6 @@
 // LP 等价预处理、原始索引恢复和有限证书修复的公开最小模型回归。
 import { isDeepStrictEqual } from 'node:util';
-import { lpForcedZeroIndices, lpMin } from './lp';
+import { lpForcedZeroIndices, lpMin } from '@engine-test/lp';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

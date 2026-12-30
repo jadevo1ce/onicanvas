@@ -1,8 +1,8 @@
 // User quantities have one meaning. Intrinsic solver capacities remain available.
 import { strict as assert } from 'node:assert';
 import { useStore } from '../store';
-import { storeToLinear } from './store-bridge';
-import { solveIntMinMax } from './linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
 const st=()=>useStore.getState();
 st().setAutoSolve(false);
 st().resetCanvas();

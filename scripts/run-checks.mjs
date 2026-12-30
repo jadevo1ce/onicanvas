@@ -5,6 +5,16 @@ import path from 'node:path';
 const root = process.cwd();
 const srcDir = path.join(root, 'src');
 
+// These white-box tests inject a test-only solver or inspect its counters.
+// The host and probe must see the same module instance for that test. All
+// other default checks, like the actual app, resolve the installed package.
+const instrumented = new Set([
+  'foldPreviewMerge.store.check.ts',
+  'materialSurplusFixtures.store.check.ts',
+  'releaseOperationSequences.store.check.ts',
+  'zeroCycle.store.check.ts',
+].map(name => path.join(srcDir,'solver',name)));
+
 async function collectChecks(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = await Promise.all(entries.map(async (entry) => {
@@ -21,6 +31,9 @@ function runCheck(file) {
     console.log(`\n### ${display}`);
     const child = spawn(process.execPath, ['--import', 'tsx', file], {
       cwd: root,
+      env: instrumented.has(file) ? {
+        ...process.env, TSX_TSCONFIG_PATH:path.join(root,'tsconfig.instrumented.json'),
+      } : process.env,
       stdio: 'inherit',
       shell: process.platform === 'win32',
     });

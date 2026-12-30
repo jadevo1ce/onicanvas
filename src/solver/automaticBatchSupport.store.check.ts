@@ -9,7 +9,7 @@ import { processById, processes } from '../data/processes';
 import { containsHan, localizeMetricLabel } from '../explain/presentationLocalization';
 import { useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = useStore.getState;
 const near = (got: number | undefined, expected: number) => assert.ok(got != null && Math.abs(got - expected) < 1e-8, `Expected ${expected}; received ${got}`);

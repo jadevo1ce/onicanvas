@@ -5,7 +5,7 @@ import type { Edge, Node } from '@xyflow/react';
 import { flowToGsWithSource } from '../data/flowSource';
 import { solveGraph, type SolveGraphResult } from '../store';
 import type { AppNodeData, MaterialNodeData, ProcessNodeData } from '../types';
-import { solveIntMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 import fixture from './fixtures/balance-breakpoint-brine-ice.canvas.json';
 
 type Canvas = { nodes: Node<AppNodeData>[]; edges: Edge[] };

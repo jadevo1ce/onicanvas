@@ -5,7 +5,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { createSolveGraphRuntime, solveGraph, useStore } from '../store';
 import { projectProcessNodeProviderRecipes } from '../calculation/integration/solverProjection';
 import type { ProcessNodeData } from '../types';
-import { solveIntMinMax, type Graph } from './linsolve';
+import { solveIntMinMax, type Graph } from '@engine-test/linsolve';
 import fixture from './fixtures/planning-precision-maki.canvas.json';
 
 const assert = {

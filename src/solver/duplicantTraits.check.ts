@@ -6,7 +6,7 @@ import { foodCaloriesPerKgOf } from '../data/database';
 import { CALORIE_SETTINGS, calorieMult, processById } from '../data/processes';
 import { useStore } from '../store';
 import type { DuplicantConfig, ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 function near(actual: number | undefined, expected: number) {

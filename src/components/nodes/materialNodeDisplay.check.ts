@@ -11,6 +11,14 @@ check('定向自动输入在确有外部缺口时显示',
   activeExternalFlowDirection({ mode: 'balance', dir: 'in' }, -25) === 'in');
 check('定向自动输入被上游完全满足后不显示输入 −0',
   activeExternalFlowDirection({ mode: 'balance', dir: 'in' }, -1e-6) === null);
+check('已精确核验的微量外补按实际方向显示',
+  activeExternalFlowDirection({ mode: 'balance', dir: 'out' }, -1e-18, -1e-18) === 'in');
+check('已精确核验的微量盈余按实际方向显示',
+  activeExternalFlowDirection({ mode: 'balance', dir: 'in' }, 1e-18, 1e-18) === 'out');
+check('核验值不匹配、非断点或精确为零时不放大显示',
+  activeExternalFlowDirection({ mode: 'balance', dir: 'out' }, -1e-18, -2e-18) === null
+    && activeExternalFlowDirection(undefined, -1e-18, -1e-18) === null
+    && activeExternalFlowDirection({ mode: 'balance', dir: 'in' }, 0, 0) === null);
 check('定向自动输出在确有外部盈余时显示',
   activeExternalFlowDirection({ mode: 'balance', dir: 'out' }, 25) === 'out');
 check('严格无解后获准反向兜底的平衡断点按实际账本显示',

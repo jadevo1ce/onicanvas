@@ -1,7 +1,7 @@
 // 断点只传递可用供给：副产物数目不能选定同优路线，gross 吞吐不能代替净供给。
 // 只检查公开求解结果，不依赖断点分区、目标或查询的内部表示。
 import { isDeepStrictEqual } from 'node:util';
-import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, type Boundary, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

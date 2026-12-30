@@ -20,7 +20,7 @@ import { catalogProviderConfig, processIdentity } from './processConfig';
 import { compareRational, rationalFromIntegers } from '../../explain/core/rational';
 import { replaySourceQuantity } from '../integration/sourceFormula';
 import { projectProcessNodeProviderRecipes } from '../integration/solverProjection';
-import { solveIntMinMax } from '../../solver/linsolve';
+import { solveIntMinMax } from '@engine-test/linsolve';
 import {
   calculatePlantBundleForCheck,
   normalizePlantProviderConfig,

@@ -1,3 +1,4 @@
+import { mergeIndeterminateReasons } from 'rattle-flow-engine';
 import { presentQuantityText } from '../../units/presentation';
 import { useUnitPreferences } from '../../units/useUnitPreferences';
 // 浮动边：连到两端节点「边框上朝向对方的点」，直接走线 → 不再固定右出、大幅减少交错。
@@ -5,6 +6,10 @@ import { useUnitPreferences } from '../../units/useUnitPreferences';
 // 标签由统一策略生成：有规模过程显示每台/只/株等系数，无规模转化显示百分比。
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { temperatureLabel } from '../../units/temperature';
+import { streamOutlet } from '../../graph/streamJunction';
+import { materialTemperaturePresentation, processInletPresentation } from '../../utils/materialTemperaturePresentation';
+import { useStreamHighlight } from '../streamHighlight';
 import { BaseEdge, EdgeLabelRenderer, getBezierPath, useInternalNode, useReactFlow, Position, type EdgeProps, type InternalNode } from '@xyflow/react';
 import { priorityColor } from './priorityColor';
 import { useCanvasPresentationStore as useStore } from '../canvasPresentationStore';
@@ -19,7 +24,6 @@ import { CANVAS_THEME_PALETTES, canvasPaletteFor, canvasPriorityColor } from '..
 import { foldGraphAtPath } from '../foldGraphContext';
 import { edgeTouchesConflictedClosedLedger } from '../nodes/closedMaterialLedgerPresentation';
 import { withSolverStatusTitle } from '../../i18n/solverStatus';
-import { mergeIndeterminateReasons } from '../../solver/determination';
 
 const EMPTY_NODE_IDS: readonly string[] = [];
 
@@ -50,6 +54,7 @@ function sideOf(b: ReturnType<typeof box>, px: number, py: number): Position {
 }
 
 type RateEdgeData = {
+  streamInlet?: boolean;
   label?: string;
   pending?: boolean;
   thermalPending?: boolean;
@@ -79,6 +84,7 @@ export function RateEdge({ id, source, target, markerStart, markerEnd, data, sel
   const s = useInternalNode(source);
   const t = useInternalNode(target);
   const d = data as RateEdgeData | undefined;
+  const highlighted = useStreamHighlight(st => st.edgeId === id);
   const solveDirty = useStore((st) => st.solveDirty);
   const traceEdge = useStore((st) => st.solveTrace.edges[id]);
   const nodeReasons = useStore((st) => st.solveTrace.nodeReasons);
@@ -148,6 +154,19 @@ export function RateEdge({ id, source, target, markerStart, markerEnd, data, sel
     i18n.resolvedLanguage ?? i18n.language,
     legacyTextTerms,
   );
+  const producer = scopedGraph?.nodes.find(n=>n.id===source)?.data;
+  const material = scopedGraph?.nodes.find(n=>n.id===target)?.data;
+  const outlet = scopedGraph && material?.kind==='material' && producer?.kind==='process'
+    ? streamOutlet(scopedGraph.nodes,scopedGraph.edges,target,material) : undefined;
+  const inlet = outlet?.kind==='mix' && outlet.incoming.find(e=>e.id===id);
+  const inletTemperature = d?.streamInlet && scopedGraph
+    ? materialTemperaturePresentation(scopedGraph.nodes, scopedGraph.edges, source, solveDirty)
+    : inlet && producer && material ? processInletPresentation(inlet,producer,material,solveDirty) : undefined;
+  const inletText = inletTemperature?.visible && inletTemperature.valueC != null
+    ? temperatureLabel(inletTemperature.valueC)
+    : inletTemperature?.visible && inletTemperature.minimumC != null
+      ? '≥' + temperatureLabel(inletTemperature.minimumC)
+      : (inletTemperature?.visible && inletTemperature.variableName) || translate('edge.pending');
   const label = solveDirty && !d?.pending && !localResultOnly
     ? translate('edge.pending')
     : presentQuantityText(localizeLegacyText(d?.label) ?? '');
@@ -188,14 +207,15 @@ export function RateEdge({ id, source, target, markerStart, markerEnd, data, sel
   const markerStroke = priColored ? priorityStroke
     : selected ? canvasPalette.edgeSelected : canvasPalette.edge;
   const localMarkerUrl = `url(#${localMarkerId})`;
-  const strokeW = selected ? 2.2 : priColored ? 2 : 1.6;
+  const strokeW = highlighted ? 3 : selected ? 2.2 : priColored ? 2 : 1.6;
   const inspectionPath = d?.inspectionPath ?? [];
   const insidePreview = inspectionPath.length > 0;
   const labelActionEnabled = tool === 'hand'
     || tool === 'cut'
     || (!insidePreview && tool === 'priority' && priorityMeaningful);
   const labelActionTitle = tool === 'hand'
-    ? translate(d?.driver ? 'edgeSettings.title' : 'edge.actions.viewFormula')
+    ? d?.streamInlet ? i18n.t('detail:material.streams.title')
+      : translate(d?.driver ? 'edgeSettings.title' : 'edge.actions.viewFormula')
     : tool === 'cut'
       ? translate('edge.actions.cut')
       : !insidePreview && tool === 'priority' && priorityMeaningful
@@ -224,7 +244,7 @@ export function RateEdge({ id, source, target, markerStart, markerEnd, data, sel
         interactionWidth={interactionWidth ?? 24}
         markerStart={pending || !markerStart ? undefined : localMarkerUrl}
         markerEnd={pending || !markerEnd ? undefined : localMarkerUrl}
-        style={{ stroke, strokeWidth: strokeW, strokeDasharray: pending ? '6 4' : undefined }} />
+        style={{ stroke: highlighted ? canvasPalette.edgeSelected : stroke, strokeWidth: strokeW, strokeDasharray: pending ? '6 4' : undefined }} />
       {showPri && (
         <EdgeLabelRenderer>
           <div
@@ -269,8 +289,18 @@ export function RateEdge({ id, source, target, markerStart, markerEnd, data, sel
             className="nodrag nopan"
           >
             {/* 欠定边=斜体淡;其余=常规墨色。蛋转化:转化名上、每蛋产量下(两行居中)。
-                固定温度不再显示在边上,由相邻物质节点承载。 */}
+                汇流分支就地显示来料温度，其他温度由相邻物质节点承载。 */}
             <span className="flex flex-col items-center leading-tight">
+              {inletTemperature && (
+                <span title={i18n.t('detail:material.streams.title')}
+                  onClick={event=>{
+                    if (tool!=='hand') return;
+                    event.stopPropagation();
+                    activateEdge({edgeId:id, groupPath:inspectionPath},undefined,true);
+                  }}
+                  className={`whitespace-nowrap bg-paper px-1 text-[12px] font-bold ${inletTemperature?.visible && inletTemperature.status === 'resolved' ? 'text-blue-600' : 'text-purple-700'}`}
+                  data-stream-inlet-temperature={id}>{inletText}</span>
+              )}
               {drvIcon && (
                 <>
                   <img src={drvIcon} alt="" className="oni-mat-icon h-7 w-7 object-contain" onError={(e) => (e.currentTarget.style.display = 'none')} />

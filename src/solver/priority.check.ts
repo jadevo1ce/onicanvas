@@ -2,7 +2,7 @@
 // 边优先级(字典序解析)自检 —— 抽象图。高优先边先吃满、残余落低优先;默认=5。
 // 运行:  npx tsx src/solver/priority.check.ts
 // ============================================================================
-import { solve, type Graph } from './linsolve';
+import { solve, type Graph } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, cond: boolean, got?: unknown) => { console.log(`   ${cond ? '✅' : '❌'} ${label}${cond ? '' : `  得到 ${JSON.stringify(got)}`}`); if (!cond) failures++; };

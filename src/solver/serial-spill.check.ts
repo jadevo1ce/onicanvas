@@ -1,7 +1,7 @@
 // 串行余量推进只约束自动排放的位置，不给用户同优路线排序，也不关闭新副产物出口。
 import { isDeepStrictEqual } from 'node:util';
-import { solveIntMinMax, solveMinMax, type Boundary, type Graph, type SolveResult } from './linsolve';
-import { serialSpillObjectives } from './serial-spill';
+import { solveIntMinMax, solveMinMax, type Boundary, type Graph, type SolveResult } from '@engine-test/linsolve';
+import { serialSpillObjectives } from '@engine-test/serial-spill';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

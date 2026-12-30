@@ -2,8 +2,8 @@
 import { useStore } from '../store';
 import { cycleToGs } from '../data/database';
 import { SAP_TREE_PROCESS_ID } from '../data/sapTreeModel';
-import { storeToLinear } from './store-bridge';
-import { solveIntMinMax } from './linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
 import type { AppNode } from '../store';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
 

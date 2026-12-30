@@ -114,8 +114,12 @@ export const OXY_CORAL_ID = 'OxyCoral';
 export const OXY_CORAL_MIN_LUX = 2500;
 export const OXY_CORAL_WIDTH = 3;
 export const OXY_CORAL_HEIGHT = 2;
-export const OXY_CORAL_SALT_WATER_G_S = 1000 / 30; // 20kg/周期
-export const OXY_CORAL_LIME_G_S = 1000 / 120;      // 5kg/周期
+export const OXY_CORAL_SALT_WATER_SECONDS_PER_KG = 30; // 20kg/周期
+export const OXY_CORAL_LIME_SECONDS_PER_KG = 120;      // 5kg/周期
+export const CRITTER_TRAP_HYDROGEN_SECONDS_PER_KG = 24;
+export const CRITTER_TRAP_WATER_SECONDS_PER_KG = 60;
+export const OXY_CORAL_SALT_WATER_G_S = 1000 / OXY_CORAL_SALT_WATER_SECONDS_PER_KG;
+export const OXY_CORAL_LIME_G_S = 1000 / OXY_CORAL_LIME_SECONDS_PER_KG;
 export const OXY_CORAL_OXYGEN_G_S = 150;           // 1.5 复制人耗氧 = 90kg/周期
 export const OXY_CORAL_WILD_MULTIPLIER = 0.25;
 export const isOxyCoralPlant = (plantId?: string): boolean => plantId === OXY_CORAL_ID;
@@ -905,14 +909,14 @@ function carnivorePlantPorts(p: any, config: PlantConfig): PlantPorts {
       });
       outputs.push({
         materialId: 'Hydrogen',
-        rate: 1000 / 24,
-        calculation: directRateCalculation(1000 / 24, '消化期间的氢气产率', 'game-data'),
+        rate: 1000 / CRITTER_TRAP_HYDROGEN_SECONDS_PER_KG,
+        calculation: directRateCalculation(1000 / CRITTER_TRAP_HYDROGEN_SECONDS_PER_KG, '消化期间的氢气产率', 'game-data'),
       });  // 25kg/周期 = 41.67 g/s(消化中常量,不随增速变)
       if (!config.wild) {
         inputs.push({
           materialId: 'DirtyWater',
-          rate: 1000 / 60,
-          calculation: directRateCalculation(1000 / 60, '人工种植消化期间的污染水需求', 'game-data'),
+          rate: 1000 / CRITTER_TRAP_WATER_SECONDS_PER_KG,
+          calculation: directRateCalculation(1000 / CRITTER_TRAP_WATER_SECONDS_PER_KG, '人工种植消化期间的污染水需求', 'game-data'),
         }); // 人工 10kg/周期 = 16.67 g/s；野生不进入 ReplantedStates，不灌溉。
       }
     }

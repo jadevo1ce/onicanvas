@@ -1,4 +1,5 @@
 import { temperatureInputValue, temperatureInputCommit, temperatureDeltaFromC, temperatureSymbol } from '../../units/temperature';
+import { canStoreDecimal } from '../../utils/authoredDecimal';
 import { presentQuantityText } from '../../units/presentation';
 import { useUnitPreferences } from '../../units/useUnitPreferences';
 import {
@@ -359,6 +360,8 @@ export type DraftNumberInputProps = {
   fieldSize?: DetailFieldSize;
   tone?: DetailFieldTone;
   onCommit: (raw: string) => void;
+  onUnedited?: () => void;
+  onBadInput?: () => void;
 };
 
 export function DraftNumberInput({
@@ -372,23 +375,35 @@ export function DraftNumberInput({
   fieldSize = 'standard',
   tone = 'default',
   onCommit,
+  onUnedited,
+  onBadInput,
 }: DraftNumberInputProps) {
   const externalValue = value === '' ? '' : String(value);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(externalValue);
   const skipNextCommit = useRef(false);
+  const edited = useRef(false);
 
   useEffect(() => {
     if (!editing) setDraft(externalValue);
   }, [editing, externalValue]);
 
-  const commit = () => {
+  const commit = (input: HTMLInputElement) => {
     if (skipNextCommit.current) {
       skipNextCommit.current = false;
       return;
     }
     setEditing(false);
-    onCommit(draft);
+    // Number inputs expose both a genuine clear and e.g. 1e400 as ''.
+    // Only a genuine clear may remove a limit or zero a rate.
+    if (input.validity.badInput) {
+      input.value = externalValue;
+      setDraft(externalValue);
+      onBadInput?.();
+      return;
+    }
+    if (onUnedited && !edited.current) onUnedited();
+    else onCommit(draft);
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') event.currentTarget.blur();
@@ -404,9 +419,9 @@ export function DraftNumberInput({
     <NumberField step={step} min={min} max={max} value={editing ? draft : externalValue}
       disabled={disabled} placeholder={placeholder}
       fieldSize={fieldSize} tone={tone}
-      onFocus={() => setEditing(true)}
-      onChange={(event) => setDraft(event.currentTarget.value)}
-      onBlur={commit}
+      onFocus={() => { edited.current = false; setEditing(true); }}
+      onChange={(event) => { edited.current = true; setDraft(event.currentTarget.value); }}
+      onBlur={event => commit(event.currentTarget)}
       onKeyDown={onKeyDown}
       className={className} />
   );
@@ -451,21 +466,28 @@ export function DraftNumberUnitField({
 //  ⚠️状态判据必须用 pinned，不是 value —— 求解器也会把结果回填到 data.count。
 const countDraftOf = (count: number) => String(Math.round(count * 1000) / 1000);
 
-export function CountField({ value, pinned, unit, oneCardWidth = false, max, onChange }: {
+export function CountField({ value, pinned, countInput, unit, oneCardWidth = false, max, onChange }: {
   value: number | undefined;
   pinned: boolean;
+  countInput?: string;
   unit: string;
   oneCardWidth?: boolean;
   max?: number;
-  onChange: (v: number | undefined) => void;
+  onChange: (v: number | undefined, raw?: string) => void;
 }) {
   const { t } = useTranslation('detail');
   const inputRef = useRef<HTMLInputElement>(null);
   const skipNextBlur = useRef(false);
+  const edited = useRef(false);
   const valueWidthClass = oneCardWidth ? 'oni-one-card-width' : 'w-24';
   const [editingWait, setEditingWait] = useState(false);
+  const [invalidDecimal, setInvalidDecimal] = useState(false);
   const [focusInput, setFocusInput] = useState(false);
-  const [draft, setDraft] = useState(() => value == null ? '' : String(value));
+  // 存档中的 "+1" 等写法能转为数字，但浏览器的 number 输入框会把它显示为空。
+  const externalDraft = pinned && typeof countInput === 'string'
+    && /^(?:\d+|\d*\.\d+)(?:[eE][+-]?\d+)?$/.test(countInput) && Number(countInput) === value
+    ? countInput : value == null ? '' : String(value);
+  const [draft, setDraft] = useState(externalDraft);
   const cap = (candidate: number) => Math.min(max ?? Number.POSITIVE_INFINITY, Math.max(0, candidate));
   const fixedDefault = value != null && value > 0 ? cap(value) : Math.min(max ?? 1, 1);
 
@@ -473,9 +495,10 @@ export function CountField({ value, pinned, unit, oneCardWidth = false, max, onC
   useEffect(() => {
     if (pinned) setEditingWait(false);
     if (document.activeElement !== inputRef.current) {
-      setDraft(value == null ? '' : String(value));
+      edited.current = false;
+      setDraft(externalDraft);
     }
-  }, [pinned, value]);
+  }, [pinned, externalDraft]);
 
   useEffect(() => {
     if ((!pinned && !editingWait) || !focusInput) return;
@@ -487,29 +510,71 @@ export function CountField({ value, pinned, unit, oneCardWidth = false, max, onC
     return () => cancelAnimationFrame(frame);
   }, [editingWait, focusInput, pinned]);
 
+  const commitFixed = (parsed: number, raw?: string) => {
+    if (raw && !canStoreDecimal(raw, parsed)) {
+      edited.current = false;
+      setInvalidDecimal(true);
+      setDraft(externalDraft);
+      if (!pinned) setEditingWait(false);
+      return;
+    }
+    setInvalidDecimal(false);
+    const normalized = cap(parsed);
+    edited.current = false;
+    // 同一个浮点值可能来自不同十进制原文。求解回填、默认值和截断值均没有输入原文。
+    if (raw && normalized === parsed && normalized > 0) {
+      setDraft(raw);
+      if (!pinned || normalized !== value || raw !== countInput) onChange(normalized, raw);
+    } else {
+      setDraft(normalized === value ? externalDraft : String(normalized));
+      if (!pinned || normalized !== value) onChange(normalized);
+    }
+  };
+
+  const rejectBadInput = () => {
+    const input = inputRef.current;
+    if (!input?.validity.badInput) return false;
+    input.value = externalDraft;
+    edited.current = false;
+    setDraft(externalDraft);
+    setInvalidDecimal(true);
+    if (!pinned) setEditingWait(false);
+    return true;
+  };
+
   const switchToFixed = () => {
-    const raw = editingWait ? draft.trim() : '';
+    if (rejectBadInput()) return;
+    const raw = editingWait && edited.current ? draft.trim() : '';
     const parsed = Number(raw);
-    const nextValue = raw !== '' && Number.isFinite(parsed) ? cap(parsed) : fixedDefault;
-    setDraft(String(nextValue));
     setFocusInput(true);
-    onChange(nextValue);
+    if (raw && Number.isFinite(parsed)) commitFixed(parsed, raw);
+    else commitFixed(fixedDefault);
   };
 
   const startWaitEdit = () => {
-    setDraft(value == null ? '' : String(value));
+    setInvalidDecimal(false);
+    edited.current = false;
+    setDraft(externalDraft);
     setEditingWait(true);
     setFocusInput(true);
   };
 
   const restoreDraft = () => {
-    setDraft(String(value ?? fixedDefault));
+    edited.current = false;
+    setDraft(externalDraft);
   };
 
   const commitDraft = () => {
+    if (rejectBadInput()) return false;
+    if (!edited.current) {
+      restoreDraft();
+      if (!pinned) setEditingWait(false);
+      return true;
+    }
     const raw = draft.trim();
     const parsed = Number(raw);
     if (raw === '') {
+      edited.current = false;
       setEditingWait(false);
       if (pinned) onChange(undefined);
       return true;
@@ -519,11 +584,8 @@ export function CountField({ value, pinned, unit, oneCardWidth = false, max, onC
       if (!pinned) setEditingWait(false);
       return false;
     }
-    const normalized = cap(parsed);
-    setDraft(String(normalized));
     if (!pinned) setEditingWait(false);
-    // 待求输入即使恰好等于求解结果，也必须显式钉为固定值。
-    if (!pinned || normalized !== value) onChange(normalized);
+    commitFixed(parsed, raw);
     return true;
   };
 
@@ -537,7 +599,11 @@ export function CountField({ value, pinned, unit, oneCardWidth = false, max, onC
       {pinned || editingWait ? (
         <NumberField ref={inputRef} min={0} max={max} value={draft} placeholder={t('countField.quantity')}
           fieldSize="prominent" tone={pinned ? 'fixed' : 'accent'}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => {
+            setInvalidDecimal(false);
+            edited.current = true;
+            setDraft(e.target.value);
+          }}
           onBlur={() => {
             if (skipNextBlur.current) {
               skipNextBlur.current = false;
@@ -574,6 +640,7 @@ export function CountField({ value, pinned, unit, oneCardWidth = false, max, onC
         className={`flex h-12 w-24 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-[12px] font-semibold transition hover:underline focus-visible:outline-none focus-visible:underline ${pinned ? 'text-accent' : 'text-info'}`}>
         {t(pinned ? 'countField.switchToPending' : 'countField.switchToFixed')}
       </button>
+      {invalidDecimal && <p role="alert" className="w-full text-xs text-danger">{t('common.decimalInputLimit')}</p>}
     </div>
   );
 }

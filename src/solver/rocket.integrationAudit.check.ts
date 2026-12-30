@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { allNodesDeep, useStore } from '../store';
 import { createRocketModuleInstance, rocketStats } from '../data/rocketModel';
 import { rocketTravelMaterialId } from '../data/rocketIdentity';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import type { ProcessNodeData } from '../types';
 
 const s = () => useStore.getState();

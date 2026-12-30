@@ -12,6 +12,8 @@
 
 如果你玩《缺氧》时经常一边开着计算器、一边翻 Wiki 核对耗水、耗电和产热，**缺氧计算画布**就是为这件事做的。
 
+本仓库也是 [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine) 的完整应用示例。`main` 使用独立内核运行计算，[原 TypeScript 版](https://github.com/jadevo1ce/onicanvas/tree/typescript)保留在 `typescript` 分支。想看游戏配方如何变成计算图，可以从[电解器示例](src/examples/electrolyzer.check.ts)开始。
+
 可以直接在浏览器里打开使用：<https://onicanvas.com/>（支持简体中文和英文界面）。
 
 ![缺氧计算画布界面预览](docs/assets/preview-zh.jpg)
@@ -36,7 +38,7 @@
 
 ## 本地运行与部署
 
-开发直接从 `main` 分支开始，仓库已附带 `20261124-u60-b6fab52` 发布版所需的数据和素材。使用 Node.js `24.12.0`（可在根目录通过 [`.nvmrc`](.nvmrc) 运行 `nvm use`）和 pnpm `11.5.3`：
+本地开发使用 Node.js `24.12.0` 和 pnpm `11.5.3`。首次安装会从 GitHub Releases 下载锁定版本的内核。包中已包含 Wasm，运行画布无需安装 Rattle 工具链。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -53,7 +55,9 @@ pnpm build           # 构建生产产物
 pnpm start           # 启动生产托管与 API（默认端口 8787）
 ```
 
-如果想核对构建产物是否与线上版本 `20261124-u60-b6fab52`（提交 `b6fab525f642b04c3754f1c14ccc9dbc8c562ebc`）完全一致，可在 `pnpm build` 后运行 `node scripts/check-production-build.mjs`。自部署、反馈后台与反向代理配置见 [`docs/feedback-service.zh-CN.md`](docs/feedback-service.zh-CN.md)，线上升级与回退流程见 [`docs/solver-release-runbook.md`](docs/solver-release-runbook.md)。
+运行 `pnpm example:electrolyzer`，查看电解器如何把每秒 1,000 克水分解为 888 克氧气和 112 克氢气。[接入说明](docs/flow-engine.zh-CN.md)介绍建图、调用、精确回执和版本更新。
+
+自部署、反馈后台与反向代理配置见[服务说明](docs/feedback-service.zh-CN.md)。切换版本前请看[分支与存档](docs/flow-engine.zh-CN.md#切换分支与存档)。[历史发布流程](docs/solver-release-runbook.md)仅适用于旧版本。`scripts/check-production-build.mjs` 只用于核对历史发布清单。
 
 ## 参与贡献
 
@@ -61,7 +65,9 @@ pnpm start           # 启动生产托管与 API（默认端口 8787）
 
 ## 许可协议、素材边界与其他说明
 
-项目原创代码采用 **GNU Affero General Public License v3.0 only（[`AGPL-3.0-only`](LICENSE)）** 发布；如果你修改后通过网络向他人提供服务，AGPL 第 13 条通常要求向用户提供对应版本的完整源码。
+画布应用采用 [AGPL-3.0-only](LICENSE)。修改后通过网络向他人提供服务时，请遵守第 13 条关于提供对应源码的要求。
+
+[独立计算内核](https://github.com/jadevo1ce/rattle-flow-engine)的原创代码采用 [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE)。嵌入 Wasm 的上游运行时代码保留原许可，详见[第三方声明](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md)。
 
 《缺氧》的图标、名称、游戏文本、官方本地化、运行时导出数据、Wiki 衍生内容以及包含这些素材的截图仍受各自权利人条款约束，**不在** AGPL 授权范围内。维护者已就公开仓库分发事宜联系 Klei Entertainment，目前仍在等待实质性回复。详情见 [`THIRD_PARTY_ASSETS.zh-CN.md`](THIRD_PARTY_ASSETS.zh-CN.md)、[`DATA_SOURCES.zh-CN.md`](DATA_SOURCES.zh-CN.md) 和 [`NOTICE.zh-CN.md`](NOTICE.zh-CN.md)。
 

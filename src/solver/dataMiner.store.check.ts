@@ -6,7 +6,7 @@ import { powerSummaryForNodes } from '../data/powerModel';
 import { processById } from '../data/processes';
 import { useStore } from '../store';
 import type { ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import { driverKindOf } from '../components/detail/driverRegistry';
 
 const state = () => useStore.getState();

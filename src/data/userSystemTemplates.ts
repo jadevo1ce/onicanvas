@@ -47,7 +47,15 @@ const cloneJSON = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 function cleanEdge(edge: Edge): Edge {
   const { selected: _selected, ...rest } = edge as Edge & { selected?: boolean };
-  return { ...cloneJSON(rest), selected: false };
+  const cleaned = cloneJSON(rest);
+  if (cleaned.data) {
+    // A copied inlet keeps its setting, but flow and solved temperature belong to the old instance.
+    delete cleaned.data.streamFlowGs;
+    delete cleaned.data.inletSolvedC;
+    const inlet = cleaned.data.inletTemperature as MaterialNodeData['temperature'];
+    if (inlet?.mode === 'variable' || inlet?.mode === 'solve') delete inlet.valueC;
+  }
+  return { ...cleaned, selected: false };
 }
 
 /** Remove React Flow runtime measurements from a reusable graph snapshot. */
@@ -199,6 +207,10 @@ function revisionEdge(edge: Edge): Edge {
     'undetermined',
     'value',
   ]) delete data[key];
+  const inlet = data.inletTemperature as MaterialNodeData['temperature'];
+  if (inlet?.mode === 'fixed' || inlet?.mode === 'solve' || validTemperatureVariableRef(inlet)) {
+    data.inletTemperature = revisionTemperature(inlet);
+  }
   if (Object.keys(data).length > 0) cleaned.data = data;
   else delete cleaned.data;
   return cleaned;
@@ -479,15 +491,19 @@ export function instantiateUserSystem(
   const unavailableVariableNames = new Set(
     (options.unavailableTemperatureVariableNames ?? []).map(normalizeTemperatureVariableName),
   );
-  const temperatureVariables = new Map<string, { id: string; name: string }>();
+  const freshVariable = (name: string) => ({
+    id: options.freshTemperatureVariableId(),
+    name: uniqueTemperatureVariableName(name, unavailableVariableNames),
+  });
+  const temperatureVariables = new Map<string, ReturnType<typeof freshVariable>>();
+  const inletVariablesByName = new Map<string, ReturnType<typeof freshVariable>>();
   for (const node of sourceNodeById.values()) {
     if (node.data.kind !== 'material') continue;
     const temperature = (node.data as MaterialNodeData).temperature;
     if (!validTemperatureVariableRef(temperature) || temperatureVariables.has(temperature.variableId)) continue;
-    temperatureVariables.set(temperature.variableId, {
-      id: options.freshTemperatureVariableId(),
-      name: uniqueTemperatureVariableName(temperature.variableName, unavailableVariableNames),
-    });
+    const variable = freshVariable(temperature.variableName);
+    temperatureVariables.set(temperature.variableId, variable);
+    inletVariablesByName.set(normalizeTemperatureVariableName(temperature.variableName), variable);
   }
 
   // Test-node identities live inside node/edge data rather than React Flow's
@@ -526,7 +542,15 @@ export function instantiateUserSystem(
       if (sourceKind === 'group') id = `fold:${source}:${target}:out`;
       else if (targetKind === 'group') id = `fold:${target}:${source}:in`;
     }
-    const cloned = cloneJSON(edge);
+    const cloned = cleanEdge(edge);
+    const inlet = cloned.data?.inletTemperature as MaterialNodeData['temperature'];
+    if (cloned.data && validTemperatureVariableRef(inlet)) {
+      // Equation identity is the normalized name, even for older references with distinct IDs.
+      const name = normalizeTemperatureVariableName(inlet.variableName);
+      const variable = inletVariablesByName.get(name) ?? freshVariable(name);
+      inletVariablesByName.set(name, variable);
+      cloned.data.inletTemperature = { ...inlet, variableId: variable.id, variableName: variable.name };
+    }
     const evidence = cloned.data?.calculationEvidence;
     if (evidence && typeof evidence === 'object') {
       const ref = evidence as { nodeId?: string; groupPath?: string[] };

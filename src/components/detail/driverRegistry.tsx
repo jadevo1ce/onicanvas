@@ -1,9 +1,11 @@
+import { flowEnabled as flowKernelEnabled } from 'rattle-flow-engine';
 import { SPACE_RACER_KINDS, SPACE_RACER_TURBO, U60_RECREATION, U60_RECREATION_KINDS, u60RecreationByProcessId, TRAMPOLINE_RUBBER_STORAGE_KG } from '../../data/u60Recreation';
 import { presentTemperatureText, temperatureDeltaFromC, temperatureSymbol, temperatureLabel } from '../../units/temperature';
 import { getUnitPreferences } from '../../units/preferences';
 import { TemperatureNumberInput } from '../../units/TemperatureNumberInput';
 import { unitPresentation, presentQuantityText, presentationNumber } from '../../units/presentation';
 import { useUnitPreferences } from '../../units/useUnitPreferences';
+import { canStoreDecimal } from '../../utils/authoredDecimal';
 import { DataMinerControl } from './DataMinerControl';
 import { duplicantBreathingStats } from '../../data/duplicantBreathingModel';
 import { RobotEnergyControl } from './RobotEnergyControl';
@@ -2286,14 +2288,19 @@ function GeyserTuners({ ctx }: { ctx: DriverCtx<GeyserConfig> }) {
 
 // ── 间歇泉:默认快速拖条(平均产出 + 平均活跃时间)；可切到游戏分析面板口径直接填峰值/平均、喷发期、活跃期 ──
 function GeyserRateControl({ ctx }: { ctx: DriverCtx<GeyserConfig> }) {
-  useUnitPreferences();
-  const displayRate = unitPresentation('g/s');
+  const [invalidPeak, setInvalidPeak] = useState(false);
+  const units = useUnitPreferences();
+  const displayRate = unitPresentation('g/s', units);
   const rateLabel = (label: string) => label.replace('克/秒', displayRate.unit).replace('g/s', displayRate.unit);
   const id = ctx.entityId.replace('geyser/', '');
   const g = (geysers as any[]).find((x) => x.id === id);
   if (!g || g.fixedRate) return null;
   const cfg = normalizeGeyserConfig(g, ctx.cfg);
   const stats = deriveGeyserStats(g, cfg);
+  // Only show the full draft in its original unit. Merely visiting a
+  // rounded display in another unit must not rewrite the source.
+  const peakDraft = flowKernelEnabled && cfg.gamePeakInput?.rawTime === units.time
+    ? cfg.gamePeakInput.rawDisplayValue.replace(/^\+/, '').replace(/\.(?=[eE]|$)/, '.0') : undefined;
   const ports = geyserPorts(g, cfg);
   const update = (patch: Partial<GeyserConfig>) => ctx.update(patch);
   const fmt = (v: number) => (v >= 1000 ? driverText('dynamic.d111', { value0: Math.round(v / 10) / 100 }) : driverText('dynamic.d112', { value0: Math.round(v * 10) / 10 }));
@@ -2424,15 +2431,26 @@ function GeyserRateControl({ ctx }: { ctx: DriverCtx<GeyserConfig> }) {
               })} options={[{ v: 'peak', label: driverText('text.t257') }, { v: 'average', label: driverText('text.t255') }]} />
             </TwoCardSettingRow>
             <OneCardSettingRow label={rateLabel(driverText('text.t281'))} labelClassName="text-xs font-bold text-ink">
-              <DraftNumberInput key={displayRate.unit} value={presentationNumber((stats.rateInputMode === 'peak' ? stats.peakRateGs : stats.baseAverageRateGs) * displayRate.factor)} min={0} step={0.1 * displayRate.factor}
+              <DraftNumberInput key={displayRate.unit} value={peakDraft ?? presentationNumber((stats.rateInputMode === 'peak' ? stats.peakRateGs : stats.baseAverageRateGs) * displayRate.factor)} min={0} step={0.1 * displayRate.factor}
+                onBadInput={stats.rateInputMode === 'peak' ? () => setInvalidPeak(true) : undefined}
+                onUnedited={stats.rateInputMode === 'peak' ? () => {} : undefined}
                 className={numberClass} onCommit={(raw) => {
                   const value = Number(raw);
                   if (!Number.isFinite(value)) return;
+                  const invalid = stats.rateInputMode === 'peak' && raw.trim() !== ''
+                    && (!canStoreDecimal(raw.trim(), value) || (value > 0 && value / displayRate.factor === 0));
+                  setInvalidPeak(invalid);
+                  if (invalid) return;
                   update(stats.rateInputMode === 'peak'
-                    ? { mode: 'game', gamePeakRateGs: Math.max(0, value / displayRate.factor) }
+                    ? { mode: 'game', gamePeakRateGs: Math.max(0, value / displayRate.factor),
+                      gamePeakInput: flowKernelEnabled
+                        ? { schemaVersion: 1, rawDisplayValue: raw.trim(), rawTime: units.time } : undefined }
                     : { mode: 'game', gameAverageRateGs: Math.max(0, value / displayRate.factor) });
                 }} />
             </OneCardSettingRow>
+            {invalidPeak && stats.rateInputMode === 'peak' && <p role="alert" className="text-xs text-danger">
+              {i18n.t('common.decimalInputLimit', { ns: 'detail' })}
+            </p>}
             <OneCardSettingRow label={driverText('text.t282')} labelClassName="text-xs font-bold text-ink">
               <DraftNumberInput value={fmtNum(stats.eruptionPeriodSec)} min={0.1} step={1} className={numberClass}
                 onCommit={(raw) => {
@@ -4207,7 +4225,10 @@ export const REGISTRY: Record<DriverKind, DriverSpec<any>> = {
       return geyser ? normalizeGeyserConfig(geyser, config) : config;
     },
     readConfig: (data) => data.geyser,
-    writeConfig: (api, id, config: GeyserConfig) => api.setGeyserConfig(id, config),
+    // The store merges patches. Clear old evidence even if a rejected
+    // replacement happens to round to the same numerical peak.
+    writeConfig: (api, id, config: GeyserConfig) =>
+      api.setGeyserConfig(id, { ...config, gamePeakInput: config.gamePeakInput }),
     ports: (proc, config: GeyserConfig) => {
       const geyser = (geysers as any[]).find((item) => `geyser/${item.id}` === proc.entityId);
       return geyser ? geyserPorts(geyser, config) : { inputs: [], outputs: [] };
@@ -4220,6 +4241,7 @@ export const REGISTRY: Record<DriverKind, DriverSpec<any>> = {
         GEYSER_GRAPH_COVERAGE.yearPct,
         GEYSER_GRAPH_COVERAGE.gameRateMode,
         GEYSER_GRAPH_COVERAGE.gamePeakRateGs,
+        GEYSER_GRAPH_COVERAGE.gamePeakInput,
         GEYSER_GRAPH_COVERAGE.gameAverageRateGs,
         GEYSER_GRAPH_COVERAGE.eruptionPeriodSec,
         GEYSER_GRAPH_COVERAGE.eruptionDurationSec,

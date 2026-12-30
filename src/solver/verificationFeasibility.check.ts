@@ -3,7 +3,7 @@ import type { Edge } from '@xyflow/react';
 import { TEMPERATURE_HEATING } from '../data/heatModel';
 import { TEST_DRIVER_PROCESS_ID, testMaterialIdForNode } from '../data/testNodes';
 import { solveGraph, type AppNode } from '../store';
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {
@@ -138,31 +138,28 @@ function canvasFor(graph: Graph): { nodes: AppNode[]; edges: Edge[] } {
   return { nodes, edges };
 }
 
-const onlineToleranceCanvas = canvasFor(contradiction());
-const onlineToleranceResult = solveGraph(onlineToleranceCanvas.nodes, onlineToleranceCanvas.edges);
-check('线上数值模式接受容差内残差，并把非负变量的负零尾差归零',
-  onlineToleranceResult.conflict == null
-    && onlineToleranceResult.solveTrace.status === 'determined'
-    && onlineToleranceResult.solveTrace.verification?.complete === true
-    && onlineToleranceResult.solveTrace.processes.Drain?.actualScale === 0
-    && onlineToleranceResult.solveTrace.edges['Drain:edge:0']?.value === 0,
-  onlineToleranceResult.solveTrace);
-
-for (const drainRate of [0.1, 1e-8]) {
-  const scaledGraph = contradiction();
-  scaledGraph.drivers[2].recipes[0].rates.M = -drainRate;
-  const scaledCanvas = canvasFor(scaledGraph);
-  const scaledResult = solveGraph(scaledCanvas.nodes, scaledCanvas.edges);
-  check(`线上容差按方程残差处理，小系数 ${drainRate} 不能放大成负台数`,
-    scaledResult.conflict == null
-      && scaledResult.solveTrace.status === 'determined'
-      && scaledResult.solveTrace.verification?.complete === true
-      && scaledResult.solveTrace.processes.Drain?.actualScale === 0
-      && scaledResult.solveTrace.edges['Drain:edge:0']?.value === 0,
-    scaledResult.solveTrace);
+// A small residual can invalidate every nonnegative point. The original
+// fixed counts remain known. A failed recheck does not prove a conflict.
+for (const drainRate of [1,0.1,1e-8]) {
+  for (const excess of [0,5e-7]) {
+    const graph = contradiction(excess);
+    graph.drivers[2].recipes[0].rates.M = -drainRate;
+    const canvas = canvasFor(graph);
+    const result = solveGraph(canvas.nodes,canvas.edges);
+    const t = result.solveTrace;
+    check(`排放系数 ${drainRate} 区分真实零与 ${excess} 的供需差`,
+      result.conflict == null && t.processes.Supply.actualScale === 1 && t.processes.Demand.actualScale === 1 &&
+      (excess === 0
+        ? t.status === 'determined' && t.verification?.complete === true &&
+          t.processes.Drain.actualScale === 0 && t.edges['Drain:edge:0'].value === 0
+        : t.status === 'underdetermined' && t.verification?.complete === false &&
+          t.processes.Drain.actualScale == null && t.edges['Drain:edge:0'].value == null &&
+          t.nodeReasons?.M === 'verification-incomplete' && result.balance.length === 0),
+      t);
+  }
 }
 
-// The tolerated M deficit is coupled through X to an otherwise exact N row.
+// The M deficit is coupled through X to an otherwise exact N row.
 // Forcing the residual artificial out through X's -1e-8 coefficient used to
 // create X=-50 and Y=51; clamping only X then corrupted N by 50 units.
 const coupledToleranceGraph: Graph = {
@@ -181,20 +178,14 @@ for (const reversed of [false, true]) {
     : coupledToleranceGraph;
   const canvas = canvasFor(graph);
   const result = solveGraph(canvas.nodes, canvas.edges);
-  const balance = (nodeId: string) => result.balance.find((entry) => entry.nodeId === nodeId)?.net;
-  check(`线上容差解不能经小系数换基破坏耦合材料账本（${reversed ? '逆序' : '正序'}）`,
-    result.conflict == null
-      && result.solveTrace.status === 'determined'
-      && result.solveTrace.verification?.complete === true
-      && near(result.solveTrace.processes.X?.actualScale, 0)
-      && near(result.solveTrace.processes.Y?.actualScale, 1)
-      && near(result.solveTrace.processes.NDemand?.actualScale, 1)
-      // A user pin remains exactly the declared input. The accepted 5e-7 stays
-      // local to its own material equation and must not be amplified through X.
-      && result.solveTrace.processes.MDemand?.actualScale === 1
-      && near(balance('M'), 0, 1e-6)
-      && near(balance('N'), 0),
-    { trace: result.solveTrace, balance: result.balance });
+  const t = result.solveTrace;
+  check(`微小缺口不能通过换基放大，保留固定值并暂停发布耦合的自由量（${reversed ? '逆序' : '正序'}）`,
+    result.conflict == null && t.status === 'underdetermined' && t.verification?.complete === false
+      && t.processes.MSupply.actualScale === 1 && t.processes.MDemand.actualScale === 1
+      && t.processes.NDemand.actualScale === 1
+      && t.processes.X.actualScale == null && t.processes.Y.actualScale == null
+      && t.nodeReasons?.M === 'verification-incomplete' && t.nodeReasons?.N === 'verification-incomplete'
+      && result.balance.length === 0, {trace:t,balance:result.balance});
 }
 
 for (const { residual, coupling } of [
@@ -213,19 +204,15 @@ for (const { residual, coupling } of [
   };
   const canvas = canvasFor(graph);
   const result = solveGraph(canvas.nodes, canvas.edges);
-  const materialBalance = (nodeId: string) => result.balance.find((entry) => entry.nodeId === nodeId)?.net;
-  check(`普通零阈值以下 ${residual} 残差也不能被 ${coupling} 倍耦合系数放大`,
-    result.conflict == null
-      && result.solveTrace.status === 'determined'
-      && result.solveTrace.verification?.complete === true
-      && Object.values(result.solveTrace.processes)
-        .every((process) => process.actualScale == null || process.actualScale >= 0)
-      && near(result.solveTrace.processes.TinyX?.actualScale, 0)
-      && near(result.solveTrace.processes.TinyY?.actualScale, 1)
-      && near(result.solveTrace.processes.TinyNDemand?.actualScale, 1)
-      && near(materialBalance('TinyM'), 0, Math.max(1e-12, residual * 2))
-      && near(materialBalance('TinyN'), 0),
-    { trace: result.solveTrace, balance: result.balance });
+  const t = result.solveTrace;
+  check(`${residual} 的缺口不能被 ${coupling} 倍耦合系数放大，未认证的两项均待定`,
+    result.conflict == null && t.status === 'underdetermined' && t.verification?.complete === false
+      && t.processes.TinySupply.actualScale === 1 && t.processes.TinyDemand.actualScale === 1
+      && t.processes.TinyNDemand.actualScale === 1
+      && t.processes.TinyX.actualScale == null && t.processes.TinyY.actualScale == null
+      && Object.values(t.processes).every(p => p.actualScale == null || p.actualScale >= 0)
+      && t.nodeReasons?.TinyM === 'verification-incomplete' && t.nodeReasons?.TinyN === 'verification-incomplete'
+      && result.balance.length === 0, {trace:t,balance:result.balance});
 }
 
 for (const supply of [1, 2]) {
@@ -605,10 +592,9 @@ for (const reversed of [false, true]) {
     { result, residuals });
 }
 
-// Secondary range optimization is display metadata. In numeric production mode
-// its failure must stay conservative without erasing a finite, balanced primary
-// answer that the user cannot repair. This high-dynamic graph previously did so
-// only after driver reversal.
+// The old numeric range pass could not resolve this high-dynamic graph
+// after driver reversal. Replaying its tight rows must now recover the
+// same certified answer in either order. Check the expected active columns.
 const numericRangeFallbackA = [
   [-1.1176061107018525e-8, -99695165.12086034, -2375.1543526428877, -35685.60914735272],
   [-437148539.9015537, 0.000001223585862089305, 91549080.84717065, 0.00036724506846881724],
@@ -639,7 +625,7 @@ for (const reversed of [false, true]) {
     (sum, coefficient, column) => sum + coefficient * (values.get(`RangeX${column}`) ?? NaN),
     -numericRangeFallbackB[rowIndex] * (values.get(`RangeF${rowIndex}`) ?? NaN),
   ));
-  check(`线上 range 求解失败不隐藏主解（${reversed ? '逆序' : '正序'}）`,
+  check(`高动态范围复验保留确定的主解（${reversed ? '逆序' : '正序'}）`,
     result.verification?.complete === true
       && result.verification.issues.length === 0
       && variables.every((driver) => {
@@ -647,15 +633,15 @@ for (const reversed of [false, true]) {
         return scale != null && Number.isFinite(scale.value)
           && scale.indeterminateReason !== 'verification-incomplete';
       })
-      && (!reversed || result.scales.some((scale) => (
-        scale.indeterminateReason === 'numeric-range-unavailable'
-      )))
+      && result.scales.every(scale => scale.determined)
+      && values.get('RangeX2') === 0 && values.get('RangeX3') === 0
+      && values.get('RangeX0')! > 0 && values.get('RangeX1')! > 0
       && fixed.every((driver) => values.get(driver.id) === 1)
       && ledgers.every((residual) => Number.isFinite(residual) && Math.abs(residual) <= 1e-5),
     { result, ledgers });
   const canvas = canvasFor({ drivers, boundaries: [] });
   const published = solveGraph(canvas.nodes, canvas.edges, { exactVerification: false });
-  check(`Store 仍发布 range 失败时的有限台数与边值（${reversed ? '逆序' : '正序'}）`,
+  check(`Store 发布复验后的有限台数与边值（${reversed ? '逆序' : '正序'}）`,
     published.conflict == null
       && published.solveTrace.verification?.complete === true
       && variables.every((driver) => {
@@ -664,9 +650,10 @@ for (const reversed of [false, true]) {
           && process.indeterminateReason !== 'verification-incomplete'
           && process.recipes.length === 1;
       })
-      && (!reversed || variables.some((driver) => (
-        published.solveTrace.processes[driver.id]?.indeterminateReason === 'numeric-range-unavailable'
-      )))
+      && variables.every((driver) => (
+        published.solveTrace.processes[driver.id]?.determined === true
+        && published.solveTrace.processes[driver.id]?.actualScale === values.get(driver.id)
+      ))
       && variables.every((driver) => [0, 1].every((port) => {
         const edge = published.solveTrace.edges[`${driver.id}:edge:${port}`];
         return edge != null && Number.isFinite(edge.value)

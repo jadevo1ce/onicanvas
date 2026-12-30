@@ -1,6 +1,7 @@
 // A cached preparation must be observationally identical to independent LPs.
+import { throws } from 'node:assert';
 import { isDeepStrictEqual } from 'node:util';
-import { createLpQuerySession, lpMin } from './lp';
+import { createLpQuerySession, lpMin } from '@engine-test/lp';
 
 const assert = {
   ok(condition: unknown, detail = 'assertion failed') {
@@ -53,7 +54,10 @@ assert.deepStrictEqual(changed(objective), lpMin(A, b, objective));
 assert.deepStrictEqual(query(objective), lpMin([[1, 1]], [2], objective));
 // Invalid queries cannot poison a previously prepared session.
 for (const c of [[NaN, 0], [Infinity, 0], [0], [0, 1, 2]]) {
-  assert.deepStrictEqual(query(c), lpMin([[1, 1]], [2], c));
+  if (c.length === 2) assert.deepStrictEqual(query(c), lpMin([[1, 1]], [2], c));
+  else for (const solve of [() => query(c), () => lpMin([[1, 1]], [2], c)]) {
+    throws(solve, { name: 'RangeError', message: 'Inconsistent LP dimensions' });
+  }
   assert.deepStrictEqual(query([0, 1]), lpMin([[1, 1]], [2], [0, 1]));
 }
 const invalid = createLpQuerySession([[NaN]], [1], 1);

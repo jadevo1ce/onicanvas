@@ -1,0 +1,39 @@
+{
+  "format": "oni-canvas",
+  "version": 7,
+  "nodes": [
+    {
+      "id": "supply", "type": "process", "position": { "x": 40, "y": 100 },
+      "data": {
+        "kind": "process", "processId": "test:custom-driver", "recipeIds": [],
+        "testDriver": {
+          "schemaVersion": 1, "name": "上游供料", "discrete": false,
+          "ports": [{ "id": "supply-out", "direction": "output", "amount": 0.6 }]
+        },
+        "count": 1, "countInput": "1", "pinned": true
+      }
+    },
+    {
+      "id": "intermediate", "type": "material", "position": { "x": 480, "y": 100 },
+      "data": {
+        "kind": "material", "materialId": "test-material:intermediate",
+        "testMaterial": { "schemaVersion": 1, "name": "中间物料", "createdForPortId": "supply-out" }
+      }
+    },
+    {
+      "id": "demand", "type": "process", "position": { "x": 850, "y": 100 },
+      "data": {
+        "kind": "process", "processId": "test:custom-driver", "recipeIds": [],
+        "testDriver": {
+          "schemaVersion": 1, "name": "下游加工", "discrete": false,
+          "ports": [{ "id": "demand-in", "direction": "input", "amount": 0.6 }]
+        },
+        "count": 1, "countInput": "1.000000000000000001", "pinned": true
+      }
+    }
+  ],
+  "edges": [
+    { "id": "from-supply", "source": "supply", "target": "intermediate", "type": "rate", "data": { "testPort": { "id": "supply-out" } } },
+    { "id": "to-demand", "source": "intermediate", "target": "demand", "type": "rate", "data": { "testPort": { "id": "demand-in" } } }
+  ]
+}

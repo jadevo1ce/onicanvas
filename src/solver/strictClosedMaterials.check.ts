@@ -1,8 +1,8 @@
 // A model ledger has no boundary, including integer spill and counterfactual paths.
 import { isDeepStrictEqual } from 'node:util';
-import { solve, solveMinMax, solveIntMinMax, type Graph, type SolveResult } from './linsolve';
-import { linearComponentSolveCacheKey, partitionLinearGraph } from './component-solve';
-import { analyzeSolverConflict } from './diagnostics/analyzeSolverConflict';
+import { solve, solveMinMax, solveIntMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
+import { linearComponentSolveCacheKey, partitionLinearGraph } from '@engine-test/component-solve';
+import { analyzeSolverConflict } from '@engine-test/diagnostics/analyzeSolverConflict';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

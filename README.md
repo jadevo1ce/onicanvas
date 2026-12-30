@@ -12,6 +12,8 @@
 
 If you have ever played *Oxygen Not Included* with a calculator in one hand and the wiki in the other trying to balance water, oxygen, heat, and power, **ONI Canvas** was built for you.
 
+ONI Canvas is also a full application example for [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine). The `main` branch consumes the standalone engine. The [typescript branch](https://github.com/jadevo1ce/onicanvas/tree/typescript) preserves the original TypeScript solver. Start with the [electrolyzer example](src/examples/electrolyzer.check.ts) to see how a game recipe becomes a computation graph.
+
 Try it directly in your browser at <https://onicanvas.com/> *(supports both English and Simplified Chinese)*.
 
 ![ONI Canvas interface showing an Oxygen Not Included production chain](docs/assets/preview-en.jpg)
@@ -36,7 +38,7 @@ Coverage is still growing, and while the canvas is handy for planning a build, i
 
 ## Running it yourself
 
-Development starts directly on `main`, which already includes the data and assets for release `20261124-u60-b6fab52`. Use Node.js `24.12.0` (`nvm use` works with [`.nvmrc`](.nvmrc)) and pnpm `11.5.3`:
+Use Node.js `24.12.0` and pnpm `11.5.3`. The first install downloads the pinned engine from GitHub Releases. The package includes the WebAssembly modules, so you can run the canvas without a Rattle toolchain.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -53,7 +55,9 @@ pnpm build           # Build production assets
 pnpm start           # Serve the production build and API (default port 8787)
 ```
 
-To verify that a clean build matches the `20261124-u60-b6fab52` production release (`b6fab525f642b04c3754f1c14ccc9dbc8c562ebc`), run `node scripts/check-production-build.mjs` after `pnpm build`. For self-hosting, reverse proxy, and feedback admin configuration, see [`docs/feedback-service.md`](docs/feedback-service.md); for live upgrade and rollback procedures, see [`docs/solver-release-runbook.md`](docs/solver-release-runbook.md) *(in Chinese)*.
+Run `pnpm example:electrolyzer` to see 1,000 grams of water per second become 888 grams of oxygen and 112 grams of hydrogen. The [integration guide](docs/flow-engine.md) covers graph construction, calls, exact receipts and engine upgrades.
+
+See [self-hosting](docs/feedback-service.md) and [switching between branches](docs/flow-engine.md#switch-between-branches). The [previous release guide](docs/solver-release-runbook.md) (Chinese) applies to an older build. Use `scripts/check-production-build.mjs` only for the historical release manifest.
 
 ## Contributing
 
@@ -61,7 +65,9 @@ Bug reports, formula checks, translation fixes, and pull requests are all welcom
 
 ## License, game assets & policies
 
-Original ONI Canvas source code is licensed under **GNU Affero General Public License v3.0 only ([`AGPL-3.0-only`](LICENSE))**—if you modify it and host it over a network, Section 13 generally requires sharing the corresponding source with your users.
+The ONI Canvas application uses [AGPL-3.0-only](LICENSE). Section 13 covers offering the corresponding source to users of a modified network service.
+
+The [standalone engine](https://github.com/jadevo1ce/rattle-flow-engine) offers its original code under [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE). The bundled WebAssembly contains runtime components with their own [upstream notices](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md).
 
 *Oxygen Not Included* artwork, names, game text, official translations, runtime data exports, wiki-derived content, and screenshots containing them remain under their respective rights holders' terms and are **not** covered by AGPL. The maintainers have contacted Klei Entertainment about public repository distribution and are awaiting a substantive reply. See [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md), [`DATA_SOURCES.md`](DATA_SOURCES.md), and [`NOTICE.md`](NOTICE.md) for details.
 

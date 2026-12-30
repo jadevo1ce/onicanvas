@@ -1,7 +1,7 @@
 // 未剪开控制图的流量恰好为零，不等于剪开模型不再需要这个余量口。
 // 同时独立覆盖真多解与 near-tie，防止以“全部消黄”为目标固定任意代表解。
 import { isDeepStrictEqual } from 'node:util';
-import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from './linsolve';
+import { solveIntMinMax, solveMinMax, type Graph, type SolveResult } from '@engine-test/linsolve';
 
 let failures = 0;
 const check = (label: string, condition: boolean, detail?: unknown) => {

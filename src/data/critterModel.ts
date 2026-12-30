@@ -1501,6 +1501,7 @@ export function critterPorts(critterId: string, config: CritterConfig): CritterP
 }
 
 export function critterCalculationRecord(critterId: string, config: CritterConfig): CritterCalculationRecord {
+  config = normalizeCritterFeeding(config);
   const ports = critterPorts(critterId, config);
   const frozenInputs = Object.freeze(ports.inputs.map((port) => Object.freeze(port)));
   const frozenOutputs = Object.freeze(ports.outputs.map((port) => Object.freeze(port)));

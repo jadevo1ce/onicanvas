@@ -6,7 +6,7 @@ import { compileSystemGraph } from '../systems/systemGraph';
 import { findNodeDeep, useStore, type AppNode } from '../store';
 import { transportPoolKeyOf } from '../transportGraph';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = () => useStore.getState();
 const check = (label: string, condition: boolean, detail?: unknown) => {

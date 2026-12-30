@@ -3,7 +3,7 @@ import {
   solveIntMinMax,
   type Graph,
   type SolveResult,
-} from './linsolve';
+} from '@engine-test/linsolve';
 
 let failures = 0;
 const near = (left: number, right: number, tolerance = 1e-6) => Math.abs(left - right) <= tolerance;

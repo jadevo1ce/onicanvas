@@ -17,8 +17,8 @@ import {
 } from '../data/processes';
 import { useStore } from '../store';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
-import { solveIntMinMax } from './linsolve';
-import { storeToLinear } from './store-bridge';
+import { solveIntMinMax } from '@engine-test/linsolve';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const st = () => useStore.getState();
 const EPS = 1e-6;

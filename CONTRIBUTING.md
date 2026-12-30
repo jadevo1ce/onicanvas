@@ -37,7 +37,7 @@ Open `http://localhost:5173` (the local API server listens on `http://localhost:
 | If you are changing | Start here | Focused check |
 | --- | --- | --- |
 | UI copy, controls, or localization | `src/components/`, `src/i18n/locales/` | `pnpm check:i18n` |
-| Calculation formulas or solver rules | [`src/calculation/README.md`](src/calculation/README.md) *(in Chinese)*, `src/solver/` | Run a nearby check, e.g. `node --import tsx src/calculation/providers/steamTurbine.check.ts` |
+| Calculation formulas and engine integration | [Calculation providers](src/calculation/README.md) (Chinese), [graph and engine](docs/flow-engine.md) | Run `pnpm example:electrolyzer` and the affected checks |
 | Explainability traces | [`src/explain/README.md`](src/explain/README.md) *(in Chinese)* | `node --import tsx src/explain/playerCalculationDocument.check.ts` |
 | Save formats, caching, or migrations | [`src/persistence/README.md`](src/persistence/README.md) *(in Chinese)* | `node --import tsx src/persistence/canvasDocument.check.ts` |
 | Directional transport pools & breakpoints | [`docs/pool-model.md`](docs/pool-model.md), `src/transportGraph.ts` | `node --import tsx src/transportGraph.check.ts` |
@@ -114,7 +114,7 @@ Git adds this automatically with `-s`:
 git commit -s -m "Describe your change"
 ```
 
-Sign-off metadata becomes part of the public Git history; configure a GitHub no-reply email if you prefer not to publish a personal address. Copyright stays with contributors. Unless a file specifies other terms, original contributions use the project's **`AGPL-3.0-only`** license. No separate CLA is required.
+Sign-off metadata stays in the public Git history. You can configure a GitHub no-reply address. Copyright stays with contributors. Application contributions default to **`AGPL-3.0-only`**. Submit general solver changes to [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine), whose original code is MIT licensed. Keep third-party terms intact. No separate CLA is required.
 
 ## Third-party content
 

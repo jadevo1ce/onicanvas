@@ -4,7 +4,7 @@ import { flowToGs } from '../data/database';
 import { driverEdgeGroup, driverOf, projectDriverPortVisibility } from '../driverPortState';
 import { decodeCanvasDocument } from '../persistence/canvasDocument';
 import { useStore } from '../store';
-import { storeToLinear } from './store-bridge';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const s = () => useStore.getState();
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, `${a} != ${b}`);

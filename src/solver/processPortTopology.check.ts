@@ -13,8 +13,8 @@ import {
   ambiguousProcessPortDiagnostics,
   findAmbiguousProcessPorts,
   type AmbiguousProcessPortIssue,
-} from './diagnostics/analyzeTopology';
-import { storeToLinear } from './store-bridge';
+} from '../diagnostics/analyzeTopology';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 
 const state = () => useStore.getState();
 let failures = 0;

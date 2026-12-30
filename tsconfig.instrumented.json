@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@engine-test/*": ["./node_modules/rattle-flow-engine/src/*"],
+      "rattle-flow-engine": ["./node_modules/rattle-flow-engine/src/public.ts"]
+    }
+  }
+}

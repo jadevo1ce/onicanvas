@@ -1,3 +1,18 @@
+import {
+  isUnavailable as isLegacySolveBlocked, strictExecution as rattleOnly, withVerification as withSolverScope,
+  countSource, hasCountText, UnverifiedWithdrawal, propertyPlan as outer, runPropertyModel, type PropertyPass,
+  heatTerm, solveProperties, type PropertyPort, type EdgeResult, type ComputationGraph as Graph,
+  type ComponentResult as SolveResult, edgeRate, heatLedger, materialBalance, FlowTotal,
+  readReceipt, type FlowReceipt, type Measurement, mergeIndeterminateReasons, type IndeterminateReason,
+  createFlowRuntime, solve as solveFlow, type FlowComponent, type FlowRuntime, type FlowTrace, fixedFlows,
+  type FixedFlows, flowChain, type FlowChain, supplyCut, type SupplyCut, additionalCuts, networkCut,
+  type NetworkCut, stepGaps, type StepGap, stronglyConnectedComponents,
+} from 'rattle-flow-engine';
+import { thermalNotice, thermalObservations } from './calculation/integration/thermalObservations';
+import { canStoreDecimal } from './utils/authoredDecimal';
+import { isStreamInlet, joinStreamSupplies, processInlet, streamOutlet, streamsEnabled } from './graph/streamJunction';
+import { streamRelations, streamTopology, normalizeInletTemperatures } from './calculation/integration/streamTemperature';
+import { addHeatFeedbackRows } from './calculation/integration/heatFeedbackRows';
 import { automaticBatchSupportForEntity, automaticBatchSupportOf } from './data/automaticBatchSupport';
 import { SPACE_RACER_NORMAL_USE_ID, SPACE_RACER_TURBO, U60_RECREATION, u60RecreationByProcessId } from './data/u60Recreation';
 import { isRetiredBiologicalHeatEdge, markRetiredBiologicalHeatEdges } from './data/retiredBiologicalHeat';
@@ -117,41 +132,35 @@ import {
   testMaterialIdForNode,
   type TestPortEdgeData,
 } from './data/testNodes';
-import { generatorTuneMaintenanceDriverId, storeToLinear } from './solver/store-bridge';
-import { solveIntMinMax, certifyZeroBreakpointImports, solveLinear as solveDenseLinear, type EdgeResult, type Graph, type SolveResult } from './solver/linsolve';
-import { mergeIndeterminateReasons, type IndeterminateReason } from './solver/determination';
-import {
-  createLinearComponentSolveCache,
-  linearComponentSolveCacheKey,
-  partitionLinearGraph,
-  type LinearComponentSolveCache,
-} from './solver/component-solve';
+import { generatorTuneMaintenanceDriverId, storeToLinear } from './calculation/integration/store-bridge';
 import {
   cancelSolveGraphWorker,
+  prepareQueuedWorker,
+  releaseQueuedWorker,
   solveGraphInWorker,
   SolveGraphWorkerCancelledError,
-} from './solver/solveGraphWorkerClient';
-import { solveInputKey } from './solver/solveInputKey';
+} from './calculation/worker/solveGraphWorkerClient';
+import { solveInputKey } from './calculation/worker/solveInputKey';
 import { materialSettlement, supportsMaterialSurplusPolicy, withDefaultMaterialSurplusPolicy } from './utils/materialSurplusPolicy';
 import { withDefaultTerminalInputSettlements } from './utils/defaultTerminalInputSettlements';
 import type { MaterialSettlement, MaterialSurplusPolicy } from './types';
-import { analyzeSolverConflict } from './solver/diagnostics/analyzeSolverConflict';
 import { diagnosticNodeLocation, selectDiagnosticNode } from './diagnostics/nodeInspection';
-import { analyzeZeroCycles } from './solver/diagnostics/analyzeZeroCycles';
+import { prepareSupplyPlans, type SupplyPlans } from './diagnostics/supplyPlans';
+import { consumeSupplyTrial, type TrialResult } from './diagnostics/trialResult';
 import {
   ambiguousProcessPortDiagnostics,
   findAmbiguousProcessPorts,
   isIgnoredLinearFlowEdge,
   type AmbiguousProcessPortIssue,
-} from './solver/diagnostics/analyzeTopology';
-import { stronglyConnectedComponents } from './solver/diagnostics/stronglyConnected';
+} from './diagnostics/analyzeTopology';
 import type { AppDiagnostic } from './diagnostics/types';
 import { runtimeT } from './i18n/runtime';
 import { activeLocale } from './i18n';
 import { diagnosticRemedyNotice } from './diagnostics/remedyNotice';
-import { fixedMaterialTemperatureFromProducers, materialHasThermalTemperatureContext, materialStateTemperature } from './utils/temperatureSource';
+import { canApplyRemedy, remedyTarget } from './diagnostics/remedyPolicy';
+import { fixedMaterialTemperatureFromProducers, materialHasThermalTemperatureContext, materialStateTemperature, standaloneGeyserTemperatures } from './utils/temperatureSource';
 import { isMeaningfulEdgePriority } from './priorityRules';
-import { visibleMaterialInterfaceDirections } from './materialInterfaces';
+import { EXTERNAL_FLOW_EPSILON, visibleMaterialInterfaceDirections } from './materialInterfaces';
 import { supportsFoldSystemInterfaceDirection } from './foldSystemInterfaces';
 import {
   facilityUseMaterialId,
@@ -387,6 +396,11 @@ let historySuppressionDepth = 0;
 let historyAutoOpen = false;
 let solveRequestSequence = 0;
 let autoSolveTimer: number | null = null;
+// A subsequent edit can re-arm the timer in the same turn. Only an
+// unclaimed worker without a pending automatic request should be dropped.
+function releaseUnusedQueuedWorker() {
+  if (autoSolveTimer == null) releaseQueuedWorker();
+}
 
 function cloneJSON<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
@@ -912,7 +926,17 @@ function sanitizeGraphScope(
   const wasteMigrated = migrateEmbeddedDuplicantWaste(critterShellMigrated.nodes, critterShellMigrated.edges);
   const serviceScaleMigrated = migrateServiceVisitFacilities(wasteMigrated.nodes, wasteMigrated.edges);
   const relations = migrateLegacyRelationEdges(serviceScaleMigrated.nodes, serviceScaleMigrated.edges);
-  return syncSweetleEggChanceContext(relations.nodes, relations.edges);
+  if (!streamsEnabled) return syncSweetleEggChanceContext(relations.nodes, relations.edges);
+  // 旧画布的默认泉可能只有速率。即使关闭自动计算，载入时也要恢复真实出口温度。
+  const byId = new Map(relations.nodes.map((node) => [node.id, node.data]));
+  const restored = relations.edges.map((edge) => {
+    const source = byId.get(edge.source);
+    const target = byId.get(edge.target);
+    return source?.kind === 'process' && target?.kind === 'material'
+      ? bindGeyserOutputTemperature(edge, source, target.materialId)
+      : edge;
+  });
+  return syncSweetleEggChanceContext(relations.nodes, restored);
 }
 
 function configuredProcessItemPorts(data: ProcessNodeData): { inputs: ProcPort[]; outputs: ProcPort[] } {
@@ -1076,81 +1100,17 @@ export function bumpIdCounterFrom(nodes: AppNode[], edges: Edge[]) {
 // 求解与图清洗共用的极小阈值，放在 store 初始化之前供下方所有路径使用。
 const EPS = 1e-6;
 
-type ScalarEquation = Readonly<{
-  constant: number;
-  coeffs: ReadonlyMap<string, number>;
-}>;
-
-type ScalarEquationConflict = Readonly<{
-  equationIds: readonly string[];
-  variableKeys: readonly string[];
-}>;
-
-/**
- * Solve independent equation/unknown components separately so one broken heat
- * exchanger does not suppress valid temperatures elsewhere on the canvas.
- * Equations use `constant + Σ(coefficient × unknown) = 0`.
- */
-function solveScalarEquationComponents(
-  equations: ReadonlyMap<string, ScalarEquation>,
-  activeEquationIds: ReadonlySet<string>,
-): { solved: Map<string, number>; conflicts: ScalarEquationConflict[] } {
-  const active = new Map([...equations].filter(([equationId]) => activeEquationIds.has(equationId)));
-  const equationIdsByVariable = new Map<string, Set<string>>();
-  for (const [equationId, equation] of active) {
-    for (const variableKey of equation.coeffs.keys()) {
-      const ids = equationIdsByVariable.get(variableKey) ?? new Set<string>();
-      ids.add(equationId);
-      equationIdsByVariable.set(variableKey, ids);
-    }
+// A refused numerical path is not a contradiction. Catch only the
+// strict-mode signal, including one swallowed by an inner diagnostic.
+function attemptSolve<T>(work: () => T): T | undefined {
+  if (!rattleOnly) return work();
+  try { return withSolverScope(work); }
+  catch (error) {
+    if (!isLegacySolveBlocked(error)) throw error;
+    return undefined;
   }
-
-  const solved = new Map<string, number>();
-  const conflicts: ScalarEquationConflict[] = [];
-  const visitedEquationIds = new Set<string>();
-  for (const startEquationId of active.keys()) {
-    if (visitedEquationIds.has(startEquationId)) continue;
-    const componentEquationIds = new Set<string>();
-    const componentVariableKeys = new Set<string>();
-    const queue = [startEquationId];
-    visitedEquationIds.add(startEquationId);
-    for (let index = 0; index < queue.length; index++) {
-      const equationId = queue[index];
-      componentEquationIds.add(equationId);
-      const equation = active.get(equationId);
-      if (!equation) continue;
-      for (const variableKey of equation.coeffs.keys()) {
-        componentVariableKeys.add(variableKey);
-        for (const linkedEquationId of equationIdsByVariable.get(variableKey) ?? []) {
-          if (visitedEquationIds.has(linkedEquationId)) continue;
-          visitedEquationIds.add(linkedEquationId);
-          queue.push(linkedEquationId);
-        }
-      }
-    }
-
-    const equationIds = [...componentEquationIds];
-    const variableKeys = [...componentVariableKeys];
-    const A = equationIds.map((equationId) => {
-      const equation = active.get(equationId)!;
-      return variableKeys.map((variableKey) => equation.coeffs.get(variableKey) ?? 0);
-    });
-    const b = equationIds.map((equationId) => -active.get(equationId)!.constant);
-    // nVars=0 is intentional: solveDenseLinear then detects native 0 = nonzero
-    // contradictions instead of silently discarding constant-only heat rows.
-    const solution = solveDenseLinear(A, b, variableKeys.length);
-    if (!solution.consistent) {
-      conflicts.push({ equationIds, variableKeys });
-      continue;
-    }
-    for (let variableIndex = 0; variableIndex < variableKeys.length; variableIndex++) {
-      const determined = solution.nullspace.every((direction) => Math.abs(direction[variableIndex]) <= EPS);
-      const value = solution.particular[variableIndex];
-      if (determined && Number.isFinite(value)) solved.set(variableKeys[variableIndex], value);
-    }
-  }
-  return { solved, conflicts };
 }
+
 const DRIVER_TRANSFORM_BY_ID = new Map(DRIVER_TRANSFORMS.map((transform) => [transform.id, transform] as const));
 
 /**
@@ -1619,7 +1579,7 @@ function createMemoryStorage(): StateStorage {
   };
 }
 
-function createResilientStorage(): StateStorage {
+function createResilientStorage(phase: { hydrating: boolean; publishing: boolean }): StateStorage {
   const memory = createMemoryStorage();
   let primary: Storage | null = null;
   try {
@@ -1629,6 +1589,11 @@ function createResilientStorage(): StateStorage {
   }
   if (!primary) return memory;
 
+  // Other documents, including a page opened while this one was cached,
+  // can edit the same slot. Compare its actual contents at write time.
+  // A queued storage event may arrive after a resumed timer or Worker.
+  let saved: string | null = null;
+  let local: string | null = null;
   let degraded = false;
   const degrade = (error: unknown) => {
     if (degraded) return;
@@ -1640,8 +1605,15 @@ function createResilientStorage(): StateStorage {
     getItem: (name) => {
       if (degraded) return memory.getItem(name);
       try {
-        const value = name === CANVAS_PERSIST_KEY ? readCanvasCache(primary) : primary.getItem(name);
-        if (value != null) memory.setItem(name, value);
+        const current = primary.getItem(name);
+        // Inspecting getOptions().storage alone does not adopt an external
+        // document. Only hydration replaces the source in the store.
+        if (name === CANVAS_PERSIST_KEY && phase.hydrating) saved = local = current;
+        const value = name === CANVAS_PERSIST_KEY ? readCanvasCache(primary, current) : current;
+        if (phase.hydrating) {
+          if (value != null) memory.setItem(name, value);
+          else memory.removeItem(name);
+        }
         return value;
       } catch (error) {
         degrade(error);
@@ -1652,6 +1624,25 @@ function createResilientStorage(): StateStorage {
       memory.setItem(name, value);
       if (degraded) return;
       try {
+        if (name === CANVAS_PERSIST_KEY) {
+          // Selection, layout measurement and solve status changes all
+          // pass through persist, even when the source is unchanged.
+          if (value === local) return;
+          const current = primary.getItem(name);
+          const conflict = current !== saved && current !== local && current !== value;
+          local = value;
+          if (conflict) {
+            // Normalization of the solved graph may fill in defaults.
+            // Keep this view editable without acquiring the other save.
+            if (phase.publishing) return;
+            degraded = true;
+            reportPersistenceStorageFailure(new Error('Canvas changed in another document'), 'conflict');
+            return;
+          }
+          if (value !== current) primary.setItem(name, value);
+          saved = value;
+          return;
+        }
         primary.setItem(name, value);
       } catch (error) {
         degrade(error);
@@ -1662,14 +1653,13 @@ function createResilientStorage(): StateStorage {
       if (degraded) return;
       try {
         primary.removeItem(name);
+        if (name === CANVAS_PERSIST_KEY) saved = local = null;
       } catch (error) {
         degrade(error);
       }
     },
   };
 }
-
-const persistStorage = createJSONStorage<PersistedCanvasState>(createResilientStorage);
 
 let persistenceHydrationError: unknown = null;
 
@@ -1687,6 +1677,8 @@ export interface BalanceEntry {
   net: number; // g/s，流入 − 流出
   flow: number; // g/s，max(流入, 流出) = 该物质的吞吐速率
   hasProducer: boolean; // 图中是否有产出它的过程（无 = 原料/储备）
+  /** Signed, checked net for a breakpoint below the normal display threshold. */
+  verifiedBreakpointNet?: number;
   /** Certified actual external flows for explicit surplus policies, in native rates. */
   externalInput?: number;
   externalOutput?: number;
@@ -1728,6 +1720,8 @@ export interface PoolPortEntry {
   role: 'deposit' | 'withdraw';
   value: number;
   determined: boolean;
+  /** 只有已完成求解且确认多解的端点才提供局部运输量范围。 */
+  range?: { min: number; max: number };
   indeterminateReason?: IndeterminateReason;
 }
 
@@ -1752,10 +1746,12 @@ function integerSearchIncompleteNotice(nodeBudget: number): string {
   );
 }
 
+export function isIntegerSearchIncompleteNotice(notice: string | null) {
+  return !!notice && INTEGER_SEARCH_INCOMPLETE_NOTICE_PREFIXES.some((prefix) => notice.startsWith(prefix));
+}
+
 function clearIntegerSearchIncompleteNotice(notice: string | null): string | null {
-  return notice && INTEGER_SEARCH_INCOMPLETE_NOTICE_PREFIXES.some((prefix) => notice.startsWith(prefix))
-    ? null
-    : notice;
+  return isIntegerSearchIncompleteNotice(notice) ? null : notice;
 }
 
 function transportMigrationNotice(migration: CanvasTransportMigration | undefined): string | undefined {
@@ -1806,6 +1802,10 @@ function invalidateSolverDerivedNodeValues(nodes: AppNode[]): AppNode[] {
       let changed = data.mode !== undefined;
       const pinnedValid = data.pinned && data.count != null && Number.isFinite(data.count) && data.count > 0;
       const preservesFixedCount = processById.get(data.processId)?.entityId === SAP_TREE_ID;
+      if ((!pinnedValid || preservesFixedCount) && sourceData.countInput !== undefined) {
+        delete sourceData.countInput;
+        changed = true;
+      }
       if (preservesFixedCount) {
         const sapTree = data.sapTree ?? DEFAULT_SAP_TREE_CONFIG;
         if (
@@ -1876,13 +1876,13 @@ function invalidateSolverDerivedNodeValues(nodes: AppNode[]): AppNode[] {
  * 返回上一次完整求解留下的 Steam/Salt 等端口；先按当前用户配置、但不带任何反推解，
  * 在各自所属（含折叠）图中重建动态热学端口，再投影成待求状态。
  */
-function normalizePendingSolveGraph(nodes: AppNode[], edges: Edge[]): GraphBundle {
+function normalizePendingSolveGraph(nodes: AppNode[], edges: Edge[], only?: ReadonlySet<string>): GraphBundle {
   const thermalProcessIds: string[] = [];
   const collect = (items: readonly AppNode[]) => {
     for (const node of items) {
       const subgraph = foldSubgraphOf(node);
       if (subgraph) collect(subgraph.nodes as AppNode[]);
-      if (node.data.kind !== 'process') continue;
+      if (node.data.kind !== 'process' || (only && !only.has(node.id))) continue;
       const data = node.data as ProcessNodeData;
       const process = processById.get(data.processId);
       if (isTemperatureChangeProcessId(data.processId) || process?.kind === 'transition') {
@@ -1892,16 +1892,16 @@ function normalizePendingSolveGraph(nodes: AppNode[], edges: Edge[]): GraphBundl
   };
   collect(nodes);
 
-  let graph = { nodes: invalidateSolverDerivedNodeValues(nodes), edges };
+  let graph = { nodes: only ? nodes : invalidateSolverDerivedNodeValues(nodes), edges };
   for (const processId of thermalProcessIds) {
     const updated = updateGraphContainingNode(
       graph.nodes,
       graph.edges,
       processId,
       ({ nodes: graphNodes, edges: graphEdges }) => {
-        let synced = syncLockedTemperatureChanges(graphNodes, graphEdges, new Map());
-        synced = syncLockedTransitions(synced.nodes, synced.edges);
-        return syncSharedMaterialTemperatures(synced.nodes, synced.edges);
+        let synced = syncLockedTemperatureChanges(graphNodes, graphEdges, new Map(), only);
+        synced = syncLockedTransitions(synced.nodes, synced.edges, only);
+        return only ? synced : syncSharedMaterialTemperatures(synced.nodes, synced.edges);
       },
       true,
     );
@@ -1929,6 +1929,29 @@ function pendingSolveDerivedState(nodes: AppNode[]) {
  */
 export interface SolverTrace {
   status: 'determined' | 'underdetermined' | 'conflict';
+  /** When another component is pending, only these independently verified
+   * nodes may contribute ranges. Absence never certifies an incomplete run. */
+  verifiedRangeNodeIds?: string[];
+  /** Separate unconfigured areas from affected or ambiguous nodes. */
+  unanchoredNodeIds?: string[];
+  /** Visible nodes of the linear component whose integer search stopped.
+   * No trial value from the interrupted pass is published. */
+  interruptedNodeIds?: string[];
+  /** Conditional calculations are explanations only. Keep them out of
+   * actualScale, edges, balances, thermal feedback and persisted values. */
+  conflictRegions?: {
+    processNodeIds: string[];
+    materialNodeIds: string[];
+    diagnosticIds: string[];
+    phase: 'continuous' | 'integer-rounding' | 'unknown';
+    facts: FixedFlows;
+    chains?: FlowChain[];
+    cuts?: SupplyCut[];
+    networkCuts?: NetworkCut[];
+    additionalCuts?: NetworkCut[];
+    supplyPlans?: SupplyPlans[];
+    stepGaps?: StepGap[];
+  }[];
   verification?: SolveResult['verification'];
   materialSurplusIssues?: SolveResult['materialSurplusIssues'];
   materialSurplusBalances?: SolveResult['materialSurplusBalances'];
@@ -1996,6 +2019,7 @@ interface AppState {
   diagnostics: AppDiagnostic[];
   /** 应用当前诊断中已验证的解决方案；返回 false 表示诊断或方案已经失效。 */
   applyDiagnosticRemedy: (diagnosticId: string, remedyId: string) => boolean;
+  applySupplyTrial: (trial: TrialResult) => boolean;
   diagnosticFocus: { nodeId: string; groupPath: string[]; openSettings: boolean; revision: number } | null;
   inspectDiagnosticNode: (nodeId: string, openSettings: boolean) => boolean;
   /** 欠定(解不唯一)的节点 id —— 台数没被唯一定下的过程 / 流量没被定下的物质。UI 标琥珀,提示需再钉个值或加需求。 */
@@ -2023,7 +2047,7 @@ interface AppState {
   inspectEdge: (ref: EdgeInspectionRef) => void;
   clearInspectedEdge: () => void;
   /** 按当前工具解释一次边点击：拖手=查看凭证，剪刀/优先级=执行原工具动作。 */
-  activateEdge: (ref: EdgeInspectionRef, cutEnd?: 'source' | 'target') => void;
+  activateEdge: (ref: EdgeInspectionRef, cutEnd?: 'source' | 'target', inletLabel?: boolean) => void;
   /** 优先级工具当前选中的级别 1-9(点边即把该级别刷到边上),默认 9 */
   priorityLevel: number;
   setPriorityLevel: (n: number) => void;
@@ -2136,6 +2160,7 @@ interface AppState {
   /** 为多主要元素物品选择实际材料；上游 recipe/prefab 锁定的节点不走此入口。 */
   setItemMaterial: (materialNodeId: string, primaryElementId: string | null) => void;
   /** 设物质状态温度：solve(独立待求) / fixed / variable(具名共享待求) / ignore。 */
+  setInletTemperature: (edgeId: string, targetId: string, config: MaterialTemperatureConfig) => string | undefined;
   setMaterialTemperature: (materialNodeId: string, config: MaterialTemperatureConfig | null) => void;
   /** 按名称设置物质的温度关系；同名自动共享，首次出现时自动生成内部身份。 */
   setTemperatureVariableName: (materialNodeId: string, name: string) => string | undefined;
@@ -2150,7 +2175,7 @@ interface AppState {
   /** 普通配方驱动是否把 Heat 输入接入平衡；专用热驱动走各自配置。 */
   setRecipeHeatMode: (procNodeId: string, mode: 'normal' | 'ignore') => void;
   /** 钉死某过程的台数/人数（如"养 N 个复制人"）；undefined 解除。会触发反向求解 */
-  setProcessCount: (procNodeId: string, count: number | undefined) => void;
+  setProcessCount: (procNodeId: string, count: number | undefined, raw?: string) => void;
   setProcessPortIgnored: (procNodeId: string, port: IgnoredProcessPort, ignored: boolean) => void;
   setDriverPortIgnored: (ref: EdgeInspectionRef, direction: 'input' | 'output', nodeId: string, ignored: boolean) => void;
   /** @deprecated 单食物兼容入口；新代码使用 setProcessFoods。 */
@@ -2602,6 +2627,22 @@ const recipePortEdgeData = (port: ProcPort, continuous: boolean, dir: 'in' | 'ou
   ...thermalPortEdgeData(port.materialId, dir),
 });
 
+// 静态配方不包含调谐和相变后的温度。只锁定当前泉配置实际产出的物质，保留汇流入口各自的来源。
+function bindGeyserOutputTemperature(edge: Edge, data: ProcessNodeData, materialId: string): Edge {
+  if (!streamsEnabled || materialId === 'Power') return edge;
+  const proc = processById.get(data.processId);
+  if (proc?.kind !== 'geyser' || isIgnoredLinearFlowEdge(edge)) return edge;
+  const geyser = geysers.find((g) => `geyser/${g.id}` === proc.entityId);
+  if (!geyser) return edge;
+  const ports = geyserPorts(geyser, data.geyser);
+  const port = ports.outputs.find((p) => p.materialId === materialId);
+  if (!port) return edge;
+  const temperatureC = port.temperatureC ?? ports.meta.tunedTempC;
+  if (!Number.isFinite(temperatureC)
+    || (edge.data?.temperatureC === temperatureC && edge.data.fixedProducerTemperature === true)) return edge;
+  return { ...edge, data: { ...edge.data, temperatureC, fixedProducerTemperature: true } };
+}
+
 // 在 (cx,cy) 放一个转化过程节点：建出它的【全部输入】(左) 和【全部输出】(右)，含副产物；同物质节点复用
 function placeProcess(
   nodes: AppNode[],
@@ -2655,7 +2696,8 @@ function placeProcess(
     const [n2, mId] = ensurePortMaterialNode(newNodes, newEdges, procNode.id, out.materialId, 'out', { x: cx + 320, y: fanY(i, effective.outputs.length) }, portScope, splitSameMaterial, out.itemMaterial, isFluidPump);
     newNodes = n2;
     const e = flowEdge(procNode.id, mId, out.rate, proc.continuous, out.materialId);
-    newEdges.push({ ...e, data: { ...(e.data as object), ...recipePortEdgeData(out, proc.continuous, 'out') } });
+    const output = { ...e, data: { ...(e.data as object), ...recipePortEdgeData(out, proc.continuous, 'out') } };
+    newEdges.push(bindGeyserOutputTemperature(output, procData, out.materialId));
     if (!knownNodeIds.has(mId)) {
       newNodes = markNodeForAutoPlacement(newNodes, mId, { anchorId: procNode.id, edgeId: e.id, direction: 'right' });
       knownNodeIds.add(mId);
@@ -2766,7 +2808,10 @@ function materialExternalPortsEqual(
     return left.source.schemaVersion === right.source.schemaVersion
       && left.source.materialId === right.source.materialId
       && left.source.unit === right.source.unit
-      && left.source.displayValue === right.source.displayValue;
+      && left.source.displayValue === right.source.displayValue
+      && left.source.rawDisplayValue === right.source.rawDisplayValue
+      && left.source.rawTime === right.source.rawTime
+      && left.source.rawHeat === right.source.rawHeat;
   }
   if (left.mode === 'balance' && right.mode === 'balance') {
     return left.dir === right.dir && left.priority === right.priority;
@@ -3697,6 +3742,9 @@ function syncSingleRecipeEdgeRates(nodes: AppNode[], edges: Edge[]): GraphBundle
     const pd = procNode.data as ProcessNodeData;
     const base = processById.get(pd.processId);
     const materialId = materialIdOfNode(nodes, matNodeId);
+    if (streamsEnabled && base?.kind === 'geyser' && dir === 'out' && materialId) {
+      return bindGeyserOutputTemperature(edge, pd, materialId);
+    }
     if (((base?.kind === 'plant' && pd.plant) || base?.entityId === ICE_MACHINE_ID || base?.entityId === DATA_MINER_ID || isRobotEnergyProcess(pd.processId)) && materialId) {
       // Dynamic processes use current native coefficients in the solver bridge.
       // Refresh only an unambiguous existing port, so old saved rate snapshots
@@ -3859,12 +3907,15 @@ type InverseTemperatureSolution = {
   config: Required<TemperatureChangeNodeConfig>;
   /** Signed per-flow enthalpy: positive releases Heat, negative absorbs Heat. */
   heatReleasedKDTUPerSPerGs: number;
+  /** Original energy measurement before temperature and per-flow projection. */
+  measurement?: { heatNodeId: string; flowGs: number; signed: number };
 };
 
 function syncLockedTemperatureChanges(
   nodes: AppNode[],
   edges: Edge[],
   inverseSolutions: ReadonlyMap<string, InverseTemperatureSolution> = new Map(),
+  only?: ReadonlySet<string>,
 ): { nodes: AppNode[]; edges: Edge[] } {
   let nextNodes = nodes;
   let nextEdges = edges;
@@ -3873,6 +3924,7 @@ function syncLockedTemperatureChanges(
       && temperatureChangeProcessDirection((n.data as ProcessNodeData).processId) === 'legacy')
     .map((n) => n.id);
   for (const procNodeId of temperatureProcessIds) {
+    if (only && !only.has(procNodeId)) continue;
     const procNode = nextNodes.find((n) => n.id === procNodeId);
     if (!procNode || procNode.data.kind !== 'process') continue;
     const inverseSolution = inverseSolutions.get(procNodeId);
@@ -3992,7 +4044,7 @@ function desiredTransitionPorts(proc: Process, cfg: TransitionNodeConfig) {
   return desired;
 }
 
-function syncLockedTransitions(nodes: AppNode[], edges: Edge[]): { nodes: AppNode[]; edges: Edge[] } {
+function syncLockedTransitions(nodes: AppNode[], edges: Edge[], only?: ReadonlySet<string>): { nodes: AppNode[]; edges: Edge[] } {
   let nextNodes = nodes;
   let nextEdges = edges;
   const transitionProcessIds = nodes
@@ -4003,6 +4055,7 @@ function syncLockedTransitions(nodes: AppNode[], edges: Edge[]): { nodes: AppNod
     })
     .map((n) => n.id);
   for (const procNodeId of transitionProcessIds) {
+    if (only && !only.has(procNodeId)) continue;
     const procNode = nextNodes.find((n) => n.id === procNodeId);
     if (!procNode || procNode.data.kind !== 'process') continue;
     const pd = procNode.data as ProcessNodeData;
@@ -4098,6 +4151,7 @@ function desiredSteamTurbinePorts(cfg: Required<SteamTurbineNodeConfig>) {
 function syncSharedMaterialTemperatures(nodes: AppNode[], edges: Edge[]): { nodes: AppNode[]; edges: Edge[] } {
   let nextNodes = nodes;
   let nextEdges = edges;
+  const geyserTemperatures = standaloneGeyserTemperatures(nodes, edges);
   const materialNodes = nextNodes.filter((n) => n.data.kind === 'material');
   type TemperatureAnchor = {
     kind: 'fixedProducer' | 'materialConfig' | 'steamTurbineIn' | 'temperatureChangeIn' | 'temperatureChangeOut' | 'transitionIn' | 'transitionOut';
@@ -4109,6 +4163,7 @@ function syncSharedMaterialTemperatures(nodes: AppNode[], edges: Edge[]): { node
 
   for (const matNode of materialNodes) {
     const materialId = (matNode.data as MaterialNodeData).materialId;
+    if (streamOutlet(nodes,edges,matNode.id,matNode.data as MaterialNodeData)?.kind === 'mix') continue;
     const ownTemp = (matNode.data as MaterialNodeData).temperature;
     const anchors: TemperatureAnchor[] = [];
     if ((ownTemp?.mode === 'fixed' || ownTemp?.mode === 'default') && Number.isFinite(ownTemp.valueC)) {
@@ -4182,6 +4237,7 @@ function syncSharedMaterialTemperatures(nodes: AppNode[], edges: Edge[]): { node
       const writeEditedAt = winner.locked ? anchor.editedAt : winner.editedAt;
 
       if (anchor.kind === 'materialConfig') {
+        if (geyserTemperatures.has(anchor.nodeId)) continue;
         nextNodes = nextNodes.map((n) => {
           if (n.id !== anchor.nodeId || n.data.kind !== 'material') return n;
           const md = n.data as MaterialNodeData;
@@ -5335,7 +5391,9 @@ function addProcess(
 
 // 本地持久化(方案 A):只存**源数据**(nodes/edges + UI 的 tool),不存派生态(balance/conflict——恢复后重 solve 重算)、
 //  不存静态 library(每次从默认目录初始化)。存储=localStorage(按域名隔离,刷新不丢,无需登录/后端)。
-export const useStore = create<AppState>()(persist(
+const createCanvasStore = () => {
+  const persistence = { hydrating: false, publishing: false };
+  return create<AppState>()(persist(
   (rawSet, readState, api) => {
   let graphEditDraft: AppState | undefined;
   const get = () => graphEditDraft ?? readState();
@@ -5436,6 +5494,7 @@ export const useStore = create<AppState>()(persist(
         const latest = get();
         if (editedRevision === solveRequestSequence && latest.autoSolve
           && latest.solveDirty && latest.solveStatus === 'idle') latest.solve();
+        releaseUnusedQueuedWorker();
       });
     }
     if (before) recordHistoryAfterSet(before);
@@ -5588,7 +5647,7 @@ export const useStore = create<AppState>()(persist(
     nodes: mapNodesDeep(state.nodes, (node) => (node.selected ? { ...node, selected: false } : node)),
   })),
   clearInspectedEdge: () => set({ inspectedEdge: null }),
-  activateEdge: (ref, cutEnd) => {
+  activateEdge: (ref, cutEnd, inletLabel) => {
     const normalized = { edgeId: ref.edgeId, groupPath: [...(ref.groupPath ?? [])] };
     const state = get();
     const scope = normalized.groupPath.length ? foldSubgraphAtPath(state.nodes, normalized.groupPath) : state;
@@ -5607,7 +5666,14 @@ export const useStore = create<AppState>()(persist(
     } else if (state.tool === 'priority' && normalized.groupPath.length === 0) {
       if (isMeaningfulEdgePriority(state.nodes, state.edges, edge)) state.setEdgePriority(edge.id, state.priorityLevel);
     } else if (state.tool === 'hand') {
-      state.inspectEdge(normalized);
+      if (isStreamInlet(edge) || inletLabel) {
+        // Inlet temperatures belong to the mixed material. Keep the internal
+        // one-to-one metering ratio out of the generic driver editor.
+        set({ inspectedEdge: null, nodes: mapNodesDeep(state.nodes, node => {
+          const selected = node.id === edge.target;
+          return selected === !!node.selected ? node : { ...node, selected };
+        }) });
+      } else state.inspectEdge(normalized);
     }
   },
   priorityLevel: 9,
@@ -6575,7 +6641,7 @@ export const useStore = create<AppState>()(persist(
     try {
       const placed = instantiateUserSystem(template, position, nextId, {
         freshTemperatureVariableId: nextTemperatureVariableId,
-        unavailableTemperatureVariableNames: temperatureVariablesOf(get().nodes).map((variable) => variable.name),
+        unavailableTemperatureVariableNames: temperatureVariablesOf(get().nodes, get().edges).map((variable) => variable.name),
       });
       if (!placed) {
         set({ notice: runtimeT('interaction', 'store.system.customInvalid', '自定义系统数据无效，无法放置') });
@@ -7580,7 +7646,7 @@ export const useStore = create<AppState>()(persist(
       return;
     }
     const tempState = mergeTemperatureState(nodes, edges, keepId, dropId, materialId);
-    if (tempState !== 'compatible') {
+    if (!streamsEnabled && tempState !== 'compatible') {
       get().setNotice(temperatureMergeFailureNotice('merge', tempState));
       return;
     }
@@ -7598,6 +7664,18 @@ export const useStore = create<AppState>()(persist(
     )) {
       get().setNotice(runtimeT('interaction', 'store.merge.surplusPolicyConflict',
         '两个物料使用不同的余量处理方式；请先统一设置，再合并。'));
+      return;
+    }
+    if (streamsEnabled && !scoped && !sourceIsBoundary && !targetIsBoundary) {
+      const join = joinStreamSupplies(nodes, edges, tgt, src, tempState !== 'compatible', nextId);
+      if (join) {
+        set(join);
+        get().solve();
+        return;
+      }
+    }
+    if (tempState !== 'compatible') {
+      get().setNotice(temperatureMergeFailureNotice('merge', tempState));
       return;
     }
     const targetTransport = normalizeTransportData(tgt.data).transport;
@@ -7706,6 +7784,13 @@ export const useStore = create<AppState>()(persist(
     };
     const e = edges.find((x) => x.id === edgeId);
     if (!e) return;
+    if (isStreamInlet(e)) {
+      // Separating a supply retains the original input with its temperature
+      // and settlement, and leaves the outlet connected to its consumers.
+      commitSplit(nodes, edges.filter(edge => edge.id !== edgeId));
+      get().solve();
+      return;
+    }
     const touchCount = (id: string) => edges.filter((x) => x.source === id || x.target === id).length;
     if ((e.data as { fold?: boolean } | undefined)?.fold) {
       const groupId = [e.source, e.target].find((id) => nodes.find((node) => node.id === id)?.data.kind === 'group');
@@ -8272,28 +8357,43 @@ export const useStore = create<AppState>()(persist(
     get().solve();
   },
 
+  applySupplyTrial: (trial) => {
+    const state = get();
+    if (state.solveDirty || state.solveStatus !== 'idle' || state.solveIncomplete) return false;
+    const nodes = consumeSupplyTrial(state,trial);
+    if (!nodes) return false;
+    const synced = syncFoldVisualEdges(
+      nodes,state.edges,new Map(state.balance.map(entry => [entry.nodeId,entry.net] as const)),
+    );
+    state.beginHistoryBatch();
+    try {
+      set({nodes:synced.nodes, edges:synced.edges});
+      get().solve();
+    } finally {
+      get().endHistoryBatch();
+    }
+    return true;
+  },
+
   applyDiagnosticRemedy: (diagnosticId, remedyId) => {
-    const diagnostic = get().diagnostics.find((candidate) => candidate.id === diagnosticId);
+    const state = get();
+    if (state.solveDirty || state.solveStatus !== 'idle' || state.solveIncomplete) return false;
+    const diagnostic = state.diagnostics.find((candidate) => candidate.id === diagnosticId);
     if (!diagnostic) return false;
     const remedy = diagnostic.remedies.find((candidate) =>
       candidate.id === remedyId && candidate.verification === 'resolves');
-    if (!remedy) return false;
+    if (!remedy || !canApplyRemedy(remedy.action, findNodeDeep(state.nodes, remedyTarget(remedy.action))?.data)) return false;
 
     get().beginHistoryBatch();
     try {
       const action = remedy.action;
-      if (action.kind === 'set-material-balance') {
-        get().setExternalPort(action.materialNodeId, {
-          mode: 'balance',
-          dir: action.direction === 'input' ? 'in' : 'out',
-        });
-      } else if (action.kind === 'release-process-count') {
+      if (action.kind === 'release-process-count') {
         get().setProcessCount(action.processNodeId, undefined);
-      } else if (action.kind === 'release-boundary-pin') {
-        get().setExternalPort(action.materialNodeId, {
-          mode: 'balance',
-          dir: action.direction === 'input' ? 'in' : 'out',
-        });
+      } else if (action.kind === 'release-boundary-pin'
+          && !materialSettlementContext(state.nodes, state.edges).isIntermediate(action.materialNodeId)) {
+        // An open end already has the right implicit direction. Do not
+        // leave a dormant breakpoint which activates on a later connection.
+        get().setExternalPort(action.materialNodeId, null, true);
       } else {
         get().setExternalPort(action.materialNodeId, {
           mode: 'balance',
@@ -8304,9 +8404,13 @@ export const useStore = create<AppState>()(persist(
       get().endHistoryBatch();
     }
 
-    const resolved = !get().diagnostics.some((candidate) =>
-      candidate.id === diagnosticId || candidate.code === diagnostic.code);
-    get().setNotice(diagnosticRemedyNotice(resolved));
+    const after = get();
+    // In browsers a coalesced Worker solve is still pending here. Let its
+    // actual results replace the old issue, with no premature success toast.
+    if (!after.solveDirty && after.solveStatus === 'idle' && !after.solveIncomplete) {
+      const resolved = !after.conflict && !after.diagnostics.some(d => d.blocking || d.id === diagnosticId);
+      after.setNotice(diagnosticRemedyNotice(resolved));
+    }
     return true;
   },
 
@@ -8431,9 +8535,40 @@ export const useStore = create<AppState>()(persist(
     get().solve();
   },
 
+  setInletTemperature: (edgeId, targetId, config) => {
+    const state = get();
+    const name = config.mode === 'variable' ? normalizeTemperatureVariableName(config.variableName ?? '') : '';
+    const variableId = name ? temperatureVariablesOf(state.nodes, state.edges).find(v => v.name === name)?.id
+      ?? nextTemperatureVariableId() : undefined;
+    const editedAt = nextTemperatureEditVersion();
+    const next: MaterialTemperatureConfig = variableId ? { mode: 'variable', variableName: name, variableId, editedAt }
+      : config.mode === 'fixed' && Number.isFinite(config.valueC) ? { mode: 'fixed', valueC: config.valueC, editedAt }
+        : { mode:'solve', editedAt };
+    const {graph, updated} = updateGraphContainingNode(state.nodes, state.edges, targetId, ({nodes, edges}) => {
+      const data = nodes.find(n => n.id === targetId)?.data;
+      const outlet = data?.kind === 'material' ? streamOutlet(nodes, edges, targetId, data) : undefined;
+      const edge = outlet?.kind === 'mix' && outlet.incoming.find(e => e.id === edgeId);
+      if (!edge || data?.kind !== 'material') return { nodes, edges };
+      const src = nodes.find(n => n.id === edge.source)?.data;
+      if (src?.kind !== 'process' || processInlet(edge,src,data).locked) return { nodes, edges };
+      const prepared = normalizeInletTemperatures(nodes,edges);
+      return {nodes:prepared.nodes, edges:prepared.edges.map(e=>e.id===edge.id
+        ? {...e, data:{...e.data,inletTemperature:next,inletSolvedC:undefined}} : e)};
+    });
+    if (updated && (graph.edges !== state.edges || graph.nodes !== state.nodes)) {
+      set(graph);
+      get().solve();
+    }
+    return variableId;
+  },
+
   setMaterialTemperature: (materialNodeId, config) => {
     const material = findNodeDeep(get().nodes, materialNodeId);
     if (material?.data.kind === 'material' && isRocketTravelMaterialId(material.data.materialId)) return;
+    if (streamsEnabled) {
+      const graph = compileSystemGraph(get().sourceGraph);
+      if (standaloneGeyserTemperatures(graph.nodes, graph.edges).has(materialNodeId)) return;
+    }
     const temperatureEditVersion = nextTemperatureEditVersion();
     let resolvedConfig = config;
     if (config?.mode === 'variable') {
@@ -8445,7 +8580,7 @@ export const useStore = create<AppState>()(persist(
         };
       } else {
         const requestedId = typeof config.variableId === 'string' ? config.variableId.trim() : '';
-        const variables = temperatureVariablesOf(get().nodes);
+        const variables = temperatureVariablesOf(get().nodes, get().edges);
         const existingByName = variables.find((variable) => variable.name === variableName);
         const requestedIdOwner = variables.find((variable) => variable.id === requestedId);
         const variableId = existingByName?.id
@@ -8536,7 +8671,7 @@ export const useStore = create<AppState>()(persist(
   setTemperatureVariableName: (materialNodeId, rawName) => {
     const name = normalizeTemperatureVariableName(rawName);
     if (!name) return undefined;
-    const existing = temperatureVariablesOf(get().nodes).find((variable) => variable.name === name);
+    const existing = temperatureVariablesOf(get().nodes, get().edges).find((variable) => variable.name === name);
     const variableId = existing?.id ?? nextTemperatureVariableId();
     get().setMaterialTemperature(materialNodeId, {
       mode: 'variable',
@@ -8551,7 +8686,7 @@ export const useStore = create<AppState>()(persist(
   ),
 
   assignTemperatureVariable: (materialNodeId, variableId) => {
-    const variable = temperatureVariablesOf(get().nodes).find((candidate) => candidate.id === variableId);
+    const variable = temperatureVariablesOf(get().nodes, get().edges).find((candidate) => candidate.id === variableId);
     if (!variable) return;
     get().setMaterialTemperature(materialNodeId, {
       mode: 'variable',
@@ -8563,13 +8698,19 @@ export const useStore = create<AppState>()(persist(
   renameTemperatureVariable: (variableId, rawName) => {
     const name = normalizeTemperatureVariableName(rawName);
     if (!name) return;
-    const duplicate = temperatureVariablesOf(get().nodes).find((candidate) => candidate.id !== variableId && candidate.name === name);
+    const duplicate = temperatureVariablesOf(get().nodes, get().edges).find((candidate) => candidate.id !== variableId && candidate.name === name);
     if (duplicate) {
       get().setNotice(runtimeT('interaction', 'store.temperatureVariableNameExists', '已有同名温度变量，请直接选择'));
       return;
     }
+    const renamed = mapEdgesDeep(get().nodes, get().edges, edge => {
+      const config = edge.data?.inletTemperature as MaterialTemperatureConfig | undefined;
+      return validTemperatureVariableRef(config) && config.variableId === variableId
+        ? { ...edge, data: { ...edge.data, inletTemperature: { ...config, variableName: name } } } : edge;
+    });
     set({
-      nodes: mapNodesDeep(get().nodes, (node) => {
+      edges: renamed.edges,
+      nodes: mapNodesDeep(renamed.nodes, (node) => {
         if (node.data.kind !== 'material') return node;
         const data = node.data as MaterialNodeData;
         if (!validTemperatureVariableRef(data.temperature) || data.temperature.variableId !== variableId) return node;
@@ -8686,16 +8827,22 @@ export const useStore = create<AppState>()(persist(
     get().solve();
   },
 
-  setProcessCount: (procNodeId, count) => {
+  setProcessCount: (procNodeId, count, raw) => {
+    if (rattleOnly && raw != null && count != null && !canStoreDecimal(raw.trim(), count)) return;
     const valid = count != null && count > 0; // 钉死 ≤0 无意义(0 只不是固定值)→ 取消钉死,交回求解
     const target = findNodeDeep(get().nodes, procNodeId);
+    const countInput = target?.data.kind === 'process'
+      && (rattleOnly ? hasCountText : countSource)(count, raw, isRocketProcessId(target.data.processId))
+      ? raw?.trim() : undefined;
+    const pinSource = countInput !== undefined || (target?.data.kind === 'process' && target.data.countInput != null)
+      ? { countInput } : {};
     if (target?.data.kind === 'process' && target.data.processId === 'd:standard') {
       const updated = updateGraphContainingNode(get().nodes, get().edges, procNodeId, ({ nodes, edges }) => {
         const node = nodes.find((item) => item.id === procNodeId)!;
-        const next = { ...node.data, count: valid ? count : undefined, pinned: valid } as ProcessNodeData;
+        const next = { ...node.data, ...pinSource, count: valid ? count : undefined, pinned: valid } as ProcessNodeData;
         return reconcilePorts(nodes, edges, node,
           desiredDuplicantProviderPorts(processById.get('d:standard')!, next),
-          { count: next.count, pinned: next.pinned });
+          { ...pinSource, count: next.count, pinned: next.pinned });
       });
       if (updated.updated) set({ nodes: updated.graph.nodes, edges: updated.graph.edges });
       get().solve();
@@ -8708,6 +8855,7 @@ export const useStore = create<AppState>()(persist(
             ? { ...n, data: { ...n.data, count: 1, pinned: true } }
             : { ...n, data: {
               ...n.data,
+              ...pinSource,
               count: valid
                 ? (isRocketProcessId((n.data as ProcessNodeData).processId) ? Math.min(1, count) : count)
                 : undefined,
@@ -8912,7 +9060,11 @@ export const useStore = create<AppState>()(persist(
         materialId: p.materialId,
         rate: p.rate,
         dir: 'out',
-        edgeData: { temperatureC: p.temperatureC ?? ports.meta.tunedTempC },
+        edgeData: {
+          temperatureC: p.temperatureC ?? ports.meta.tunedTempC,
+          ...(streamsEnabled && Number.isFinite(p.temperatureC ?? ports.meta.tunedTempC)
+            ? { fixedProducerTemperature: true } : {}),
+        },
       });
       const next = reconcilePorts(nodes, edges, procNode, desired, { geyser });
       return { nodes: next.nodes, edges: next.edges };
@@ -9699,6 +9851,7 @@ export const useStore = create<AppState>()(persist(
     if (!get().autoSolve) {
       if (autoSolveTimer != null) clearTimeout(autoSolveTimer);
       autoSolveTimer = null;
+      releaseQueuedWorker();
       const nodes = get().nodes;
       setWithoutHistory({
         ...pendingSolveDerivedState(nodes),
@@ -9724,8 +9877,13 @@ export const useStore = create<AppState>()(persist(
       });
       autoSolveTimer = window.setTimeout(() => {
         autoSolveTimer = null;
-        if (get().autoSolve && get().solveStatus === 'queued') get().calculateNow();
+        try {
+          if (get().autoSolve && get().solveStatus === 'queued') get().calculateNow();
+        } finally {
+          releaseUnusedQueuedWorker();
+        }
       }, 240);
+      if (get().nodes.length > 0 && get().solveStatus === 'queued') prepareQueuedWorker();
       return;
     }
     get().calculateNow();
@@ -9756,17 +9914,25 @@ export const useStore = create<AppState>()(persist(
   calculateNow: (options = {}) => {
     if (get().solveStatus === 'running') return;
     const requestId = ++solveRequestSequence;
-    if (autoSolveTimer != null) clearTimeout(autoSolveTimer);
-    autoSolveTimer = null;
+    if (autoSolveTimer != null) {
+      clearTimeout(autoSolveTimer);
+      autoSolveTimer = null;
+      queueMicrotask(releaseUnusedQueuedWorker);
+    }
     const sourceView = projectSystemGraph(get().sourceGraph);
     const sourceNodes = sourceView.nodes as AppNode[];
     const sourceEdges = sourceView.edges;
     const inputKey = solveInputKey(get().sourceGraph);
+    const publish = (update: Partial<AppState>) => {
+      const previous = persistence.publishing;
+      persistence.publishing = true;
+      try { setWithoutHistory(update); } finally { persistence.publishing = previous; }
+    };
     const commitSolved = (solved: SolveGraphResult) => {
       // Also guard callers that update the source through the low-level store
       // API. A request id alone does not prove the authored model is unchanged.
       if (inputKey !== solveInputKey(get().sourceGraph)) {
-        setWithoutHistory({ solveStatus: 'idle', solveDirty: get().nodes.length > 0 });
+        publish({ solveStatus: 'idle', solveDirty: get().nodes.length > 0 });
         if (get().autoSolve) get().solve();
         return;
       }
@@ -9789,7 +9955,7 @@ export const useStore = create<AppState>()(persist(
         && located?.ok
         && located.location.edges.some((edge) => edge.id === inspectedEdge.edgeId)
       );
-      setWithoutHistory({
+      publish({
         ...solvedState,
         nodes,
         edges,
@@ -9805,13 +9971,28 @@ export const useStore = create<AppState>()(persist(
       });
     };
 
+    const failed = (error: unknown) => {
+      if (requestId !== solveRequestSequence || error instanceof SolveGraphWorkerCancelledError) return;
+      const pending = rattleOnly ? unavailableResult(normalizePendingSolveGraph(get().nodes, get().edges)) : undefined;
+      publish({
+        ...pending,
+        solveStatus: 'idle', solveDirty: get().nodes.length > 0,
+        notice: runtimeT('interaction', 'store.calculationFailed', '计算失败：{{error}}', {
+          error: error instanceof Error ? error.message : String(error),
+        }),
+      });
+    };
     // Node/无 Worker 的回归环境保持同步语义；真实浏览器把完整求解移到独立线程。
     if (typeof window === 'undefined' || typeof Worker === 'undefined') {
-      commitSolved(solveGraph(sourceNodes, sourceEdges, options));
+      try { commitSolved(solveGraph(sourceNodes, sourceEdges, options)); }
+      catch (error) {
+        if (!rattleOnly) throw error;
+        failed(error);
+      }
       return;
     }
 
-    setWithoutHistory({
+    publish({
       solveStatus: 'running',
       solveDirty: sourceNodes.length > 0,
       solveIncomplete: null,
@@ -9821,14 +10002,11 @@ export const useStore = create<AppState>()(persist(
       void solveGraphInWorker(sourceNodes, sourceEdges, options).then((solved) => {
         if (requestId !== solveRequestSequence) return;
         commitSolved(solved);
-      }).catch((error: unknown) => {
-        if (requestId !== solveRequestSequence || error instanceof SolveGraphWorkerCancelledError) return;
-        setWithoutHistory({ solveStatus: 'idle', solveDirty: get().nodes.length > 0 });
-        setWithoutHistory({ notice: runtimeT('interaction', 'store.calculationFailed', '计算失败：{{error}}', { error: error instanceof Error ? error.message : String(error) }) });
-      });
+      }).catch(failed);
     } catch (error) {
+      if (rattleOnly) return failed(error);
       if (requestId !== solveRequestSequence) return;
-      setWithoutHistory({
+      publish({
         solveStatus: 'idle',
         solveDirty: get().nodes.length > 0,
         notice: runtimeT('interaction', 'store.calculationStartFailed', '无法启动后台计算：{{error}}', { error: error instanceof Error ? error.message : String(error) }),
@@ -9901,7 +10079,7 @@ export const useStore = create<AppState>()(persist(
   },
   {
     name: CANVAS_PERSIST_KEY,
-    storage: persistStorage,
+    storage: createJSONStorage<PersistedCanvasState>(() => createResilientStorage(persistence)),
     version: CANVAS_PERSIST_VERSION,
     skipHydration: true,
     // 只持久化源数据(nodes/edges);顺手清掉运行时 UI 标记(选中/拖拽中),免得刷新后误开详情面板或残留拖拽态。
@@ -10005,20 +10183,30 @@ export const useStore = create<AppState>()(persist(
     },
     // merge 已在局部变量中完成校验与证据绑定；恢复回调顶高 ID，并在自动模式启动后台求解。
     // 任何异常都交给启动门清除活动缓存并回退为空状态，不能让坏数据进入渲染层。
-    onRehydrateStorage: () => (state, error) => {
-      if (error || !state) {
-        persistenceHydrationError = error ?? new Error('本地画布恢复未返回状态');
-        return;
-      }
-      try {
-        bumpIdCounterFrom(state.nodes, state.edges);
-        if (state.autoSolve && state.solveDirty) state.calculateNow();
-      } catch (err) {
-        persistenceHydrationError = err;
-      }
+    onRehydrateStorage: () => {
+      persistence.hydrating = true;
+      return (state, error) => {
+        persistence.hydrating = false;
+        if (error || !state) {
+          persistenceHydrationError = error ?? new Error('本地画布恢复未返回状态');
+          return;
+        }
+        try {
+          bumpIdCounterFrom(state.nodes, state.edges);
+          if (state.autoSolve && state.solveDirty) state.calculateNow();
+        } catch (err) {
+          persistenceHydrationError = err;
+        }
+      };
     },
   },
-));
+  ));
+};
+
+// The solver Worker imports the graph functions from this module, but never
+// subscribes to UI state. Keep the storage adapter and the store together so
+// the production bundle can omit both when useStore is unused.
+export const useStore = /* @__PURE__ */ createCanvasStore();
 
 // ── 动态计算图（驱动模型 + 推/拉松弛）─────────────────────────────────────
 // 固定值都是「实体/边界的一个数」，靠它驱动整张图收敛：
@@ -10056,20 +10244,7 @@ export interface SolveGraphOptions {
   exactVerification?: boolean;
 }
 
-export interface IncrementalComponentSolveTrace {
-  inversePass: number;
-  componentKey: string;
-  driverIds: string[];
-  materialIds: string[];
-  cache: 'hit' | 'miss';
-  /** 本轮真正送入线性/整数核心的 Driver 数；命中时为 0。 */
-  solvedDriverCount: number;
-  /** 本轮直接复用已完成结果的 Driver 数；未命中时为 0。 */
-  reusedDriverCount: number;
-  /** 为保持冷热求解预算语义一致，本分量实际消耗或命中后回放的节点数。 */
-  integerBudgetCost: number;
-  fallbackBudgetCost: number;
-}
+export interface IncrementalComponentSolveTrace extends FlowTrace { inversePass: number }
 
 export interface IncrementalSolveStats {
   cacheHits: number;
@@ -10079,41 +10254,46 @@ export interface IncrementalSolveStats {
   components: IncrementalComponentSolveTrace[];
 }
 
-export interface SolveGraphRuntime {
-  /** 复用投影后的独立分量核心结果。 */
-  readonly componentCache: LinearComponentSolveCache<unknown>;
-  readonly conflictDiagnosticCache?: LinearComponentSolveCache<{ diagnostics: AppDiagnostic[]; probeCost: number }>;
-}
-
-/**
- * 创建一次后台求解生命周期内共享的增量运行时。
- * 普通同步 solveGraph 默认不共享状态；浏览器 Worker 终止时缓存也随之销毁。
- */
-export function createSolveGraphRuntime(maxCachedComponents = 64): SolveGraphRuntime {
-  return { componentCache: createLinearComponentSolveCache<unknown>(maxCachedComponents),
-    conflictDiagnosticCache: createLinearComponentSolveCache(maxCachedComponents) };
-}
+export type SolveGraphRuntime = FlowRuntime;
+/** Each worker owns a separate bounded flow session. */
+export const createSolveGraphRuntime = createFlowRuntime;
 
 export type SolveGraphResult = Pick<AppState, 'nodes' | 'edges' | 'balance' | 'poolBalance' | 'poolPorts' | 'solveTrace' | 'conflict' | 'diagnostics' | 'undetermined' | 'solveIncomplete'> & {
   /** 仅用于性能回归与后台调试，提交到画布状态前会移除。 */
   incrementalSolve?: IncrementalSolveStats;
 };
 
-interface ThermalFeedbackState {
-  /** 已执行的热需求反馈 LP 次数；首遍没有 feedback。 */
-  iteration: number;
-  /** 每个 Heat 账本的总热学需求。0 也是已确认结果，不等同于缺失。 */
-  demands: ReadonlyMap<string, number>;
-  /** 由首遍已确定的 thermalPending 放热边提供的固定 Heat 供给。 */
-  supplies: ReadonlyMap<string, number>;
-  /**
-   * 首遍选中的外部热学供给边。后续反馈只重算这些边，避免刚被供给驱动起来的
-   * 系统内部相变又反过来抵消供给，形成 0→运行→0 的反馈振荡。
-   */
-  supplyTermEdgeIds: ReadonlyMap<string, ReadonlySet<string>>;
+interface CanvasPass extends GraphBundle {
+  inverseSolutions: ReadonlyMap<string, InverseTemperatureSolution>;
+  pendingSource?: Readonly<GraphBundle>;
+  earlierRefusals?: ReadonlySet<string>;
 }
 
-const MAX_THERMAL_FEEDBACK_ITERATIONS = 2;
+// A recalculation can start from a previously solved graph. Only the
+// authored coefficients, not its old totals or inlet solution, survive.
+function unavailableEdge(edge: Edge): Edge {
+  if (edge.data?.pending || edge.data?.fold) return edge;
+  const { inletSolvedC: _inlet, streamFlowGs: _flow, ...source } = edge.data ?? {};
+  return { ...edge, data: {
+    ...source, undetermined: true, label: runtimeT('calculation', 'edge.pending', '待求'),
+  } };
+}
+
+function unavailableResult(graph: GraphBundle): SolveGraphResult {
+  const pending = mapEdgesDeep(graph.nodes, graph.edges, unavailableEdge);
+  const flat = flattenFoldSubgraphs(pending.nodes, pending.edges);
+  const driverIds = flat.nodes.filter(n => n.data.kind === 'process').map(n => n.id);
+  const materialIds = flat.nodes.filter(n => n.data.kind === 'material').map(n => n.id);
+  const undetermined = [...driverIds, ...materialIds];
+  return {
+    ...pending, ...pendingSolveDerivedState(pending.nodes), undetermined,
+    solveTrace: {
+      status: 'underdetermined', processes: {}, edges: {},
+      verification: { complete: false, issues: [{ reason: 'verification-incomplete', driverIds, materialIds }] },
+      nodeReasons: Object.fromEntries(undetermined.map(id => [id, 'verification-incomplete'])),
+    },
+  };
+}
 
 function topologyBlockedSolveResult(
   topologyIssues: readonly AmbiguousProcessPortIssue[],
@@ -10165,7 +10345,21 @@ export function solveGraph(
       }],
     };
   }
-  const result = solveGraphPass(nodes, edges, new Map(), 0, options, undefined, runtime, componentEvents);
+  const result = attemptSolve(() => runPropertyModel<CanvasPass, SolveGraphResult | undefined>(
+    { nodes, edges, inverseSolutions: new Map() },
+    (model, pass) => {
+      const outcome = projectCanvasPass(model, pass, options, runtime, componentEvents);
+      return outcome && 'next' in outcome ? outcome : { value: outcome };
+    },
+  ));
+  if (!result) {
+    // A refusal outside a component has no narrower safe publication boundary.
+    return unavailableResult(normalizePendingSolveGraph(nodes, edges));
+  }
+  const regions = result.solveTrace.conflictRegions;
+  if (regions?.length && !result.solveIncomplete) {
+    attemptSolve(() => prepareSupplyPlans(result.nodes, result.diagnostics, regions));
+  }
   if (!runtime) return result;
   return {
     ...result,
@@ -10179,17 +10373,14 @@ export function solveGraph(
   };
 }
 
-function solveGraphPass(
-  nodes: AppNode[],
-  edges: Edge[],
-  inverseSolutions: ReadonlyMap<string, InverseTemperatureSolution>,
-  inversePass: number,
-  options: SolveGraphOptions,
-  pendingSource?: Readonly<{ nodes: AppNode[]; edges: Edge[] }>,
-  runtime?: SolveGraphRuntime,
-  componentEvents: IncrementalComponentSolveTrace[] = [],
-  thermalFeedback?: ThermalFeedbackState,
-): SolveGraphResult {
+function projectCanvasPass(
+  model: CanvasPass, pass: PropertyPass, options: SolveGraphOptions,
+  runtime: SolveGraphRuntime | undefined, componentEvents: IncrementalComponentSolveTrace[],
+): SolveGraphResult | { next: CanvasPass } | undefined {
+  const { inverseSolutions, pendingSource } = model;
+  let { nodes, edges, earlierRefusals } = model;
+  const inversePass = pass.rebuilt ? 1 : 0;
+  const thermalFeedback = pass.feedback;
   const inputNodes = nodes;
   const inputEdges = edges;
   let normalizedTopologyPendingGraph: GraphBundle | undefined;
@@ -10247,9 +10438,7 @@ function solveGraphPass(
     normalizedPendingGraph ??= normalizePendingSolveGraph(sourceNodes, sourceEdges);
     return normalizedPendingGraph;
   };
-  const incompleteResult = (result: ReturnType<typeof solveIntMinMax>): SolveGraphResult | undefined => {
-    const search = result.integerSearch;
-    if (!search || search.complete) return undefined;
+  const incompleteResult = (search: NonNullable<SolveResult['integerSearch']>): SolveGraphResult => {
     const pendingGraph = pendingGraphForCurrentPass();
     return {
       nodes: pendingGraph.nodes,
@@ -10262,39 +10451,9 @@ function solveGraphPass(
       },
     };
   };
-  const thermalFeedbackBlockedResult = (
-    heatNodeIds: readonly string[],
-    message: string,
-  ): SolveGraphResult => {
-    const pendingGraph = pendingGraphForCurrentPass();
-    const uniqueNodeIds = [...new Set(heatNodeIds)];
-    const diagnostic: AppDiagnostic = {
-      id: `thermal.feedback:${uniqueNodeIds.slice().sort().join(':')}`,
-      code: 'thermal.equation-conflict',
-      source: 'thermal',
-      severity: 'error',
-      blocking: true,
-      subjects: uniqueNodeIds.map((nodeId) => ({ nodeId, role: 'affected' as const })),
-      evidence: [{
-        kind: 'thermal-equation',
-        heatNodeIds: uniqueNodeIds,
-        variableKeys: [],
-        reason: 'heat-balance',
-        variableNames: [],
-      }],
-      remedies: [],
-    };
-    return {
-      nodes: pendingGraph.nodes,
-      edges: pendingGraph.edges,
-      ...pendingSolveDerivedState(pendingGraph.nodes),
-      solveTrace: { status: 'conflict', processes: {}, edges: {} },
-      conflict: { nodeIds: uniqueNodeIds, messages: [message] },
-      diagnostics: [diagnostic],
-    };
-  };
   ({ nodes, edges } = flattenFoldSubgraphs(nodes, edges));
   edges = markRetiredBiologicalHeatEdges(nodes, edges).filter((edge) => !isRetiredBiologicalHeatEdge(edge));
+  ({ nodes, edges } = normalizeInletTemperatures(nodes, edges));
   ({ nodes, edges } = syncLockedTemperatureChanges(nodes, edges, inverseSolutions));
   ({ nodes, edges } = syncLockedTransitions(nodes, edges));
   ({ nodes, edges } = syncSharedMaterialTemperatures(nodes, edges));
@@ -10444,7 +10603,9 @@ function solveGraphPass(
       if (md.temperature?.mode === 'variable' || (md.temperature?.mode === 'solve' && (md.temperature.editedAt ?? 0) > 0)) markAnchored(n.id);
     }
   }
-  const isAnchoredNode = (id: string) => anchoredComponents.has(solveComponentOf.get(id) ?? '');
+  const held = new Set<string>();
+  const deferred: ReturnType<typeof thermalNotice>[] = [];
+  const isAnchoredNode = (id: string) => !held.has(id) && anchoredComponents.has(solveComponentOf.get(id) ?? '');
 
   // ── 线性求解(替代旧启发式松弛)──────────────────────────────────────────
   // 画布 → 线性系统:每过程=一个配方驱动(规模=台数变量)、每物质=物料平衡。
@@ -10456,221 +10617,23 @@ function solveGraphPass(
   const { graph, topologyIssues, ignoredPortRates, ignoredDriverPortRates } = storeToLinear(nodes, edges, {
     autoSlackOpenEnds: true,
     fixedMaterialDemands: thermalFeedback?.demands,
+    exactVerification: options.exactVerification === true,
     fixedMaterialSupplies: thermalFeedback?.supplies,
   });
   if (topologyIssues.length > 0) {
     return topologyBlockedSolveResult(topologyIssues, topologyPendingGraph());
   }
-  // 平衡断点从建模起允许结算缺口；外补最小化严格先于继承供给的利用目标。
-  // 只有真实需求会产生必要缺口，不再根据双锚点或锁环决定补入资格。
-  // 运输池、普通材料和显式供给上限仍使用各自的硬边界。
-  const canvasConditionalInputMaterials = new Set(graph.boundaries
-    .filter((boundary) => boundary.minimizeImport)
-    .map((boundary) => boundary.material));
-  const allConditionalInputMaterials = new Set(canvasConditionalInputMaterials);
-  // 拆分分量不能把一次 solveGraph 的整数节点上限复制 N 份。
-  // 所有分量共享同一账本；任一分量未完成时仍整图待求。
-  const integerSolveBudget = {
-    nodeBudget: Math.max(0, Math.floor(options.maxIntegerSearchNodes ?? 512)),
-    remaining: Math.max(0, Math.floor(options.maxIntegerSearchNodes ?? 512)),
-  };
-  // 保留增量统计字段的兼容结构；统一求解不再执行外补资格反事实，成本为零。
-  const fallbackProbeBudget = {
-    nodeBudget: Math.max(0, Math.floor(options.maxIntegerSearchNodes ?? 512)),
-    remaining: Math.max(0, Math.floor(options.maxIntegerSearchNodes ?? 512)),
-  };
-  type ProjectedComponentSolve =
-    | { incomplete: SolveGraphResult }
-    | {
-        activeGraph: Graph;
-        result: SolveResult;
-        fallbackAmbiguousDrivers: Set<string>;
-        fallbackAmbiguousBoundaries: Set<string>;
-        zeroCycleDiagnostics?: AppDiagnostic[];
-        zeroCycleContextKey?: string;
-        zeroCycleProbeCost?: number;
-      };
-  const solveProjectedComponent = (graph: Graph): ProjectedComponentSolve => {
-  // 每个分量只执行统一的断点整数求解，实际搜索成本计入全图共享预算。
-  const componentNodeBudget = integerSolveBudget.remaining;
-  let componentExploredNodes = 0;
-  const graphMaterials = new Set([
-    ...graph.boundaries.map((boundary) => boundary.material),
-    ...graph.drivers.flatMap((driver) => driver.recipes.flatMap((recipe) => Object.keys(recipe.rates))),
-  ]);
-  const strictClosedMaterials = new Set(graph.strictClosedMaterials ?? []);
-  const conditionalInputMaterials = new Set([...allConditionalInputMaterials]
-    .filter((material) => graphMaterials.has(material) && !strictClosedMaterials.has(material)));
-  const graphDriverById = new Map(graph.drivers.map((driver) => [driver.id, driver] as const));
-  // 这里只分析外补解的发布歧义，不授予或收回任何补入资格。
-  const findBreakpointImportComponents = () => {
-    const undirected = new Map<string, Set<string>>();
-    const directed = new Map<string, Set<string>>();
-    const hardAnchors = new Set<string>();
-    const materialKey = (material: string) => `material\u0000${material}`;
-    const driverKey = (driver: string) => `driver\u0000${driver}`;
-    const addDirected = (from: string, to: string) => {
-      (directed.get(from) ?? directed.set(from, new Set()).get(from)!).add(to);
-      if (!directed.has(to)) directed.set(to, new Set());
-      (undirected.get(from) ?? undirected.set(from, new Set()).get(from)!).add(to);
-      (undirected.get(to) ?? undirected.set(to, new Set()).get(to)!).add(from);
-    };
-    for (const driver of graph.drivers) {
-      const key = driverKey(driver.id);
-      if (driver.fixedCount != null && driver.fixedCountOrigin !== 'solver') hardAnchors.add(key);
-      for (const recipe of driver.recipes) for (const [material, rate] of Object.entries(recipe.rates)) {
-        if (Math.abs(rate) <= EPS) continue;
-        if (rate < 0) addDirected(materialKey(material), key);
-        else addDirected(key, materialKey(material));
-      }
-    }
-    for (const boundary of graph.boundaries) {
-      if (boundary.fixedValue != null || boundary.maxImport != null || boundary.minExport != null) {
-        hardAnchors.add(materialKey(boundary.material));
-      }
-    }
-    const componentOf = new Map<string, string>();
-    const componentMembers = new Map<string, Set<string>>();
-    const integerChoiceComponents = new Set<string>();
-    const inputCapableMaterials = new Set<string>();
-    const knownComponent = new Map<string, string>();
-    for (const material of conditionalInputMaterials) {
-      const start = materialKey(material);
-      let component = knownComponent.get(start);
-      if (component == null) {
-        const members = new Set([start]), queue = [start];
-        for (let index = 0; index < queue.length; index++) for (const next of undirected.get(queue[index]) ?? []) {
-          if (!members.has(next)) { members.add(next); queue.push(next); }
-        }
-        component = [...members].sort()[0];
-        componentMembers.set(component, members);
-        for (const member of members) {
-          knownComponent.set(member, component);
-          if (member.startsWith('driver\u0000')) {
-            const driver = graphDriverById.get(member.slice('driver\u0000'.length));
-            if (driver?.discrete && driver.fixedCount == null) integerChoiceComponents.add(component);
-          }
-        }
-      }
-      componentOf.set(material, component);
-      const seen = new Set([start]), queue = [start];
-      for (let index = 0; index < queue.length && !inputCapableMaterials.has(material); index++) {
-        for (const next of directed.get(queue[index]) ?? []) {
-          if (hardAnchors.has(next)) { inputCapableMaterials.add(material); break; }
-          if (!seen.has(next)) { seen.add(next); queue.push(next); }
-        }
-      }
-    }
-    return { componentOf, componentMembers, integerChoiceComponents, inputCapableMaterials };
-  };
-  let fallbackAmbiguousDrivers = new Set<string>();
-  let fallbackAmbiguousBoundaries = new Set<string>();
-  const activeGraph = graph;
-  const solveLinear = (target: typeof graph) => {
-    const result = solveIntMinMax(target, {
-      maxSearchNodes: componentNodeBudget,
-      // 精确证书属于开发期求解器检查；线上画布按数值求解结果发布，避免用户
-      // 无法修复的机器尾差把整个连通分量降为“待求”。
-      exactVerification: options.exactVerification === true,
-    });
-    const search = result.integerSearch;
-    if (!search) return result;
-    componentExploredNodes = Math.max(componentExploredNodes, search.exploredNodes);
-    if (search.complete) return result;
-    return {
-      ...result,
-      integerSearch: {
-        ...search,
-        exploredNodes: (integerSolveBudget.nodeBudget - integerSolveBudget.remaining) + search.exploredNodes,
-        nodeBudget: integerSolveBudget.nodeBudget,
-      },
-    };
-  };
-  let lin = solveLinear(activeGraph);
-  const pending = incompleteResult(lin);
-  if (pending) return { incomplete: pending };
-  // 缺口从同一套剪开模型中求得，不再根据硬锚点数量或冲突后的拓扑资格重解。
-  // 连续模型认证完整最优面；若同一整数分量有多个可能外补口，仍保留原有的
-  // 保守待求标记，不能把某个代表整数方案冒充所有等价方案。
-  const directlyPossible = new Set(lin.externals
-    .filter((external) => conditionalInputMaterials.has(external.material)
-      && (external.range?.max ?? (external.determined ? external.value : Infinity)) > EPS)
-    .map((external) => external.material));
-  if (lin.status !== 'conflict' && directlyPossible.size > 0) {
-    const topology = findBreakpointImportComponents();
-    const activeComponents = new Set([...directlyPossible]
-      .map((material) => topology.componentOf.get(material))
-      .filter((component): component is string => component != null));
-    const possibleInputMaterials = new Set([...conditionalInputMaterials].filter((material) => {
-      const component = topology.componentOf.get(material);
-      return component != null && activeComponents.has(component)
-        && (directlyPossible.has(material)
-          || (topology.integerChoiceComponents.has(component) && topology.inputCapableMaterials.has(material)));
-    }));
-    const provenZeroImports = certifyZeroBreakpointImports(graph, lin,
-      [...possibleInputMaterials].filter(material => !directlyPossible.has(material)));
-    for (const material of provenZeroImports) possibleInputMaterials.delete(material);
-    const ambiguousComponents = new Set([...activeComponents].filter((component) => {
-      const candidates = [...possibleInputMaterials]
-        .filter((material) => topology.componentOf.get(material) === component);
-      return topology.integerChoiceComponents.has(component) && candidates.length > 1
-        && candidates.some((material) => !directlyPossible.has(material));
-    }));
-    const fallback = topology;
-    const ambiguousDrivers = new Set<string>();
-    const ambiguousBoundaries = new Set<string>();
-    for (const component of ambiguousComponents) {
-      for (const member of fallback.componentMembers.get(component) ?? []) {
-        if (!member.startsWith('driver\u0000')) continue;
-        const driverId = member.slice('driver\u0000'.length);
-        // 用户硬钉的过程总规模在任何候选中都不会变，不能因为同
-        // 分量存在断点选择就把它伪标为欠定。未钉死的路由驱动则保守标记。
-        if (graphDriverById.get(driverId)?.fixedCount == null) {
-          ambiguousDrivers.add(driverId);
-        }
-      }
-      for (const material of possibleInputMaterials) {
-        if (fallback.componentOf.get(material) === component) ambiguousBoundaries.add(material);
-      }
-    }
-    fallbackAmbiguousDrivers = ambiguousDrivers;
-    fallbackAmbiguousBoundaries = ambiguousBoundaries;
-    lin = ambiguousComponents.size === 0 ? lin : {
-      ...lin,
-      status: 'underdetermined',
-      scales: lin.scales.map((scale) => fallbackAmbiguousDrivers.has(scale.driver)
-        ? { ...scale, determined: false, range: undefined,
-            indeterminateReason: mergeIndeterminateReasons([scale.indeterminateReason, 'multiple-solutions']) }
-        : scale),
-      edges: lin.edges.map((edge) => (
-        fallbackAmbiguousDrivers.has(edge.driver)
-          ? {
-              ...edge,
-              determined: false,
-              range: undefined,
-              indeterminateReason: mergeIndeterminateReasons([edge.indeterminateReason, 'multiple-solutions']),
-              // 两侧证书只属于代表整数方案，不能越过并列方案的待求状态。
-              ...(edge.materialFlow ? {
-                materialFlow: {
-                  input: { value: edge.materialFlow.input.value, determined: false,
-                    indeterminateReason: mergeIndeterminateReasons([edge.materialFlow.input.indeterminateReason, 'multiple-solutions']) },
-                  output: { value: edge.materialFlow.output.value, determined: false,
-                    indeterminateReason: mergeIndeterminateReasons([edge.materialFlow.output.indeterminateReason, 'multiple-solutions']) },
-                },
-              } : {}),
-            }
-          : edge
-      )),
-      externals: lin.externals.map((external) => fallbackAmbiguousBoundaries.has(external.material)
-        ? { ...external, determined: false, range: undefined,
-            indeterminateReason: mergeIndeterminateReasons([external.indeterminateReason, 'multiple-solutions']) }
-        : external),
-    };
+  let heatFeedbackRows: ReturnType<typeof addHeatFeedbackRows>;
+  const rejectedRows = new Set<string>();
+  try {
+    heatFeedbackRows = streamsEnabled ? addHeatFeedbackRows(graph, nodes, edges, rejectedRows) : [];
+    if (rejectedRows.size) earlierRefusals = new Set([...(earlierRefusals ?? []), ...rejectedRows]);
+  } catch (error) {
+    if (!(error instanceof UnverifiedWithdrawal)) throw error;
+    // The thermal constraints precede partitioning. A tentative graph
+    // with missing rows cannot be used for component reuse or diagnosis.
+    return unavailableResult(normalizePendingSolveGraph(nodes, edges));
   }
-  integerSolveBudget.remaining = Math.max(0, integerSolveBudget.remaining - componentExploredNodes);
-  return { activeGraph, result: lin, fallbackAmbiguousDrivers, fallbackAmbiguousBoundaries };
-  };
-
   // 物料目标严格按纯 Linear Graph incidence 分开求解。Heat 侧车另建发布依赖组：
   // 两个线性分量可以各自优化，但若共享 Heat 的任一分量失败，同组结果全部暂不发布，
   // 防止把失败侧缺失的热贡献当成 0 后伪造温度。
@@ -10686,7 +10649,6 @@ function solveGraphPass(
       : [];
   });
   const thermalSidecarMaterials = new Set(thermalIncidences.map((incidence) => incidence.material));
-  const thermalSidecarDrivers = new Set(thermalIncidences.map((incidence) => incidence.driverId));
   const projectedDriverIds = new Set(graph.drivers.map((driver) => driver.id));
   const ownerPublicationIncidences = [...procIds].flatMap((processId) => {
     const maintenanceDriverId = generatorTuneMaintenanceDriverId(processId);
@@ -10694,165 +10656,57 @@ function solveGraphPass(
       ? [{ driverId: processId, peerDriverId: maintenanceDriverId } as const]
       : [];
   });
-  type CompletedProjectedComponentSolve = Exclude<ProjectedComponentSolve, { incomplete: SolveGraphResult }>;
-  type CachedProjectedComponentSolve = {
-    outcome: CompletedProjectedComponentSolve;
-    integerBudgetCost: number;
-    fallbackBudgetCost: number;
-  };
-  const componentCache = runtime?.componentCache as LinearComponentSolveCache<CachedProjectedComponentSolve> | undefined;
-  const componentSolutions: Array<ReturnType<typeof partitionLinearGraph>[number] & CompletedProjectedComponentSolve> = [];
-  const zeroCycleProofBudget = { remaining: 3 };
-  for (const component of partitionLinearGraph(graph)) {
-    // thermalPending Heat 不进入普通 LP；它的固定热量由后面的热方程消费。
-    // 若把这种“只有 Heat 边界”的投影视作独立线性冲突，会反过来阻断本应
-    // 负责求温度/报告流量待求的热学侧车。没有热学关系的孤立 Heat 仍照常求解报错。
-    const thermalSidecarOnly = component.driverIds.length === 0
-      && component.materials.length > 0
-      && component.materials.every((material) => thermalSidecarMaterials.has(material));
-    if (thermalSidecarOnly) continue;
-
-    // key 只覆盖投影后的求解输入；节点坐标、选择态等 UI 修改不会使它失效。
-    // 断点的补入目标和供给规划条件属于投影输入，必须进入缓存 key。
-    const graphMaterials = new Set([
-      ...component.graph.boundaries.map((boundary) => boundary.material),
-      ...component.graph.drivers.flatMap((driver) => (
-        driver.recipes.flatMap((recipe) => Object.keys(recipe.rates))
-      )),
-    ]);
-    const cacheKey = componentCache ? linearComponentSolveCacheKey(component.graph, {
-      conditionalInputMaterials: [...allConditionalInputMaterials]
-        .filter((material) => graphMaterials.has(material)),
-      canvasConditionalInputMaterials: [...canvasConditionalInputMaterials]
-        .filter((material) => graphMaterials.has(material)),
-      exactVerification: options.exactVerification === true,
-    }) : undefined;
-    const componentNodeBudget = integerSolveBudget.remaining;
-    const cached = cacheKey ? componentCache?.get(cacheKey) : undefined;
-    const canReplay = !!cached
-      && cached.integerBudgetCost <= integerSolveBudget.remaining
-      && cached.fallbackBudgetCost <= fallbackProbeBudget.remaining;
-    let outcome: ProjectedComponentSolve;
-    let integerBudgetCost = 0;
-    let fallbackBudgetCost = 0;
-    if (cached && canReplay) {
-      integerBudgetCost = cached.integerBudgetCost;
-      fallbackBudgetCost = cached.fallbackBudgetCost;
-      integerSolveBudget.remaining -= integerBudgetCost;
-      fallbackProbeBudget.remaining -= fallbackBudgetCost;
-      // 完整整数结果本身不随“剩余上限”变化，但公开的 nodeBudget 元数据应与
-      // 当前冷求解一致，避免缓存把首次计算时的额度泄漏到本轮诊断/结果比较。
-      outcome = cached.outcome.result.integerSearch ? {
-        ...cached.outcome,
-        result: {
-          ...cached.outcome.result,
-          integerSearch: {
-            ...cached.outcome.result.integerSearch,
-            nodeBudget: componentNodeBudget,
-          },
-        },
-      } : cached.outcome;
-    } else {
-      const integerBefore = integerSolveBudget.remaining;
-      const fallbackBefore = fallbackProbeBudget.remaining;
-      outcome = solveProjectedComponent(component.graph);
-      integerBudgetCost = Math.max(0, integerBefore - integerSolveBudget.remaining);
-      fallbackBudgetCost = Math.max(0, fallbackBefore - fallbackProbeBudget.remaining);
-    }
-    if (!('incomplete' in outcome)) {
-      // Pending heat may change the domain later, even when absent from this
-      // linear component. Include that context in the diagnostic cache.
-      const hasThermalSidecar = component.materials.some(material => thermalSidecarMaterials.has(material))
-        || component.driverIds.some(id => thermalSidecarDrivers.has(id));
-      const diagnosticBudget = Math.min(16, options.maxIntegerSearchNodes ?? 16);
-      const beforeProofs = zeroCycleProofBudget.remaining;
-      const contextKey = `${hasThermalSidecar}:${diagnosticBudget}:${beforeProofs}`;
-      if (outcome.zeroCycleContextKey !== contextKey) {
-        const zeroCycleDiagnostics = hasThermalSidecar || beforeProofs === 0 ? [] : analyzeZeroCycles(outcome.activeGraph, outcome.result, {
-          canvasMaterialIds: matIds, canvasProcessIds: procIds, integerBudget: diagnosticBudget,
-          proofBudget: zeroCycleProofBudget,
-        });
-        outcome = { ...outcome, zeroCycleContextKey: contextKey, zeroCycleDiagnostics,
-          zeroCycleProbeCost: beforeProofs - zeroCycleProofBudget.remaining };
-      } else zeroCycleProofBudget.remaining -= outcome.zeroCycleProbeCost ?? 0;
-      if (outcome.result.verification?.complete !== false && cacheKey) {
-        componentCache?.set(cacheKey, { outcome, integerBudgetCost, fallbackBudgetCost });
-      }
-    }
-    componentEvents.push({
-      inversePass,
-      componentKey: component.key,
-      driverIds: [...component.driverIds].sort(),
-      materialIds: [...component.materials].sort(),
-      cache: canReplay ? 'hit' : 'miss',
-      solvedDriverCount: canReplay ? 0 : component.driverIds.length,
-      reusedDriverCount: canReplay ? component.driverIds.length : 0,
-      integerBudgetCost,
-      fallbackBudgetCost,
-    });
-    if ('incomplete' in outcome) return outcome.incomplete;
-    componentSolutions.push({ ...component, ...outcome });
+  // A maintenance driver is internal. Point to its generator in the UI.
+  const maintenanceOwnerByDriver = new Map([...procIds].map((processId) => [
+    generatorTuneMaintenanceDriverId(processId),
+    processId,
+  ] as const));
+  const rocketNodesById = new Map(procNodes.filter((node) => (
+    processById.get((node.data as ProcessNodeData).processId)?.kind === 'rocket'
+  )).map((node) => [node.id, node]));
+  const flow = solveFlow(graph, {
+    maxSearchNodes: Math.max(0, Math.floor(options.maxIntegerSearchNodes ?? 512)),
+    exactVerification: options.exactVerification === true,
+    sideLinks: thermalIncidences,
+    links: ownerPublicationIncidences,
+    visibleDrivers: [...procIds], visibleMaterials: [...matIds],
+    configurationErrors: [...rocketNodesById.keys()],
+    deferred: earlierRefusals && [...earlierRefusals],
+  }, runtime);
+  // A failed partition invalidates the entire pass, including any recorded
+  // cache events. Return to the original user graph at the outer boundary.
+  if (flow.state === 'unavailable') return undefined;
+  for (const event of flow.trace) componentEvents.push({ ...event, inversePass });
+  if (flow.state === 'budget') {
+    const pending = incompleteResult(flow.search);
+    const interruptedNodeIds = [...new Set([
+      ...flow.interruptedDrivers.map(id => maintenanceOwnerByDriver.get(id) ?? id).filter(id => procIds.has(id)),
+      ...flow.interruptedMaterials.filter(id => matIds.has(id)),
+    ])];
+    return { ...pending, solveTrace: { ...pending.solveTrace, interruptedNodeIds } };
   }
-
-  const publicationComponents = partitionLinearGraph(graph, [
-    ...thermalIncidences,
-    ...ownerPublicationIncidences,
-  ]);
-  const publicationKeyByDriver = new Map(publicationComponents.flatMap((component) => (
-    component.driverIds.map((driverId) => [driverId, component.key] as const)
-  )));
-  const publicationKeyByMaterial = new Map(publicationComponents.flatMap((component) => (
-    component.materials.map((material) => [material, component.key] as const)
-  )));
-  const publicationKeyOf = (component: (typeof componentSolutions)[number]) => (
-    component.driverIds.map((driverId) => publicationKeyByDriver.get(driverId)).find(Boolean)
-      ?? component.materials.map((material) => publicationKeyByMaterial.get(material)).find(Boolean)
-      ?? component.key
-  );
-  const conflictComponents = componentSolutions.filter((component) => component.result.status === 'conflict');
-  const failedPublicationKeys = new Set(conflictComponents.map(publicationKeyOf));
-  const solvedComponents = componentSolutions.filter((component) => (
-    component.result.status !== 'conflict' && !failedPublicationKeys.has(publicationKeyOf(component))
-  ));
-  const withheldComponents = componentSolutions.filter((component) => !solvedComponents.includes(component));
-  const failedLinearDriverIds = new Set(withheldComponents.flatMap((component) => component.driverIds));
-  const failedLinearMaterialIds = new Set(withheldComponents.flatMap((component) => component.materials));
-  const fallbackAmbiguousDrivers = new Set(solvedComponents
-    .flatMap((component) => [...component.fallbackAmbiguousDrivers]));
-  const fallbackAmbiguousBoundaries = new Set(solvedComponents
-    .flatMap((component) => [...component.fallbackAmbiguousBoundaries]));
-  const mergeSolvedComponents = (): SolveResult => {
-    if (solvedComponents.length === 0) return conflictComponents[0]?.result ?? {
-      status: 'determined', edges: [], scales: [], externals: [],
-    };
-    const exploredIntegerNodes = integerSolveBudget.nodeBudget - integerSolveBudget.remaining;
-    return {
-      status: conflictComponents.length === 0
-        && solvedComponents.length === componentSolutions.length
-        && solvedComponents.every((component) => component.result.status === 'determined')
-        ? 'determined'
-        : 'underdetermined',
-      edges: solvedComponents.flatMap((component) => component.result.edges),
-      scales: solvedComponents.flatMap((component) => component.result.scales),
-      externals: solvedComponents.flatMap((component) => component.result.externals),
-      materialSurplusIssues: componentSolutions.flatMap((component) => component.result.materialSurplusIssues ?? []),
-      materialSurplusBalances: solvedComponents.flatMap((component) => component.result.materialSurplusBalances ?? []),
-      ...(solvedComponents.some((component) => component.result.verification) ? {
-        verification: {
-          complete: solvedComponents.every((component) => component.result.verification?.complete !== false),
-          issues: solvedComponents.flatMap((component) => component.result.verification?.issues ?? []),
-        },
-      } : {}),
-      ...(exploredIntegerNodes > 0 ? {
-        integerSearch: {
-          complete: true,
-          exploredNodes: exploredIntegerNodes,
-          nodeBudget: integerSolveBudget.nodeBudget,
-        },
-      } : {}),
-    };
+  // A fully deferred thermal graph keeps the original empty trace. Preserve
+  // every independent component result or conflict when one is available.
+  if (rejectedRows.size && !flow.solved.length && !flow.conflicts.length) {
+    return unavailableResult(pendingGraphForCurrentPass());
+  }
+  const {
+    result: lin, solved: solvedComponents, conflicts: conflictComponents, groups: publicationComponents,
+    failedPublicationKeys, failedLinearDriverIds, failedLinearMaterialIds, unavailable,
+    ambiguousDrivers: fallbackAmbiguousDrivers, ambiguousMaterials: fallbackAmbiguousBoundaries,
+  } = flow;
+  const publicationKeyOf = (component: FlowComponent) => component.publicationKey;
+  const measured = (item?: Measurement) => readReceipt(item, flow.receipts);
+  const withhold = (ids: Iterable<string>) => {
+    for (const id of ids) {
+      unavailable.add(id);
+      held.add(id);
+      failedLinearDriverIds.add(id);
+      failedLinearMaterialIds.add(id);
+    }
   };
-  const lin = mergeSolvedComponents();
+  if (earlierRefusals) withhold([...earlierRefusals].filter(id => graphNodeIds.has(id)));
+  withhold(unavailable);
   const unverifiedDriverIds = new Set(lin.scales
     .filter((scale) => scale.indeterminateReason === 'verification-incomplete')
     .map((scale) => scale.driver));
@@ -10867,13 +10721,10 @@ function solveGraphPass(
     canvasMaterialIds: matIds,
     canvasProcessIds: procIds,
     maxIntegerSearchNodes: options.maxIntegerSearchNodes,
+    exactVerification: options.exactVerification === true,
     excludedMaterials: thermalSidecarMaterials,
   };
-  const conflictProbeBudget = { remaining: 12 };
-  const rocketNodesById = new Map(procNodes.filter((node) => (
-    processById.get((node.data as ProcessNodeData).processId)?.kind === 'rocket'
-  )).map((node) => [node.id, node]));
-  let diagnostics: AppDiagnostic[] = conflictComponents.flatMap((component): AppDiagnostic[] => {
+  const componentDiagnostics = conflictComponents.map((component): AppDiagnostic[] => {
     // The zero-capacity constraint gates incomplete craft. Present the actual
     // configuration problem, never a suggestion to increase the number of ships.
     const incompleteRockets = component.activeGraph.drivers
@@ -10896,37 +10747,12 @@ function solveGraphPass(
         remedies: [],
       };
     });
-    const diagnosticKey = runtime?.conflictDiagnosticCache ? linearComponentSolveCacheKey(component.activeGraph, {
-      conditionalInputMaterials: component.materials.filter(material => thermalSidecarMaterials.has(material)),
-      canvasConditionalInputMaterials: [],
-      exactVerification: options.exactVerification === true,
-    }) + JSON.stringify({
-      conflict: component.result.conflict, integerBudget: options.maxIntegerSearchNodes ?? 512,
-      proofBudget: conflictProbeBudget.remaining,
-      materials: component.materials.filter(id => matIds.has(id)).sort(),
-      processes: component.driverIds.filter(id => procIds.has(id)).sort(),
-    }) : undefined;
-    const cached = diagnosticKey ? runtime?.conflictDiagnosticCache?.get(diagnosticKey) : undefined;
-    if (cached && cached.probeCost <= conflictProbeBudget.remaining) {
-      conflictProbeBudget.remaining -= cached.probeCost;
-      return cached.diagnostics;
-    }
-    const before = conflictProbeBudget.remaining;
-    const diagnosed = analyzeSolverConflict(component.activeGraph, component.result, {
-      ...conflictOptions, probeBudget: conflictProbeBudget,
-    });
-    if (diagnosticKey) runtime?.conflictDiagnosticCache?.set(diagnosticKey, {
-      diagnostics: diagnosed, probeCost: before - conflictProbeBudget.remaining,
-    });
-    return diagnosed;
+    return component.diagnostics;
   });
-  diagnostics.push(...solvedComponents.flatMap(component => component.zeroCycleDiagnostics ?? []));
+  let diagnostics = componentDiagnostics.flat();
+  diagnostics.push(...solvedComponents.flatMap(component => component.diagnostics));
   // 调校维护是合成 Driver，但用户只看得到所属发电机节点。把约束证据中的
   // maintenance driver 映射回 owner，确保部分成功模式下仍能高亮真实修复入口。
-  const maintenanceOwnerByDriver = new Map([...procIds].map((processId) => [
-    generatorTuneMaintenanceDriverId(processId),
-    processId,
-  ] as const));
   diagnostics = diagnostics.map((diagnostic) => {
     const ownerIds = new Set(diagnostic.evidence.flatMap((evidence) => (
       evidence.kind === 'constraints'
@@ -10956,6 +10782,71 @@ function solveGraphPass(
     diagnosticIdUses.set(diagnostic.id, used + 1);
     return used === 0 ? diagnostic : { ...diagnostic, id: `${diagnostic.id}:component-${used + 1}` };
   });
+  // Group by actual publication dependencies. Sharing a transport pool,
+  // heat ledger or a hidden maintenance driver can couple distant nodes.
+  // A publication group can have more than one independent conflict.
+  const conflictRegions: NonNullable<SolverTrace['conflictRegions']> = [];
+  if (conflictComponents.length) {
+    const excluded = new Set(thermalSidecarMaterials);
+    for (const node of nodes) if (node.data.kind === 'material' && node.data.materialId === 'Heat') {
+      excluded.add(node.id);
+    }
+    const byGroup = new Map<string, typeof conflictRegions[number]>();
+    for (const group of publicationComponents) {
+      if (!failedPublicationKeys.has(group.key)) continue;
+      const region: typeof conflictRegions[number] = {
+        processNodeIds: [...new Set(group.driverIds.map(id => maintenanceOwnerByDriver.get(id) ?? id)
+          .filter(id => procIds.has(id)))],
+        materialNodeIds: group.materials.filter(id => matIds.has(id)),
+        diagnosticIds: [], phase: 'unknown', facts: { ports: [], totals: [] },
+      };
+      byGroup.set(group.key, region);
+      conflictRegions.push(region);
+    }
+    let cursor = 0;
+    for (const [index,component] of conflictComponents.entries()) {
+      const region = byGroup.get(publicationKeyOf(component));
+      const end = cursor + componentDiagnostics[index].length;
+      if (region) {
+        const phase = component.result.conflict?.phase ?? 'unknown';
+        region.phase = !region.diagnosticIds.length || region.phase === phase ? phase : 'unknown';
+        region.diagnosticIds.push(...diagnostics.slice(cursor,end).map(d => d.id));
+        const { result, activeGraph } = component;
+        if (end > cursor && result.status === 'conflict' && result.integerSearch?.complete !== false
+            && result.verification?.complete !== false && componentDiagnostics[index].some(d => d.source === 'solver')) {
+          // Partitioning drops zero-rate incidences. A zero key can still
+          // occur in this recipe, while the actual material belongs to a
+          // separate, healthy component. Do not infer totals across it.
+          const inputs = {
+            ...conflictOptions, excludedMaterials: excluded,
+            canvasMaterialIds: new Set(component.materials.filter(id => matIds.has(id))),
+          };
+          // Optional diagnostics cannot revoke the established conflict or
+          // the results of another group. Only use fully checked facts.
+          const facts = attemptSolve(() => fixedFlows(activeGraph, inputs));
+          if (facts) {
+            for (const port of facts.ports) region.facts.ports.push(port);
+            for (const total of facts.totals) region.facts.totals.push(total);
+            const chain = attemptSolve(() => flowChain(activeGraph, inputs, facts));
+            if (chain?.counts.length) (region.chains ??= []).push(chain);
+          }
+          const cut = attemptSolve(() => supplyCut(activeGraph, inputs) ?? networkCut(activeGraph, inputs));
+          if (cut) {
+            if (cut.kind === 'supply-cut') (region.cuts ??= []).push(cut);
+            else (region.networkCuts ??= []).push(cut);
+            for (const other of attemptSolve(() => additionalCuts(activeGraph, inputs, cut)) ?? []) {
+              (region.additionalCuts ??= []).push(other);
+            }
+          }
+          if (facts && phase === 'integer-rounding') {
+            const gaps = attemptSolve(() => stepGaps(activeGraph, inputs, facts));
+            for (const gap of gaps ?? []) (region.stepGaps ??= []).push(gap);
+          }
+        }
+      }
+      cursor = end;
+    }
+  }
   for (const component of solvedComponents) {
     for (const boundary of component.activeGraph.boundaries) {
       if (unverifiedMaterialIds.has(boundary.material)) continue;
@@ -10987,10 +10878,13 @@ function solveGraphPass(
   //  新版 min/max:欠定的也放**ε-最小化的值**(=推荐最少台数),节点照常显数值,欠定由 `undetermined` 标琥珀 → 「最少 N,但解不唯一」。
   //  0 也是有效求解值,但只在有锚点的分量里回填；裸图空跑的 0 不写回,保持“待求”。
   const counts = new Map<string, number>();
+  const exactScales = new Set<string>();
   if (lin.status !== 'conflict') {
     for (const s of lin.scales) {
       if (unverifiedDriverIds.has(s.driver) || mergedProcIds.has(s.driver) || !Number.isFinite(s.value) || !isAnchoredNode(s.driver)) continue;
-      counts.set(s.driver, Math.abs(s.value) < EPS ? 0 : s.value);
+      const precise = measured(s)?.value;
+      if (precise !== undefined) exactScales.add(s.driver);
+      counts.set(s.driver, precise ?? (Math.abs(s.value) < EPS ? 0 : s.value));
     }
   }
   // 普通多配方过程（如堆肥堆）的总等效规模同样是 Σrecipe scale。
@@ -11011,6 +10905,21 @@ function solveGraphPass(
   // 同一驱动/物质仍只有一条净流结果；断点另保留两侧流量，按实际画布边方向取值。
   const linEdge = new Map<string, EdgeResult>();
   for (const e of lin.edges) linEdge.set(`${e.driver}|${e.material}`, e);
+  // Reuse the exact product rounded once by the LP only if an amount
+  // belongs to this particular port. A net amount cannot identify two
+  // opposite ports, and a directional subtotal cannot be copied twice.
+  const measuredFlow = new Map<string, FlowReceipt>();
+  for (const e of lin.edges) {
+    if (!exactScales.has(e.driver) || unverifiedMaterialIds.has(e.material)) continue;
+    const physical = (edge: Edge) => !(edge.data as {generatorTuneMaintenance?:boolean} | undefined)?.generatorTuneMaintenance;
+    const ins = inputsOf.get(e.driver)?.filter(edge => edge.source === e.material && physical(edge)) ?? [];
+    const outs = outputsOf.get(e.driver)?.filter(edge => edge.target === e.material && physical(edge)) ?? [];
+    if (!e.materialFlow && ins.length + outs.length !== 1) continue;
+    const input = measured(e.materialFlow ? e.materialFlow.input : e.dir === 'in' ? e : undefined);
+    const output = measured(e.materialFlow ? e.materialFlow.output : e.dir === 'out' ? e : undefined);
+    if (input !== undefined && ins.length === 1) measuredFlow.set(ins[0].id,input);
+    if (output !== undefined && outs.length === 1) measuredFlow.set(outs[0].id,output);
+  }
   const linearResultForCanvasEdge = (
     processId: string,
     materialNodeId: string,
@@ -11032,7 +10941,109 @@ function solveGraphPass(
   const heatSolvedTemperatureFlow = new Map<string, number>();
   const heatSolvedMaterialTemperature = new Map<string, number>();
   const derivedInverseSolutions = new Map<string, InverseTemperatureSolution>();
+  let rebuildPorts = false;
   const inverseTemperatureSolveErrors = new Map<string, string>();
+  type HeatEquation = { constant: number; coeffs: Map<string, number> };
+  const heatEquations = new Map<string, HeatEquation>();
+  const heatPins = new Map<string, number>();
+  const directHeat = new Map<string, Array<{ edgeId: string; value: number }>>();
+  const phaseHeatEdges = new Set<string>();
+  const inverseDuties = new Map<string, { others: number[]; pin: number }>();
+  const thermalTerms: Array<{
+    edgeId: string;
+    heatNodeId: string;
+    coeffs: Map<string, number>;
+    constant: number;
+    /** 只有真实线性吞吐确定的项才能汇总成第二阶段固定 Heat 需求。 */
+    demandEligible: boolean;
+    /** 公式输入完整；false 的占位项必须继续显示待求，不能发布伪造的 0 热量。 */
+    formulaComplete: boolean;
+  }> = [];
+  const expectedThermalEdgeIdsByHeatNode = new Map<string, Set<string>>();
+  const explicitHeatEdges = new Set<string>();
+  const solvedThermalTermValues = new Map<(typeof thermalTerms)[number], number>();
+  const heatSolvedEdgeFlow = new Map<string, number>();
+  const heatSolvedEdgeSignedFlow = new Map<string, number>();
+  const relativeHeatIntensity = new Map<string, number>();
+  const anchoredHeatNodes = new Set<string>();
+  const strictHeatEquationNodes = new Set<string>();
+  const nodeById = new Map(nodes.map((n) => [n.id, n]));
+  const expectThermalEdge = (heatEdge: Edge | undefined) => {
+    if (!heatEdge) return;
+    const heatNodeId = materialIdOfNode(nodes, heatEdge.source) === 'Heat'
+      ? heatEdge.source
+      : materialIdOfNode(nodes, heatEdge.target) === 'Heat'
+        ? heatEdge.target
+        : undefined;
+    if (!heatNodeId) return;
+    const edgeIds = expectedThermalEdgeIdsByHeatNode.get(heatNodeId) ?? new Set<string>();
+    edgeIds.add(heatEdge.id);
+    expectedThermalEdgeIdsByHeatNode.set(heatNodeId, edgeIds);
+  };
+  const streamsGraph = streamTopology(nodes, edges);
+  const geyserTemperatures = standaloneGeyserTemperatures(nodes, edges);
+  const temperatureAt = (id: string): MaterialTemperatureConfig | undefined => {
+    const valueC = geyserTemperatures.get(id);
+    if (valueC != null) return { mode: 'fixed', valueC };
+    const data = nodeById.get(id)?.data;
+    return streamsGraph.inlets.get(id) ?? (data?.kind === 'material' ? data.temperature : undefined);
+  };
+  const thermalOutput = (edge: Edge | undefined) => edge && (streamsGraph.byEdge.get(edge.id) ?? edge.target);
+  const temperatureUnknownKey = (materialNodeId: string): string => {
+    const temperature = temperatureAt(materialNodeId);
+    return validTemperatureVariableRef(temperature)
+      ? temperatureVariableEquationKey(temperature.variableName)
+      : temperatureNodeEquationKey(materialNodeId);
+  };
+  const temperatureUnknownMembers = new Map<string, string[]>();
+  for (const node of nodes) {
+    if (node.data.kind !== 'material') continue;
+    const key = temperatureUnknownKey(node.id);
+    const members = temperatureUnknownMembers.get(key) ?? [];
+    members.push(node.id);
+    temperatureUnknownMembers.set(key, members);
+  }
+  const procOf = (id: string): Process | undefined => {
+    const n = nodeById.get(id);
+    return n?.data.kind === 'process' ? processById.get((n.data as ProcessNodeData).processId) : undefined;
+  };
+  for (const inlet of streamsGraph.inlets.keys()) {
+    const key = temperatureUnknownKey(inlet);
+    temperatureUnknownMembers.set(key, [...(temperatureUnknownMembers.get(key) ?? []), inlet]);
+  }
+  const edgesByThermalId = new Map(edges.map(e => [e.id, e]));
+  // The same publication boundary applies to a deferred heat row
+  // and to an unavailable stream solve, including virtual inlet IDs.
+  let linkedThermal = false;
+  const linkThermalComponents = () => {
+    if (linkedThermal) return;
+    linkedThermal = true;
+    const link = (a: string,b: string) => {
+      if (a === b) return;
+      (solveAdj.get(a) ?? solveAdj.set(a, new Set()).get(a)!).add(b);
+      (solveAdj.get(b) ?? solveAdj.set(b, new Set()).get(b)!).add(a);
+    };
+    for (const c of publicationComponents) {
+      const group = [...c.driverIds, ...c.materials];
+      for (const member of group) link(member, group[0]);
+    }
+    for (const group of temperatureUnknownMembers.values()) for (const id of group) link(id, group[0]);
+    for (const id of streamsGraph.inlets.keys()) {
+      const edge = edgesByThermalId.get(id.slice('stream-inlet:'.length));
+      if (edge) link(id, edge.target);
+    }
+  };
+  const withholdThermal = (affected: Set<string>) => {
+    linkThermalComponents();
+    for (const id of affected) for (const next of solveAdj.get(id) ?? []) affected.add(next);
+    withhold(affected);
+  };
+  const attemptStream = <T>(output: string, work: () => T): T | undefined => {
+    if (!rattleOnly) return work();
+    const receipt = attemptSolve(() => ({ value: work() }));
+    if (!receipt) withholdThermal(new Set([output]));
+    return receipt?.value;
+  };
   if (lin.status !== 'conflict') {
     for (const procId of heatSolvedTemperatureIds) {
       if (failedLinearDriverIds.has(procId)) continue;
@@ -11041,13 +11052,14 @@ function solveGraphPass(
       const cfg = normalizeTemperatureChangeNodeConfig((procNode.data as ProcessNodeData).temperatureChange);
       const materialIn = edges.find((e) => e.target === procId && materialIdOfNode(nodes, e.source) === cfg.materialId);
       const materialOut = edges.find((e) => e.source === procId && materialIdOfNode(nodes, e.target) === cfg.materialId);
-      const materialResult = [
-        materialOut ? linearResultForCanvasEdge(procId, materialOut.target, materialOut) : undefined,
-        materialIn ? linearResultForCanvasEdge(procId, materialIn.source, materialIn) : undefined,
-      ].find((result) => result?.determined && result.value > EPS);
-      if (materialResult?.determined && materialResult.value > EPS) {
-        heatSolvedTemperatureFlow.set(procId, materialResult.value);
-      } else {
+      const outgoing = materialOut ? linearResultForCanvasEdge(procId, materialOut.target, materialOut) : undefined;
+      const incoming = materialIn ? linearResultForCanvasEdge(procId, materialIn.source, materialIn) : undefined;
+      const selected = attemptStream(procId, () => outer.inverseFlow(!!outgoing?.determined, !!incoming?.determined,
+        outgoing?.value ?? 0, incoming?.value ?? 0, EPS));
+      if (selected === undefined) continue;
+      if (selected === outer.InverseFlow.Output) heatSolvedTemperatureFlow.set(procId, outgoing!.value);
+      else if (selected === outer.InverseFlow.Input) heatSolvedTemperatureFlow.set(procId, incoming!.value);
+      else {
         inverseTemperatureSolveErrors.set(procId, '流量数据还待求，无法反推温度');
       }
       const inverseSolution = inverseSolutions.get(procId);
@@ -11065,84 +11077,43 @@ function solveGraphPass(
     }
   }
 
-  type HeatEquation = { constant: number; coeffs: Map<string, number> };
-  const heatEquations = new Map<string, HeatEquation>();
-  const thermalTerms: Array<{
-    edgeId: string;
-    heatNodeId: string;
-    coeffs: Map<string, number>;
-    constant: number;
-    /** 只有真实线性吞吐确定的项才能汇总成第二阶段固定 Heat 需求。 */
-    demandEligible: boolean;
-    /** 公式输入完整；false 的占位项必须继续显示待求，不能发布伪造的 0 热量。 */
-    formulaComplete: boolean;
-  }> = [];
-  const expectedThermalEdgeIdsByHeatNode = new Map<string, Set<string>>();
-  const solvedThermalTermValues = new Map<(typeof thermalTerms)[number], number>();
-  const heatSolvedEdgeFlow = new Map<string, number>();
-  const heatSolvedEdgeSignedFlow = new Map<string, number>();
-  const anchoredHeatNodes = new Set<string>();
-  const strictHeatEquationNodes = new Set<string>();
-  const nodeById = new Map(nodes.map((n) => [n.id, n]));
-  const expectThermalEdge = (heatEdge: Edge | undefined) => {
-    if (!heatEdge) return;
-    const heatNodeId = materialIdOfNode(nodes, heatEdge.source) === 'Heat'
-      ? heatEdge.source
-      : materialIdOfNode(nodes, heatEdge.target) === 'Heat'
-        ? heatEdge.target
-        : undefined;
-    if (!heatNodeId) return;
-    const edgeIds = expectedThermalEdgeIdsByHeatNode.get(heatNodeId) ?? new Set<string>();
-    edgeIds.add(heatEdge.id);
-    expectedThermalEdgeIdsByHeatNode.set(heatNodeId, edgeIds);
-  };
-  const temperatureUnknownKey = (materialNodeId: string): string => {
-    const node = nodeById.get(materialNodeId);
-    const temperature = node?.data.kind === 'material' ? (node.data as MaterialNodeData).temperature : undefined;
-    return validTemperatureVariableRef(temperature)
-      ? temperatureVariableEquationKey(temperature.variableName)
-      : temperatureNodeEquationKey(materialNodeId);
-  };
-  const temperatureUnknownMembers = new Map<string, string[]>();
-  for (const node of nodes) {
-    if (node.data.kind !== 'material') continue;
-    const key = temperatureUnknownKey(node.id);
-    const members = temperatureUnknownMembers.get(key) ?? [];
-    members.push(node.id);
-    temperatureUnknownMembers.set(key, members);
-  }
-  const procOf = (id: string): Process | undefined => {
-    const n = nodeById.get(id);
-    return n?.data.kind === 'process' ? processById.get((n.data as ProcessNodeData).processId) : undefined;
-  };
   const isTemperatureProcess = (proc: Process | undefined) => isTemperatureChangeProcessId(proc?.id) || proc?.kind === 'transition';
   const linearDriverById = new Map(graph.drivers.map((driver) => [driver.id, driver] as const));
   // “线性核给出的 0”有两种含义：真实物料边界/固定运行约束下的确定零流，
   // 或完全无锚图为了选代表点而得到的 0。只有前者能进入完整热量账本；
   // 后者仍需 thermalProcessScales 的比例 seed 来求温度关系。
-  const materialFlowAnchoredComponents = new Set<string>();
-  for (const node of nodes) {
-    const componentId = solveComponentOf.get(node.id);
-    if (!componentId) continue;
-    if (node.data.kind === 'material') {
-      if (settlementContext.externalPort(node.id, node.data as MaterialNodeData) != null) {
-        materialFlowAnchoredComponents.add(componentId);
-      }
+  // Heat couples energies, not mass scales. A pinned inlet also does not
+  // constrain a sibling inlet at a junction with an open outlet. Propagate
+  // downstream demands back through a junction, never across its supplies.
+  const inletTargets = new Map<string, Set<string>>();
+  for (const edge of edges) {
+    if (!isStreamInlet(edge)) continue;
+    const targets = inletTargets.get(edge.source) ?? new Set<string>();
+    targets.add(edge.target);
+    inletTargets.set(edge.source, targets);
+  }
+  const materialAnchors = new Set<string>();
+  for (const { id, data } of nodes) {
+    if (!streamsEnabled) {
+      const component = solveComponentOf.get(id);
+      if (component && (data.kind === 'material' ? settlementContext.externalPort(id, data) != null
+        : linearDriverById.get(id)?.fixedCount != null)) materialAnchors.add(component);
       continue;
     }
-    if (linearDriverById.get(node.id)?.fixedCount != null) {
-      materialFlowAnchoredComponents.add(componentId);
+    if (data.kind === 'material') {
+      if (data.materialId !== 'Heat' && settlementContext.externalPort(id, data)?.mode === 'pin') materialAnchors.add(id);
+    } else if (linearDriverById.get(id)?.fixedCount != null) materialAnchors.add(id);
+  }
+  if (streamsEnabled) for (const id of materialAnchors) {
+    for (const next of solveAdj.get(id) ?? []) {
+      if (inletTargets.get(id)?.has(next)) continue;
+      const data = nodeById.get(next)?.data;
+      if (data?.kind === 'material' && data.materialId === 'Heat') continue;
+      materialAnchors.add(next);
     }
   }
-  const hasMaterialFlowAnchor = (nodeId: string): boolean => (
-    materialFlowAnchoredComponents.has(solveComponentOf.get(nodeId) ?? '')
-  );
-  const isDemandEligibleLinearFlow = (
-    processNodeId: string,
-    result: { value: number; determined: boolean } | undefined,
-  ): boolean => !!result?.determined && (
-    result.value > EPS || (result.value >= -EPS && hasMaterialFlowAnchor(processNodeId))
-  );
+  const hasMaterialFlowAnchor = (nodeId: string) =>
+    materialAnchors.has(streamsEnabled ? nodeId : solveComponentOf.get(nodeId) ?? '');
   // Heat 单一端口、且没有 fixedCount 的普通过程，是“由热需求反求
   // 规模”的直接可调热源（例如按需求计算的液体加热器）。它首遍在线性核中的 0
   // 只是缺少消费者时的最小代表点，不能反过来成为温度方程的固定热量。
@@ -11159,14 +11130,14 @@ function solveGraphPass(
     }
     return producesHeat;
   };
-  const demandDrivenHeatNodeIds = new Set<string>();
+  const heatSourceSeeds = new Set<string>();
   for (const edge of edges) {
     const sourceMat = materialIdOfNode(nodes, edge.source);
     const targetMat = materialIdOfNode(nodes, edge.target);
     if (sourceMat !== 'Heat' && targetMat !== 'Heat') continue;
     const procId = procIds.has(edge.source) ? edge.source : procIds.has(edge.target) ? edge.target : undefined;
     const heatNodeId = sourceMat === 'Heat' ? edge.source : edge.target;
-    if (procId && isDemandDrivenHeatSource(procId, heatNodeId)) demandDrivenHeatNodeIds.add(heatNodeId);
+    if (procId && isDemandDrivenHeatSource(procId, heatNodeId)) heatSourceSeeds.add(heatNodeId);
   }
   // 热源可以经液温调节器等设备，把热量从一本 Heat 账搬到另一本。
   // 沿全部输入均有可调热源的纯 Heat 路径传播；下游需求回灌 LP 后，
@@ -11181,18 +11152,18 @@ function solveGraphPass(
     const outputs = rates.filter(([, rate]) => rate > EPS).map(([id]) => id);
     return inputs.length > 0 && outputs.length > 0 ? [{ inputs, outputs }] : [];
   });
-  let heatReachabilityChanged = true;
-  while (heatReachabilityChanged) {
-    heatReachabilityChanged = false;
-    for (const relay of heatRelays) {
-      if (!relay.inputs.every((id) => demandDrivenHeatNodeIds.has(id))) continue;
-      for (const id of relay.outputs) {
-        if (demandDrivenHeatNodeIds.has(id)) continue;
-        demandDrivenHeatNodeIds.add(id);
-        heatReachabilityChanged = true;
-      }
-    }
-  }
+  // Before the stream equations are built, the projection already knows
+  // the connected group to quarantine if a propagation receipt is missing.
+  const withholdProjected = (ids: Iterable<string>) => {
+    const affected = new Set(ids);
+    for (const id of affected) for (const next of solveAdj.get(id) ?? []) affected.add(next);
+    withhold(affected);
+  };
+  const { values: demandDrivenHeatNodeIds, refused: refusedRelays } = outer.relayClosure(heatSourceSeeds, heatRelays);
+  if (refusedRelays.size) withholdProjected(refusedRelays);
+  // Include unresolved Heat edges, which inputsOf intentionally excludes.
+  const demandDrivenConsumers = new Set(edges.filter(edge => demandDrivenHeatNodeIds.has(edge.source)
+    && !edge.data?.pending).map(edge => edge.target));
   // 与“热需求反推热源”对称：若线性核里已有真实且可调的 Heat 消费路径，
   // 则首遍由 thermalPending 边算出的确定放热可以作为固定供给回灌，反求
   // 该消费系统规模。固定规模的消费者不能靠反馈消除真正的闭合热账冲突。
@@ -11212,6 +11183,9 @@ function solveGraphPass(
     const matNodeId = edge.source === procId ? edge.target : edge.target === procId ? edge.source : undefined;
     return matNodeId && materialIdOfNode(nodes, matNodeId) !== 'Heat' ? matNodeId : undefined;
   };
+  // Independent unanchored streams have independent scale factors. A
+  // homogeneous heat balance may cancel ONE common factor, never two.
+  const relativeScaleRoot = new Map<string, string>();
   const thermalProcessScales = (() => {
     const thermalProcIds = new Set(
       procNodes
@@ -11229,12 +11203,19 @@ function solveGraphPass(
     for (const procId of thermalProcIds) {
       for (const edge of [...(inputsOf.get(procId) ?? []), ...(outputsOf.get(procId) ?? [])]) {
         const matNodeId = nonHeatMaterialEdge(edge, procId);
-        if (matNodeId) addTouch(procId, matNodeId);
+        if (!matNodeId) continue;
+        const material = nodeById.get(matNodeId)?.data;
+        if (streamsEnabled && (material?.kind !== 'material' || material.externalPort || material.transport
+          || material.settlement === 'breakpoint'
+          || producersOf.get(matNodeId)?.length !== 1 || consumersOf.get(matNodeId)?.length !== 1)) continue;
+        addTouch(procId, matNodeId);
       }
     }
     const scales = new Map<string, number>();
     for (const procId of thermalProcIds) {
-      const count = counts.get(procId);
+      // Inverse solves keep verified material throughput separately from
+      // the ordinary process counts, including after an output phase change.
+      const count = streamsEnabled ? heatSolvedTemperatureFlow.get(procId) ?? counts.get(procId) : counts.get(procId);
       if (count != null && count > EPS) scales.set(procId, count);
     }
     const seen = new Set<string>();
@@ -11263,34 +11244,28 @@ function solveGraphPass(
         }),
       );
       const seed = sourceProc ?? component.values().next().value;
-      if (seed) scales.set(seed, 1);
-    }
-    let changed = true;
-    while (changed) {
-      changed = false;
-      for (const [matNodeId] of matToProcs) {
-        const producers = (producersOf.get(matNodeId) ?? [])
-          .filter((edge) => thermalProcIds.has(edge.source))
-          .map((edge) => ({ procId: edge.source, rate: rateOf(edge).rate ?? 0 }));
-        const consumers = (consumersOf.get(matNodeId) ?? [])
-          .filter((edge) => thermalProcIds.has(edge.target))
-          .map((edge) => ({ procId: edge.target, rate: rateOf(edge).rate ?? 0 }));
-        if (producers.length !== 1 || consumers.length !== 1) continue;
-        const [producer] = producers;
-        const [consumer] = consumers;
-        if (producer.rate <= EPS || consumer.rate <= EPS) continue;
-        const producerScale = scales.get(producer.procId);
-        const consumerScale = scales.get(consumer.procId);
-        if (producerScale != null && consumerScale == null) {
-          scales.set(consumer.procId, (producerScale * producer.rate) / consumer.rate);
-          changed = true;
-        } else if (consumerScale != null && producerScale == null) {
-          scales.set(producer.procId, (consumerScale * consumer.rate) / producer.rate);
-          changed = true;
-        }
+      if (seed) {
+        scales.set(seed, 1);
+        if (streamsEnabled) for (const id of component) relativeScaleRoot.set(id, seed);
       }
     }
-    return scales;
+    const transfers: outer.PropertyTransfer[] = [];
+    for (const [matNodeId] of matToProcs) {
+      const producers = (producersOf.get(matNodeId) ?? [])
+        .filter((edge) => thermalProcIds.has(edge.source))
+        .map((edge) => ({ procId: edge.source, rate: rateOf(edge).rate ?? 0 }));
+      const consumers = (consumersOf.get(matNodeId) ?? [])
+        .filter((edge) => thermalProcIds.has(edge.target))
+        .map((edge) => ({ procId: edge.target, rate: rateOf(edge).rate ?? 0 }));
+      if (producers.length !== 1 || consumers.length !== 1) continue;
+      const [producer] = producers;
+      const [consumer] = consumers;
+      transfers.push({ producer: producer.procId, consumer: consumer.procId,
+        produced: producer.rate, consumed: consumer.rate });
+    }
+    const closed = outer.transferClosure(scales, transfers, EPS);
+    if (closed.refused.size) withholdProjected(closed.refused);
+    return closed.values;
   })();
   const materialIgnoresHeat = (nodeId: string): boolean => {
     const n = nodeById.get(nodeId);
@@ -11298,15 +11273,14 @@ function solveGraphPass(
   };
   const materialExplicitlySolvesHeat = (nodeId: string | undefined): boolean => {
     if (!nodeId) return false;
-    const n = nodeById.get(nodeId);
-    const temp = n?.data.kind === 'material' ? (n.data as MaterialNodeData).temperature : undefined;
+    const temp = temperatureAt(nodeId);
     return temp?.mode === 'variable' || (temp?.mode === 'solve' && (temp.editedAt ?? 0) > 0);
   };
   const knownMaterialTemperature = (nodeId: string, ignoreProcessId?: string): number | undefined => {
     if (materialIgnoresHeat(nodeId)) return undefined;
-    const n = nodeById.get(nodeId);
-    const temp = n?.data.kind === 'material' ? (n.data as MaterialNodeData).temperature : undefined;
+    const temp = temperatureAt(nodeId);
     if ((temp?.mode === 'fixed' || temp?.mode === 'default') && Number.isFinite(temp.valueC)) return temp.valueC;
+    if (streamsGraph.mixed.has(nodeId) || streamsGraph.inlets.has(nodeId)) return undefined;
     return fixedMaterialTemperatureFromProducers(nodes, edges, nodeId, ignoreProcessId);
   };
   const edgeFlowValue = (edge: Edge, procId: string, matNodeId: string): number | undefined => {
@@ -11316,23 +11290,53 @@ function solveGraphPass(
       return le?.determined ? le.value : undefined;
     }
     if (linEdge.get(`${procId}|${matNodeId}`)?.materialFlow && !le?.determined) return undefined;
+    const precise = measuredFlow.get(edge.id)?.value;
+    if (precise !== undefined) return precise;
     const cnt = counts.get(procId);
     const rate = (edge.data as { rate?: number } | undefined)?.rate;
     return cnt != null && rate != null ? cnt * rate : undefined;
   };
+  // Pass the physical anchors and the untouched linear measurement. A
+  // zero representative of an unanchored chain cannot certify an idle load.
+  const flowEligibility = (
+    id: string, result: { value: number; determined: boolean } | undefined,
+  ) => attemptStream(id, () => outer.flowEligible(!!result?.determined, hasMaterialFlowAnchor(id),
+    streamsEnabled, isAnchoredNode(id), demandDrivenConsumers.has(id), result?.value ?? 0, EPS));
   const edgeThermalFlowValue = (edge: Edge | undefined, procId: string, matNodeId: string | undefined): number | undefined => {
     if (!edge || !matNodeId) return undefined;
     // Unit-scale previews are useful for bare thermal chains, but cannot replace
     // an actual flow whose material solve explicitly failed verification.
     if (unverifiedDriverIds.has(procId) || unverifiedMaterialIds.has(matNodeId)) return undefined;
     const linear = linearResultForCanvasEdge(procId, matNodeId, edge);
-    if (isDemandEligibleLinearFlow(procId, linear) && linear!.value <= EPS) return 0;
+    // A representative allocation on a shared heat ledger has no absolute
+    // per-branch power. A deliberately relative component may retain its
+    // common scale for solving temperatures, never for publishing a flow.
+    if (streamsEnabled && linear && !linear.determined && !relativeScaleRoot.has(procId)) return undefined;
+    const eligibility = flowEligibility(procId, linear);
+    if (eligibility == null) return undefined;
+    if (eligibility === outer.FlowEligibility.Zero) return 0;
     const actual = edgeFlowValue(edge, procId, matNodeId);
     if (actual != null && actual > EPS) return actual;
     const rate = (edge.data as { rate?: number } | undefined)?.rate;
     const scale = thermalProcessScales.get(procId);
     if (rate != null && scale != null) return rate * scale;
     return rate != null ? rate : undefined;
+  };
+  const streamFlow = (edge: Edge): number | undefined => {
+    if (procIds.has(edge.source)) {
+      const actual = linearResultForCanvasEdge(edge.source, edge.target, edge);
+      if (!actual?.determined || unverifiedDriverIds.has(edge.source) || unverifiedMaterialIds.has(edge.target)
+        || !isAnchoredNode(edge.source)) return undefined;
+      return actual.value > EPS ? actual.value : 0;
+    }
+    const driver = isStreamInlet(edge) ? edge.id + ':driver' : edge.target;
+    const result = linEdge.get(driver + '|' + edge.source);
+    if (!result?.determined || unverifiedMaterialIds.has(edge.source) || unverifiedMaterialIds.has(edge.target)
+      || unverifiedDriverIds.has(driver)) return undefined;
+    const src = nodeById.get(edge.source)?.data;
+    if (src?.kind === 'material' && src.externalPort?.mode === 'pin' && src.externalPort.value === 0
+      && !producersOf.has(edge.source)) return 0;
+    return result.value > EPS || hasMaterialFlowAnchor(edge.source) ? result.value : undefined;
   };
   const heatEdgeHasPinnedHeat = (edge: Edge | undefined): boolean => {
     if (!edge) return false;
@@ -11347,10 +11351,17 @@ function solveGraphPass(
     heatEquations.set(heatNodeId, eq);
     return eq;
   };
+  const recordDirectHeat = (id: string, edgeId: string, value: number) => {
+    equationForHeat(id);
+    const parts = directHeat.get(id) ?? [];
+    parts.push({ edgeId, value });
+    directHeat.set(id, parts);
+  };
   const addCoeff = (eq: HeatEquation, key: string, value: number) => {
-    if (Math.abs(value) <= EPS) return;
+    // The flow threshold is in g/s. After multiplying by specific heat,
+    // even a small coefficient can determine an entire outlet temperature.
     const next = (eq.coeffs.get(key) ?? 0) + value;
-    if (Math.abs(next) <= EPS) eq.coeffs.delete(key);
+    if (next === 0) eq.coeffs.delete(key);
     else eq.coeffs.set(key, next);
   };
   const addTemperatureTerm = (
@@ -11375,7 +11386,7 @@ function solveGraphPass(
     }
     const n = nodeById.get(materialNodeId);
     const temp = n?.data.kind === 'material' ? (n.data as MaterialNodeData).temperature : undefined;
-    if (solveDefault && temp?.mode === 'default') {
+    if (solveDefault && temp?.mode === 'default' && !geyserTemperatures.has(materialNodeId)) {
       addCoeff(eq, temperatureUnknownKey(materialNodeId), coefficient);
       return true;
     }
@@ -11430,7 +11441,9 @@ function solveGraphPass(
       return;
     }
     const capacity = (flowGs / 1000) * specificHeatCapacityOf(materialId);
-    if (!Number.isFinite(capacity) || capacity <= EPS) {
+    // Flow eligibility was decided in g/s. Do not use that threshold on
+    // kDTU/(s·K), or the other outlets can take up this branch's load.
+    if (!Number.isFinite(capacity) || capacity <= 0) {
       addIncompleteTerm();
       return;
     }
@@ -11441,7 +11454,6 @@ function solveGraphPass(
       return;
     }
     const eq = equationForHeat(heatNodeId);
-    eq.constant += term.constant;
     for (const [key, value] of term.coeffs) addCoeff(eq, key, value);
     // 某一端温度已知只代表这部分热焓可计算，不代表 Heat 端点必须净额为 0。
     // 外部加热相变常同时包含“已知产物温度”和“待求来料温度”；
@@ -11462,10 +11474,10 @@ function solveGraphPass(
       if (n.data.kind === 'material' && (n.data as MaterialNodeData).materialId === 'Heat') {
         const ep = (n.data as MaterialNodeData).externalPort;
         if (ep?.mode === 'pin') {
-          const eq = equationForHeat(n.id);
+          equationForHeat(n.id);
           anchoredHeatNodes.add(n.id);
           strictHeatEquationNodes.add(n.id);
-          eq.constant += ep.value < 0 ? -ep.value : -ep.value;
+          heatPins.set(n.id, ep.value);
         }
       }
     }
@@ -11490,9 +11502,8 @@ function solveGraphPass(
       if (demandDrivenHeatNodeIds.has(heatNodeId)) continue;
       const flow = edgeFlowValue(edge, procId, heatNodeId);
       if (flow == null) continue;
-      const eq = equationForHeat(heatNodeId);
+      recordDirectHeat(heatNodeId, edge.id, sourceMat === 'Heat' ? -flow : flow);
       anchoredHeatNodes.add(heatNodeId);
-      eq.constant += sourceMat === 'Heat' ? -flow : flow;
     }
 
     for (const procNode of procNodes) {
@@ -11523,12 +11534,12 @@ function solveGraphPass(
         const flowIsLinear = heatSolvedTemperatureIds.has(procNode.id)
           ? heatSolvedTemperatureFlow.has(procNode.id)
           : inEdge
-            ? isDemandEligibleLinearFlow(
+            ? !!flowEligibility(
                 procNode.id,
                 linearResultForCanvasEdge(procNode.id, inEdge.source, inEdge),
               )
             : outEdge
-              ? isDemandEligibleLinearFlow(
+              ? !!flowEligibility(
                   procNode.id,
                   linearResultForCanvasEdge(procNode.id, outEdge.target, outEdge),
                 )
@@ -11539,11 +11550,19 @@ function solveGraphPass(
           || materialExplicitlySolvesHeat(inEdge?.source)
           || outEdges.some((edge) => materialExplicitlySolvesHeat(edge.target));
         const inverseSolution = inverseSolutions.get(procNode.id);
-        if (inverseSolution && heatEdge && flow != null && flow > EPS) {
+        const restored = inverseSolution && heatEdge && flow != null
+          ? attemptStream(procNode.id, () => outer.inverseTotal(inverseSolution.heatReleasedKDTUPerSPerGs, flow, EPS))
+          : null;
+        if (restored === undefined) continue;
+        if (heatEdge && restored?.[0]) {
           const heatNodeId = materialIdOfNode(nodes, heatEdge.source) === 'Heat' ? heatEdge.source : heatEdge.target;
-          const signedHeat = inverseSolution.heatReleasedKDTUPerSPerGs * flow;
-          const eq = equationForHeat(heatNodeId);
-          eq.constant += signedHeat;
+          // Reusing a per-flow quotient at the original throughput
+          // introduces a second rounding. The original amount belongs
+          // only to this process, ledger, and measured throughput.
+          const source = inverseSolution?.measurement;
+          const signedHeat = source?.heatNodeId === heatNodeId && source.flowGs === flow
+            ? source.signed : restored[1];
+          equationForHeat(heatNodeId);
           anchoredHeatNodes.add(heatNodeId);
           thermalTerms.push({
             edgeId: heatEdge.id,
@@ -11558,8 +11577,8 @@ function solveGraphPass(
             const heatNodeId = materialIdOfNode(nodes, heatEdge.source) === 'Heat' ? heatEdge.source : heatEdge.target;
             const heatFlow = edgeThermalFlowValue(heatEdge, procNode.id, heatNodeId);
             if (heatFlow != null) {
-              const eq = equationForHeat(heatNodeId);
-              eq.constant += materialIdOfNode(nodes, heatEdge.source) === 'Heat' ? -heatFlow : heatFlow;
+              recordDirectHeat(heatNodeId, heatEdge.id, materialIdOfNode(nodes, heatEdge.source) === 'Heat' ? -heatFlow : heatFlow);
+              explicitHeatEdges.add(heatEdge.id);
               anchoredHeatNodes.add(heatNodeId);
             }
           }
@@ -11569,7 +11588,7 @@ function solveGraphPass(
             flow,
             cfg.materialId,
             inEdge?.source,
-            outEdge?.target,
+            thermalOutput(outEdge),
             hasTemperatureChangeFromC(pd.temperatureChange) ? cfg.fromC : undefined,
             hasTemperatureChangeToC(pd.temperatureChange) ? cfg.toC : undefined,
             procNode.id,
@@ -11589,10 +11608,11 @@ function solveGraphPass(
         if (transitionCfg.heatMode !== 'ignore') expectThermalEdge(heatEdge);
         const inverseTransition = transitionCfg.fromCMode === 'fromHeat' || transitionCfg.phaseCMode === 'fromHeat';
         const transitionMaterialFlow = inEdge ? linEdge.get(`${procNode.id}|${inEdge.source}`) : undefined;
-        const flowIsLinear = isDemandEligibleLinearFlow(procNode.id, transitionMaterialFlow);
+        const eligibility = flowEligibility(procNode.id, transitionMaterialFlow);
+        const flowIsLinear = !!eligibility;
         const flow = inverseTransition
-          ? transitionMaterialFlow?.determined && transitionMaterialFlow.value > EPS
-            ? transitionMaterialFlow.value
+          ? eligibility === outer.FlowEligibility.Positive
+            ? transitionMaterialFlow?.value
             : undefined
           : inEdge
             ? edgeThermalFlowValue(inEdge, procNode.id, inEdge.source)
@@ -11611,12 +11631,13 @@ function solveGraphPass(
           || edges.some((e) => e.source === procNode.id && materialExplicitlySolvesHeat(e.target))
           || heatPinned;
         if (transitionCfg.heatMode !== 'ignore' && (!heatPending || solveIntent)) {
+          if (heatEdge && flowIsLinear && !heatPending && !inverseTransition) phaseHeatEdges.add(heatEdge.id);
           addThermalContribution(
             heatEdge,
             flow,
             sourceThermalMaterialId,
             inEdge?.source,
-            phaseSolvesFromHeat ? primaryOutputEdge?.target : undefined,
+            phaseSolvesFromHeat ? thermalOutput(primaryOutputEdge) : undefined,
             hasTransitionFromC(pd.transition) ? transitionCfg.fromC : undefined,
             !phaseSolvesFromHeat && hasEffectiveTransitionPhaseC(proc.id, pd.transition) ? transitionCfg.phaseC : undefined,
             procNode.id,
@@ -11633,7 +11654,7 @@ function solveGraphPass(
               outputFlow,
               outputMaterialId,
               undefined,
-              outEdge.target,
+              thermalOutput(outEdge),
               transitionCfg.phaseC,
               undefined,
               procNode.id,
@@ -11661,37 +11682,188 @@ function solveGraphPass(
       }
     }
 
+    const relativeHeatRoots = new Map<string, Set<string>>();
+    const absoluteHeatRows = new Set<string>();
+    for (const term of thermalTerms) {
+      const edge = edgesByThermalId.get(term.edgeId);
+      if (!edge) continue;
+      const driver = edge.source === term.heatNodeId ? edge.target : edge.source;
+      if (term.demandEligible) {
+        if (term.constant || term.coeffs.size) absoluteHeatRows.add(term.heatNodeId);
+        continue;
+      }
+      const root = relativeScaleRoot.get(driver);
+      if (!root) continue;
+      const roots = relativeHeatRoots.get(term.heatNodeId) ?? new Set<string>();
+      roots.add(root);
+      relativeHeatRoots.set(term.heatNodeId, roots);
+    }
+    const byHeat = new Map<string, typeof thermalTerms>();
+    for (const term of thermalTerms) {
+      const group = byHeat.get(term.heatNodeId) ?? [];
+      group.push(term);
+      byHeat.set(term.heatNodeId, group);
+    }
+    // A measured phase change has one receipt per edge, even when two
+    // temperature segments contributed. A feedback supply similarly has
+    // one receipt for the complete set of pending edges. Recombine the
+    // original fractions before projecting the residual to binary64.
+    const measuredHeatBalance = (id: string, expected: ReadonlySet<string>) => {
+      if (!lin.verification?.complete || heatPins.has(id) || !expected.size ||
+          held.has(id) || unverifiedMaterialIds.has(id)) return null;
+      const incoming = new FlowTotal(), outgoing = new FlowTotal();
+      const direct = directHeat.get(id) ?? [];
+      const selected = thermalFeedback?.supplyTermEdgeIds.get(id);
+      if (selected?.size) {
+        const supply = thermalFeedback?.supplies.get(id);
+        const port = linEdge.get(`thermal-supply:${id}|${id}`);
+        const receipt = measured(port);
+        const source = (byHeat.get(id) ?? []).filter(t => selected.has(t.edgeId));
+        if (!receipt || port?.dir !== 'out' || port.materialFlow || receipt.value !== supply ||
+            [...selected].some(key => !expected.has(key) || measuredFlow.has(key)) ||
+            source.some(t => t.coeffs.size) || !outer.heatEquationReady(selected, source)) return null;
+        const same = outer.checkMeteredSupply(source.map(t => t.constant), receipt);
+        if (same === undefined) return;
+        if (!same) return null;
+        incoming.add(supply, receipt);
+      } else if (direct.length) return null;
+
+      const seen = new Set<string>();
+      const include = (key: string, value?: number) => {
+        const edge = edgesByThermalId.get(key), record = measuredFlow.get(key);
+        if (!edge || !record || seen.has(key) || (edge.source !== id && edge.target !== id)) return false;
+        if (value !== undefined && value !== (edge.target === id ? record.value : -record.value)) return false;
+        seen.add(key);
+        (edge.target === id ? incoming : outgoing).add(record.value, record);
+        return true;
+      };
+      for (const key of expected) {
+        if (selected?.has(key)) continue;
+        if (!phaseHeatEdges.has(key) || !include(key)) return null;
+      }
+      for (const part of direct) {
+        if (expected.has(part.edgeId) || !include(part.edgeId, part.value)) return null;
+      }
+      return incoming.difference(outgoing);
+    };
+    const checkedHeatProjection = (id: string) => {
+      if (!lin.verification?.complete || directHeat.has(id) || held.has(id) || failedLinearMaterialIds.has(id)) return false;
+      const reviewed = heatFeedbackRows.find(r => r.kind === 'heat' && r.nodeId === id);
+      const expected = expectedThermalEdgeIdsByHeatNode.get(id);
+      return !!reviewed && !!expected && !unverifiedMaterialIds.has(reviewed.id)
+        && expected.size === reviewed.edgeIds.length && reviewed.edgeIds.every(key => expected.has(key));
+    };
     const activeThermalEquationIds = new Set([...anchoredHeatNodes].filter((heatNodeId) => {
+      // A rejected inverse receipt can revoke the group after its pin
+      // was collected. The pin alone is not a complete heat equation.
+      if (failedLinearMaterialIds.has(heatNodeId)) return false;
+      const required = expectedThermalEdgeIdsByHeatNode.get(heatNodeId);
+      if (required) {
+        const inputs: Array<{edgeId: string; formulaComplete: boolean}> =
+          [...(byHeat.get(heatNodeId) ?? [])];
+        // A fully specified phase change contributes its measured heat
+        // directly to the constant, outside the variable temperature terms.
+        for (const edgeId of required) {
+          if (explicitHeatEdges.has(edgeId)) inputs.push({edgeId, formulaComplete: true});
+        }
+        if (!attemptStream(heatNodeId, () => outer.heatEquationReady(required, inputs))) return false;
+      }
+      const roots = relativeHeatRoots.get(heatNodeId);
+      if (roots) {
+        const data = nodeById.get(heatNodeId)?.data;
+        const pinned = data?.kind === 'material' && data.externalPort?.mode === 'pin' && data.externalPort.value !== 0;
+        if (roots.size > 1 || absoluteHeatRows.has(heatNodeId) || pinned) return false;
+      }
       const equation = heatEquations.get(heatNodeId);
       // Constant-only rows are a constraint only for an explicit Heat pin or
       // an internal closed ledger. A lone Heating/Cooling leaf is intentionally
       // an external Heat endpoint and merely publishes its computed flow.
-      return !!equation && (equation.coeffs.size > 0 || strictHeatEquationNodes.has(heatNodeId));
+      if (!equation || (!equation.coeffs.size && !strictHeatEquationNodes.has(heatNodeId))) return false;
+      const constant = attemptStream(heatNodeId, () => {
+        const fixed = !equation.coeffs.size;
+        const projected = checkedHeatProjection(heatNodeId);
+        const parts = (byHeat.get(heatNodeId) ?? []).map(t => t.constant);
+        for (const { value } of directHeat.get(heatNodeId) ?? []) parts.push(value);
+        const pin = heatPins.get(heatNodeId) ?? 0;
+        if (!fixed) {
+          // A single inverse term has its duty fixed by the heat pin
+          // independently of the projected inlet/outlet temperature.
+          const rows = byHeat.get(heatNodeId) ?? [];
+          const symbolic = rows.filter(t => t.coeffs.size);
+          if (heatPins.has(heatNodeId) && symbolic.length === 1) {
+            const only = symbolic[0];
+            const edge = edgesByThermalId.get(only.edgeId);
+            const driver = edge?.source === heatNodeId ? edge.target : edge?.source;
+            if (driver && heatSolvedTemperatureIds.has(driver)
+                && !rows.some(t => t !== only && t.edgeId === only.edgeId)) {
+              inverseDuties.set(only.edgeId, { others: parts.filter((_, i) => rows[i] !== only), pin });
+            }
+          }
+        }
+        const measured = fixed && !projected && required ? measuredHeatBalance(heatNodeId, required) : null;
+        return outer.meterConstant(fixed, projected, parts, pin, measured);
+      });
+      if (constant == null) {
+        withholdThermal(new Set([heatNodeId]));
+        return false;
+      }
+      equation.constant = constant;
+      return true;
     }));
-    const thermalEquationSolution = solveScalarEquationComponents(heatEquations, activeThermalEquationIds);
+    // Mixes and pumps are linear temperature equations once the material
+    // solve establishes their proportions. Keep the equation in the same
+    // component as downstream heat loads so it can be solved in reverse too.
+    const streams = streamRelations(streamsGraph, streamFlow, knownMaterialTemperature, temperatureUnknownKey, attemptStream);
+    // Temperature-specific facts are mapped to generic coordinates, measured
+    // equations and outlet rules. The engine owns partitioning and replay.
+    const observations = new Map<string, string>();
+    const observedOutputs = new Set<string>();
+    const ports = new Map<string, PropertyPort>();
+    const outputs = new Set(streams.map(s => s.output));
+    for (const id of new Set(streams.flatMap(s => [s.output, ...s.sources.map(p => p.id)]))) {
+      const known = knownMaterialTemperature(id);
+      const observation = outputs.has(id) && known != null && temperatureAt(id)?.mode === 'fixed'
+        ? 'stream-observation:' + id : undefined;
+      if (observation) {
+        observations.set(observation, id);
+        observedOutputs.add(id);
+      }
+      ports.set(id, { key: temperatureUnknownKey(id), known, observation });
+    }
+    const thermalEquationSolution = solveProperties({
+      equations: new Map([...heatEquations].filter(([id]) => activeThermalEquationIds.has(id))),
+      tolerance: EPS, ports,
+      relations: streams.map(s => ({
+        output: s.output, minimum: s.minimumC, offset: s.fixedC,
+        sources: s.sources.map(p => ({ id: p.id, weight: p.fraction })),
+      })),
+      meters: streamsEnabled && streams.length ? new Map([...anchoredHeatNodes].map(id => [id, {
+        terms: (byHeat.get(id) ?? []).map(t => ({ constant: t.constant, coeffs: t.coeffs, complete: t.formulaComplete })),
+        fixed: (directHeat.get(id) ?? []).map(p => p.value), pin: heatPins.get(id) ?? 0,
+        projected: checkedHeatProjection(id),
+      }])) : undefined,
+    });
+    for (const id of thermalEquationSolution.refused) withholdThermal(new Set([id]));
+    for (const group of thermalEquationSolution.unavailable) {
+      const affected = new Set(group.variableKeys.flatMap(key => temperatureUnknownMembers.get(key) ?? []));
+      for (const equation of group.equationIds) affected.add(observations.get(equation) ?? equation);
+      withholdThermal(affected);
+    }
     const solvedTemperatures = thermalEquationSolution.solved;
-    const conflictingHeatNodeIds = new Set(
-      thermalEquationSolution.conflicts.flatMap((component) => component.equationIds),
-    );
-    // 只有不含任何温度变量的纯常数热账，才允许先用已知 pending 放热驱动
-    // 可调消费者再重解。变量方程互相矛盾时必须原样保留冲突，不能借反馈绕过。
-    const constantConflictHeatNodeIds = new Set(
-      thermalEquationSolution.conflicts
-        .filter((component) => component.variableKeys.length === 0)
-        .flatMap((component) => component.equationIds),
-    );
+    const conflictVariables = new Map<string, number>();
     for (const component of thermalEquationSolution.conflicts) {
+      for (const id of component.equationIds) conflictVariables.set(id, component.variableKeys.length);
       const memberNodeIds = Array.from(new Set(component.variableKeys.flatMap((key) => (
         temperatureUnknownMembers.get(key) ?? []
       ))));
       const variableNames = Array.from(new Set(memberNodeIds.flatMap((nodeId) => {
-        const node = nodeById.get(nodeId);
-        const temperature = node?.data.kind === 'material'
-          ? (node.data as MaterialNodeData).temperature
-          : undefined;
+        const temperature = temperatureAt(nodeId);
         return validTemperatureVariableRef(temperature) ? [temperature.variableName] : [];
       })));
-      const subjectIds = Array.from(new Set([...component.equationIds, ...memberNodeIds]));
+      const subjectIds = Array.from(new Set([...component.equationIds, ...memberNodeIds].map(qualified => {
+        const id = observations.get(qualified) ?? qualified;
+        return streamsGraph.inlets.has(id) ? edgesByThermalId.get(id.slice('stream-inlet:'.length))?.target ?? id : id;
+      })));
       diagnostics.push({
         id: `thermal.equation-conflict:${component.equationIds.slice().sort().join(':')}`,
         code: 'thermal.equation-conflict',
@@ -11715,22 +11887,41 @@ function solveGraphPass(
     for (const [key, tempC] of solvedTemperatures) {
       const memberNodeIds = temperatureUnknownMembers.get(key) ?? [];
       for (const nodeId of memberNodeIds) {
-        if (!materialIgnoresHeat(nodeId)) heatSolvedMaterialTemperature.set(nodeId, tempC);
+        if (!observedOutputs.has(nodeId) && !materialIgnoresHeat(nodeId)) heatSolvedMaterialTemperature.set(nodeId, tempC);
       }
     }
     for (const term of thermalTerms) {
       if (!term.formulaComplete) continue;
-      if (conflictingHeatNodeIds.has(term.heatNodeId)) continue;
-      let value = term.constant;
+      if (conflictVariables.has(term.heatNodeId)) continue;
+      const pairs: number[] = [];
       let ready = true;
       for (const [key, coeff] of term.coeffs) {
         const solved = solvedTemperatures.get(key) ?? heatSolvedMaterialTemperature.get(key);
         if (solved == null) { ready = false; break; }
-        value += coeff * solved;
+        pairs.push(coeff, solved);
       }
-      if (ready && Number.isFinite(value)) {
-        solvedThermalTermValues.set(term, value);
-        heatSolvedEdgeSignedFlow.set(term.edgeId, (heatSolvedEdgeSignedFlow.get(term.edgeId) ?? 0) + value);
+      if (!ready) continue;
+      const edge = edgesByThermalId.get(term.edgeId);
+      const driver = edge?.source === term.heatNodeId ? edge.target : edge?.source;
+      // A relative process seed can cancel in the temperature equation
+      // but must never enter the absolute demand or supply ledger.
+      const relative = !term.demandEligible && !!driver && relativeScaleRoot.has(driver);
+      const previous = (relative ? relativeHeatIntensity : heatSolvedEdgeSignedFlow).get(term.edgeId) ?? 0;
+      const scale = relative && driver ? thermalProcessScales.get(driver) ?? 0 : 0;
+      const result = attemptStream(term.heatNodeId,
+        () => heatTerm(pairs, term.constant, previous, relative, scale, EPS));
+      if (result?.[0] === 1) {
+        const duty = inverseDuties.get(term.edgeId);
+        const measured = duty && attemptStream(term.heatNodeId,
+          () => outer.inverseDuty(duty.others, duty.pin, result[1]));
+        if (duty && measured == null) {
+          withholdThermal(new Set([term.heatNodeId]));
+          continue;
+        }
+        solvedThermalTermValues.set(term, measured ?? result[1]);
+        heatSolvedEdgeSignedFlow.set(term.edgeId, measured ?? result[2]);
+      } else if (result?.[0] === 2) {
+        relativeHeatIntensity.set(term.edgeId, result[2]);
       }
     }
     for (const [edgeId, signedFlow] of heatSolvedEdgeSignedFlow) heatSolvedEdgeFlow.set(edgeId, Math.abs(signedFlow));
@@ -11752,23 +11943,28 @@ function solveGraphPass(
         && materialIdOfNode(nodes, e.source === procId ? e.target : e.source) === 'Heat');
       const signedFlow = heatEdge ? heatSolvedEdgeSignedFlow.get(heatEdge.id) : undefined;
       const materialFlow = heatSolvedTemperatureFlow.get(procId);
-      if (signedFlow == null || materialFlow == null || materialFlow <= EPS) continue;
-      const exact = solveTemperatureChangeFromHeat({
+      if (signedFlow == null || materialFlow == null) continue;
+      const rate = attemptStream(procId, () => outer.inverseRate(signedFlow, materialFlow, EPS));
+      if (!rate || rate[0] === outer.InverseSide.Missing) continue;
+      const exact = attemptSolve(() => solveTemperatureChangeFromHeat({
         materialId: cfg.materialId,
         flowGs: materialFlow,
         knownSide: solvesInput ? 'output' : 'input',
         knownC: solvesInput ? cfg.toC : cfg.fromC,
         heatReleasedKDTUPerS: signedFlow,
-      });
+      }));
+      if (!exact) {
+        const affected = new Set([procId]);
+        for (const id of affected) for (const next of solveAdj.get(id) ?? []) affected.add(next);
+        withhold(affected);
+        continue;
+      }
       if (exact.solvedC == null || !exact.plan) {
         inverseTemperatureSolveErrors.set(procId, exact.error ?? '现有热量无法反推温度');
         continue;
       }
-      const heatSide = signedFlow != null && signedFlow < -EPS
-        ? 'input'
-        : signedFlow != null && signedFlow > EPS
-          ? 'output'
-          : cfg.heatSide;
+      const heatSide = rate[0] === outer.InverseSide.Input ? 'input'
+        : rate[0] === outer.InverseSide.Output ? 'output' : cfg.heatSide;
       const solvedConfig = normalizeTemperatureChangeNodeConfig({
         ...cfg,
         ...(solvesInput ? { fromC: exact.solvedC } : { toC: exact.solvedC }),
@@ -11778,243 +11974,59 @@ function solveGraphPass(
       heatSolvedMaterialTemperature.set(solvedMaterialNodeId!, exact.solvedC);
       derivedInverseSolutions.set(procId, {
         config: solvedConfig,
-        heatReleasedKDTUPerSPerGs: signedFlow / materialFlow,
+        heatReleasedKDTUPerSPerGs: rate[1],
+        measurement: heatEdge && inverseDuties.has(heatEdge.id) ? {
+          heatNodeId: heatEdge.source === procId ? heatEdge.target : heatEdge.source,
+          flowGs: materialFlow,
+          signed: signedFlow,
+        } : undefined,
       });
     }
 
-    // 第一阶段只让真正的内部闭合 Heat 账求温度。随后把 thermalPending
-    // 边中已经由确定温差与物料流算出的净需求/供给回灌线性核：需求反求
-    // 可调热源，供给反求下游热系统。反馈 LP 后必须用同一批来源边的新
-    // 实际流量重新核对，避免并行路线变化发布陈旧热量。
-    if (derivedInverseSolutions.size === 0) {
-      type ThermalLedger =
-        | { kind: 'complete'; demand: number }
-        | { kind: 'incomplete'; hasEligibleTerm: boolean };
-      const ledgerOf = (heatNodeId: string): ThermalLedger => {
-        const ledgerTerms = thermalTerms.filter((term) => term.heatNodeId === heatNodeId);
-        const hasEligibleTerm = ledgerTerms.some((term) => term.demandEligible);
-        if (conflictingHeatNodeIds.has(heatNodeId)) return { kind: 'incomplete', hasEligibleTerm };
-        const expectedEdgeIds = expectedThermalEdgeIdsByHeatNode.get(heatNodeId);
-        if (!expectedEdgeIds?.size
-          || ledgerTerms.length === 0
-          || [...expectedEdgeIds].some((edgeId) => !ledgerTerms.some((term) => term.edgeId === edgeId))
-          || ledgerTerms.some((term) => !term.demandEligible || !solvedThermalTermValues.has(term))) {
-          return { kind: 'incomplete', hasEligibleTerm };
-        }
-        const signedThermalFlow = ledgerTerms.reduce((sum, term) => (
-          sum + solvedThermalTermValues.get(term)!
-        ), 0);
-        if (!Number.isFinite(signedThermalFlow)) return { kind: 'incomplete', hasEligibleTerm };
-        return { kind: 'complete', demand: Math.max(0, -signedThermalFlow) };
-      };
-      const ledgerByHeatNode = new Map<string, ThermalLedger>();
-      for (const heatNodeId of new Set([
-        ...demandDrivenHeatNodeIds,
-        ...(thermalFeedback?.demands.keys() ?? []),
-      ])) {
-        ledgerByHeatNode.set(heatNodeId, ledgerOf(heatNodeId));
-      }
-
-      type ThermalSupplyLedger =
-        | { kind: 'complete'; supply: number }
-        | { kind: 'incomplete' };
-      const pendingThermalEdgeIds = new Set(edges.flatMap((edge) => (
-        (edge.data as { thermalPending?: boolean } | undefined)?.thermalPending ? [edge.id] : []
-      )));
-      const pendingThermalEdgeIdsByHeatNode = new Map<string, Set<string>>();
+    // The game supplies property measurements and the physical edge identities.
+    // The engine freezes sources, checks the ledger and owns the retry policy.
+    if (derivedInverseSolutions.size || thermalFeedback || demandDrivenHeatNodeIds.size || supplyDrivenHeatNodeIds.size) {
+      const pendingEdges = new Map<string, Set<string>>();
       for (const edge of edges) {
-        if (!pendingThermalEdgeIds.has(edge.id)) continue;
-        const heatNodeId = materialIdOfNode(nodes, edge.source) === 'Heat'
-          ? edge.source
-          : materialIdOfNode(nodes, edge.target) === 'Heat'
-            ? edge.target
-            : undefined;
-        if (!heatNodeId) continue;
-        const edgeIds = pendingThermalEdgeIdsByHeatNode.get(heatNodeId) ?? new Set<string>();
+        if (!(edge.data as { thermalPending?: boolean } | undefined)?.thermalPending) continue;
+        const id = materialIdOfNode(nodes, edge.source) === 'Heat' ? edge.source
+          : materialIdOfNode(nodes, edge.target) === 'Heat' ? edge.target : undefined;
+        if (!id) continue;
+        const edgeIds = pendingEdges.get(id) ?? new Set<string>();
         edgeIds.add(edge.id);
-        pendingThermalEdgeIdsByHeatNode.set(heatNodeId, edgeIds);
+        pendingEdges.set(id, edgeIds);
       }
-      const resolvedSupplyTermValue = (term: (typeof thermalTerms)[number]): number | undefined => {
-        const solvedValue = solvedThermalTermValues.get(term);
-        if (solvedValue != null) return solvedValue;
-        // 首遍闭合账可能先以“系统规模 0”形成常数冲突；已知两端温度的
-        // pending 放热项本身仍是完整常数，可先反馈给 LP 驱动消费者重解。
-        return term.formulaComplete && term.coeffs.size === 0 && Number.isFinite(term.constant)
-          ? term.constant
-          : undefined;
-      };
-      const supplyLedgerOf = (
-        heatNodeId: string,
-        selectedEdgeIds: ReadonlySet<string>,
-        allowInitialClosedConflict = false,
-      ): ThermalSupplyLedger => {
-        if ((!allowInitialClosedConflict && conflictingHeatNodeIds.has(heatNodeId)) || selectedEdgeIds.size === 0) {
-          return { kind: 'incomplete' };
-        }
-        const selectedTerms = thermalTerms.filter((term) => (
-          term.heatNodeId === heatNodeId && selectedEdgeIds.has(term.edgeId)
-        ));
-        if ([...selectedEdgeIds].some((edgeId) => !selectedTerms.some((term) => term.edgeId === edgeId))
-          || selectedTerms.some((term) => (
-            !term.demandEligible || !term.formulaComplete || resolvedSupplyTermValue(term) == null
-          ))) {
-          return { kind: 'incomplete' };
-        }
-        const signedThermalFlow = selectedTerms.reduce((sum, term) => (
-          sum + resolvedSupplyTermValue(term)!
-        ), 0);
-        if (!Number.isFinite(signedThermalFlow)) return { kind: 'incomplete' };
-        return { kind: 'complete', supply: Math.max(0, signedThermalFlow) };
-      };
-      const initialSupplyTermEdgeIds = new Map<string, ReadonlySet<string>>();
-      const initialSupplies = new Map<string, number>();
-      if (!thermalFeedback) {
-        for (const heatNodeId of supplyDrivenHeatNodeIds) {
-          // pending 边全部被排除在线性核之外，所以必须按完整集合核账；只挑
-          // 已知正项会在旁路尚待求时伪造“可用净供给”并错误启动下游系统。
-          const selectedEdgeIds = pendingThermalEdgeIdsByHeatNode.get(heatNodeId) ?? new Set<string>();
-          if (selectedEdgeIds.size === 0) continue;
-          const canBypassConflict = !conflictingHeatNodeIds.has(heatNodeId)
-            || constantConflictHeatNodeIds.has(heatNodeId);
-          const ledger = supplyLedgerOf(heatNodeId, selectedEdgeIds, canBypassConflict);
-          if (ledger.kind === 'complete' && ledger.supply > EPS) {
-            initialSupplyTermEdgeIds.set(heatNodeId, new Set(selectedEdgeIds));
-            initialSupplies.set(heatNodeId, ledger.supply);
-          }
-        }
+      linkThermalComponents();
+      const decision = pass.settle({
+        changedPorts: [...derivedInverseSolutions.keys()], tolerance: EPS,
+        demandIds: demandDrivenHeatNodeIds, supplyIds: supplyDrivenHeatNodeIds,
+        expectedEdges: expectedThermalEdgeIdsByHeatNode, sourceEdges: pendingEdges,
+        terms: thermalObservations(thermalTerms, solvedThermalTermValues), conflictVariables,
+        held, unavailable, earlierRefusals, adjacent: solveAdj,
+      });
+      withhold(decision.unavailable);
+      for (const id of decision.held) {
+        held.add(id);
+        failedLinearDriverIds.add(id);
+        failedLinearMaterialIds.add(id);
       }
-
-      if (!thermalFeedback) {
-        const partialHeatNodeIds = [...demandDrivenHeatNodeIds].filter((heatNodeId) => {
-          const ledger = ledgerByHeatNode.get(heatNodeId);
-          return ledger?.kind === 'incomplete' && ledger.hasEligibleTerm;
-        });
-        if (partialHeatNodeIds.length > 0) {
-          return thermalFeedbackBlockedResult(
-            partialHeatNodeIds,
-            '同一热量账本仍有待求的温度或物料流，未按部分热量启动热源',
-          );
-        }
-        const derivedThermalDemands = new Map<string, number>();
-        for (const heatNodeId of demandDrivenHeatNodeIds) {
-          const ledger = ledgerByHeatNode.get(heatNodeId);
-          if (ledger?.kind === 'complete' && ledger.demand > EPS) {
-            derivedThermalDemands.set(heatNodeId, ledger.demand);
-          }
-        }
-        // 固定需求替代的是该 Heat 的完整热学账本；同一节点不能再把其中
-        // pending 正项作为另一份固定供给注入，否则会把同一热量计算两次。
-        for (const heatNodeId of derivedThermalDemands.keys()) {
-          initialSupplies.delete(heatNodeId);
-          initialSupplyTermEdgeIds.delete(heatNodeId);
-        }
-        if (derivedThermalDemands.size > 0 || initialSupplies.size > 0) {
-          return solveGraphPass(
-            sourceNodes,
-            sourceEdges,
-            inverseSolutions,
-            inversePass,
-            options,
-            pendingGraphForCurrentPass(),
-            runtime,
-            componentEvents,
-            {
-              iteration: 1,
-              demands: derivedThermalDemands,
-              supplies: initialSupplies,
-              supplyTermEdgeIds: initialSupplyTermEdgeIds,
-            },
-          );
-        }
-      } else {
-        const newlyPartialHeatNodeIds = [...demandDrivenHeatNodeIds].filter((heatNodeId) => {
-          const ledger = ledgerByHeatNode.get(heatNodeId);
-          return ledger?.kind === 'incomplete' && ledger.hasEligibleTerm;
-        });
-        if (newlyPartialHeatNodeIds.length > 0) {
-          return thermalFeedbackBlockedResult(
-            newlyPartialHeatNodeIds,
-            '补热后的物料路线出现不完整热量账本，已停止发布部分热源运行量',
-          );
-        }
-        const comparisonNodeIds = new Set([
-          ...thermalFeedback.demands.keys(),
-          ...[...demandDrivenHeatNodeIds].filter((heatNodeId) => {
-            const ledger = ledgerByHeatNode.get(heatNodeId);
-            return ledger?.kind === 'complete' && ledger.demand > EPS;
-          }),
-        ]);
-        const incompleteHeatNodeIds = [...comparisonNodeIds].filter((heatNodeId) => (
-          ledgerByHeatNode.get(heatNodeId)?.kind !== 'complete'
-        ));
-        if (incompleteHeatNodeIds.length > 0) {
-          return thermalFeedbackBlockedResult(
-            incompleteHeatNodeIds,
-            '补热后的物料流使热量需求变为待求，已停止发布旧的热源运行量',
-          );
-        }
-        const nextDemands = new Map<string, number>();
-        for (const heatNodeId of comparisonNodeIds) {
-          const ledger = ledgerByHeatNode.get(heatNodeId);
-          if (ledger?.kind === 'complete') nextDemands.set(heatNodeId, ledger.demand);
-        }
-        const incompleteSupplyNodeIds: string[] = [];
-        const nextSupplies = new Map<string, number>();
-        for (const [heatNodeId, selectedEdgeIds] of thermalFeedback.supplyTermEdgeIds) {
-          if ((nextDemands.get(heatNodeId) ?? 0) > EPS) continue;
-          const ledger = supplyLedgerOf(heatNodeId, selectedEdgeIds);
-          if (ledger.kind === 'incomplete') {
-            incompleteSupplyNodeIds.push(heatNodeId);
-          } else {
-            nextSupplies.set(heatNodeId, ledger.supply);
-          }
-        }
-        if (incompleteSupplyNodeIds.length > 0) {
-          return thermalFeedbackBlockedResult(
-            incompleteSupplyNodeIds,
-            '热量供给反馈后的物料流变为待求，已停止发布旧的系统运行量',
-          );
-        }
-        const feedbackMapsClose = (
-          previousMap: ReadonlyMap<string, number>,
-          nextMap: ReadonlyMap<string, number>,
-        ) => [...new Set([
-          ...previousMap.keys(),
-          ...nextMap.keys(),
-        ])].every((heatNodeId) => {
-          const previous = previousMap.get(heatNodeId) ?? 0;
-          const next = nextMap.get(heatNodeId) ?? 0;
-          const tolerance = Math.max(EPS, Math.max(1, Math.abs(previous), Math.abs(next)) * 1e-6);
-          return Math.abs(previous - next) <= tolerance;
-        });
-        const feedbackIsStable = feedbackMapsClose(thermalFeedback.demands, nextDemands)
-          && feedbackMapsClose(thermalFeedback.supplies, nextSupplies);
-        if (!feedbackIsStable) {
-          if (thermalFeedback.iteration >= MAX_THERMAL_FEEDBACK_ITERATIONS) {
-            return thermalFeedbackBlockedResult(
-              [...new Set([...comparisonNodeIds, ...thermalFeedback.supplyTermEdgeIds.keys()])],
-              '热量供需在联合求解后仍未稳定，请增加物料流量或路线约束',
-            );
-          }
-          return solveGraphPass(
-            sourceNodes,
-            sourceEdges,
-            inverseSolutions,
-            inversePass,
-            options,
-            pendingGraphForCurrentPass(),
-            runtime,
-            componentEvents,
-            {
-              iteration: thermalFeedback.iteration + 1,
-              demands: nextDemands,
-              supplies: nextSupplies,
-              supplyTermEdgeIds: thermalFeedback.supplyTermEdgeIds,
-            },
-          );
-        }
+      deferred.push(...decision.deferred.map(thermalNotice));
+      rebuildPorts = decision.action === 'rebuild';
+      if (decision.action === 'repeat') {
+        return { next: {
+          nodes: sourceNodes, edges: sourceEdges, inverseSolutions, pendingSource: pendingGraphForCurrentPass(),
+          earlierRefusals: unavailable.size ? unavailable : undefined,
+        } };
       }
     }
+  }
+
+  // A first-pass supply equation may describe a consumer that has not
+  // started yet. Missing feedback evidence cannot turn that provisional
+  // diagnostic into a final conflict or a Process All failure.
+  if (!thermalFeedback && unavailable.size) {
+    diagnostics = diagnostics.filter(d => d.code !== 'thermal.equation-conflict'
+      || !d.subjects.some(s => supplyDrivenHeatNodeIds.has(s.nodeId) && unavailable.has(s.nodeId)));
   }
 
   // 隐藏驱动过程(material→material 驱动边,id 以 :driver 结尾)的吞吐折进物质平衡 —— 否则驱动边的消耗/产出
@@ -12048,18 +12060,37 @@ function solveGraphPass(
   // with no deposit endpoint has a separate automatic source to report externally.
   const poolAgg = new Map<string, PoolBalanceEntry>();
   const poolPorts: PoolPortEntry[] = [];
+  // One failed certificate must not erase a range in an independent
+  // material system. All members sharing a publication key stand together.
+  const verifiedRanges = new Set<string>();
+  if (lin.verification?.complete === false || held.size) {
+    const pendingKeys = new Set(solvedComponents.filter(c =>
+      c.result.verification?.complete !== true || c.driverIds.some(id => held.has(id)) ||
+      c.materials.some(id => held.has(id))).map(publicationKeyOf));
+    for (const component of solvedComponents) {
+      if (pendingKeys.has(publicationKeyOf(component))) continue;
+      for (const id of [...component.driverIds,...component.materials]) {
+        if (graphNodeIds.has(id) && isAnchoredNode(id)) verifiedRanges.add(id);
+      }
+    }
+  }
   for (const node of nodes) {
-    if (node.data.kind !== 'material') continue;
+    if (held.has(node.id) || node.data.kind !== 'material') continue;
     const data = normalizeTransportData(node.data);
     const transport = data.transport;
     if (!transport?.role) continue;
     const poolName = transport.channel;
     const poolNodeId = `channel:${poolName}`;
     const localEdge = linEdge.get(`${node.id}:pool|${node.id}`);
-    const determined = !!localEdge?.determined && isAnchoredNode(node.id)
+    const usable = !!localEdge && isAnchoredNode(node.id)
       && !failedLinearMaterialIds.has(node.id) && !unverifiedMaterialIds.has(node.id);
+    const determined = usable && localEdge.determined;
     const flow = determined ? localEdge!.value : 0;
     const indeterminateReason = localEdge?.indeterminateReason;
+    // The range belongs to this port. Sibling extrema need not occur
+    // together, so never add them to manufacture a range for the pool.
+    const range = usable && !determined && indeterminateReason === 'multiple-solutions'
+      && (lin.verification?.complete || verifiedRanges.has(node.id)) && (localEdge.range?.optimal ?? localEdge.range);
     const key = transportPoolKeyOf(data)!;
     const aggregate = poolAgg.get(key) ?? {
       poolNodeId, materialId: data.materialId, itemMaterial: data.itemMaterial,
@@ -12079,6 +12110,7 @@ function solveGraphPass(
       edgeId: node.id, matNodeId: node.id, poolNodeId, poolName,
       materialId: data.materialId, itemMaterial: data.itemMaterial, role: transport.role,
       value: flow, determined, ...(indeterminateReason ? { indeterminateReason } : {}),
+      ...(range ? { range: { ...range } } : {}),
     });
   }
   const automaticPoolInputs = new Set(graph.boundaries
@@ -12107,6 +12139,16 @@ function solveGraphPass(
   if (lin.status === 'conflict' && lin.conflict) {
     const nodeIds: string[] = [];
     const messages: string[] = [];
+    for (const row of heatFeedbackRows) {
+      if (!lin.conflict.materialIds.includes(row.id) && !lin.conflict.driverIds.includes(row.id + ':fixed')) continue;
+      diagnostics.push({
+        id: 'thermal.equation-conflict:' + row.nodeId, code: 'thermal.equation-conflict',
+        source: 'thermal', severity: 'error', blocking: true, remedies: [],
+        subjects: [{ nodeId: row.nodeId, role: 'cause' }],
+        evidence: [{ kind: 'thermal-equation', heatNodeIds: [row.nodeId], variableKeys: [],
+          reason: 'heat-balance', variableNames: [] }],
+      });
+    }
     for (const did of lin.conflict.driverIds) {
       const maintenanceOwner = procNodes.find((node) => generatorTuneMaintenanceDriverId(node.id) === did);
       const canvasDriverId = maintenanceOwner?.id ?? did;
@@ -12218,7 +12260,7 @@ function solveGraphPass(
       ...pendingHeatEdges.filter(pendingHeatConsumes),
     ];
     if (hiddenFlowUnknown.has(n.id) || unverifiedMaterialIds.has(n.id)) continue;
-    // 逐边流量：合并节点(多配方/多食物小动物)取线性解 linEdge(确定才计);其余=台数×每单位速率。任一未知→跳过该物质(不误报缺口)。
+    // 逐边优先取已认证的端口总量。合并节点流量未确定时跳过该物质，避免误报缺口。
     const edgeFlow = (e: Edge, procId: string): number | null => {
       if (materialId === 'Heat') {
         const solvedHeat = heatSolvedEdgeFlow.get(e.id);
@@ -12232,62 +12274,72 @@ function solveGraphPass(
       if (mergedProcIds.has(procId)) { const le = linearResultForCanvasEdge(procId, n.id, e); return le?.determined ? le.value : null; }
       // 净额确定不代表断点两侧吞吐也确定；单配方仍按各端口速率计算，避免重复端口多计。
       if (linEdge.get(`${procId}|${n.id}`)?.materialFlow && !linearResultForCanvasEdge(procId, n.id, e)?.determined) return null;
-      const cnt = counts.get(procId); return cnt == null ? null : cnt * (rateOf(e).rate ?? 0);
+      const precise = measuredFlow.get(e.id)?.value;
+      if (precise !== undefined) return precise;
+      const cnt = counts.get(procId); return cnt == null ? null : edgeRate(cnt, rateOf(e).rate ?? 0);
     };
-    let produced = 0, consumed = 0, flowsKnown = true;
-    for (const e of prods) { const f = edgeFlow(e, e.source); if (f == null) { flowsKnown = false; break; } produced += f; }
-    if (flowsKnown) for (const e of cons) { const f = edgeFlow(e, e.target); if (f == null) { flowsKnown = false; break; } consumed += f; }
-    if (!flowsKnown) continue;
+    const total = (ports: Edge[], producer: boolean) => {
+      const amount = new FlowTotal();
+      for (const e of ports) {
+        const f = edgeFlow(e, producer ? e.source : e.target);
+        if (f == null) return;
+        amount.add(f, measuredFlow.get(e.id));
+      }
+      return amount;
+    };
+    const production = total(prods, true), consumption = total(cons, false);
+    if (!production || !consumption) continue;
+    const produced = production.value(), consumed = consumption.value();
+    const supply = drvOut.get(n.id) ?? 0, sink = drvIn.get(n.id) ?? 0;
+    const port = n.data.externalPort;
+    const pinned = port?.mode === 'pin', pinValue = pinned ? port.value : 0;
     let ledger = materialSurplusByNode.get(n.id);
     // A pending thermal port is resolved after the linear solve. Certify the
     // complete, known heat ledger here instead of publishing its partial LP row
     // as either zero surplus or an undetermined result forever.
     if (materialId === 'Heat' && settlementContext.settlement(n.id, n.data) === 'all' && !ledger?.determined) {
       if (conflict) continue;
-      const requestedExport = n.data.externalPort?.mode === 'pin' ? Math.max(0, n.data.externalPort.value) : 0;
-      const physicalNet = produced + (drvOut.get(n.id) ?? 0) - consumed - (drvIn.get(n.id) ?? 0);
-      const surplus = Math.max(0, physicalNet - requestedExport);
-      if (surplus > Math.max(EPS, Math.max(produced, consumed, requestedExport) * 1e-7)) {
+      const heat = heatLedger(produced, consumed, supply, sink, pinValue, EPS);
+      if (heat.conflict) {
         materialSurplusIssues.push({ material: n.id, reason: 'must-use-conflict' });
         conflict = { nodeIds: [n.id], messages: [runtimeT('detail', 'material.surplus.issues.must-use-conflict',
           '当前条件下无法同时满足“全部处理”和图中的已填数量，请检查来料或补充去处。')] };
         continue;
       }
-      ledger = { material: n.id, policy: 'all', requestedExport,
-        actualExport: Math.min(requestedExport, Math.max(0, physicalNet)),
-        actualImport: Math.max(0, -physicalNet), surplus: 0, determined: isAnchoredNode(n.id) };
+      const { requestedExport, actualExport, actualImport } = heat;
+      ledger = { material: n.id, policy: 'all', requestedExport, actualExport, actualImport,
+        surplus: 0, determined: isAnchoredNode(n.id) };
       materialSurplusByNode.set(n.id, ledger);
       const previous = materialSurplusBalances.findIndex(entry => entry.material === n.id);
       if (previous >= 0) materialSurplusBalances[previous] = ledger;
       else materialSurplusBalances.push(ledger);
     }
     if (settlementContext.settlement(n.id, n.data) === 'all' && !ledger?.determined) continue;
-    const inflow = produced + (drvOut.get(n.id) ?? 0) + (ledger?.actualImport ?? extSupply.get(n.id) ?? 0);
-    const outflow = consumed + (drvIn.get(n.id) ?? 0) + (ledger?.actualExport ?? extDemand.get(n.id) ?? 0);
-    // Keep the existing pin + net = actual external exchange contract for
-    // diagnostics and non-UI consumers. Actual imports are not zero net merely
-    // because they satisfy consumption; the separate ledger carries stock.
-    const pinValue = n.data.externalPort?.mode === 'pin' ? n.data.externalPort.value : 0;
-    const net = ledger
-      ? ledger.actualExport + ledger.surplus - ledger.actualImport - pinValue
-      : inflow - outflow;
-    const actualInput = Math.max(0, -(pinValue + net));
-    const actualOutput = Math.max(0, pinValue + net);
-    // Availability is not physical throughput. Keep pin+net for compatibility,
-    // but never add an unused input allowance to the displayed material flow.
-    const flow = !ledger && n.data.externalPort?.mode === 'pin'
-      ? Math.max(produced + (drvOut.get(n.id) ?? 0) + actualInput,
-        consumed + (drvIn.get(n.id) ?? 0) + actualOutput)
-      : Math.max(inflow, outflow);
+    // Only the linear material row includes all of these flows. Heat with
+    // a pending port is completed later, outside that row.
+    const external = pendingHeatEdges.length ? undefined : measured(externalByMaterial.get(n.id));
+    const certifiedNet = external?.balance?.pin === pinValue ? external.balance.net : undefined;
+    const closedNet = !ledger && pinValue === 0 && !drvIn.has(n.id) && !drvOut.has(n.id)
+      && !pendingHeatEdges.length ? production.difference(consumption) : undefined;
+    const { net, actualInput, actualOutput, flow, exchange, exported, free } = materialBalance(
+      produced, consumed, supply, sink, ledger?.actualImport ?? extSupply.get(n.id) ?? 0,
+      ledger?.actualExport ?? extDemand.get(n.id) ?? 0, ledger?.surplus ?? 0, pinValue,
+      !!ledger, pinned, certifiedNet ?? closedNet, external?.value);
     netByMat.set(n.id, net);
     // 净额(pin 已计入 extSupply/extDemand;balance/开口端 = 该物质净盈亏)直接挂物质节点显示,无独立外部节点。
-    if (flow > 1e-3 || ledger?.determined || n.data.externalPort?.mode === 'pin') balance.push({
+    // Preserve a real, tiny external exchange across the Worker boundary.
+    // A difference of rounded port totals alone cannot enable this display.
+    const tiny = net !== 0 && Math.abs(net) <= EXTERNAL_FLOW_EPSILON && exchange === net && certifiedNet === net
+      && settlementContext.settlement(n.id, n.data) === 'breakpoint';
+    if (tiny || flow > 1e-3 || ledger?.determined || n.data.externalPort?.mode === 'pin') balance.push({
       nodeId: n.id, materialId, net, flow, hasProducer: prods.length > 0,
+      ...(tiny ? { verifiedBreakpointNet: net } : {}),
       ...(ledger?.determined ? {
-        externalInput: ledger.actualImport, externalOutput: ledger.actualExport + ledger.surplus, surplus: ledger.surplus,
+        externalInput: ledger.actualImport, externalOutput: external ? actualOutput : exported,
+        surplus: ledger.surplus,
       } : n.data.externalPort?.mode === 'pin' || !settlementContext.isIntermediate(n.id) ? {
         externalInput: actualInput, externalOutput: actualOutput,
-        surplus: Math.max(0, actualOutput - Math.max(0, pinValue)),
+        surplus: free,
       } : {}),
     });
   }
@@ -12306,7 +12358,8 @@ function solveGraphPass(
         ? (proc?.entityId === SAP_TREE_ID ? 1 : pinnedValid ? pd.count : multiFoodCritterIds.has(n.id) ? critterTotal.get(n.id) : multiIrrigationPlantIds.has(n.id) ? plantTotal.get(n.id) : mergedTotal.get(n.id))
         : proc?.entityId === SAP_TREE_ID ? 1
         : pinnedValid ? pd.count // 用户钉死 → 恒显用户值；冲突/欠定时也不清空(否则一次过载冲突会永久抹掉钉死数，加消纳边也救不回)
-        : solved != null ? (pd.count != null && Math.abs(solved - pd.count) < 1e-3 ? pd.count : solved) : undefined;
+        : solved != null ? (!exactScales.has(n.id) && pd.count != null
+          && Math.abs(solved - pd.count) < Math.min(1e-3, Math.abs(solved) * 1e-6) ? pd.count : solved) : undefined;
       const displayCount = heatSolvedTemperatureIds.has(n.id)
         ? heatSolvedTemperatureFlow.get(n.id)
         : c;
@@ -12376,8 +12429,17 @@ function solveGraphPass(
     }
   }
   const newEdges = edges.map((e) => {
+    const inlet = streamsGraph.byEdge.get(e.id);
+    if (inlet) {
+      e = { ...e, data: { ...e.data, inletSolvedC: heatSolvedMaterialTemperature.get(inlet),
+        streamFlowGs: streamFlow(e) } };
+    }
     // 待配(pending)连接边:保持红虚线、无速率标签、求解忽略,不参与重标。
     if ((e.data as { pending?: boolean })?.pending) return e;
+    const intensity = relativeHeatIntensity.get(e.id);
+    if (intensity != null) {
+      return { ...e, data: { ...e.data, label: fmtThermalIntensity(Math.abs(intensity)), undetermined: false } };
+    }
     // 热账待求边:不参与物质流求解；若 Heat 方程能反推出数值，只更新显示标签。
     if ((e.data as { thermalPending?: boolean })?.thermalPending) {
       const solvedHeat = heatSolvedEdgeFlow.get(e.id);
@@ -12432,6 +12494,13 @@ function solveGraphPass(
       ? (driverTargetNode.data as MaterialNodeData).materialId
       : undefined;
     const drv = rawDrv ? syncDriverDisplayDefinition(rawDrv, driverTargetMaterialId) : undefined;
+    if (drv && isStreamInlet(e) && driverTargetMaterialId) {
+      const amount = streamFlow(e);
+      return { ...e, markerStart: undefined, markerEnd: 'oni-arrow', data: {
+        ...e.data, streamFlowGs: amount, undetermined: amount == null,
+        label: amount == null ? runtimeT('calculation', 'edge.pending', '待求') : flowLabel(driverTargetMaterialId, amount),
+      } };
+    }
     if (drv) {
       const base = drv.short ?? runtimeT('calculation', 'edge.legacyText.actions.driver', '驱动');
       const sourceNode = nodes.find((node) => node.id === e.source && node.data.kind === 'material');
@@ -12572,7 +12641,7 @@ function solveGraphPass(
 
   // 第一次先从 Heat 平衡得到精确温度，再按完整焓路径重建相变产物端口；
   // 第二次只重跑物料平衡与显示回填，避免“温度已跨相变但端口仍是原物质”。
-  if (inversePass === 0 && derivedInverseSolutions.size > 0) {
+  if (rebuildPorts) {
     let phaseGraph = { nodes: sourceNodes, edges: sourceEdges };
     for (const [procId, solution] of derivedInverseSolutions) {
       const updated = updateGraphContainingNode(
@@ -12595,23 +12664,16 @@ function solveGraphPass(
       phaseGraph = updated.graph;
     }
     const phaseSynced = syncFoldVisualEdges(phaseGraph.nodes, phaseGraph.edges);
-    return solveGraphPass(
-      phaseSynced.nodes,
-      phaseSynced.edges,
-      derivedInverseSolutions,
-      inversePass + 1,
-      options,
-      pendingGraphForCurrentPass(),
-      runtime,
-      componentEvents,
-      // 反推会重建热学端口，旧 Heat 节点上的反馈需求必须重新派生。
-      undefined,
-    );
+    return { next: {
+      nodes: phaseSynced.nodes, edges: phaseSynced.edges, inverseSolutions: derivedInverseSolutions,
+      pendingSource: pendingGraphForCurrentPass(), earlierRefusals: unavailable.size ? unavailable : undefined,
+    } };
   }
 
   const directionConflictNodeIds: string[] = [];
   const directionConflictMessages: string[] = [];
   for (const node of newNodes) {
+    if (held.has(node.id)) continue;
     if (node.data.kind !== 'process') continue;
     const processData = node.data as ProcessNodeData;
     const expected = temperatureChangeProcessDirection(processData.processId);
@@ -12844,6 +12906,11 @@ function solveGraphPass(
 
   const traceEdges: SolverTrace['edges'] = {};
   for (const edge of edges) {
+    if (isStreamInlet(edge)) {
+      const value = lin.status === 'conflict' ? undefined : streamFlow(edge);
+      traceEdges[edge.id] = { ...(value != null ? { value } : {}), determined: value != null, basis: 'single-recipe' };
+      continue;
+    }
     const processId = procIds.has(edge.source) ? edge.source : procIds.has(edge.target) ? edge.target : undefined;
     const materialNodeId = processId === edge.source ? edge.target : processId === edge.target ? edge.source : undefined;
     if (!processId || !materialNodeId) continue;
@@ -12853,7 +12920,7 @@ function solveGraphPass(
       traceEdges[edge.id] = { value: solvedHeat, determined: true, basis: 'thermal-solved' };
       continue;
     }
-    if (edgeData?.thermalPending) {
+    if (edgeData?.thermalPending || relativeHeatIntensity.has(edge.id)) {
       traceEdges[edge.id] = { determined: false, basis: 'thermal-solved' };
       continue;
     }
@@ -12884,21 +12951,35 @@ function solveGraphPass(
     const rate = rateOf(edge).rate;
     const scale = scalesByDriver.get(processId)?.[0];
     const knownZero = isAnchoredNode(processId) && rate === 0;
+    // A fixed scale does not certify its rate. If this direction failed
+    // verification, do not recreate a flow from the rounded display rate.
+    if (rattleOnly && !knownZero && unverifiedMaterialIds.has(materialNodeId)
+        && linearResultForCanvasEdge(processId, materialNodeId, edge)?.indeterminateReason === 'verification-incomplete') {
+      traceEdges[edge.id] = { determined: false, indeterminateReason: 'verification-incomplete', basis: 'single-recipe' };
+      continue;
+    }
     const range = isAnchoredNode(processId) && scale?.range && rate != null && rate !== 0 ? {
       min: Math.max(0, scale.range.min * Math.abs(rate)),
       max: scale.range.max * Math.abs(rate),
     } : undefined;
     traceEdges[edge.id] = {
       ...(knownZero ? { value: 0 }
-        : processTrace?.actualScale != null && rate != null ? { value: processTrace.actualScale * rate } : {}),
+        : processTrace?.actualScale != null && rate != null ? { value: measuredFlow.get(edge.id)?.value ?? processTrace.actualScale * rate } : {}),
       determined: knownZero || (!!processTrace?.determined && rate != null),
       ...(!knownZero && processTrace?.indeterminateReason ? { indeterminateReason: processTrace.indeterminateReason } : {}),
       ...(range ? { range } : {}),
       basis: 'single-recipe',
     };
   }
+  const unanchoredNodeIds = conflictRegions.length || lin.status === 'underdetermined'
+    ? nodes.filter(n => (n.data.kind === 'material' || n.data.kind === 'process')
+        && !held.has(n.id) && !isAnchoredNode(n.id)).map(n => n.id)
+    : [];
   const solveTrace: SolverTrace = {
     status: lin.status,
+    ...(verifiedRanges.size ? { verifiedRangeNodeIds: [...verifiedRanges] } : {}),
+    ...(conflictRegions.length ? { conflictRegions } : {}),
+    ...(conflictRegions.length || unanchoredNodeIds.length ? { unanchoredNodeIds } : {}),
     ...(lin.verification ? { verification: lin.verification } : {}),
     materialSurplusBalances,
     materialSurplusIssues: materialSurplusIssues.filter((issue) => matIds.has(issue.material)),
@@ -12908,11 +12989,83 @@ function solveGraphPass(
   };
   solveTrace.ignoredDriverFlows = (ignoredDriverPortRates ?? []).flatMap((row) => {
     const scale = scalesByDriver.get(row.driverId)?.find((entry) => entry.recipe === row.driverId);
-    if (lin.status === 'conflict' || !scale?.determined || unverifiedDriverIds.has(row.driverId)
+    if (lin.status === 'conflict' || !scale?.determined || held.has(row.driverId) || unverifiedDriverIds.has(row.driverId)
       || !row.anchorNodeIds.some(isAnchoredNode)) return [];
     return [{ ...row.port, edgeIds: row.edgeIds, net: row.rate * scale.value }];
   });
-  const rehydrated = rehydrateFoldSubgraphs(sourceNodes, sourceEdges, newNodes, newEdges);
+  // Only an incomplete measurement identified by the kernel carries a
+  // pending trace. A refusal or a deferred heat pass has no such record.
+  const incompleteDrivers = flow.verificationIncompleteDrivers;
+  const pendingBasis = incompleteDrivers?.size ? new Map<string, SolverTrace['edges'][string]['basis']>() : undefined;
+  if (held.size) {
+    const orig = pendingGraphForCurrentPass();
+    const raw = flattenFoldSubgraphs(orig.nodes, orig.edges);
+    const origNodes = new Map(raw.nodes.map(n => [n.id,n]));
+    const origEdges = new Map(raw.edges.map(e => [e.id,e]));
+    for (const [i,n] of newNodes.entries()) if (held.has(n.id)) {
+      newNodes[i] = origNodes.get(n.id) ?? (unavailable.has(n.id) ? invalidateSolverDerivedNodeValues([n])[0] : n);
+      if (procIds.has(n.id)) traceProcesses[n.id] = {
+        determined: false, recipes: [],
+        ...(incompleteDrivers?.has(n.id) ? { indeterminateReason: 'verification-incomplete' } : {}),
+      };
+    }
+    for (const [i,e] of newEdges.entries()) if (held.has(e.source) || held.has(e.target)) {
+      const original = origEdges.get(e.id) ?? e;
+      newEdges[i] = unavailable.has(e.source) || unavailable.has(e.target) ? unavailableEdge(original) : original;
+      if (traceEdges[e.id] && (incompleteDrivers?.has(e.source) || incompleteDrivers?.has(e.target)))
+        pendingBasis?.set(e.id, traceEdges[e.id].basis);
+      delete traceEdges[e.id];
+    }
+    diagnostics = diagnostics.filter(d => d.blocking || !d.subjects.some(s => held.has(s.nodeId)));
+    const conflicted = new Set(diagnostics.filter(d => d.blocking && d.code === 'thermal.equation-conflict')
+      .flatMap(d=>d.subjects.map(s=>s.nodeId)));
+    const wait = deferred.flatMap(entry => entry.ids).filter(id => !conflicted.has(id));
+    const messages = deferred.flatMap(q => q.message ? [q.message] : []);
+    if (messages.length) conflict = {
+      nodeIds:[...new Set([...conflict?.nodeIds ?? [], ...deferred.flatMap(d=>d.ids)])],
+      messages:[...conflict?.messages ?? [], ...messages],
+    };
+    if (wait.length) {
+      diagnostics.push({
+        id:'thermal.feedback-pending:' + wait.slice().sort().join(':'),
+        code:'thermal.feedback-pending',source:'thermal',severity:'warning',blocking:true,
+        subjects:wait.map(nodeId=>({nodeId,role:'affected'})),remedies:[],evidence:[],
+      });
+      const liveIds = [...held].filter(id=>graphNodeIds.has(id));
+      solveTrace.nodeReasons = {...nodeReasons,...Object.fromEntries(liveIds.map(id=>[id,'verification-incomplete']))};
+      solveTrace.verification = {complete:false, issues:solveTrace.verification?.issues??[]};
+      undetermined.push(...liveIds.filter(id=>!undetermined.includes(id)));
+    }
+    solveTrace.status = !unavailable.size && !wait.length && !solvedComponents.some(c=>!c.materials.some(x=>held.has(x)) && !c.driverIds.some(x=>held.has(x))) ? 'conflict':'underdetermined';
+  }
+  let rehydrated = rehydrateFoldSubgraphs(sourceNodes, sourceEdges, newNodes, newEdges);
+  if (unavailable.size) {
+    // A previous inverse can have replaced Water with Steam or multiple
+    // products, including inside folds. Rebuild just these ports in their
+    // owner scopes; the restored material need not have the same node ID.
+    const reset = normalizePendingSolveGraph(rehydrated.nodes, rehydrated.edges, unavailable);
+    rehydrated = mapEdgesDeep(reset.nodes, reset.edges, edge => {
+      if (!unavailable.has(edge.source) && !unavailable.has(edge.target)) return edge;
+      if (!graphNodeIds.has(edge.source)) unavailable.add(edge.source);
+      if (!graphNodeIds.has(edge.target)) unavailable.add(edge.target);
+      return unavailableEdge(edge);
+    });
+    const flat = flattenFoldSubgraphs(rehydrated.nodes, rehydrated.edges);
+    // Port normalization may have removed an old phase outlet. Keep only
+    // the basis of surviving edges, never their prior value or range.
+    if (pendingBasis?.size) for (const edge of flat.edges) {
+      const basis = pendingBasis.get(edge.id);
+      if (basis) traceEdges[edge.id] = { basis, determined: false, indeterminateReason: 'verification-incomplete' };
+    }
+    const driverIds = flat.nodes.filter(n => unavailable.has(n.id) && n.data.kind === 'process').map(n => n.id);
+    const materialIds = flat.nodes.filter(n => unavailable.has(n.id) && n.data.kind === 'material').map(n => n.id);
+    const pending = [...driverIds, ...materialIds];
+    solveTrace.nodeReasons = { ...solveTrace.nodeReasons, ...Object.fromEntries(pending.map(id => [id, 'verification-incomplete'])) };
+    solveTrace.verification = { complete: false, issues: [
+      ...solveTrace.verification?.issues ?? [], { reason: 'verification-incomplete', driverIds, materialIds },
+    ] };
+    undetermined.push(...pending.filter(id => !undetermined.includes(id)));
+  }
   const synced = syncFoldVisualEdges(
     rehydrated.nodes,
     rehydrated.edges,
