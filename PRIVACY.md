@@ -2,13 +2,15 @@
 
 **English** · [简体中文](PRIVACY.zh-CN.md)
 
-Effective date: 2026-08-23 (last reviewed: 2026-12-10)
+Effective date: 2026-08-23 (last reviewed: 2026-12-30)
 
 This policy applies to the official instance operated by the project maintainers at <https://onicanvas.com/>. Third-party self-hosted instances are operated independently and may have different logging, storage, and privacy practices.
 
 ## Normal local use (without explicit submission)
 
 Your canvas is saved in your browser's local storage so you can continue editing across refreshes. Normal editing requires no account and does **not** automatically upload your canvas to official servers.
+
+If you select “Don’t show again” on an announcement, your browser remembers that choice locally for that announcement. This preference is never sent to the server.
 
 To prevent an older open browser tab from overwriting a newer save schema during version upgrades, different save versions use separate local storage keys. Upgrades read the older copy while preserving it untouched; edits across versions remain isolated and are never merged automatically. Clearing the active canvas does not remove older version copies; clearing all site data in your browser removes all local copies.
 
