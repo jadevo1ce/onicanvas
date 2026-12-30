@@ -68,6 +68,8 @@ export function TestVersionNotice() {
         event.preventDefault();
         dismiss();
       }}
+      // Keep window shortcuts and the document underneath from consuming Escape before native cancel.
+      onKeyDown={(event) => event.stopPropagation()}
       onMouseDown={(event) => event.stopPropagation()}
     >
       <div className="min-h-0 space-y-3.5 overflow-y-auto overscroll-contain px-5 py-5 text-[14px] leading-[1.7] sm:px-7 sm:py-6">
