@@ -54,10 +54,12 @@
     "details": "错误信息"
   },
   "openSourceNotice": {
-    "title": "缺氧计算画布现已开源",
-    "intro": "项目代码现已开源。画布仍在持续完善中，计算结果建议结合游戏内实测参考；遇到算错、有新想法，或想一起改进公式与翻译，都欢迎在 GitHub 上提 Issue 或参与贡献。",
-    "starPitch": "如果你也希望这个项目越来越好，欢迎点一颗 Star。",
-    "license": "代码以 AGPL-3.0-only 开源，游戏名称与素材权利归 Klei 等权利人所有。",
+    "title": "计算内核全面重写，现已独立开源",
+    "intro": "我们将计算内核从缺氧计算画布中独立出来，用 Rattle 重写了核心求解算法。新内核 <engine>Rattle Flow Engine</engine> 的原创代码和数学证明已采用 <strong>MIT 协议</strong>开源。",
+    "language": "Rattle 是 a/ 推出的一门新编程语言。它允许 AI 在编写算法时，同时写明算法成立的前提、结果必须满足的数学条件，并给出证明。独立的证明检查器会逐步核对这些证明。",
+    "accuracy": "<strong>借助 Rattle，关键计算的准确性有了可独立复核的数学保证。</strong>我们已经验证了物料平衡和整数求解中的关键步骤。证明覆盖所有满足前提的输入，确保这些步骤算出的结果符合相应的数学规则。今后修改算法时，也可以重新检查证明，及时发现可能影响准确性的改动。",
+    "license": "<canvasRepo>缺氧计算画布</canvasRepo>的原创代码继续采用 AGPL-3.0-only 协议开源。游戏名称与素材归 Klei 等权利人所有，游戏数据与配方以实测为准。",
+    "dontShowAgain": "不再显示",
     "starAction": "给个 Star",
     "enter": "进入画布"
   },
