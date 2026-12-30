@@ -12,7 +12,7 @@
 
 If you have ever played *Oxygen Not Included* with a calculator in one hand and the wiki in the other trying to balance water, oxygen, heat, and power, **ONI Canvas** was built for you.
 
-ONI Canvas is also a full application example for [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine). The `main` branch consumes the standalone engine. The [typescript branch](https://github.com/jadevo1ce/onicanvas/tree/typescript) preserves the original TypeScript solver. Start with the [electrolyzer example](src/examples/electrolyzer.check.ts) to see how a game recipe becomes a computation graph.
+ONI Canvas is also a full application example for [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine). The `main` branch consumes the standalone engine. The [typescript branch](https://github.com/jadevo1ce/onicanvas/tree/typescript) preserves the original TypeScript solver. Try the [electrolyzer canvas](docs/flow-engine.md#try-it-on-the-canvas) or read the [example code](src/examples/electrolyzer.check.ts) to see how a game recipe becomes a computation graph.
 
 Try it directly in your browser at <https://onicanvas.com/> *(supports both English and Simplified Chinese)*.
 

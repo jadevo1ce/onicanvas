@@ -4,6 +4,17 @@
 
 ONI Canvas is a full application example for [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine). The application knows about water, oxygen, electrolyzers and game units. The engine takes processes, materials, coefficients and boundary conditions. Two water nodes can represent separate pools, so graph identifiers follow node identities.
 
+## Try it on the canvas
+
+Open the [electrolyzer canvas](examples/electrolyzer.canvas.json) on GitHub and select **Download raw file**. Export your current canvas first, then choose **Open** to load the downloaded file. Enable automatic calculation and use kg per cycle. Select the water node and reduce its supply from 600 to 300 to see how utilization and output change.
+
+| Water per cycle | Oxygen per cycle | Hydrogen per cycle | Electrolyzer | Average power |
+| ---: | ---: | ---: | --- | ---: |
+| 600 kg | 532.8 kg | 67.2 kg | 1 at full load | 120 W |
+| 300 kg | 266.4 kg | 33.6 kg | 1 at 50% utilization | 60 W |
+
+A cycle lasts 600 seconds. At half load the continuous scale is 0.5 and you still build one machine. The program below checks both operating points and imports the saved example to verify its initial result.
+
 ## Run an electrolyzer
 
 From the project root, use Node 24.12.0 and pnpm 11.5.3.

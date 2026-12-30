@@ -12,7 +12,7 @@
 
 如果你玩《缺氧》时经常一边开着计算器、一边翻 Wiki 核对耗水、耗电和产热，**缺氧计算画布**就是为这件事做的。
 
-本仓库也是 [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine) 的完整应用示例。`main` 使用独立内核运行计算，[原 TypeScript 版](https://github.com/jadevo1ce/onicanvas/tree/typescript)保留在 `typescript` 分支。想看游戏配方如何变成计算图，可以从[电解器示例](src/examples/electrolyzer.check.ts)开始。
+本仓库也是 [Rattle Flow Engine](https://github.com/jadevo1ce/rattle-flow-engine) 的完整应用示例。`main` 使用独立内核运行计算，[原 TypeScript 版](https://github.com/jadevo1ce/onicanvas/tree/typescript)保留在 `typescript` 分支。可以直接[打开电解器画布](docs/flow-engine.zh-CN.md#直接在画布中试用)，也可以从[示例代码](src/examples/electrolyzer.check.ts)了解游戏配方如何变成计算图。
 
 可以直接在浏览器里打开使用：<https://onicanvas.com/>（支持简体中文和英文界面）。
 

@@ -1,0 +1,121 @@
+{
+  "format": "oni-canvas",
+  "version": 18,
+  "nodes": [
+    {
+      "id": "mat_1",
+      "type": "material",
+      "position": {
+        "x": 671,
+        "y": 592
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Oxygen"
+      }
+    },
+    {
+      "id": "proc_2",
+      "type": "process",
+      "position": {
+        "x": 760,
+        "y": 360
+      },
+      "data": {
+        "kind": "process",
+        "processId": "b:Electrolyzer#0",
+        "recipeIds": [
+          "b:Electrolyzer#0"
+        ]
+      }
+    },
+    {
+      "id": "mat_3",
+      "type": "material",
+      "position": {
+        "x": 860,
+        "y": 193
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Water",
+        "externalPort": {
+          "mode": "pin",
+          "value": -1000
+        }
+      }
+    },
+    {
+      "id": "mat_6",
+      "type": "material",
+      "position": {
+        "x": 1007,
+        "y": 592
+      },
+      "data": {
+        "kind": "material",
+        "materialId": "Hydrogen"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_4",
+      "source": "mat_3",
+      "target": "proc_2",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "600 kg/周期",
+        "rate": 1000,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:Electrolyzer#0/input/Water/material/0"
+        }
+      }
+    },
+    {
+      "id": "e_5",
+      "source": "proc_2",
+      "target": "mat_1",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "532.8 kg/周期",
+        "rate": 888,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:Electrolyzer#0/output/Oxygen/material/0"
+        }
+      }
+    },
+    {
+      "id": "e_7",
+      "source": "proc_2",
+      "target": "mat_6",
+      "type": "rate",
+      "animated": false,
+      "data": {
+        "label": "67.2 kg/周期",
+        "rate": 112,
+        "continuous": true,
+        "calculationEvidence": {
+          "schemaVersion": 1,
+          "nodeId": "proc_2",
+          "providerId": "static-recipe",
+          "providerVersion": 3,
+          "portKey": "b:Electrolyzer#0/output/Hydrogen/material/1"
+        }
+      }
+    }
+  ],
+  "moduleLabels": {}
+}

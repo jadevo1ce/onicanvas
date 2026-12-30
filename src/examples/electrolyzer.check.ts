@@ -1,6 +1,7 @@
 // Run with pnpm example:electrolyzer. The store only builds this small canvas.
 // The application passes the resulting graph to the same public API in a Worker.
 import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
 import { solve } from 'rattle-flow-engine';
 import { useStore } from '../store';
 import { storeToLinear } from '../calculation/integration/store-bridge';
@@ -12,17 +13,15 @@ state().setAutoSolve(false);
 // Adding a source loads the real recipe and creates its water and hydrogen ports.
 const oxygen = state().addMaterialNode('Oxygen', { x: 600, y: 0 });
 state().addSourceProcess(oxygen, 'b:Electrolyzer#0');
+
 function materialId(name: string) {
   const node = state().nodes.find(n => n.data.kind === 'material' && n.data.materialId === name);
   if (!node) throw new Error('Missing ' + name);
   return node.id;
 }
-const water = materialId('Water');
-const hydrogen = materialId('Hydrogen');
 
-// Canvas convention: a negative pin supplies material. All rates here are g/s.
-function run(waterIn: number, expectedScale: number, expectedOxygen: number, expectedHydrogen: number) {
-  state().setExternalPort(water, { mode: 'pin', value: -waterIn });
+// All rates here are g/s. Check the current canvas without changing its input.
+function checkPlan(waterIn: number, expectedScale: number, expectedOxygen: number, expectedHydrogen: number) {
   const { graph, topologyIssues } = storeToLinear(state().nodes, state().edges, {
     autoSlackOpenEnds: true, exactVerification: true,
   });
@@ -48,12 +47,25 @@ function run(waterIn: number, expectedScale: number, expectedOxygen: number, exp
     });
     return flow.value;
   }
-  const supply = checkedBoundary(water, waterIn);
-  const oxygenOut = -checkedBoundary(oxygen, -expectedOxygen);
-  const hydrogenOut = -checkedBoundary(hydrogen, -expectedHydrogen);
+  const supply = checkedBoundary(materialId('Water'), waterIn);
+  const oxygenOut = -checkedBoundary(materialId('Oxygen'), -expectedOxygen);
+  const hydrogenOut = -checkedBoundary(materialId('Hydrogen'), -expectedHydrogen);
   assert.equal(oxygenOut + hydrogenOut, supply);
-  console.log(`Water ${supply} g/s -> oxygen ${oxygenOut} g/s + hydrogen ${hydrogenOut} g/s (scale ${answer.result.scales[0].value})`);
+  return `Water ${supply} g/s -> oxygen ${oxygenOut} g/s + hydrogen ${hydrogenOut} g/s (scale ${answer.result.scales[0].value})`;
 }
 
-run(1000, 1, 888, 112);
-run(500, 0.5, 444, 56);
+// Canvas convention: a negative pin supplies material.
+const water = materialId('Water');
+state().setExternalPort(water, { mode: 'pin', value: -1000 });
+const full = checkPlan(1000, 1, 888, 112);
+console.log(full);
+
+state().setExternalPort(water, { mode: 'pin', value: -500 });
+console.log(checkPlan(500, 0.5, 444, 56));
+
+// The downloadable example should reproduce the full-flow case as saved.
+state().resetCanvas();
+state().setAutoSolve(false);
+const sample = new URL('../../docs/examples/electrolyzer.canvas.json', import.meta.url);
+state().importCanvas(readFileSync(sample, 'utf8'));
+assert.equal(checkPlan(1000, 1, 888, 112), full);
