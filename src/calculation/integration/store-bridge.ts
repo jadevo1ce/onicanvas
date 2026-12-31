@@ -19,6 +19,7 @@ import { isProcessPortIgnored, processPortKey } from '../../processPortState';
 import { driverOf } from '../../driverPortState';
 import { processById, recipeIdsOf, recipeOrderOf, recipeOrderPriority, bionicPorts, DEFAULT_BIONIC_CONFIG, duplicantFacilityByProcessId, duplicantFacilityPorts } from '../../data/processes';
 import { duplicantFoodIdsOf, projectDuplicantProviderMaterialPorts } from '../providers/duplicant';
+import { GEOTHERMAL_HEAT_PUMP_PROCESS_ID } from '../../data/geothermalHeatPumpModel';
 import { isRobotEnergyProcess } from '../../data/robotEnergyModel';
 import {
   applyProviderRecipeRates,
@@ -87,7 +88,7 @@ export interface StoreToLinearOpts {
   /** 开口物质(缺产或缺耗)自动挂一个自由 slack 吸收盈亏(= 盈亏前移到开口处)。
    *  生产路径要打开,否则裸图全是「硬 net=0 → 冲突」。默认 false(纯桥接/对拍用)。 */
   autoSlackOpenEnds?: boolean;
-  /** Keep the source fractions for an explicit certification request, including the JS backend. */
+  /** @deprecated Production always keeps source fractions. For isolated reference tests only. */
   exactVerification?: boolean;
   /**
    * 热学侧车先求出温度后得到的确定 Heat 需求。它们以隐藏的固定消费者
@@ -520,13 +521,14 @@ export function storeToLinear(nodes: AppNode[], edges: Edge[], opts: StoreToLine
       for (const port of ports.inputs) { const node = nodeForIn(port); if (node) addRate(rates, node, -port.rate); }
       for (const port of ports.outputs) { const node = nodeForOut(port); if (node) addRate(rates, node, port.rate); }
       recipes.push({ id: `${pn.id}:rocket`, rates });
-    } else if (isRobotEnergyProcess(proc.id)) {
-      // Battery choice and a zero powered fraction can change the default
-      // recipe's nonzero topology. Use native recipes directly, including zero.
-      const projected = projectProcessNodeProviderRecipes(pd, (port) => (
+    } else if (isRobotEnergyProcess(proc.id) || proc.id === GEOTHERMAL_HEAT_PUMP_PROCESS_ID) {
+      // Battery choice, zero load and geothermal feed/vent settings may
+      // replace ports entirely. A static recipe keyed by the default water
+      // inlet cannot carry the current material balance or its evidence.
+      projectedRates = projectProcessNodeProviderRecipes(pd, (port) => (
         port.direction === 'input' ? nodeForIn(port.materialId) : nodeForOut(port.materialId)
       ));
-      for (const recipe of projected) recipes.push({
+      for (const recipe of projectedRates) recipes.push({
         id: recipe.recipeKey, rates: { ...recipe.rates },
         materialFlows: { ...recipe.materialFlows }, exactRates: recipe.exactRates,
       });
@@ -1258,12 +1260,16 @@ export function storeToLinear(nodes: AppNode[], edges: Edge[], opts: StoreToLine
     const hasBoundary = explicitBoundaryMatIds;
     const producedCnt = new Map<string, number>();
     const consumedCnt = new Map<string, number>();
+    const batchInlets = new Set<string>();
     for (const d of drivers) for (const r of d.recipes) {
       for (const k of new Set([...Object.keys(r.rates), ...Object.keys(r.materialFlows ?? {})])) {
         if (!matIds.has(k)) continue;
         const gross = r.materialFlows?.[k];
         if (gross ? gross.output > 0 : (r.rates[k] ?? 0) > 0) producedCnt.set(k, (producedCnt.get(k) ?? 0) + 1);
-        if (gross ? gross.input > 0 : (r.rates[k] ?? 0) < 0) consumedCnt.set(k, (consumedCnt.get(k) ?? 0) + 1);
+        if (gross ? gross.input > 0 : (r.rates[k] ?? 0) < 0) {
+          consumedCnt.set(k, (consumedCnt.get(k) ?? 0) + 1);
+          if (r.id === GEOTHERMAL_HEAT_PUMP_PROCESS_ID && d.fixedCount === 1) batchInlets.add(k);
+        }
       }
     }
     for (const mid of matIds) {
@@ -1271,6 +1277,12 @@ export function storeToLinear(nodes: AppNode[], edges: Edge[], opts: StoreToLine
       const prod = producedCnt.get(mid) ?? 0;
       const cons = consumedCnt.get(mid) ?? 0;
       if ((prod === 0 || cons === 0) && (prod > 0 || cons > 0)) boundaries.push({ material: mid }); // 开口端
+      // A fixed full-batch pump reports the shortfall of its dedicated
+      // inlet (#4). Charge only the uncovered demand. A shared input,
+      // an explicit boundary or an all-processing rule stays authoritative.
+      else if (cons === 1 && batchInlets.has(mid) && !strictClosedMaterials.has(mid)) {
+        boundaries.push({ material: mid, minimizeImport: true, directionOrigin: 'model' });
+      }
     }
   }
 
