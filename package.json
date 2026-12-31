@@ -40,7 +40,7 @@
     "html-to-image": "^1.11.13",
     "i18next": "^26.4.0",
     "nodemailer": "^9.0.3",
-    "rattle-flow-engine": "https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.2/rattle-flow-engine-0.6.2.tgz",
+    "rattle-flow-engine": "https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.3/rattle-flow-engine-0.6.3.tgz",
     "react": "^19",
     "react-dom": "^19",
     "react-i18next": "^17.0.12",

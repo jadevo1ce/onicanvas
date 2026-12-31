@@ -43,13 +43,21 @@ pnpm example:electrolyzer
 3. [求解 Worker](../src/calculation/worker/solveGraph.worker.ts)负责隔离一次画布会话的运行时。[应用入口](../src/store.ts)中的 `solveGraph` 用公开包的 `solve` 处理流量，并通过 `solveProperties` 处理属性关系。显示单位和游戏规则留在应用中。
 4. 先看求解状态，再看冲突和暂不可用的分量。预算耗尽或缺少证据只能说明本次未完成。结果中每项还要检查 `determined`。精确回执以返回的测量对象为键，复制数据前应先读取。只有互不依赖的分量可以独立展示。
 
+## 自动核验和性能复测
+
+直接使用 `solve(graph)`，需要时再传入预算与运行时。版本 1 保留旧布尔字段 `exactVerification`，两个取值都执行相同的核验。建模时请保留配方与固定值的原始数量。显示值可能抹掉跨越整数边界的微小差别。
+
+运行 `node --import tsx scripts/benchmark-flow.mjs 5` 可预热一轮，再对每个场景采样五次。命令后可追加 `arbor water crop twin` 等名称以缩小范围。[复测脚本](../scripts/benchmark-flow.mjs) 按正式 Worker 的方式启动内核，分别测量首次计算、改量和原样重算，不计读文件、界面渲染和线程通信时间。请同时比较完成状态、核验结果和搜索开销。蔗糖样例特意修改固定服务次数，可能出现约束冲突。摘要用于检查同一画布原样重算时的结果一致性。跨版本比较请保持夹具与导入顺序一致，自动补齐的端口编号可能随导入次序变化。
+
+页面和模块 Worker 共用一份内核文件和一份数据文件，各自保留独立的运行状态。构建时核对安装包指纹并检查共用文件逐字节一致。
+
 ## 切换分支与存档
 
 两个版本都使用 v18 画布文件。同一网站下，TypeScript 版写入 `oni-canvas-v22`。`main` 首次启动时可以读取旧副本，之后把改动写入 `oni-canvas-v23`。两边的编辑不会自动合并。切换前请导出要保留的画布，在另一版本备份现有画布后再导入。
 
 ## 维护依赖
 
-`main` 使用[公开发行包](https://github.com/jadevo1ce/rattle-flow-engine/releases/tag/v0.6.2)。[依赖声明](../package.json)锁定下载地址，[锁文件](../pnpm-lock.yaml)校验压缩包，[构建配置](../vite.config.ts)再按[发行指纹](../vendor/rattle-flow-engine.json)检查本地入口与许可。网页和 Worker 使用同一份包，运行时不再下载求解程序。
+`main` 使用[公开发行包](https://github.com/jadevo1ce/rattle-flow-engine/releases/tag/v0.6.3)。[依赖声明](../package.json)锁定下载地址，[锁文件](../pnpm-lock.yaml)校验压缩包，[构建配置](../vite.config.ts)再按[发行指纹](../vendor/rattle-flow-engine.json)检查本地入口与许可。网页和 Worker 使用同一份包，运行时不再下载求解程序。
 
 升级时在项目根目录运行 `pnpm add`，参数使用新版本的 GitHub Release 压缩包地址。将相应 Git 标签的 `release.json` 复制为 `vendor/rattle-flow-engine.json`。在新目录冻结安装，运行 `pnpm example:electrolyzer`、`pnpm check`、`pnpm test:server` 和 `pnpm build`。检查构建产物中的 `dist/licenses/`，连同网页和 Worker 一起分发。
 

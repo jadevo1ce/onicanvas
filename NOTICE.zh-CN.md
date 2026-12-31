@@ -40,4 +40,4 @@ pnpm licenses list
 
 ## Rattle 计算内核
 
-[独立计算内核](https://github.com/jadevo1ce/rattle-flow-engine)的原创代码采用 [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE)。内核包附有授权全文、[模块导出表修改说明](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md)、Apache-2.0 许可和上游声明。分发网页和 Worker 时请一并保留 `dist/licenses/` 中对应版本的文本。该授权不覆盖画布和游戏素材。
+[独立计算内核](https://github.com/jadevo1ce/rattle-flow-engine)的原创代码采用 [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/LICENSE)。内核包附有授权全文、[模块导出表修改说明](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/NOTICE.md)、Apache-2.0 许可和上游声明。分发网页和 Worker 时请一并保留 `dist/licenses/` 中对应版本的文本。该授权不覆盖画布和游戏素材。

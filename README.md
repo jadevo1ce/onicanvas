@@ -67,7 +67,7 @@ Bug reports, formula checks, translation fixes, and pull requests are all welcom
 
 The ONI Canvas application uses [AGPL-3.0-only](LICENSE). Section 13 covers offering the corresponding source to users of a modified network service.
 
-The [standalone engine](https://github.com/jadevo1ce/rattle-flow-engine) offers its original code under [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE). The bundled WebAssembly contains runtime components with their own [upstream notices](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md).
+The [standalone engine](https://github.com/jadevo1ce/rattle-flow-engine) offers its original code under [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/LICENSE). The bundled WebAssembly contains runtime components with their own [upstream notices](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/NOTICE.md).
 
 *Oxygen Not Included* artwork, names, game text, official translations, runtime data exports, wiki-derived content, and screenshots containing them remain under their respective rights holders' terms and are **not** covered by AGPL. The maintainers have contacted Klei Entertainment about public repository distribution and are awaiting a substantive reply. See [`THIRD_PARTY_ASSETS.md`](THIRD_PARTY_ASSETS.md), [`DATA_SOURCES.md`](DATA_SOURCES.md), and [`NOTICE.md`](NOTICE.md) for details.
 

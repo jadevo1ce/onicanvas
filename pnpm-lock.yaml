@@ -21,8 +21,8 @@ importers:
         specifier: ^9.0.3
         version: 9.0.3
       rattle-flow-engine:
-        specifier: https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.2/rattle-flow-engine-0.6.2.tgz
-        version: https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.2/rattle-flow-engine-0.6.2.tgz
+        specifier: https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.3/rattle-flow-engine-0.6.3.tgz
+        version: https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.3/rattle-flow-engine-0.6.3.tgz
       react:
         specifier: ^19
         version: 19.2.7
@@ -1465,9 +1465,9 @@ packages:
     resolution: {integrity: sha512-z6F7K9bV85EfseRCp2bzrpyQ0Gkw1uLoCel9XBVWPg/TjRj94SkJzUTGfOa4bs7iJvBWtQG0Wq7wnI0syw3EBQ==}
     engines: {node: '>=0.10.0'}
 
-  rattle-flow-engine@https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.2/rattle-flow-engine-0.6.2.tgz:
-    resolution: {integrity: sha512-OaWSnlsnzlO0BmrfdqIuqs72fmoQsi9NhMLEUdpUiRCCjKbWtAeOsncrGaAyLi/4W9exQcR6O6WBpF6zx2TTWw==, tarball: https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.2/rattle-flow-engine-0.6.2.tgz}
-    version: 0.6.2
+  rattle-flow-engine@https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.3/rattle-flow-engine-0.6.3.tgz:
+    resolution: {integrity: sha512-k9QhyHqVZp2oCxUVFdkDc0SGdBGFi680DGen703NEmX6XLISYqRSQr7477KnIo7gsMCK8D8RZma+IhPuGGQp3g==, tarball: https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.3/rattle-flow-engine-0.6.3.tgz}
+    version: 0.6.3
 
   react@19.2.7:
     resolution: {integrity: sha512-HNe9WslTbXmFK8o8cmwgAeJFSBvt1bPdHCVKtaaV+WlAN36mpT4hcRpwbf3fY56ar2oIXzsBpOAiIRHAdY0OlQ==}
@@ -2817,7 +2817,7 @@ snapshots:
 
   react-refresh@0.17.0: {}
 
-  rattle-flow-engine@https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.2/rattle-flow-engine-0.6.2.tgz: {}
+  rattle-flow-engine@https://github.com/jadevo1ce/rattle-flow-engine/releases/download/v0.6.3/rattle-flow-engine-0.6.3.tgz: {}
 
   react@19.2.7: {}
 

@@ -67,7 +67,7 @@ pnpm start           # 启动生产托管与 API（默认端口 8787）
 
 画布应用采用 [AGPL-3.0-only](LICENSE)。修改后通过网络向他人提供服务时，请遵守第 13 条关于提供对应源码的要求。
 
-[独立计算内核](https://github.com/jadevo1ce/rattle-flow-engine)的原创代码采用 [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE)。嵌入 Wasm 的上游运行时代码保留原许可，详见[第三方声明](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md)。
+[独立计算内核](https://github.com/jadevo1ce/rattle-flow-engine)的原创代码采用 [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/LICENSE)。嵌入 Wasm 的上游运行时代码保留原许可，详见[第三方声明](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/NOTICE.md)。
 
 《缺氧》的图标、名称、游戏文本、官方本地化、运行时导出数据、Wiki 衍生内容以及包含这些素材的截图仍受各自权利人条款约束，**不在** AGPL 授权范围内。维护者已就公开仓库分发事宜联系 Klei Entertainment，目前仍在等待实质性回复。详情见 [`THIRD_PARTY_ASSETS.zh-CN.md`](THIRD_PARTY_ASSETS.zh-CN.md)、[`DATA_SOURCES.zh-CN.md`](DATA_SOURCES.zh-CN.md) 和 [`NOTICE.zh-CN.md`](NOTICE.zh-CN.md)。
 

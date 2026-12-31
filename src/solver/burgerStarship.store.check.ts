@@ -1,6 +1,6 @@
 // Public /c/burger snapshot (2026-10-17): the complete 77-node starship,
 // including transport pools and integer decisions absent from burger-graph.json.
-// Pass --exact to exercise the worker's exact verification mode.
+// The historical --exact invocation and a default solve share one verified cache.
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { createSolveGraphRuntime, solveGraph, useStore } from '../store';
@@ -79,7 +79,7 @@ const fromToilets = deposit('mat_142', toilets);
 near(fromGenerator.min + fromToilets.max, withdrawal.value);
 near(fromGenerator.max + fromToilets.min, withdrawal.value);
 
-const warm = solveGraph(nodes, edges, options, runtime);
+const warm = solveGraph(nodes, edges, { exactVerification: !options.exactVerification }, runtime);
 const { incrementalSolve: first, ...coldResult } = cold;
 const { incrementalSolve: repeat, ...warmResult } = warm;
 assert.ok(first && repeat);

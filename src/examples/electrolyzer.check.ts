@@ -23,11 +23,11 @@ function materialId(name: string) {
 // All rates here are g/s. Check the current canvas without changing its input.
 function checkPlan(waterIn: number, expectedScale: number, expectedOxygen: number, expectedHydrogen: number) {
   const { graph, topologyIssues } = storeToLinear(state().nodes, state().edges, {
-    autoSlackOpenEnds: true, exactVerification: true,
+    autoSlackOpenEnds: true,
   });
   assert.equal(topologyIssues.length, 0);
 
-  const answer = solve(graph, { exactVerification: true });
+  const answer = solve(graph);
   if (answer.state !== 'result') throw new Error('No complete solution: ' + answer.state);
   assert.equal(answer.unavailable.size, 0);
   assert.equal(answer.conflicts.length, 0);
