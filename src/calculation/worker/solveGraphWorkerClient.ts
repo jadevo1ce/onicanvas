@@ -43,11 +43,38 @@ function createChannel(canvas: boolean, onOpen?: () => void) {
   let worker: Worker | null = null;
   let prepared: Worker | null = null;
   let nextRequestId = 0;
+  let presence: BroadcastChannel | undefined;
   const pending = new Map<number, PendingSolve>();
 
   function rejectPending(error: Error) {
     for (const task of pending.values()) { clearTimeout(task.timeout); task.reject(error); }
     pending.clear();
+  }
+
+  // A second tab can share the first tab's renderer. Dropping references to
+  // Wasm memories in an idle Worker does not release its reservations until
+  // that Worker collects. Retire the idle Worker itself before the new one
+  // fills its pool. Announce once per real dispatching Worker, never for a
+  // preload. No canvas data, user identifiers or commands cross tabs.
+  function announce(active: Worker) {
+    if (presence || typeof window === 'undefined' || typeof window.BroadcastChannel !== 'function') return;
+    try {
+      presence = new window.BroadcastChannel('flow:worker-demand:v1');
+      presence.onmessage = event => {
+        if (event.data === 0 && active === worker) releaseIdleWorker();
+      };
+      presence.postMessage(0);
+    } catch {
+      presence?.close();
+      presence = undefined;
+    }
+  }
+
+  function retireActiveWorker() {
+    presence?.close();
+    presence = undefined;
+    worker?.terminate();
+    worker = null;
   }
 
   function createWorker(): Worker {
@@ -64,9 +91,8 @@ function createChannel(canvas: boolean, onOpen?: () => void) {
     const fail = (message?: string) => {
       if (prepared === next) return releaseQueuedWorker();
       if (worker !== next) return;
-      worker = null;
+      retireActiveWorker();
       rejectPending(new Error(message || '后台求解线程异常'));
-      next.terminate();
     };
     next.addEventListener('error', (event) => {
       if (prepared === next) event.preventDefault?.();
@@ -100,7 +126,7 @@ function createChannel(canvas: boolean, onOpen?: () => void) {
       // Keep the original watchdog's active-time limit across page restores.
       const expire = () => {
         if (worker !== active || pending.get(id) !== task) return;
-        active.terminate(); worker = null;
+        retireActiveWorker();
         rejectPending(new Error(runtimeT('interaction', 'store.calculationTimedOut', '计算超时，请重试以重新启动求解线程。')));
       };
       if (task.remaining <= 0) return expire();
@@ -109,6 +135,7 @@ function createChannel(canvas: boolean, onOpen?: () => void) {
     }
     try {
       active.postMessage(task.request);
+      announce(active);
       if (!canPark) task.request = undefined;
     } catch (error) {
       clearTimeout(task.timeout);
@@ -142,20 +169,17 @@ function createChannel(canvas: boolean, onOpen?: () => void) {
 
   // A preview and a populated canvas Worker can exhaust the renderer's
   // Wasm address space before the preview constructs its first instance.
-  // Only a newly opened preview may retire an idle canvas. Keep unanswered
-  // requests, parked deadlines and a queued module preload untouched.
+  // A new preview or a peer Worker may retire only an idle instance.
+  // Keep unanswered requests, parked deadlines and queued preloads intact.
   function releaseIdleWorker() {
     if (!worker || pending.size || parked) return;
-    const idle = worker;
-    worker = null;
-    idle.terminate();
+    retireActiveWorker();
   }
 
   function cancelSolveGraphWorker() {
     releaseQueuedWorker();
     if (!worker && !pending.size) return;
-    worker?.terminate();
-    worker = null;
+    retireActiveWorker();
     rejectPending(new SolveGraphWorkerCancelledError());
   }
 
@@ -167,8 +191,7 @@ function createChannel(canvas: boolean, onOpen?: () => void) {
       if (!event.persisted || parked) return;
       parked = true;
       releaseQueuedWorker();
-      worker?.terminate();
-      worker = null;
+      retireActiveWorker();
       const now = performance.now();
       for (const task of pending.values()) {
         clearTimeout(task.timeout);
