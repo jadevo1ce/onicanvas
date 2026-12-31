@@ -43,13 +43,21 @@ The example halves the water supply by setting the pin to `-500` on the same can
 3. The [Worker](../src/calculation/worker/solveGraph.worker.ts) keeps a runtime for each canvas session. In [the application store](../src/store.ts), `solveGraph` calls the public `solve` for flows and `solveProperties` for dependent properties. The application retains its game rules and display units.
 4. Check the response state, conflicts and unavailable components. Exhausted budgets and missing evidence leave a question open. Check `determined` on individual values. Read receipts from their original measurement objects before cloning. Independent components can still display results.
 
+## Verification and measurements
+
+Use `solve(graph)` or pass a search allowance and a runtime. Version 1 still accepts the old `exactVerification` boolean. Both values use the same checked publication policy. Preserve original quantities when modelling a recipe or a user pin. A display value alone may round away an integer boundary.
+
+Run `node --import tsx scripts/benchmark-flow.mjs 5` for five samples per scenario after one warm-up. Append names such as `arbor water crop twin` to run a subset. The [benchmark](../scripts/benchmark-flow.mjs) prepares the production engine and measures a fresh canvas, one edit and a replay in the same session. It excludes file loading, UI rendering and Worker transfer. Compare completion status, verification and search charges alongside timings. The sucrose edit deliberately changes a pinned service count and can expose conflicting constraints. Generated port identifiers can change between imports. Digests test that replay preserves a given canvas, so compare different builds with the same fixture and import order.
+
+The page and module Worker import one shared engine file and one shared data file. They have separate execution state. The build checks byte identity and the installed package fingerprint before serving either file.
+
 ## Switch between branches
 
 Both versions use canvas file format v18. Browser storage is separate on the same origin. The TypeScript branch uses `oni-canvas-v22`. On first use, `main` can read that data and saves changes under `oni-canvas-v23`. Edits in the two branches do not merge. Export the canvas you want to keep before switching and import that file in the other version. Back up the target canvas before importing.
 
 ## Upgrade the engine
 
-The [dependency](../package.json) pins a [GitHub release archive](https://github.com/jadevo1ce/rattle-flow-engine/releases/tag/v0.6.2). The [lockfile](../pnpm-lock.yaml) verifies that archive. The [build](../vite.config.ts) checks the installed entry and notices against the [engine release manifest](../vendor/rattle-flow-engine.json). The page and Worker share the installed engine and require no runtime solver download.
+The [dependency](../package.json) pins a [GitHub release archive](https://github.com/jadevo1ce/rattle-flow-engine/releases/tag/v0.6.3). The [lockfile](../pnpm-lock.yaml) verifies that archive. The [build](../vite.config.ts) checks the installed entry and notices against the [engine release manifest](../vendor/rattle-flow-engine.json). The page and Worker share the installed engine and require no runtime solver download.
 
 Run `pnpm add` with the new release tarball URL, then copy `release.json` from the corresponding engine tag to `vendor/rattle-flow-engine.json`. In a clean checkout, use a frozen install and run `pnpm example:electrolyzer`, `pnpm check`, `pnpm test:server` and `pnpm build`. Include `dist/licenses/` with deployed assets.
 

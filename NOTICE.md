@@ -37,4 +37,4 @@ When distributing built artifacts, preserve all notices required by the versions
 
 ## Rattle computation kernel
 
-The original [flow engine](https://github.com/jadevo1ce/rattle-flow-engine) is offered under [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/LICENSE). Its package includes the license, a [notice](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.2/NOTICE.md) describing changes to the export table, the Apache-2.0 license and upstream attribution texts. Keep the versioned text file under `dist/licenses/` with web and Worker builds. These terms do not extend to the application or game assets.
+The original [flow engine](https://github.com/jadevo1ce/rattle-flow-engine) is offered under [MIT](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/LICENSE). Its package includes the license, a [notice](https://github.com/jadevo1ce/rattle-flow-engine/blob/v0.6.3/NOTICE.md) describing changes to the export table, the Apache-2.0 license and upstream attribution texts. Keep the versioned text file under `dist/licenses/` with web and Worker builds. These terms do not extend to the application or game assets.

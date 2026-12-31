@@ -25,7 +25,7 @@ class FakeWorker {
   finish(result: unknown = {}, id = this.request!.id) { this.listeners.get('message')?.({ data: { id, ok: true, result } }); }
 }
 Object.assign(globalThis, { Worker: FakeWorker });
-const { solveGraphInWorker, cancelSolveGraphWorker, createSolveGraphChannel } = await import('../calculation/worker/solveGraphWorkerClient');
+const { solveGraphInWorker, cancelSolveGraphWorker, createSolveGraphChannel, prepareQueuedWorker, releaseQueuedWorker } = await import('../calculation/worker/solveGraphWorkerClient');
 const stalled = solveGraphInWorker([], []).then(() => { throw new Error('Stalled point was published'); }, error => error);
 const first = workers[0];
 assert.equal(callbacks.size, 1);
@@ -155,5 +155,63 @@ assert(trialWorker.terminated);
 assert(!restarted.terminated);
 assert.equal(callbacks.size, 0);
 cancelSolveGraphWorker();
+
+// Another document requests renderer space. Only an idle dispatched
+// Worker can be retired. Neither a preload nor a queued message from
+// a previous Worker may claim the replacement.
+class Peer {
+  static deny = false;
+  static opened: Peer[] = [];
+  closed = false;
+  sent: unknown[] = [];
+  onmessage?: (e: { data: unknown }) => void;
+  constructor(readonly name: string) {
+    if (Peer.deny) throw new Error('no BroadcastChannel');
+    Peer.opened.push(this);
+  }
+  postMessage(value: unknown) { this.sent.push(value); }
+  close() { this.closed = true; }
+  signal(data: unknown = 0) { this.onmessage?.({ data }); }
+}
+Object.assign(page, { BroadcastChannel: Peer });
+prepareQueuedWorker();
+assert.equal(Peer.opened.length, 0);
+const preloaded = workers.at(-1)!;
+const simultaneous = [solveGraphInWorker([], []), solveGraphInWorker([], [])];
+const owner = Peer.opened[0];
+assert.deepEqual(owner.sent, [0]);
+assert.equal(preloaded, workers.at(-1));
+const lastId = preloaded.request!.id;
+owner.signal();
+preloaded.finish('earlier', lastId - 1);
+owner.signal();
+assert.equal(preloaded.terminated, false);
+preloaded.finish('later', lastId);
+assert.deepEqual(await Promise.all(simultaneous), ['earlier', 'later']);
+owner.signal(1);
+assert.equal(preloaded.terminated, false);
+owner.signal();
+assert.ok(preloaded.terminated && owner.closed);
+prepareQueuedWorker();
+const ready = workers.at(-1)!;
+owner.signal();
+assert.ok(!ready.terminated);
+releaseQueuedWorker();
+assert.ok(ready.terminated);
+const restart = solveGraphInWorker([], []);
+const next = workers.at(-1)!;
+next.finish(result);
+assert.equal(await restart, result);
+owner.signal();
+assert.ok(!next.terminated);
+hide();
+assert.ok(Peer.opened[1].closed && next.terminated);
+show();
+Peer.deny = true;
+const withoutChannel = solveGraphInWorker([], []);
+workers.at(-1)!.finish(result);
+assert.equal(await withoutChannel, result);
+cancelSolveGraphWorker();
+assert.equal(callbacks.size, 0);
 Object.assign(globalThis, timers);
 console.log('Worker watchdog: hard timeout terminates the worker, retries start fresh, stale responses cannot publish, cancellation clears timers.');

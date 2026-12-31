@@ -1,4 +1,4 @@
-import { solveFlowGraph, type ComputationGraph as Graph, type ComponentResult as SolveResult } from 'rattle-flow-engine';
+import { solve as solveFlow, type ComputationGraph as Graph, type ComponentResult as SolveResult } from 'rattle-flow-engine';
 import {
   ExplainEngine,
   FormulaRegistry,
@@ -44,7 +44,7 @@ const hydrogenRate = 112;
 // This example solves for a continuous operating scale. Construction
 // counts are displayed separately from the machine's utilization.
 function solve(graph: Graph): SolveResult {
-  const reply = solveFlowGraph({ version: 1, graph, maxSearchNodes: 512, exactVerification: false });
+  const reply = solveFlow(graph);
   if (reply.state !== 'result' || reply.unavailable.size) throw new Error('Electrolyzer solver unavailable');
   return reply.result;
 }

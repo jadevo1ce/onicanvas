@@ -45,9 +45,9 @@ const solveRequest = (event: MessageEvent<SolveRequest>) => {
 };
 
 scope.addEventListener('message', (event) => {
-  // Exact solves skip the ordinary integer proposal, but their cycle
-  // diagnostics can still need an integer probe. The first request must
-  // see the same capabilities as later ones. Keep Node dispatch synchronous.
+  // Every production request can use the verified integer search. Prepare
+  // its provider on first use regardless of the old compatibility flag.
+  // Only the isolated comparison harness can request a reference solve.
   try {
     const referenceExact = !flowKernelEnabled && event.data.options?.exactVerification === true;
     const ready = !('WorkerGlobalScope' in globalThis) || referenceExact

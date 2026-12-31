@@ -1,6 +1,6 @@
 import type { SupplyRaise } from 'rattle-flow-engine';
 import { eligibleSupplies, plansFor } from './supplyPlans';
-import type { AppNode, SolveGraphOptions, SolveGraphResult } from '../store';
+import type { AppNode, SolveGraphResult } from '../store';
 import type { MaterialExternalPort } from '../types';
 import type { AppDiagnostic } from './types';
 import { boundFamily, boundNodes, type Region } from './solveOverview';
@@ -13,7 +13,7 @@ import { getUnitPreferences } from '../units/preferences';
 import { recordSupplyTrial, type Adjustment, type TrialSource as Source, type TrialResult } from './trialResult';
 export type { TrialResult } from './trialResult';
 
-type TrialSolve = (nodes:AppNode[], edges:Source['edges'], options:SolveGraphOptions) => Promise<SolveGraphResult>;
+type TrialSolve = (nodes:AppNode[], edges:Source['edges']) => Promise<SolveGraphResult>;
 type Pin = Extract<MaterialExternalPort,{mode:'pin'}>;
 type Change = { pin:Pin; line:Adjustment };
 
@@ -98,38 +98,30 @@ export async function testSupplyTrial(source: Source, issue: AppDiagnostic, choi
     status,changes:Object.freeze([...changes.values()].map(line => Object.freeze(line))),remaining,
   });
   const active = () => !signal?.aborted && getUnitPreferences() === units;
-  const check = (r:SolveGraphResult) => {
-    if (r.solveIncomplete || r.solveTrace.verification?.complete === false) return 'incomplete';
-    const blockers = r.diagnostics.filter(d => d.blocking);
-    if (blockers.some(d => !unrelated.has(d.id)) || r.solveTrace.status === 'conflict' ||
-        (r.conflict && !blockers.length)) return 'blocked';
-    if (r.solveTrace.verification?.complete !== true) return 'incomplete';
-    const byId = new Map(r.balance.map(row => [row.nodeId,row]));
-    const delivered = byId.get(initial.demand)?.externalOutput;
-    if (delivered == null || !Number.isFinite(delivered) || delivered < initial.target) return 'incomplete';
-    for (const [id,pin] of pins) {
-      const used = byId.get(id)?.externalInput;
-      if (used == null || !Number.isFinite(used) || used < 0 || used > -pin.value) return 'incomplete';
-    }
-    return blockers.length ? 'other' : 'ok';
-  };
 
   for (let pass = 0; pass < 3 && next; pass++) {
     if (!active()) return;
     for (const {line,pin} of next) {
+      // A follow-up must raise a cap beyond the candidate already checked.
+      const prior = pins.get(line.id);
+      if (prior && !(pin.value < prior.value)) return result('incomplete');
       const previous = changes.get(line.id);
       changes.set(line.id,previous ? {...line,before:previous.before} : line);
       pins.set(line.id,pin);
     }
     if (pins.size > 4) return result('incomplete');
     const candidate = replacePins(nodes,pins);
-    const trial = await solve(candidate,edges,{});
+    const trial = await solve(candidate,edges);
     if (!active()) return;
-    const outcome = check(trial);
-    if (outcome === 'incomplete') return result(outcome);
-    if (outcome === 'blocked') {
+    if (trial.solveIncomplete || trial.solveTrace.verification?.complete === false) return result('incomplete');
+    // Unrelated conflicts may disappear. Each remaining blocker must have
+    // a distinct ID from the original set before this edit can be applied.
+    const blockers = trial.diagnostics.filter(d => d.blocking);
+    if (new Set(blockers.map(d => d.id)).size !== blockers.length) return result('incomplete');
+    if (blockers.some(d => !unrelated.has(d.id)) || trial.solveTrace.status === 'conflict' ||
+        (trial.conflict && !blockers.length)) {
       next = undefined;
-      for (const d of trial.diagnostics) {
+      for (const d of blockers) {
         const area = regionOf(trial,d);
         if (!area || unrelated.has(d.id)) continue;
         const follow = supplies(trial.nodes,d,area);
@@ -139,17 +131,16 @@ export async function testSupplyTrial(source: Source, issue: AppDiagnostic, choi
       }
       continue;
     }
-    // Check the same edit again with exact verification requested. The
-    // worker's output graph is never used as the replacement document.
-    const exact = await solve(candidate,edges,{exactVerification:true});
-    if (!active()) return;
-    if (check(exact) !== outcome) return result('incomplete');
-    // Both runs must leave exactly the same unrelated issues. Comparing
-    // status alone would miss another unresolved region, or a different one.
-    const ids = (r: SolveGraphResult) => r.diagnostics.filter(d => d.blocking).map(d => d.id).sort();
-    const before = ids(trial), verified = ids(exact);
-    if (before.length !== verified.length || before.some((id,i) => id !== verified[i])) return result('incomplete');
-    const accepted = result(outcome,verified.length);
+    if (trial.solveTrace.verification?.complete !== true) return result('incomplete');
+    const byId = new Map(trial.balance.map(row => [row.nodeId,row]));
+    const delivered = byId.get(initial.demand)?.externalOutput;
+    if (delivered == null || !Number.isFinite(delivered) || delivered < initial.target) return result('incomplete');
+    for (const [id,pin] of pins) {
+      const used = byId.get(id)?.externalInput;
+      if (used == null || !Number.isFinite(used) || used < 0 || used > -pin.value) return result('incomplete');
+    }
+    // Apply only the checked pins to the original document.
+    const accepted = result(blockers.length ? 'other' : 'ok',blockers.length);
     recordSupplyTrial(accepted,source,() => active() ? replacePins(nodes,pins) : undefined);
     return accepted;
   }

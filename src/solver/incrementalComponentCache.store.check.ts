@@ -82,21 +82,20 @@ check('输入未变化时左右两个分量全部复用，不再进入求解核�
     && repeated.incrementalSolve.components.every((component) => component.cache === 'hit'),
   repeated.incrementalSolve);
 
-// 用健康分量检验缓存命中和切换。即使两种模式的显示值完全相同，
-// 也能检出跨模式复用，或者误把关闭缓存当作隔离成功。
+// 正式版只发布一套认证结果。旧布尔值和缺省调用应共享同一份已通过的回执。
 const branch = balanceBreakpointCertificationCanvas(1);
 const healthyRuntime = createSolveGraphRuntime();
-for (const [exactVerification, hit] of [[false, false], [false, true], [true, false], [true, true]] as const) {
+for (const [exactVerification, hit] of [[false, false], [undefined, true], [true, strictExecution], [true, true], [false, true]] as const) {
   const answer = solveGraph(branch.nodes, branch.edges, { exactVerification }, healthyRuntime);
-  check(`${exactVerification ? '精确' : '普通'}模式健康分量${hit ? '命中' : '重新求解'}`,
+  check(`兼容参数 ${String(exactVerification)} 的健康分量${hit ? '命中' : '重新求解'}`,
     answer.solveTrace.status === 'determined' && answer.solveTrace.verification?.complete === true
       && answer.incrementalSolve?.cacheHits === Number(hit)
       && answer.incrementalSolve.cacheMisses === Number(!hit),
     answer.incrementalSolve);
 }
 
-// 90 行压力环超出认证预算。严格模式在普通请求发布前也会复查原问题，
-// 应保留固定锚点、撤下未证实的环流，并让下一次精确请求重新计算。
+// 90 行压力环超出认证预算。保留固定锚点，撤下未证实的环流。
+// 缺少完整证据时不能写入缓存，下次请求必须重新计算。
 const certificationCycle = balanceBreakpointCertificationCycleCanvas();
 const numericThenExactRuntime = createSolveGraphRuntime();
 const numericBeforeExact = solveGraph(
@@ -111,7 +110,7 @@ const exactAfterNumeric = solveGraph(
   { exactVerification: true },
   numericThenExactRuntime,
 );
-check('numeric→exact 切换验证模式时强制重算，不复用数值模式的已发布结果',
+check('未通过复核的分量不能因切换兼容参数而命中缓存',
   (strictExecution
     ? numericBeforeExact.solveTrace.status === 'underdetermined'
       && numericBeforeExact.solveTrace.verification?.complete === false
@@ -133,8 +132,7 @@ check('numeric→exact 切换验证模式时强制重算，不复用数值模式
     exactVerification: exactAfterNumeric.solveTrace.verification,
   });
 
-// 反方向使用一个两分量健康画布：精确结果会进入缓存，因此能直接证明随后线上
-// 数值模式没有命中精确模式的两个缓存项。
+// 反方向使用两分量健康画布，同时比较完整结果和每个分量的预算扣款。
 const exactThenNumericRuntime = createSolveGraphRuntime();
 const exactBeforeNumeric = solveGraph(
   normalized.nodes,
@@ -148,15 +146,22 @@ const numericAfterExact = solveGraph(
   { maxIntegerSearchNodes: 512, exactVerification: false },
   exactThenNumericRuntime,
 );
-check('exact→numeric 切换验证模式时强制重算，不复用精确模式缓存',
+check('两分量的完整结果与预算扣款在旧参数切换后保持一致',
   exactBeforeNumeric.solveTrace.status === 'determined'
     && exactBeforeNumeric.solveTrace.verification?.complete === true
     && exactBeforeNumeric.incrementalSolve?.cacheHits === 0
     && exactBeforeNumeric.incrementalSolve.cacheMisses === 2
     && numericAfterExact.solveTrace.status === 'determined'
     && numericAfterExact.solveTrace.verification?.complete === true
-    && numericAfterExact.incrementalSolve?.cacheHits === 0
-    && numericAfterExact.incrementalSolve.cacheMisses === 2,
+    && numericAfterExact.incrementalSolve?.cacheHits === (strictExecution ? 2 : 0)
+    && numericAfterExact.incrementalSolve.cacheMisses === (strictExecution ? 0 : 2)
+    && (!strictExecution || (
+      isDeepStrictEqual(withoutIncrementalStats(exactBeforeNumeric), withoutIncrementalStats(numericAfterExact))
+      && isDeepStrictEqual(
+        exactBeforeNumeric.incrementalSolve.components.map(c => [c.integerBudgetCost, c.fallbackBudgetCost]),
+        numericAfterExact.incrementalSolve.components.map(c => [c.integerBudgetCost, c.fallbackBudgetCost]),
+      )
+    )),
   {
     exact: exactBeforeNumeric.incrementalSolve,
     numeric: numericAfterExact.incrementalSolve,

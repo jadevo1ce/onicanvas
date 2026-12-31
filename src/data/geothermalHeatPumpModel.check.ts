@@ -4,6 +4,7 @@ import { geothermalAnnotations } from '../annotations/geothermalAnnotations';
 import { evaluateProcessCalculation } from '../calculation/providers/registry';
 import { driverKindOf } from '../components/detail/driverRegistry';
 import { useStore } from '../store';
+import { storeToLinear } from '../calculation/integration/store-bridge';
 import type { MaterialNodeData, ProcessNodeData } from '../types';
 import {
   GEOTHERMAL_HEAT_PUMP_PROCESS_ID,
@@ -229,10 +230,33 @@ state().setProcessCount(source, 1);
 state().calculateNow();
 const brine = state().balance.find((entry) => entry.nodeId === inlet);
 const demandGs = 12_000_000 / 794;
+const feed = storeToLinear(state().nodes, state().edges, { autoSlackOpenEnds: true }).graph
+  .drivers.find(driver => driver.id === nodeId)?.recipes[0]?.rates[inlet];
+check('单排气口的动态入口按当前浓盐水配方进入内核守恒式', feed != null && near(feed, -demandGs), feed);
 check('单排气口供给不足时保留整批需求，并显示浓盐水缺口',
   state().conflict == null && nodeData()?.count === 1 && nodeData()?.pinned === true
   && brine?.materialId === 'Brine' && near(brine.flow, demandGs)
   && near(brine.net, 1580 - demandGs), brine);
+
+const { nodes: batchNodes, edges: batchEdges } = state();
+const projection = (nodes = batchNodes, edges = batchEdges) =>
+  storeToLinear(nodes, edges, { autoSlackOpenEnds: true }).graph;
+const inletRule = (graph: ReturnType<typeof projection>) => graph.boundaries.find(row => row.material === inlet);
+check('地热批次专用入口的已核验缺口只计一次',
+  state().solveTrace.verification?.complete === true && inletRule(projection())?.minimizeImport === true);
+const limited = structuredClone(batchNodes);
+const limit = limited.find(n => n.id === inlet)!.data as MaterialNodeData;
+limit.externalPort = { mode: 'pin', value: -25 };
+check('专用入口的显式上限不能被缺口规则绕过', inletRule(projection(limited))?.maxImport === 25);
+const closed = structuredClone(batchNodes);
+(closed.find(n => n.id === inlet)!.data as MaterialNodeData).settlement = 'all';
+check('专用入口选择全部处理仍然闭合', !inletRule(projection(closed))
+  && projection(closed).strictClosedMaterials?.includes(inlet) === true);
+const second = { ...batchNodes.find(n => n.id === nodeId)!, id: 'another-pump' };
+const feedEdge = batchEdges.find(e => e.source === inlet && e.target === nodeId)!;
+const shared = projection([...batchNodes, second], [...batchEdges, { ...feedEdge, id: 'second-feed', target: second.id }]);
+check('共享的中间节点不会因地热批次而开放外补',
+  shared.drivers.filter(d => d.recipes.some(r => r.rates[inlet] < 0)).length === 2 && !inletRule(shared));
 
 if (failures > 0) process.exit(1);
 console.log('\n地热热泵模型检查全部通过 ✅');

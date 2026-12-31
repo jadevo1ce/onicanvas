@@ -58,15 +58,24 @@ for (const locale of ['zh-CN','en']) {
       assert.equal(await testSupplyTrial(missing,issue,0,async () => {
         throw new Error('An unverified edit reached the solve loop');
       }),undefined);
+      // A stale reply that proposes the same caps cannot trigger another solve.
+      let repeated = 0;
+      const stale = await testSupplyTrial(src,issue,0,async () => {
+        repeated++;
+        return src;
+      });
+      valid(stale,'incomplete');
+      assert.equal(repeated,1);
+      assert.equal(get().applySupplyTrial(stale),false);
     }
-    const calls:boolean[] = [];
+    let calls = 0;
     const trial = await testSupplyTrial(src,issue,choice,async (...args) => {
-      calls.push(!!args[2].exactVerification);
+      calls++;
       return solve(...args);
     });
     valid(trial);
     assert.equal(trial.remaining,0);
-    assert.deepEqual(calls,[false,true]);
+    assert.equal(calls,1);
     assert.deepEqual(trial.changes.map(c => c.id).sort(),['polluted-water',choice ? 'regolith' : 'sand'].sort());
     assert.deepEqual(view(),original);
     assert.equal(get().historyPast.length,count);
@@ -91,8 +100,8 @@ for (const locale of ['zh-CN','en']) {
 await i18n.changeLanguage('zh-CN');
 setUnitPreferences({time:'cycle'});
 
-// The first cut can hide another cap. Keep every earlier change and
-// verify the final graph again, without editing any other supply.
+// The first cut can hide another cap. Check each candidate once and
+// keep the earlier change when adding the second supply.
 {
   const [issue] = load('three-sieves');
   const calls: SolveGraphResult[] = [];
@@ -102,7 +111,8 @@ setUnitPreferences({time:'cycle'});
     return result;
   });
   valid(trial);
-  assert.deepEqual(calls.map(x => !!x.conflict),[true,false,false]);
+  assert.deepEqual(calls.map(x => !!x.conflict),[true,false]);
+  assert.equal(calls[1].solveTrace.verification?.complete,true);
   assert.deepEqual(trial.changes.map(r => r.id).sort(),['polluted-water-3','sand-3']);
   assert.ok(trial.changes.every(c => c.name.includes('#3')));
   assert.ok(get().applySupplyTrial(trial));
@@ -112,17 +122,23 @@ setUnitPreferences({time:'cycle'});
 }
 {
   const [first,integer] = load('mixed');
-  // Unrelated blockers can differ even if both runs return "other".
+  // A new blocker cannot replace an unrelated one with the same count.
+  // Duplicate IDs cannot establish which problems remain.
   const extra = {...first,id:first.id + '-another'};
-  const src = {...get(),diagnostics:[...get().diagnostics,extra]};
-  for (const diagnostics of [[extra],[first,extra]]) {
-    const trial = await testSupplyTrial(src,integer,0,async (...args) => {
-      const result = await solve(...args);
-      return args[2].exactVerification ? {...result,diagnostics} : result;
-    });
-    valid(trial,'incomplete');
+  for (const [blockers,status] of [
+    [[extra],'blocked'], [[first,extra],'blocked'], [[first,{...first}],'incomplete'],
+  ] as const) {
+    const trial = await testSupplyTrial(get(),integer,0,async (...args) => ({
+      ...await solve(...args),diagnostics:[...blockers],
+    }));
+    valid(trial,status);
     assert.equal(get().applySupplyTrial(trial),false);
   }
+  // An unrelated problem can disappear while a different one remains.
+  const src = {...get(),diagnostics:[...get().diagnostics,extra]};
+  const fewer = await testSupplyTrial(src,integer,0,solve);
+  valid(fewer,'other');
+  assert.equal(fewer.remaining,1);
   // The legacy row needs slightly more than 40 kg/cycle. A fresh pin
   // restores the source recipe, which consumes exactly 20 kg per plant.
   const gap = integer.evidence.find(e => e.kind === 'integer-gap');
@@ -175,16 +191,12 @@ setUnitPreferences({time:'cycle'});
   valid(closed);
   issued.abort();
   assert.equal(get().applySupplyTrial(closed),false);
-  const failed = await testSupplyTrial(get(),issue,0,async (...args) => {
-    const result = await solve(...args);
-    if (args[2].exactVerification) result.solveTrace.verification = {complete:false,issues:[]};
-    return result;
-  });
-  valid(failed,'incomplete');
-  assert.equal(get().applySupplyTrial(failed),false);
-  for (const bad of ['delivered','limit','missing']) {
+  for (const bad of ['unverified','no-receipt','budget','delivered','limit','missing']) {
     const result = await testSupplyTrial(get(),issue,0,async (...args) => {
       const r = await solve(...args);
+      if (bad === 'unverified') r.solveTrace.verification = {complete:false,issues:[]};
+      if (bad === 'no-receipt') delete r.solveTrace.verification;
+      if (bad === 'budget') r.solveIncomplete = {reason:'integer-node-budget',exploredNodes:0,nodeBudget:0};
       if (bad === 'delivered') r.balance.find(b => b.nodeId === 'water')!.externalOutput = 1249;
       if (bad === 'limit') r.balance.find(b => b.nodeId === 'sand')!.externalInput = 211;
       if (bad === 'missing') r.balance = [];
@@ -207,7 +219,7 @@ setUnitPreferences({time:'cycle'});
 }
 // A binary projection alone cannot certify a rounded-down recommendation.
 {
-  const options = { canvasMaterialIds:new Set(['S','D']), canvasProcessIds:new Set(['P']), exactVerification:false };
+  const options = { canvasMaterialIds:new Set(['S','D']), canvasProcessIds:new Set(['P']) };
   const recipe = { id:'q', rates:{S:-100/3,D:350/3}, exactRates:{S:{numerator:'-100',denominator:'3'}} };
   const graph: Graph = {
     drivers:[{id:'P',discrete:true,recipes:[recipe]}],

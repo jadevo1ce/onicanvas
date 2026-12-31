@@ -55,8 +55,8 @@ export function prepareSupplyPlans(nodes: Node<AppNodeData>[], diagnostics: AppD
 }
 
 // structuredClone preserves shared cut identities within one response.
-// A missing or stale proposal must never authorize editing. Both ordinary
-// and exact solves are still required before an edit can be applied.
+// A matching proposal can start a trial. Applying the edit still requires
+// a verified solution for the candidate canvas.
 export function plansFor(issue: AppDiagnostic, region: Region, cuts: SupplyPlans['cuts'], eligible: string[]) {
   return region.supplyPlans?.find(entry => entry.issueId === issue.id
     && entry.cuts.length === cuts.length && entry.cuts.every((cut,i) => cut === cuts[i])

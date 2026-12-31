@@ -8408,7 +8408,8 @@ const createCanvasStore = () => {
     // In browsers a coalesced Worker solve is still pending here. Let its
     // actual results replace the old issue, with no premature success toast.
     if (!after.solveDirty && after.solveStatus === 'idle' && !after.solveIncomplete) {
-      const resolved = !after.conflict && !after.diagnostics.some(d => d.blocking || d.id === diagnosticId);
+      const resolved = after.solveTrace.verification?.complete === true && !after.conflict
+        && !after.diagnostics.some(d => d.blocking || d.id === diagnosticId);
       after.setNotice(diagnosticRemedyNotice(resolved));
     }
     return true;
@@ -10240,7 +10241,7 @@ function fmtThermalPortLabel(rateKDTUPerSPerGs: number, actualHeatKDTUPerS?: num
 export interface SolveGraphOptions {
   /** 整数分支搜索的确定性节点预算；默认由线性核控制，测试与后续性能策略可显式覆盖。 */
   maxIntegerSearchNodes?: number;
-  /** 仅供求解器专项测试开启；线上画布默认不让 BigInt 精确证书阻断数值结果。 */
+  /** @deprecated 兼容旧版调用。正式画布自动核验，仅隔离对照测试区分此值。 */
   exactVerification?: boolean;
 }
 
@@ -10381,6 +10382,9 @@ function projectCanvasPass(
   let { nodes, edges, earlierRefusals } = model;
   const inversePass = pass.rebuilt ? 1 : 0;
   const thermalFeedback = pass.feedback;
+  // Modelling, solving and repair advice all use the engine's default
+  // verification policy. Only the isolated reference harness has a switch.
+  const referenceOptions = rattleOnly ? {} : { exactVerification: options.exactVerification === true };
   const inputNodes = nodes;
   const inputEdges = edges;
   let normalizedTopologyPendingGraph: GraphBundle | undefined;
@@ -10617,7 +10621,7 @@ function projectCanvasPass(
   const { graph, topologyIssues, ignoredPortRates, ignoredDriverPortRates } = storeToLinear(nodes, edges, {
     autoSlackOpenEnds: true,
     fixedMaterialDemands: thermalFeedback?.demands,
-    exactVerification: options.exactVerification === true,
+    ...referenceOptions,
     fixedMaterialSupplies: thermalFeedback?.supplies,
   });
   if (topologyIssues.length > 0) {
@@ -10666,7 +10670,7 @@ function projectCanvasPass(
   )).map((node) => [node.id, node]));
   const flow = solveFlow(graph, {
     maxSearchNodes: Math.max(0, Math.floor(options.maxIntegerSearchNodes ?? 512)),
-    exactVerification: options.exactVerification === true,
+    ...referenceOptions,
     sideLinks: thermalIncidences,
     links: ownerPublicationIncidences,
     visibleDrivers: [...procIds], visibleMaterials: [...matIds],
@@ -10721,7 +10725,7 @@ function projectCanvasPass(
     canvasMaterialIds: matIds,
     canvasProcessIds: procIds,
     maxIntegerSearchNodes: options.maxIntegerSearchNodes,
-    exactVerification: options.exactVerification === true,
+    ...referenceOptions,
     excludedMaterials: thermalSidecarMaterials,
   };
   const componentDiagnostics = conflictComponents.map((component): AppDiagnostic[] => {
